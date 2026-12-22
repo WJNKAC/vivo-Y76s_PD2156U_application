@@ -52,6 +52,26 @@ uid=0(root) gid=0(root) groups=0(root),...      (context=u:r:shell:s0)
 - 对照结论：**"shell caps=0 拿不到 root"只发生在 nodaemon 的旧 su_ns 上**（它把 setuid/exec 做在调用进程）；
   真 C/S（daemon 做 setuid/exec）不受客户端 caps 限制——`shx` 就是按这个原理做的（另外加 pty/退出码/SIGWINCH/仿 su 环境）。
 
+## 传统 C/S 对照（Superuser 原版 daemon 模式）
+
+- 把 `../root-debug/su-src` 复制一份，**只恢复 `su_main()` 的 daemon 客户端分支**（原版：非 root/uid==shell/api>=19 → `connect_daemon()`；补丁见 `su_cs_client.patch`），保留 `dballow=ALLOW`。
+- 构建（静态；需要 prelude 头 `limits.h/grp.h/sys/ioctl.h/termios.h/fcntl.h/unistd.h/signal.h/sys/wait.h`）：
+  ```
+  aarch64-linux-gnu-gcc -static -O2 -w -D_GNU_SOURCE -include pre.h     -DREQUESTOR='"me.phh.superuser"' -DREQUESTOR_PREFIX='"me.phh.superuser"'     -I. -Istub -I<refs>/Superuser/Superuser/jni/sqlite3     su.c utils.c daemon.c db.c hacks.c activity.c binds.c pts.c stub.c <…/sqlite3.c> -o su_cs
+  ```
+- 设备上以 root 起 `su_cs --daemon`（绑定 `@SUPERUSER`；日志 `/data/local/tmp/su_cs_daemon.log`）；从 **adb shell（caps=0，shell 域）** 跑客户端：
+  ```
+  $ adb shell 'grep CapEff /proc/self/status; /data/local/tmp/su_cs -c id'
+  CapEff: 0000000000000000
+  uid=0(root) gid=0(root) groups=0(root),...
+  # logcat:
+  #   su: Allowing shell.
+  #   su: 2000 /data/local/tmp/su_cs executing 0 id using binary /system/bin/sh : sh -c id
+  #   su: sending code
+  #   su: client exited 0
+  ```
+- ⇒ **传统 C/S（daemon 侧 setuid/exec）从 caps=0 也能拿 root**；caps 限制只属于 **nodaemon** 补丁版的旧 `su_ns`。
+
 ## 说明/旁证
 
 - 两个上下文都在 shell 域（`context=u:r:shell:s0`）；差别是 caps（0 vs full）以及相应的 uid/euid（2000 vs 0）。
