@@ -1,0 +1,79 @@
+# Kernel-Module —— CFI 校验行为分析 / 关闭或绕过模块加载
+
+目标：分析本机（vivo Y76s, 4.14.186+, CONFIG_CFI=y）对可加载模块的 **CFI 校验**行为，寻找**关闭或绕过**加载/初始化的路径。
+背景与既有结论见 `final/kmod/README_完整方案.md`（编译链已打通、`finit_module` 曾被 SELinux/域限制挡；CFI 是另一道）。
+
+## 已知符号（backup 镜像 `backup/y76s_5.22.30_vmlinux.elf`）
+
+| 符号 | 地址 |
+|---|---|
+| `do_one_initcall` | `0xffffff80081f8764` |
+| `__cfi_check` | `0xffffff8008190000` |
+| `__cfi_check_fail` | `0xffffff80083b61dc` |
+| `load_module` | `0xffffff800832ff20` |
+| `module_finalize` | `0xffffff80082124dc` |
+| `module_frob_arch_sections` | `0xffffff8008212678` |
+
+## CFI 校验（do_one_initcall，反汇编）
+
+调用 `mod->init`（x19）前：
+```
+ffffff80081f8870: adrp x8, 0xffffff8009588000
+ffffff80081f8874: add  x8, x8, #0x260            ; base = 0xffffff8009588260
+ffffff80081f8878: sub  x8, x19, x8
+ffffff80081f887c: ror  x8, x8, #2
+ffffff80081f8880: cmp  x8, #0x572
+ffffff80081f8884: mov  x22, x0
+ffffff80081f8888: b.cs 0xffffff80081f8a3c       ; → __cfi_check_fail/slowpath
+ffffff80081f888c: blr  x19
+```
+⇒ **通过条件是**：`x19 ∈ [0xffffff8009588260, 0xffffff8009588260 + 0x572*4)`（且低 2 位为 0 才对 `ror 2` 友好）——即目标必须是 `.text` 里 `cfi_jt` 的那段窗口（对应 `int (*)(void)` 这一类型）；
+模块的 init 在 **vmalloc 模块区**，必在窗口外 ⇒ `__cfi_check_fail`。
+
+## 候选方向（待验证）
+
+1. **改 `do_one_initcall` 的检查**：NOP/改 `b.cs` 或把 base/limit 改大——需要写 `.text`（STRICT_KERNEL_RWX；桥写的 HARDENED_USERCOPY 曾报 "linear kernel text"）。
+2. **改 `cfi_jt` 窗口内的某个 entry**（4 字节跳转）到我们的代码——同样需要写 `.text`。
+3. **让 `mod->init` 落在窗口内**：把模块 init 指针指向窗口内的一个合法函数（该函数不做事/或作为跳板）；真正代码如何执行待想。
+4. **改模块加载路径**：`module_finalize`/`module_frob_arch_sections` 是否对 CFI 段有要求（无 CFI 段的模块能否过？）、能否让 `mod->init = NULL`（跳过 do_one_initcall）后另找入口调用模块代码。
+5. **模块编译侧**：用与内核相同的 clang + `-fsanitize=cfi*` 编译模块，看 CFI 校验是否认可（typehash/`__cfi_check` 机制见下步分析）。
+6. **数据侧绕过**：把 `__cfi_check_fail` 的行为改成返回（=APATCH 的 t=11 曾试过），或用已有写原语改 CFI 配置/全局变量。
+
+## 待做
+
+- 解析 `__cfi_check`/`__cfi_check_fail`、`module_finalize`/`module_frob_arch_sections`，确认模块 CFI 段要求与失败路径。
+- 实测：当前链（permissive+root）下 `finit_module` 装 `final/kmod/testko_final.ko`，取 dmesg/logcat 看是 CFI 还是别的失败（记录到 `notes/`）。
+- 评估上述方向的可行性（需要哪些写原语/是否要 un-RO 代码页）。
+
+（本目录只放分析与实验记录；二进制/ko 在 `final/kmod/`。）
+
+---
+
+## 实测 2026-12-22（链：permissive + root/全 caps，shell 域）
+
+- 步骤：`finit_module` 加载 `final/kmod/testko_final.ko`（GCC/无 CFI 构建；`/data/local/tmp/kmload`）。
+- logcat（permissive=1，**不是** SELinux 阻）：
+  ```
+  kmload: avc: denied { sys_module } capability=16 scontext=u:r:shell:s0 ... permissive=1
+  kmload: avc: denied { module_load } path="/data/local/tmp/testko.ko" ... permissive=1
+  ```
+- 现象：`kmload` 进程 **R 状态挂住**；随后 `cat /proc/modules` 也卡住（module_mutex 被占）；设备随后掉线（uptime 6778→12，**看门狗复位**）。
+- 静态对应（backup 镜像）：
+  - `do_one_initcall` 调 `mod->init` 前做 **cfi_jt 窗口检查**：`base=0xffffff8009588260, cmp ror2 < 0x572`；不在窗口 → `0x81f8a3c: mov x0,#typehash(0x2b3a43e29242445); mov x1,x19; bl __cfi_slowpath`（返回后仍 `blr x19`）。
+  - `__cfi_slowpath`（`0xffffff80083b604c`）：先查一个**全局区间表**（`*(0xffffff800a422700)` 指向的结构：start/end/pages 位图；`0x83b6114` 起的 `lsr #12`/`cmp #0xfef`/`ldrh` 逐页位图校验）；不在该区间 → `bl __module_address(target)`；若命中模块则取 **`mod+0xE8`（`cfi_check`）**；为 0 → 走 `0x83b60e4` 打印 `CFI failure (target: [<%llx>] %pF)` 并跳 `__cfi_check_fail`。
+  - `__cfi_check_fail`（`0xffffff80083b61dc`）：`printk(...)` → `brk #0x800` → `b .` 死循环 ⇒ **挂住 + 等看门狗复位**（与现象一致）。
+- 结论：**无 CFI 的模块（`mod->cfi_check==0`）在 `mod->init` 调用处必进 CFI 失败死循环**；SELinux permissive 下能走到这一步。
+
+## 由此细化的候选（下一步）
+
+1. **模块侧 CFI**：用与内核相同/兼容的 clang + CFI 标志（`-fsanitize=cfi*`、LTO 等）编模块，使编译产物带 `__cfi_check` / typehash（`int (*)(void)` 要为 `0x2b3a43e29242445`）且 loader 填充 `mod->cfi_check` → `__cfi_slowpath` 调模块自带的 check 通过。
+2. **让 loader 填 `cfi_check`**：确认 `mod+0xE8` 由谁写（loader 找模块里的 `__cfi_check` 符号？`module_finalize`/`module_frob_arch_sections`？）——若是按符号名，可尝试在无 CFI 模块里伪造该符号（值为一个直接 `ret` 的函数），使 slowpath 调用它后继续 `blr x19`。
+3. **改 code/data 关 CFI**：
+   - 改 `do_one_initcall` 的窗口/分支 或 `__cfi_check_fail`（→`ret`）——`.text` 写（STRICT_KERNEL_RWX；桥写被 HARDENED_USERCOPY「linear kernel text」拦，需另找写 text 路径）。
+   - 改 `__cfi_slowpath` 的区间表/分支，或把 `mod->cfi_check` 在加载瞬间改非 0（需要写模块内存/竞态）。
+4. **绕开 `do_one_initcall`**：模块 `init` 为 NULL 时跳过；后续如何执行模块代码另找入口（如模块的其它被调用的入口/hook）。
+
+## 备注
+
+- `finit_module` 的设备侧工具：`/data/local/tmp/kmload`（源码 `kmload.c`）；testko 在 `final/kmod/testko_final.ko`。
+- 本次实验设备已被看门狗重启（当前 Enforcing、链失效），继续前需按 `projects/root-debug` 重跑链。
