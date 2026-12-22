@@ -87,12 +87,14 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 - 测试（卸载后 fresh boot → clean_push → run_chain）：`CHAIN-RESULT=OK`；`REBUILD2 nodes=41 ok=41`；`/proc/misc=41`；`su_ns -c id` → uid=0；Termux seccomp 模拟 `sectest /product/bin/su_ns cli -c …` → `TERMUX-SIM-OK`；matrix_check：termux/settings resumed、render_crash=0、services=246、logcat_fatal=0、shxrc=7。
 - `su`（Superuser setuid）本来就不可用（从 shell 执行时 setuid 未生效：`seteuid (root) failed with 1: Operation not permitted`；以 root 运行虽可，但不使用）；本目录的 `su`/`su-src` 仅留作参考。
 
-## 为什么要做 shx（旧版 su_daemon/su_ns 的限制，2026-12-22 补记）
+## 为什么要做 shx（旧版 su_ns 的 caps 限制，2026-12-22 补记）
 
-- 旧版阶段（shx 之前）：`su_ns` 只是把 `su_daemon` 改名对齐。注意旧版与 shx 都是"客户端把请求交给 root daemon 执行"；区别是旧版 su 在**客户端进程**里做 set_identity+exec shell（需要执行进程有 CAP_SETUID；本机 setuid 位未生效），而 shx 是 daemon 开 pty 跑 shell、客户端只转发。
-- 当时观察：**全 caps 的 daemon，在 adb shell（测试用域 u:r:shell:s0）无法提权**；在 daemon 中切换 shell（能力不变）可以提权；**caps 与 shell 保持一致**时也能提权。
-- Superuser `su` 也不可用（shell 执行 setuid su → `seteuid(root)` EPERM；依赖 `\0SUPERUSER`+app+目录）。
-- ⇒ 实现 `shx`：root daemon 侧 `shx srv`（@SHX）+ 客户端 `shx cli`（改名 `su_ns`）；daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH；`adb shell(uid2000,caps=0)` 得 root shell，不需客户端 caps、不依赖 Superuser、名不是 su。详见 `final/Y76s_限制清单.md` §八 与复现工程 `projects/su-daemon/`。
+- 旧版阶段（shx 之前）：`su_ns` 只是 `su` 的**改名副本**（不测 su 本体）；旧版与 shx **都是"客户端把命令交给 root daemon 执行"**。
+- 对比两种上下文（都 shell 域 `u:r:shell:s0`）：
+  1. shell 域 + caps 为 adb 默认（`CapEff=0`）：`su_ns -c id` 失败（logcat `Allowing shell.` → `seteuid (root) failed ... EPERM`，rc=1）；
+  2. daemon 中 caps 保留（`CapEff=3fffffffff`）后切 shell 域：`su_ns -c id` → `uid=0(root)`。
+- 原因：`su_ns`（改名的 su）的 `set_identity()`（`seteuid(0)`→`setresgid/setresuid(0)`）在**客户端进程**；本机从 shell 执行时 setuid 位未生效（euid 2000）→ 需要执行进程当下有 `CAP_SETUID`；daemon 的 full caps 不会传给 adb shell(caps=0) 调用方。
+- ⇒ 实现 `shx`：把 shell 的 exec+pty 放到 daemon 侧、客户端只做 socket 转发 → `adb shell(uid=2000, caps=0)` 得 root shell，不需客户端 caps、不依赖 Superuser、名不是 su。详见 `final/Y76s_限制清单.md` §八 与复现工程 `projects/su-daemon/`。
 
 ## ⚠ 安全说明：@SHX 无鉴权（当前阶段刻意如此）
 
