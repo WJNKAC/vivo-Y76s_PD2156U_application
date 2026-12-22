@@ -80,3 +80,14 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
   `su --daemon` + 安装 Superuser app（其 `su` 客户端也是静态 glibc，同样要 bionic 重编才能从 Termux 启动）。
 - 旧 glibc 版 shx/su_ns 已归档在 `work/shx_glibc/`（本地，不提交）。
 
+## ⚠ 安全说明：@SHX 无鉴权（当前阶段刻意如此）
+
+- **现状**：`shx srv` 绑定的抽象 socket `\0SHX` **不做任何 peer 身份校验**（`shx.c` 没有用 `SO_PEERCRED`/`SO_PEERSEC`）；任何能在设备上执行代码的进程（任意 app、Termux 等）只要 connect 并按协议发请求，就能直接拿到 **uid=0 root shell**，**无弹窗、无确认**。
+- `su_ns`/`shx` 权限 0755，`/product/bin` 是 0777 overlay，进一步降低了门槛。
+- **决定（当前阶段）**：**不接入 Superuser 授权/弹窗**，也不加 uid 白名单；保持调试便利。
+  - 因此本链路**仅限个人调试机 / 离线测试**使用；不要在存有敏感数据、或会运行不可信 app 的日常设备上常驻该 daemon。
+- 以后若要收紧（可选，尚未实现）：
+  1. server 在 `accept()` 后用 `getsockopt(SO_PEERCRED)` 只允许 uid 0 / 2000(`shell`)（Termux 等 app uid 会被拒），其余拒绝；
+  2. 或接入 Superuser：启动其 `su --daemon`（`\0SUPERUSER`）+ Superuser app 弹窗授权（其 `su` 客户端也要用 bionic 重编才能从 Termux 启动）。
+
+

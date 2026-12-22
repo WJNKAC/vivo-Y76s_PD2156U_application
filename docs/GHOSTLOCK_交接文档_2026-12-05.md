@@ -30724,3 +30724,5 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 顺带修复：server SIGCHLD=SIG_IGN（原每连接留 zombie [shx]）；client SIGTERM/SIGHUP 恢复 tty + SIGPIPE；本地 EOF(Ctrl+D) 向远端发 0x04（原会卡住）。Ctrl+C 语义 = 转发远端（SSH 同），退出用 exit/Ctrl+D。
 - Superuser 弹窗：su_ns 不走 Superuser（@SHX 自建 socket；@SUPERUSER 目前不存在）；如需弹窗要走 Superuser su --daemon + app（其 su 亦静态 glibc，需 bionic 重编）。
 - 设备已同步：/data/local/tmp/{shx,su_ns}、/product/bin/su_ns、/data/local/tmp/replay/pack/{shx,su_ns}；旧 glibc 版归档 work/shx_glibc/。
+
+- 【安全说明·当前阶段】@SHX **无任何鉴权**（shx.c 未用 SO_PEERCRED/SO_PEERSEC）：任意本机 app 连上即可拿 uid=0 root shell，无弹窗；`su_ns`/`shx` 0755、`/product/bin` 0777 overlay。**决定：当前阶段不加 Superuser 授权/弹窗**（仅个人调试机使用）；以后可选在 server accept 后按 SO_PEERCRED 限制 uid 0/2000 或接 Superuser。详见 projects/root-debug/README.md「安全说明」。
