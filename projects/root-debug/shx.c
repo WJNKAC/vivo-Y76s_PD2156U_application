@@ -46,6 +46,7 @@ static volatile sig_atomic_t g_winch=0;
 static void on_winch(int sig){ (void)sig; g_winch=1; }
 static volatile sig_atomic_t g_stop=0;
 static void on_stop(int sig){ (void)sig; g_stop=1; }
+static void on_sigchld(int sig){ (void)sig; int st; while(waitpid(-1,&st,WNOHANG)>0){} }
 
 static void bridge_pair(int sock, int peer, int ctrl){
   char b[8192]; fd_set rf; int ctrl_ok = (ctrl>=0);
@@ -148,11 +149,11 @@ static int server(void){
   if(bind(ls,(struct sockaddr*)&sa,sl)<0){ perror("bind"); return 1; }
   if(listen(ls,8)<0){ perror("listen"); return 1; }
   fprintf(stderr,"shx srv listening (abstract \\0%s)\n",SOCKNAME); fflush(stderr);
-  signal(SIGCHLD, SIG_IGN);
+  { struct sigaction sc; memset(&sc,0,sizeof sc); sc.sa_handler=on_sigchld; sigemptyset(&sc.sa_mask); sc.sa_flags=SA_NOCLDSTOP; sigaction(SIGCHLD,&sc,NULL); }
   for(;;){
     int c=accept(ls,NULL,NULL); if(c<0){ if(errno==EINTR) continue; break; }
     pid_t p=fork();
-    if(p==0){ close(ls); handle_conn(c,0); _exit(0); }
+    if(p==0){ close(ls); signal(SIGCHLD,SIG_DFL); handle_conn(c,0); _exit(0); }
     close(c);
   }
   return 0;

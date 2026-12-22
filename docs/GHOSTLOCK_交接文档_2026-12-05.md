@@ -30726,3 +30726,9 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 设备已同步：/data/local/tmp/{shx,su_ns}、/product/bin/su_ns、/data/local/tmp/replay/pack/{shx,su_ns}；旧 glibc 版归档 work/shx_glibc/。
 
 - 【安全说明·当前阶段】@SHX **无任何鉴权**（shx.c 未用 SO_PEERCRED/SO_PEERSEC）：任意本机 app 连上即可拿 uid=0 root shell，无弹窗；`su_ns`/`shx` 0755、`/product/bin` 0777 overlay。**决定：当前阶段不加 Superuser 授权/弹窗**（仅个人调试机使用）；以后可选在 server accept 后按 SO_PEERCRED 限制 uid 0/2000 或接 Superuser。详见 projects/root-debug/README.md「安全说明」。
+
+### 103.995 移除 Superuser 应用/目录；su_ns 不依赖；修 shx 退出码与僵尸
+- `su_ns`=shx(client) 走 @SHX，不引用 Superuser app 目录；依赖该目录的只有 su-src/su.c（su 二进制，且从 shell 执行 setuid 未生效 → 本来不可用）。
+- 已 `pm uninstall me.phh.superuser`（Success，pm list 0），删 `/data/data/me.phh.superuser`（只删目录时重启会被重建；卸载后不再重建）。
+- 测试（卸载后 fresh boot+chain）：CHAIN-RESULT=OK；REBUILD2 nodes=41；/proc/misc=41；su_ns -c id=uid0；sectest Termux-sim=TERMUX-SIM-OK；matrix_check: termux/settings resumed、render_crash=0、services=246、logcat_fatal=0。
+- shx 回归修复：原先 server 设 SIGCHLD=SIG_IGN 使子进程 waitpid ECHILD → exit code 恒 0；改 SIGCHLD handler+waitpid 回收、子进程恢复 SIGCHLD 默认 → exit 7/9 正常、无僵尸。新 shx/su_ns md5 314b8b97d250f906e309564410df0ec1。

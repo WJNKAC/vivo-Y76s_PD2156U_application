@@ -65,12 +65,12 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
   NDK=/data/software/apps/android_studio/main/x86_64/installed/android-sdk/ndk/android-ndk-r29
   $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang -static -O2 -o shx shx.c
   ```
-  新二进制 md5 `c12f6fa0893db39468d05b051251333d`（2.17MB）。
+  新二进制 md5 `314b8b97d250f906e309564410df0ec1`（2.17MB；2026-12-22 后修 exit code/僵尸，见下）。
 - **验证**：`sectest.c`（seccomp 过滤屏蔽 syscall 99 后 exec 目标，模拟 Termux）：
   旧版 `Bad system call (core dumped)`，新版正常；在设备上 `sectest <su_ns> cli -c 'echo TERMUX-SIM-OK; id'`
   → `TERMUX-SIM-OK` + `uid=0`。
 - 顺带修的：
-  - `server()` 设 `SIGCHLD=SIG_IGN`（原先每连接留一个 `[shx]` 僵尸）；
+  - `server()` 用 SIGCHLD handler + `waitpid(-1,WNOHANG)` 回收（原先每连接留 `[shx]` 僵尸；不能用 `SIGCHLD=SIG_IGN`，否则子进程 `waitpid` ECHILD 会把退出码变成 0——已改并验证 `shx cli -c "exit 7"`→7、`su_ns -c "exit 9"`→9）；
   - client 收到 `SIGTERM/SIGHUP` 时恢复 tty（退出码 130），`SIGPIPE` 忽略；
   - 本地 stdin EOF（Ctrl+D）现在向远端 pty 发 `0x04`，远端 shell 会退出（原先 client 只是停止转发、会卡住）。
 - **交互说明**：raw 模式下 **Ctrl+C 是发给远端**（中断远端命令/显示 `^C`），**不是退出客户端**（SSH 同样行为）；
@@ -79,6 +79,13 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
   Superuser daemon（`\0SUPERUSER` 不存在）。所以 `su_ns` 不会弹窗。若要走 Superuser 弹窗，需启动 Superuser 的
   `su --daemon` + 安装 Superuser app（其 `su` 客户端也是静态 glibc，同样要 bionic 重编才能从 Termux 启动）。
 - 旧 glibc 版 shx/su_ns 已归档在 `work/shx_glibc/`（本地，不提交）。
+
+## 2026-12-22 晚：移除 Superuser 依赖（卸载应用 + 删目录）
+
+- 当前 root shell 用的是 `shx`/`su_ns`（`\0SHX`），**不依赖 Superuser app 或它的数据目录**。
+- 已卸载 Superuser 应用：`pm uninstall me.phh.superuser` → `Success`（`pm list packages | grep -c superuser` = 0），并删除了 `/data/data/me.phh.superuser`（卸载后重启不再重建；之前只删目录时重启会被系统/应用重建）。
+- 测试（卸载后 fresh boot → clean_push → run_chain）：`CHAIN-RESULT=OK`；`REBUILD2 nodes=41 ok=41`；`/proc/misc=41`；`su_ns -c id` → uid=0；Termux seccomp 模拟 `sectest /product/bin/su_ns cli -c …` → `TERMUX-SIM-OK`；matrix_check：termux/settings resumed、render_crash=0、services=246、logcat_fatal=0、shxrc=7。
+- `su`（Superuser setuid）本来就不可用（从 shell 执行时 setuid 未生效：`seteuid (root) failed with 1: Operation not permitted`；以 root 运行虽可，但不使用）；本目录的 `su`/`su-src` 仅留作参考。
 
 ## ⚠ 安全说明：@SHX 无鉴权（当前阶段刻意如此）
 
