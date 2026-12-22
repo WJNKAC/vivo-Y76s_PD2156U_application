@@ -30714,3 +30714,13 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - nq-nci 的 base 是动态的（`nqx_probe`: `ldr x22,[x20,#640]`，miscdevice=x22+0xb0，name 0xffffff80098fa821）；usb_accessory 的 name 字符串无直接 adrp 引用（x0 由运行时对象+0x1a8）——两者都用走链方案解决。
 - st21nfc_probe 注册的是 "st21nfc"（当前 /dev 无此节点，未注册/未探测）；mmprofile 未注册；mmp 才是 mmprofile_init 的 misc 设备。
 - 基线 **v5.73**（41 节点/全恢复）；回滚：v5.62（35）/v5.70（36）、v5.71（39）、各 KS_ADD_* 与 KS_WALKORIG=0 可逐项关闭。
+
+### 103.994（su_ns 在 Termux 崩 = 静态 glibc set_robust_list 被 app seccomp SIGSYS）
+- 现象（用户复现）：Termux 里执行 /product/bin/su_ns → 无 Superuser 弹窗、Ctrl+C 无法退出、最终 core dump。
+- 证据（AEE/logcat 20:37 与 20:46）：`signal 31 (SIGSYS)`、`x8=0x63`(arm64 99=set_robust_list)、`pc 0x424054 /product/bin/su_ns (__tls_init_tp+136)`；父 scontext `u:r:untrusted_app_27`（app=com.termux.api）；avc denied 均 permissive=1（非原因）。
+- 结论：**不是 y66i 的 SO_PEERCRED/SO_PEERSEC/hidepid 限制**；是 Termux(untrusted_app) 的 seccomp 禁止 set_robust_list，而静态 glibc 启动 __tls_init_tp 必调它 → SIGSYS core。旧二进制 md5 582be3…。
+- 修复：NDK r29 bionic 静态重编（aarch64-linux-android30-clang -static）；新 shx/su_ns md5 c12f6fa0893db39468d05b051251333d（2.17MB）；无反汇编 set_robust_list（grep mov x8,#0x63 = 0）。
+- 验证：sectest（seccomp 屏蔽 syscall 99，exec 目标模拟 Termux）：旧版 "Bad system call (core dumped)"，新版 `TERMUX-SIM-OK`+uid=0；设备上从 shell 走 SHX 正常。
+- 顺带修复：server SIGCHLD=SIG_IGN（原每连接留 zombie [shx]）；client SIGTERM/SIGHUP 恢复 tty + SIGPIPE；本地 EOF(Ctrl+D) 向远端发 0x04（原会卡住）。Ctrl+C 语义 = 转发远端（SSH 同），退出用 exit/Ctrl+D。
+- Superuser 弹窗：su_ns 不走 Superuser（@SHX 自建 socket；@SUPERUSER 目前不存在）；如需弹窗要走 Superuser su --daemon + app（其 su 亦静态 glibc，需 bionic 重编）。
+- 设备已同步：/data/local/tmp/{shx,su_ns}、/product/bin/su_ns、/data/local/tmp/replay/pack/{shx,su_ns}；旧 glibc 版归档 work/shx_glibc/。

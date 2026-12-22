@@ -44,6 +44,8 @@ static int recv_fd(int sock){
 
 static volatile sig_atomic_t g_winch=0;
 static void on_winch(int sig){ (void)sig; g_winch=1; }
+static volatile sig_atomic_t g_stop=0;
+static void on_stop(int sig){ (void)sig; g_stop=1; }
 
 static void bridge_pair(int sock, int peer, int ctrl){
   char b[8192]; fd_set rf; int ctrl_ok = (ctrl>=0);
@@ -65,6 +67,7 @@ static void bridge_pair(int sock, int peer, int ctrl){
 static void bridge_client(int sock, int ctrl, int interactive){
   char b[8192]; fd_set rf;
   for(;;){
+    if(g_stop) break;
     FD_ZERO(&rf); FD_SET(sock,&rf); if(interactive) FD_SET(0,&rf);
     int maxfd = sock>0?sock:0;
     int n=select(maxfd+1,&rf,NULL,NULL,NULL);
@@ -77,7 +80,7 @@ static void bridge_client(int sock, int ctrl, int interactive){
       break;
     }
     if(FD_ISSET(sock,&rf)){ ssize_t r=read(sock,b,sizeof b); if(r<=0) break; ssize_t g=0; while(g<r){ ssize_t w=write(1,b+g,(size_t)(r-g)); if(w<=0) break; g+=w; } }
-    if(interactive && FD_ISSET(0,&rf)){ ssize_t r=read(0,b,sizeof b); if(r<=0){ interactive=0; } else { ssize_t g=0; while(g<r){ ssize_t w=write(sock,b+g,(size_t)(r-g)); if(w<=0) break; g+=w; } } }
+    if(interactive && FD_ISSET(0,&rf)){ ssize_t r=read(0,b,sizeof b); if(r<=0){ char eof=0x04; ssize_t _w=write(sock,&eof,1); (void)_w; interactive=0; } else { ssize_t g=0; while(g<r){ ssize_t w=write(sock,b+g,(size_t)(r-g)); if(w<=0) break; g+=w; } } }
   }
 }
 
@@ -145,6 +148,7 @@ static int server(void){
   if(bind(ls,(struct sockaddr*)&sa,sl)<0){ perror("bind"); return 1; }
   if(listen(ls,8)<0){ perror("listen"); return 1; }
   fprintf(stderr,"shx srv listening (abstract \\0%s)\n",SOCKNAME); fflush(stderr);
+  signal(SIGCHLD, SIG_IGN);
   for(;;){
     int c=accept(ls,NULL,NULL); if(c<0){ if(errno==EINTR) continue; break; }
     pid_t p=fork();
@@ -189,10 +193,13 @@ static int client(int argc,char**argv){
   send_fd(ctrl,sv[1]); close(sv[1]);
   int ok=0; recv_int(ctrl,&ok);
   if(ok!=0){ fprintf(stderr,"remote setup failed\n"); return 1; }
-  { struct sigaction sa; memset(&sa,0,sizeof sa); sa.sa_handler=on_winch; sigemptyset(&sa.sa_mask); sa.sa_flags=0; sigaction(SIGWINCH,&sa,NULL); }
+  { struct sigaction sa; memset(&sa,0,sizeof sa); sa.sa_handler=on_winch; sigemptyset(&sa.sa_mask); sa.sa_flags=0; sigaction(SIGWINCH,&sa,NULL);
+    struct sigaction st; memset(&st,0,sizeof st); st.sa_handler=on_stop; sigemptyset(&st.sa_mask); st.sa_flags=0;
+    sigaction(SIGTERM,&st,NULL); sigaction(SIGHUP,&st,NULL); signal(SIGPIPE, SIG_IGN); }
   tty_raw();
   bridge_client(sv[0],ctrl,interactive);
   tty_restore();
+  if(g_stop){ close(sv[0]); close(ctrl); return 130; }
   int code=0; if(recv_int(ctrl,&code)!=0) code=0;
   close(sv[0]); close(ctrl);
   return code;

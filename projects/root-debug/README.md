@@ -50,3 +50,33 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 - 仓库根 `.gitignore` 忽略：镜像/内核/固件（`*.img`/`*.elf`/`*.zip`）、`backup/`、`work/`、`refs/`、`kaslr/ksnitch/_history/`、`projects/root-debug/work/` 以及旧版 ghostlock。
 - 旧脚本 `run.sh` / `run_short.sh` / `exp_run.sh` 假设 `./ghostlock` 在本目录：复现旧流程时把
   `work/ghostlock_rootdebug/ghostlock` 复制回本目录即可。
+
+## su_ns / shx 在 Termux 下的崩溃与修复（2026-12-22）
+
+- `shx` 是 server/client 合一：`shx srv` 由 root daemon 启动（抽象 socket `\0SHX`）；`su_ns` 是同一二进制的改名，`su_ns [-c CMD]` 给 root shell。
+- **Termux 下旧版（glibc static，md5 `582be3…`）起不来**：AEE logcat
+  `signal 31 (SIGSYS)`、`x8=0x63`（arm64 syscall 99 = `set_robust_list`）、
+  `#00 pc … /product/bin/su_ns (__tls_init_tp+136)`。
+  原因：Termux 属于 `untrusted_app`，其 seccomp 过滤禁止 `set_robust_list`；静态 glibc 在
+  `__tls_init_tp`（启动阶段）就调用它 → 内核送 SIGSYS → core dump。
+  **不是 y66i 的 `SO_PEERCRED`/`SO_PEERSEC`/`hidepid` 一类跨域限制**（日志里的 avc denied 是 permissive=1，不拦）。
+- **修复**：用 Android NDK 的 bionic（Android 30）静态重编 `shx`/`su_ns`（bionic 静态不调用 `set_robust_list`）。
+  ```
+  NDK=/data/software/apps/android_studio/main/x86_64/installed/android-sdk/ndk/android-ndk-r29
+  $NDK/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android30-clang -static -O2 -o shx shx.c
+  ```
+  新二进制 md5 `c12f6fa0893db39468d05b051251333d`（2.17MB）。
+- **验证**：`sectest.c`（seccomp 过滤屏蔽 syscall 99 后 exec 目标，模拟 Termux）：
+  旧版 `Bad system call (core dumped)`，新版正常；在设备上 `sectest <su_ns> cli -c 'echo TERMUX-SIM-OK; id'`
+  → `TERMUX-SIM-OK` + `uid=0`。
+- 顺带修的：
+  - `server()` 设 `SIGCHLD=SIG_IGN`（原先每连接留一个 `[shx]` 僵尸）；
+  - client 收到 `SIGTERM/SIGHUP` 时恢复 tty（退出码 130），`SIGPIPE` 忽略；
+  - 本地 stdin EOF（Ctrl+D）现在向远端 pty 发 `0x04`，远端 shell 会退出（原先 client 只是停止转发、会卡住）。
+- **交互说明**：raw 模式下 **Ctrl+C 是发给远端**（中断远端命令/显示 `^C`），**不是退出客户端**（SSH 同样行为）；
+  退出请用 `exit` 或 **Ctrl+D**。
+- **关于 Superuser 弹窗**：`su_ns` 走自己的 `\0SHX` socket，**不经过 Superuser app**；当前 chain 也没有启动
+  Superuser daemon（`\0SUPERUSER` 不存在）。所以 `su_ns` 不会弹窗。若要走 Superuser 弹窗，需启动 Superuser 的
+  `su --daemon` + 安装 Superuser app（其 `su` 客户端也是静态 glibc，同样要 bionic 重编才能从 Termux 启动）。
+- 旧 glibc 版 shx/su_ns 已归档在 `work/shx_glibc/`（本地，不提交）。
+
