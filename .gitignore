@@ -30,7 +30,7 @@ projects/root-debug/work/
 !final/ghostlock_y76s
 !final/ghostlock_v5.73
 !final/ghostlock_y76s_v5.73
-!projects/root-debug/artifical_replay_verify/pack/ghostlock_v5.73
+!projects/root-debug/artifical_replay_verify/pack/*
 
 # ---- final/kmod 的测试模块（小体积、与源码配套）保留 ----
 !final/kmod/*.ko
