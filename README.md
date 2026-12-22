@@ -25,7 +25,7 @@ GhostLock（CVE-2026-43499，futex-PI UAF）在 vivo Y76s（PD2156U / MT6833 / A
 | `kaslr/` | KASLR/slide 泄漏与测试程序；`kaslr/ksnitch/` 为 kernelsnitch 参考（`_history/` 已忽略） |
 | `port/` | 移植辅助：aresin/gl 参考与 `slide_scan` 等 |
 | `tools/` | 辅助脚本（如 AEE 探测） |
-| `refs/` | 外部参考资料（Superuser、4.14-GhostLock-Root、GhostLock-4.14、ghostlock-aresin、VMLinux-to-ELF…，含各自 `.git`；**整目录不进 git**，原始说明见 `refs/说明.txt`） |
+| `refs/` | 外部参考资料（Superuser、4.14-GhostLock-Root、GhostLock-4.14、ghostlock-aresin、VMLinux-to-ELF…，含各自 `.git`；**仓库本体不进 git**，原始说明 `refs/说明.txt` 已保留在仓库中） |
 | `backup/` | 固件 / 镜像 / vmlinux 备份（本地保留，**不进 git**） |
 | `work/` | 大体积解包 / 内核 / 临时数据（**不进 git**） |
 

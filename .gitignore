@@ -16,7 +16,9 @@
 *.bin
 backup/
 work/
-refs/
+# refs：外部参考仓库（含各自 .git）不进 git；但顶层说明文件保留
+refs/*
+!refs/说明.txt
 kaslr/ksnitch/_history/
 
 # ---- 旧版迭代二进制（归档在 projects/root-debug/work/）----
