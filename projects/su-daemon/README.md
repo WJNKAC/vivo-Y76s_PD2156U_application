@@ -44,6 +44,14 @@ uid=0(root) gid=0(root) groups=0(root),...      (context=u:r:shell:s0)
 #   D su: Allowing root/system/radio.
 ```
 
+## 真 C/S 对照（shx；daemon 侧执行）
+
+- `shx`（`../root-debug/shx.c`）是真正的 C/S：client 只转发，**daemon 侧** `posix_openpt`+`fork`+`execve` 跑 shell。
+- **同样的 shell 域 + caps=adb 默认（`CapEff=0`）**下：
+  `su_ns`（shx）`-c id` → `uid=0(root)`（`@SHX` daemon 保留 caps、由它执行 shell）。
+- 对照结论：**"shell caps=0 拿不到 root"只发生在 nodaemon 的旧 su_ns 上**（它把 setuid/exec 做在调用进程）；
+  真 C/S（daemon 做 setuid/exec）不受客户端 caps 限制——`shx` 就是按这个原理做的（另外加 pty/退出码/SIGWINCH/仿 su 环境）。
+
 ## 说明/旁证
 
 - 两个上下文都在 shell 域（`context=u:r:shell:s0`）；差别是 caps（0 vs full）以及相应的 uid/euid（2000 vs 0）。
