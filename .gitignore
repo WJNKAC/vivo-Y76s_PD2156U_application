@@ -1,0 +1,37 @@
+# ============================================================
+# labs/.gitignore
+# 约定：
+#   - 大型镜像/内核/固件/解包产物/外部参考仓库 不进 git（本地保留）
+#   - 旧版迭代二进制统一放 projects/root-debug/work/（本地归档，不进 git）
+#   - 当前基线与回放工具保留：
+#       final/ghostlock_y76s、final/ghostlock_v5.73
+#       projects/root-debug/artifical_replay_verify/pack/ghostlock_v5.73
+# ============================================================
+
+# ---- 大体积：镜像 / 内核 / 固件 / 解包 / 外部参考仓库 ----
+*.img
+*.elf
+*.zip
+*.ko
+*.bin
+backup/
+work/
+refs/
+kaslr/ksnitch/_history/
+
+# ---- 旧版迭代二进制（归档在 projects/root-debug/work/）----
+ghostlock
+ghostlock[0-9]*
+ghostlock_v*
+ghostlock_y76s_v*
+projects/root-debug/work/
+
+# ---- 当前基线（替代上面的忽略）----
+!final/ghostlock_y76s
+!final/ghostlock_v5.73
+!final/ghostlock_y76s_v5.73
+!projects/root-debug/artifical_replay_verify/pack/ghostlock_v5.73
+
+# ---- 旧源码备份 ----
+*.bak_*
+*.v[0-9]*bak
