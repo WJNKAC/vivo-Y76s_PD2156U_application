@@ -39,3 +39,14 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 - `sudaemon`：本项目自写的引导 daemon（@rootd，`exec sh -c "cmd; exec sudaemon -d"`）；只用来跑 rootstage。
 - 流程：ghostlock → root → exec sudaemon -d → run.sh: sudaemon -c 'sh rootstage.sh' →
   rootstage: busybox overlay + setuid su 安装 → 之后 `su -c "..."` 可反复用（setuid root）。
+
+## 归档与 git 约定（2026-12-22）
+
+- 旧版迭代二进制已归档到 `projects/root-debug/work/`（**不提交**，.gitignore 已忽略）：
+  - `work/ghostlock_rootdebug/`：原 root-debug/`ghostlock*`（含上面脚本用的 `ghostlock`）
+  - `work/ghostlock_final/`：原 `final/ghostlock_v*`、`final/ghostlock_y76s_v*`（旧版本）
+  - `work/ghostlock_pack/`：原 `artifical_replay_verify/pack/ghostlock_v5.54…v5.72`
+- 当前基线保留在仓库：`final/ghostlock_y76s`（=v5.73）、`final/ghostlock_v5.73`、`artifical_replay_verify/pack/ghostlock_v5.73`。
+- 仓库根 `.gitignore` 忽略：镜像/内核/固件（`*.img`/`*.elf`/`*.zip`）、`backup/`、`work/`、`refs/`、`kaslr/ksnitch/_history/`、`projects/root-debug/work/` 以及旧版 ghostlock。
+- 旧脚本 `run.sh` / `run_short.sh` / `exp_run.sh` 假设 `./ghostlock` 在本目录：复现旧流程时把
+  `work/ghostlock_rootdebug/ghostlock` 复制回本目录即可。
