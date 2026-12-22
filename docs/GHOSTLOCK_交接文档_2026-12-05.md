@@ -30732,3 +30732,10 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 已 `pm uninstall me.phh.superuser`（Success，pm list 0），删 `/data/data/me.phh.superuser`（只删目录时重启会被重建；卸载后不再重建）。
 - 测试（卸载后 fresh boot+chain）：CHAIN-RESULT=OK；REBUILD2 nodes=41；/proc/misc=41；su_ns -c id=uid0；sectest Termux-sim=TERMUX-SIM-OK；matrix_check: termux/settings resumed、render_crash=0、services=246、logcat_fatal=0。
 - shx 回归修复：原先 server 设 SIGCHLD=SIG_IGN 使子进程 waitpid ECHILD → exit code 恒 0；改 SIGCHLD handler+waitpid 回收、子进程恢复 SIGCHLD 默认 → exit 7/9 正常、无僵尸。新 shx/su_ns md5 314b8b97d250f906e309564410df0ec1。
+
+### 103.996 为什么要实现 shx（shx 之前旧版 su_ns/su_daemon 的 caps/域限制）
+- 旧版阶段（shx socket 转发之前）：`su_ns` 只是 `su_daemon` 改名对齐（无 pty/独立 socket 转发）。
+- 当时观察：**全 caps 的 daemon 在 adb shell（测试用域 u:r:shell:s0）无法提权**；在 daemon 中切换 shell（能力不变）可以提权；**caps 与 shell 保持一致时**也能提权。⇒ daemon 有全 caps 不等于 adb shell 侧能提权。
+- Superuser `su` 也不可用：shell 执行 setuid su → seteuid(root) EPERM；且依赖 \0SUPERUSER daemon + app + /data/data/me.phh.superuser（本阶段不走授权，app/目录已移除）。
+- ⇒ 所以实现 `shx`（root daemon 侧 `shx srv` @SHX + 客户端 `shx cli` 改名 `su_ns`）：daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH，仿 su 环境；`adb shell(uid2000,caps=0)` 得 root shell；不需客户端 caps、不依赖 Superuser、名不是 su（绕开 vivo basename=="su" 拦截 §103.979）。
+- 已写入 `final/Y76s_限制清单.md` §八（并标注 §七“任何 socket→daemon 受限”的适用范围：@SHX 是自建匿名 socket+无鉴权，不受该结论约束）。

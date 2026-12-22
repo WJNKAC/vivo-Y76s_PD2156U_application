@@ -87,6 +87,13 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 - 测试（卸载后 fresh boot → clean_push → run_chain）：`CHAIN-RESULT=OK`；`REBUILD2 nodes=41 ok=41`；`/proc/misc=41`；`su_ns -c id` → uid=0；Termux seccomp 模拟 `sectest /product/bin/su_ns cli -c …` → `TERMUX-SIM-OK`；matrix_check：termux/settings resumed、render_crash=0、services=246、logcat_fatal=0、shxrc=7。
 - `su`（Superuser setuid）本来就不可用（从 shell 执行时 setuid 未生效：`seteuid (root) failed with 1: Operation not permitted`；以 root 运行虽可，但不使用）；本目录的 `su`/`su-src` 仅留作参考。
 
+## 为什么要做 shx（旧版 su_daemon/su_ns 的限制，2026-12-22 补记）
+
+- 旧版阶段（shx socket 转发之前）：`su_ns` 只是把 `su_daemon` 改名对齐，没有 pty/独立 socket 转发。
+- 当时观察：**全 caps 的 daemon，在 adb shell（测试用域 u:r:shell:s0）无法提权**；在 daemon 中切换 shell（能力不变）可以提权；**caps 与 shell 保持一致**时也能提权。
+- Superuser `su` 也不可用（shell 执行 setuid su → `seteuid(root)` EPERM；依赖 `\0SUPERUSER`+app+目录）。
+- ⇒ 实现 `shx`：root daemon 侧 `shx srv`（@SHX）+ 客户端 `shx cli`（改名 `su_ns`）；daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH；`adb shell(uid2000,caps=0)` 得 root shell，不需客户端 caps、不依赖 Superuser、名不是 su。详见 `final/Y76s_限制清单.md` §八。
+
 ## ⚠ 安全说明：@SHX 无鉴权（当前阶段刻意如此）
 
 - **现状**：`shx srv` 绑定的抽象 socket `\0SHX` **不做任何 peer 身份校验**（`shx.c` 没有用 `SO_PEERCRED`/`SO_PEERSEC`）；任何能在设备上执行代码的进程（任意 app、Termux 等）只要 connect 并按协议发请求，就能直接拿到 **uid=0 root shell**，**无弹窗、无确认**。
