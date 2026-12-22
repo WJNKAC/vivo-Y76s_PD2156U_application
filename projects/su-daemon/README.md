@@ -2,6 +2,11 @@
 
 > **测试对象是 `su_ns`（只是 `su` 的改名副本），不是 `su` 本体**（`../root-debug/su`）。
 > 旧版阶段（shx 之前）：`su_ns` 就是把这个 `su` 改了名（绕开/对齐命名）；旧版与后来的 shx **都是"客户端把命令交给 root daemon 执行"**。
+> 关键差异（代码为准）：**旧 `su_ns`（改名的 su）打过 `nodaemon` 补丁**（`su_main()`→`su_main_nodaemon()`、`dballow=ALLOW`），
+> `allow()` 里的 `set_identity()`（`seteuid(0)`→`setresgid/setresuid`）+`execvp(shell)` 全在**调用进程**；**不是 C/S、不转发**。
+> 真正的 C/S（Superuser 原版 daemon 模式）由 daemon 做 setuid+exec，本机当时没用（fork 不可用/授权/依赖）。
+> `shx` 才是 C/S：client 只转发，server（daemon）`posix_openpt`+`fork`+`execve`。
+>
 > 本工程对比两种上下文：
 > 1. **shell 域**，caps 为 adb 默认（`CapEff=0`，uid 2000）
 > 2. **daemon 中 caps 保留**（`CapEff=3fffffffff`，euid/uid 0）**后切到 shell 域**

@@ -89,7 +89,7 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 
 ## 为什么要做 shx（旧版 su_ns 的 caps 限制，2026-12-22 补记）
 
-- 旧版阶段（shx 之前）：`su_ns` 只是 `su` 的**改名副本**（不测 su 本体）；旧版与 shx **都是"客户端把命令交给 root daemon 执行"**。
+- 旧版阶段（shx 之前）：`su_ns` 只是 `su` 的**改名副本**（不测 su 本体）。**注意：这份 su 打了 `nodaemon` 补丁**（`su_main→su_main_nodaemon`、`dballow=ALLOW`）——`set_identity`+`execvp` 全在调用进程，**不是 C/S、不转发**；`shx` 才是真正的 C/S（daemon 开 pty 跑 shell）。Superuser 原版 daemon 模式（也是 C/S）本机没用（fork 不可用/授权/依赖）。
 - 对比两种上下文（都 shell 域 `u:r:shell:s0`）：
   1. shell 域 + caps 为 adb 默认（`CapEff=0`）：`su_ns -c id` 失败（logcat `Allowing shell.` → `seteuid (root) failed ... EPERM`，rc=1）；
   2. daemon 中 caps 保留（`CapEff=3fffffffff`）后切 shell 域：`su_ns -c id` → `uid=0(root)`。
