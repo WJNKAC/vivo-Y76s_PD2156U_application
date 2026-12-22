@@ -89,10 +89,10 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 
 ## 为什么要做 shx（旧版 su_daemon/su_ns 的限制，2026-12-22 补记）
 
-- 旧版阶段（shx socket 转发之前）：`su_ns` 只是把 `su_daemon` 改名对齐，没有 pty/独立 socket 转发。
+- 旧版阶段（shx 之前）：`su_ns` 只是把 `su_daemon` 改名对齐。注意旧版与 shx 都是"客户端把请求交给 root daemon 执行"；区别是旧版 su 在**客户端进程**里做 set_identity+exec shell（需要执行进程有 CAP_SETUID；本机 setuid 位未生效），而 shx 是 daemon 开 pty 跑 shell、客户端只转发。
 - 当时观察：**全 caps 的 daemon，在 adb shell（测试用域 u:r:shell:s0）无法提权**；在 daemon 中切换 shell（能力不变）可以提权；**caps 与 shell 保持一致**时也能提权。
 - Superuser `su` 也不可用（shell 执行 setuid su → `seteuid(root)` EPERM；依赖 `\0SUPERUSER`+app+目录）。
-- ⇒ 实现 `shx`：root daemon 侧 `shx srv`（@SHX）+ 客户端 `shx cli`（改名 `su_ns`）；daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH；`adb shell(uid2000,caps=0)` 得 root shell，不需客户端 caps、不依赖 Superuser、名不是 su。详见 `final/Y76s_限制清单.md` §八。
+- ⇒ 实现 `shx`：root daemon 侧 `shx srv`（@SHX）+ 客户端 `shx cli`（改名 `su_ns`）；daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH；`adb shell(uid2000,caps=0)` 得 root shell，不需客户端 caps、不依赖 Superuser、名不是 su。详见 `final/Y76s_限制清单.md` §八 与复现工程 `projects/su-daemon/`。
 
 ## ⚠ 安全说明：@SHX 无鉴权（当前阶段刻意如此）
 

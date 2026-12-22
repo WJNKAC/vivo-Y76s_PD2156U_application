@@ -30739,3 +30739,5 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - Superuser `su` 也不可用：shell 执行 setuid su → seteuid(root) EPERM；且依赖 \0SUPERUSER daemon + app + /data/data/me.phh.superuser（本阶段不走授权，app/目录已移除）。
 - ⇒ 所以实现 `shx`（root daemon 侧 `shx srv` @SHX + 客户端 `shx cli` 改名 `su_ns`）：daemon 开 pty 跑 sh，转发终端/退出码/SIGWINCH，仿 su 环境；`adb shell(uid2000,caps=0)` 得 root shell；不需客户端 caps、不依赖 Superuser、名不是 su（绕开 vivo basename=="su" 拦截 §103.979）。
 - 已写入 `final/Y76s_限制清单.md` §八（并标注 §七“任何 socket→daemon 受限”的适用范围：@SHX 是自建匿名 socket+无鉴权，不受该结论约束）。
+
+- 更正（2026-12-22 晚）：旧版与 shx **都是"客户端把请求交给 root daemon 执行"**；区别是旧版 su（Superuser）在**客户端进程**里做 set_identity(seteuid(0)→setresgid/setresuid(0))+exec shell，需要执行进程当下有 CAP_SETUID（本机 setuid 位不生效）；daemon 的 full caps 不会传给 adb shell(caps=0) 调用方。只有在 caps 保持/对齐的上下文（daemon 的 shell 里 / EUIDONLY+caps）才"可以提权"；另外 PR_SET_KEEPCAPS 在本机 EPERM、ambient 在 ruid=2000 exec 后实测 CapEff=0、hidepid=2 下读 /proc/1/exe EACCES。复现：projects/su-daemon/（capchild/capinfo/README）；结果：A adb shell(caps0) 失败、C daemon shell(full caps)→su -c id=uid0、B exec 后 caps=0→失败。
