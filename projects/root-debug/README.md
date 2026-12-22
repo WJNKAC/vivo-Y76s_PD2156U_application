@@ -30,7 +30,7 @@ adb shell "/system/xbin/su -c 'insmod /data/local/tmp/test.ko'"
 
 ## Superuser su（always-allow，调试用）
 
-- 来源：`refs/Superuser`（phhusson/Superuser）的 `jni/su`。
+- 来源：`refs/Superuser`（phhusson/Superuser）的 `jni/su`；说明镜像：`docs/refs/Superuser_README.md`（refs/ 本体不进 git）。
 - 补丁（2 处，源码在 `su-src/`，副本）：
   1. `su.c`：`dballow = database_check(&ctx); dballow = ALLOW;` —— 默认允许，不走客户端申请；
   2. `su.c`：`su_main()` 直接 `return su_main_nodaemon(...)` —— 不走 daemon（Y76s fork 不可用）。

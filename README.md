@@ -20,12 +20,12 @@ GhostLock（CVE-2026-43499，futex-PI UAF）在 vivo Y76s（PD2156U / MT6833 / A
 ### 文档 / 分析 / 辅助
 | 目录 | 内容 |
 |---|---|
-| `docs/` | 交接文档与历史记录：`GHOSTLOCK_交接文档_2026-12-05.md`（详细开发日志）、`交接_简明版_2026-12-07.md`、`_历史过程/`、`_环境问题说明_2026-12-05.md` |
+| `docs/` | 交接文档与历史记录：`GHOSTLOCK_交接文档_2026-12-05.md`（详细开发日志）、`交接_简明版_2026-12-07.md`、`_历史过程/`、`_环境问题说明_2026-12-05.md`；`docs/refs/` 为外部参考仓库的 README/说明镜像（见其 README） |
 | `sepolicy/` | 设备 SELinux 策略（CIL）导出，用于策略分析 |
 | `kaslr/` | KASLR/slide 泄漏与测试程序；`kaslr/ksnitch/` 为 kernelsnitch 参考（`_history/` 已忽略） |
 | `port/` | 移植辅助：aresin/gl 参考与 `slide_scan` 等 |
 | `tools/` | 辅助脚本（如 AEE 探测） |
-| `refs/` | 外部参考资料（Superuser、4.14-GhostLock-Root、GhostLock-4.14、ghostlock-aresin、VMLinux-to-ELF…，含各自 `.git`；**仓库本体不进 git**，原始说明 `refs/说明.txt` 已保留在仓库中） |
+| `refs/` | 外部参考资料（Superuser、4.14-GhostLock-Root、GhostLock-4.14、ghostlock-aresin、VMLinux-to-ELF…，含各自 `.git`；**仓库本体不进 git**；其说明/README 已保留：`refs/说明.txt`（原路径）+ 镜像在 `docs/refs/`） |
 | `backup/` | 固件 / 镜像 / vmlinux 备份（本地保留，**不进 git**） |
 | `work/` | 大体积解包 / 内核 / 临时数据（**不进 git**） |
 
