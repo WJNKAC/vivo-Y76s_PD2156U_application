@@ -1,0 +1,6 @@
+id=apatchprobe
+name=APatch Probe
+version=1.0
+versionCode=1
+author=labs
+description=APD late-load su/module/APD probe

@@ -241,7 +241,19 @@ static int commit_common_su(uid_t to_uid, const char *sctx)
 	 * uid 0 with all caps — Android blocks it and the app fails to open. If
 	 * translabel fails, abort the creds so the caller falls back to another
 	 * domain instead of committing an untranslabelled root. */
-#if !defined(CONFIG_KP_414_COMPAT)
+#if defined(CONFIG_KP_414_COMPAT)
+	/* 4.14 Y76s: the magisk domain only exists after APatch's policy is loaded
+	 * (e.g. by `apd late-load`/manager). Attempt the translabel at commit time
+	 * and keep the kernel-creds base if the context is unavailable; under
+	 * enforcing SELinux the kernel domain cannot exec /system/bin/sh, so the
+	 * magisk domain is required once the policy is present. */
+	if (sctx && sctx[0]) {
+		int rc = kp_selinux_set_cred_context(new, sctx);
+		if (rc)
+			logkw("4.14: selinux set context(%s) failed: %d; keeping kernel domain\n",
+			      sctx, rc);
+	}
+#else
 	if (sctx && sctx[0]) {
 		int rc = kp_selinux_set_cred_context(new, sctx);
 		if (rc) {

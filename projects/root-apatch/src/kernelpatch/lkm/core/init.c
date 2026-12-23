@@ -7,6 +7,7 @@
  */
 #include <linux/module.h>
 #include <linux/version.h>
+#include <linux/string.h>
 
 #include "../include/kp_lkm.h"
 #include "../infra/patch_memory.h"
@@ -53,6 +54,47 @@ __attribute__((naked)) int __init kernelpatch_init_early(void)
 #define NEED_OWN_STACKPROTECTOR 1
 #else
 #define NEED_OWN_STACKPROTECTOR 0
+#endif
+
+#if defined(CONFIG_KP_414_COMPAT)
+/*
+ * Y76s 4.14 guard workaround: after boot, selinux's security_load_policy()
+ * calls a vendor guard (only caller of it; link 0xffffff800954f258) before
+ * parsing the new policy, and that call returns non-zero -> -EPERM, so
+ * live policy reloads (apd late-load / magiskpolicy --live) always fail with
+ * "SELinux: failed to load policy".  The initial boot load takes the
+ * !initialized path and never calls it.  The guard has a single caller, so
+ * short-circuiting it to "allowed" is safe for the policy-load path and lets
+ * APatch's official policy injection work in jailbreak mode.
+ */
+#define KP414_LINK_STEXT 0xffffff8008081000UL
+#define KP414_LINK_POLICY_LOAD_GUARD 0xffffff800954f258UL
+static int __init kp_414_patch_policyload_guard(void)
+{
+	unsigned long stext = kp_resolve_symbol("_stext");
+	unsigned long addr;
+	u32 expect = 0xd10143ff; /* sub sp, sp, #0x50 */
+	u32 cur = 0;
+	u32 insns[2] = { 0x2a1f03e0 /* mov w0, wzr */, 0xd65f03c0 /* ret */ };
+	int rc;
+
+	if (!stext) {
+		logkw("4.14: no _stext, skip policy-load guard patch\n");
+		return -ENOENT;
+	}
+	addr = stext - KP414_LINK_STEXT + KP414_LINK_POLICY_LOAD_GUARD;
+	memcpy(&cur, (const void *)addr, sizeof(cur));
+	if (cur != expect) {
+		logkw("4.14: policy-load guard mismatch at %px (0x%x), skip\n", (void *)addr, cur);
+		return -EINVAL;
+	}
+	rc = kp_patch_text((void *)addr, insns, sizeof(insns), KP_PATCH_TEXT_FLUSH_DCACHE);
+	if (rc)
+		logke("4.14: patch policy-load guard failed: %d\n", rc);
+	else
+		logki("4.14: policy-load guard bypassed at %px\n", (void *)addr);
+	return rc;
+}
 #endif
 
 int __init kernelpatch_init(void)
@@ -110,6 +152,13 @@ int __init kernelpatch_init(void)
 	rc = kp_sucompat_hook_init();
 	if (rc)
 		return rc;
+
+#if defined(CONFIG_KP_414_COMPAT)
+	/* Best effort: Y76s vendor blocks live SELinux policy reloads. */
+	rc = kp_414_patch_policyload_guard();
+	if (rc)
+		logkw("4.14 policy-load guard bypass unavailable: %d\n", rc);
+#endif
 
 	/* Synchronous manager scan; runs in the caller's (root) context so SELinux
 	 * allows reading /data. The appid may still be invalid if the manager is
