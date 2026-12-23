@@ -114,3 +114,37 @@ finit_module r=0 errno=0(Success)  KM_RC=0
 - `testko_cfi.c` / `Makefile` / `testko_cfi.ko`（已打 vermagic+shift）
 - `patch_vermagic.py`、`patch_shift.py`
 - `kmload.c`
+---
+
+## 复杂模块（CH341）装载验证（2026-12-23）
+
+### 结论
+- **usbserial 核心：加载成功**（`finit_module r=0`，`/proc/modules: usbserial … Live`，`/sys/module/usbserial`）。
+- **ch341：未完成**——版本检查通过、模块进入 Loading 并开始注册（`/sys/bus/usb/drivers/ch341` 已出现），但随后在
+  `usb_serial_register_drivers+0x144`（`usbserial`）的 list_add 写 `usb_serial_driver_list`（`.data+0x30`）时 **页错误**（`*pgd=0`，地址未映射）→ Oops → mrdump → 看门狗复位。
+
+### 前置发现
+- **Y76s 无 usb-serial**：`/proc/config.gz` 里 `CONFIG_USB_SERIAL` 未设置；vendor modules 无 usbserial；内核镜像无 `usb_serial_*`。
+  ⇒ CH341 依赖的 `usb_serial_register_drivers` 等必须由我们自己带的 `usbserial.ko` 提供（4.9 donor 源码：`usb-serial.c`+`generic.c`+`bus.c`）。
+- 参考 OPPO A5 记录：`SUMMARY_2026-11-04.md`（`ch341_rc=0` + `usbcore: registered new interface driver ch341`；`init@0x158` 与其 4.9 内核一致）、`SUKISU_PORT_4.9_STATUS_2026-11-01.md`（ch341.ko 7 条 __versions、this_module 0x300）。A5 是 4.9 内核，Y76s 4.14 需要 +0x10 的 init/exit 重定位（本工程已做）。
+
+### 本轮实际步骤与结果
+1. 构建（donor 4.9.82；加 `-include idr14.h` 把 `struct idr` 切到 **4.14 kheaders** 的布局；idr 4.9/4.14 完全不同）：
+   - `usbserial.ko`、`ch341.ko`（CFI stub 见 `cfi_stub.c` / ch341.c 末尾；4K 对齐）
+   - `patch_vermagic.py`（→4.14.186+）、`patch_shift.py`（init/exit 重定位 0x158/0x2B8 → 0x168/0x2C8）
+2. `usbserial.ko`：直接加载 **r=0 / Live** ✔
+3. `ch341.ko` 第一次：EINVAL；dmesg：`disagrees about version of symbol usb_serial_*` ×7。
+   - 原因：ch341 的 `__versions` 有 7 条（来自 usbserial 构建的 Module.symvers，CRC 非零）；但在**外部模块**构建里，usbserial 导出的 `__kcrctab`/`__kcrctab_gpl` 是 0（重定位前为 0，加载后为真实 CRC 的 ABS64），消费者版本条目要求**同名同 CRC**，不匹配即拒绝。
+   - 规则：**查不到名字只警告，查得到但 CRC 不符才拒绝**。⇒ 删/清空 `__versions`（`patch_versions_drop.py`，节大小置 0）→ 警告放行。
+4. `ch341.ko`（`__versions` 置 0 后）：进入加载（`/proc/modules: ch341 … Loading`，usbserial refcount=1），随后 Oops：
+   ```
+   usb_serial_register_drivers+0x144/0x3a4 [usbserial]   list_add(&sd->driver_list,&usb_serial_driver_list)
+   Unable to handle kernel paging request at ffffff992b00d030  (*pgd=0)
+   ```
+   ⇒ 待查：`usb_serial_driver_list` 的 .data 地址（应为 `usb_serial_driver_list@.data+0x28`，其 next/prev 有自引用 .rela.data 重定位）为什么会落到未映射页——疑似 4.9 usb-serial 核心与 4.14 内核的 **section/relocation 布局** 或 `module_enable_ro` 区域划分差异（下一步：加载后读 `/sys/module/usbserial/sections/` 与实际数据页；或用 4.14 头文件重建 usb-serial 核心）。
+5. 其他 ABI 预检：`struct usb_driver` 4.9/4.14 相同；`tty_driver` 字段相同；`tty_operations` 4.14 多 `show_fdinfo`（在末尾、load 不受影响）；`struct idr` 4.9/4.14 完全不同（已用 idr14.h 解决）。
+
+### 产物
+- `ch341/usbserial.f.ko`、`ch341/ch341.f.ko`（已打 vermagic+shift；ch341 已 drop __versions）
+- `ch341/idr14.h`、`ch341/cfi_stub.c`、`ch341/{usb-serial,generic,bus,ch341}.c`、`ch341/Makefile`
+- 脚本：`patch_vermagic.py`、`patch_shift.py`、`patch_versions_drop.py`（+ `patch_versions_zero.py` 仅记录踩坑）

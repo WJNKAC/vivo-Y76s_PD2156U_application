@@ -30755,3 +30755,11 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 卸载：`rmmod` EBUSY，模块标 `[permanent]`（内核读 `mod->exit`=NULL）→ exit 偏移待再核；本次只验证"加载"。
 - 勘误：旧结论"insmod 被 do_one_initcall 的 cfi_jt 范围检查阻断"不准确；实际 4.9-donor 模块先在 struct module 偏移处崩/挂，CFI 校验本身是可被 `mod->cfi_check` 放行的。
 - 复现工程：`projects/Kernel-Module/`（testko_cfi.c、patch_vermagic.py、patch_shift.py、testko_cfi.ko、kmload.c、README）。
+
+### 103.998 复杂模块 CH341 装载验证（2026-12-23）
+- Y76s 无 CONFIG_USB_SERIAL（/proc/config.gz 未设置，无 vendor usbserial）；CH341 的 usb_serial_* 需自建 usbserial 核心。
+- 参考 A5：`/data/用户/.../OPPO A5/labs/projects/root/docs/SUMMARY_2026-11-04.md`（ch341 rc=0、init@0x158）、SUKISU_PORT_4.9_STATUS_2026-11-01.md（7 条 __versions、this_module 0x300）。
+- 实现：donor 4.9 源码 usb-serial.c/generic.c/bus.c/ch341.c + CFI stub（4K 对齐）+ vermagic + this_module init/exit 重定位 +0x10；idr 用 4.14 kheaders 的 idr.h（4.9/4.14 struct idr 完全不同）覆盖。
+- 结果：`usbserial.ko` 加载成功（r=0、Live、/sys/module/usbserial）；`ch341.ko` 首装 EINVAL → “disagrees about version of symbol usb_serial_*”×7（外部模块导出 kcrctab 实际=0/真实 crc，消费者版本条目不符）→ 用 patch_versions_drop.py 把 __versions 节置 0（查名 miss 只警告）→ 进入 Loading/注册（/sys/bus/usb/drivers/ch341 出现）→ 在 `usb_serial_register_drivers+0x144` list_add 写 usb_serial_driver_list(.data+0x30) 时页错误（*pgd=0）→ mrdump/看门狗复位。
+- 下一步：查 usbserial .data 页未映射原因（读 /sys/module/usbserial/sections/ 与实际映射；疑 module_enable_ro/重定位布局）；或按 4.14 头文件重建 usb-serial 核心。
+- 脚本/产物：projects/Kernel-Module/ch341/（usbserial.f.ko、ch341.f.ko、idr14.h、patch_versions_drop.py 等）。
