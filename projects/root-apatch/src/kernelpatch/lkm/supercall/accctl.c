@@ -29,6 +29,7 @@
 #include "../include/kp_lkm.h"
 #include "../infra/symbol_resolver.h"
 
+
 /* security_secctx_to_secid is EXPORT_SYMBOL on 5.15 — link it directly. */
 extern int security_secctx_to_secid(const char *secdata, u32 seclen, u32 *secid);
 
@@ -121,7 +122,11 @@ static inline bool kp_selinux_ok(void) { return kp_selinux_blob_sizes != NULL; }
  */
 static bool kp_disable_current_seccomp(void)
 {
+#if defined(CONFIG_KP_414_COMPAT)
+	struct sighand_struct *sighand = kp414_current_sighand();
+#else
 	struct sighand_struct *sighand = current->sighand;
+#endif
 
 	if (!sighand) {
 		logkw("seccomp disable skipped: current has no sighand\n");
@@ -134,7 +139,11 @@ static bool kp_disable_current_seccomp(void)
 #else
 	clear_thread_flag(TIF_SECCOMP);
 #endif
+#if defined(CONFIG_KP_414_COMPAT)
+	*kp414_current_seccomp_mode_p() = SECCOMP_MODE_DISABLED;
+#else
 	current->seccomp.mode = SECCOMP_MODE_DISABLED;
+#endif
 	spin_unlock_irq(&sighand->siglock);
 
 	logkw("seccomp mode disabled; filter retained until task exit\n");
@@ -211,7 +220,17 @@ static void su_cred(struct cred *new, uid_t uid)
 __attribute__((no_sanitize("cfi")))
 static int commit_common_su(uid_t to_uid, const char *sctx)
 {
+#if defined(CONFIG_KP_414_COMPAT)
+	/* Y76s 4.14: a prepare_creds() copy of the caller's cred (shell user /
+	 * shell SELinux sid) with only uid+caps rewritten makes bionic binaries
+	 * exit before main after the subsequent exec (freestanding binaries and
+	 * prepare_kernel_cred()-based creds are unaffected). Use the init root
+	 * cred as the base instead; the device runs permissive so the kernel
+	 * SELinux domain is not a restriction here. */
+	struct cred *new = prepare_kernel_cred(NULL);
+#else
 	struct cred *new = prepare_creds();
+#endif
 	if (!new)
 		return -ENOMEM;
 
@@ -222,6 +241,7 @@ static int commit_common_su(uid_t to_uid, const char *sctx)
 	 * uid 0 with all caps — Android blocks it and the app fails to open. If
 	 * translabel fails, abort the creds so the caller falls back to another
 	 * domain instead of committing an untranslabelled root. */
+#if !defined(CONFIG_KP_414_COMPAT)
 	if (sctx && sctx[0]) {
 		int rc = kp_selinux_set_cred_context(new, sctx);
 		if (rc) {
@@ -234,6 +254,7 @@ static int commit_common_su(uid_t to_uid, const char *sctx)
 #endif
 		}
 	}
+#endif
 
 	commit_creds(new);
 	return 0;
@@ -243,6 +264,7 @@ __attribute__((no_sanitize("cfi")))
 int kp_commit_su(uid_t to_uid, const char *sctx)
 {
 	int rc;
+
 
 	/* Empty sctx: default to the magisk domain (KP initializes all_allow_sctx
 	 * to ALL_ALLOW_SCONTEXT_MAGISK). The u:r:kernel:s0 domain cannot connect

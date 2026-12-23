@@ -10,7 +10,7 @@
  * module has a local definition instead of an unresolved UND symbol. */
 void __rcu_read_lock(void)
 {
-	current->rcu_read_lock_nesting++;
+	(*kp414_current_rcu_nest_p())++;
 	barrier();
 }
 #endif

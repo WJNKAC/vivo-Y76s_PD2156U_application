@@ -40,7 +40,11 @@ static int kp_kpm_sp_el0_is_thread_info;
 static int kp_kpm_task_in_thread_info_offset = -1;
 /* KP ABI stack-layout facts (arm64 GKI: task->stack + THREAD_SIZE is the end
  * of stack, pt_regs sits just below it). */
+#if defined(CONFIG_KP_414_COMPAT)
+static int kp_kpm_stack_in_task_offset = 0x70; /* Y76s task->stack */
+#else
 static int kp_kpm_stack_in_task_offset = offsetof(struct task_struct, stack);
+#endif
 static int kp_kpm_stack_end_offset = THREAD_SIZE;
 static int kp_kpm_has_syscall_wrapper;
 
@@ -52,6 +56,19 @@ struct kp_kpm_task_struct_offset {
 };
 
 static struct kp_kpm_task_struct_offset kp_kpm_task_struct_offset = {
+#if defined(CONFIG_KP_414_COMPAT)
+	/* Y76s task_struct differs from the Y19 headers; only fields verified
+	 * from the Y76s image are filled in, the rest stay -1 (unavailable).
+	 * KPM is optional on this target. */
+	.cred_offset = 0x638,
+	.seccomp_offset = 0x898,
+	.stack_offset = 0x70,
+	.pid_offset = -1, .tgid_offset = -1, .thread_pid_offset = -1,
+	.ptracer_cred_offset = -1, .real_cred_offset = -1, .comm_offset = -1,
+	.fs_offset = -1, .files_offset = -1, .loginuid_offset = -1,
+	.sessionid_offset = -1, .security_offset = -1, .tasks_offset = -1,
+	.mm_offset = -1, .active_mm_offset = -1,
+#else
 	.pid_offset = offsetof(struct task_struct, pid),
 	.tgid_offset = offsetof(struct task_struct, tgid),
 	#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0)
@@ -73,6 +90,7 @@ static struct kp_kpm_task_struct_offset kp_kpm_task_struct_offset = {
 	.tasks_offset = offsetof(struct task_struct, tasks),
 	.mm_offset = offsetof(struct task_struct, mm),
 	.active_mm_offset = offsetof(struct task_struct, active_mm),
+#endif
 };
 
 static u64 *kp_kpm_pgtable_entry(u64 pgd_addr, u64 va)

@@ -96,6 +96,7 @@ CFLAGS_hook/hook_engine.o += -mbranch-protection=bti
 
 # ── PD2156 / arm64 4.14 设备兼容层（显式开关）────────────────────────────
 ifeq ($(CONFIG_KP_414_COMPAT),y)
+ccflags-y += -DCONFIG_KP_414_COMPAT=1
 ccflags-y += -std=gnu11
 ccflags-y += -include $(KP_LKM_DIR)/compat_4_14/kp414_compat.h
 ccflags-y += -Wno-strict-prototypes -Wno-error=strict-prototypes

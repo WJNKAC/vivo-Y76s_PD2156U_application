@@ -89,7 +89,24 @@ bool kp_hook_cfi_allowed_addr(unsigned long addr)
 }
 
 static LIST_HEAD(kp_hook_mems);
+#if defined(CONFIG_KP_414_COMPAT)
+/* Y76s (4.14.186+) RSC lock-boost extends struct mutex: mutex_lock/unlock
+ * also write u16 fields at offsets +40/+42, while the Y19 header's struct
+ * mutex is only 32 bytes. A plain DEFINE_MUTEX here lets those writes land in
+ * kp_hook_mems (adjacent .data) and corrupt the list head. Reserve 48 bytes
+ * (owner/wait_lock/osq/wait_list keep the standard 0..31 offsets; the vendor
+ * fields live in the trailing padding). */
+struct kp414_mutex_storage {
+	struct mutex m;
+	unsigned long pad[2];
+};
+static struct kp414_mutex_storage kp_hook_lock_storage = {
+	.m = __MUTEX_INITIALIZER(kp_hook_lock_storage.m),
+};
+#define kp_hook_lock (kp_hook_lock_storage.m)
+#else
 static DEFINE_MUTEX(kp_hook_lock);
+#endif
 /* Executable-memory allocators. module_alloc exists through 6.10 (__weak in
  * 6.6); 6.11+ replaced it with execmem_alloc() (EXECMEM_MODULE_TEXT).
  * vmalloc is the universal last resort (still needs set_memory_x to be

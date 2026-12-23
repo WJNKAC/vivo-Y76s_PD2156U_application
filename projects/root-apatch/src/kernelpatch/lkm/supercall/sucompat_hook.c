@@ -25,6 +25,7 @@
 #include "../include/kp_lkm.h"
 #include "../infra/syscall_table.h"
 #include "../manager/manager.h"
+
 #include <hook.h>
 
 #define KP_EXECVE_NR __NR_execve /* 221 on arm64 */
@@ -38,6 +39,30 @@ static kp_syscall_fn_t kp_orig_execve;
 			(regs)->regs[3], (regs)->regs[4], (regs)->regs[5]))
 #else
 #define KP_CALL_ORIG_EXECVE(regs) (kp_orig_execve(regs))
+#endif
+
+#if defined(CONFIG_KP_414_COMPAT)
+/* Y76s: sys_call_table[execve] is a vivo gate stub (0x8084d34..) that reloads
+ * x0..x7 from [sp] (the el0_svc pt_regs); calling it as a normal function
+ * breaks every exec with EFAULT. Call the hidden real sys_execve directly
+ * (link 0xffffff8008472b04 from the Y76s image; this also bypasses the
+ * vendor su gate). */
+#define KP414_LINK_STEXT        0xffffff8008081000UL
+#define KP414_LINK_SYS_EXECVE   0xffffff8008472b04UL
+typedef long (*kp414_sys_execve_t)(unsigned long, unsigned long, unsigned long);
+#undef KP_CALL_ORIG_EXECVE
+#define KP_CALL_ORIG_EXECVE(regs)                                             \
+	({                                                                      \
+		unsigned long __st = kallsyms_lookup_name("_stext");            \
+		long __r = -ENOSYS;                                             \
+		if (__st) {                                                     \
+			kp414_sys_execve_t __f = (kp414_sys_execve_t)(          \
+				__st - KP414_LINK_STEXT + KP414_LINK_SYS_EXECVE); \
+			__r = __f((regs)->regs[0], (regs)->regs[1],             \
+				  (regs)->regs[2]);                             \
+		}                                                               \
+		__r;                                                            \
+	})
 #endif
 /* Resolved getname_flags address, kept so the inline hook can be removed on
  * module exit (otherwise rmmod leaves a branch into freed module memory). */

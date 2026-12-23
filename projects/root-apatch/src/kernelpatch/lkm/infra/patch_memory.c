@@ -22,6 +22,7 @@
 #include <asm/page.h>
 #include <asm/pgtable.h>
 #include <asm/barrier.h>
+#include <linux/string.h>
 
 #include <linux/version.h>
 #include "../include/kp_lkm.h"
@@ -66,6 +67,12 @@ static void kp_flush_icache(unsigned long start, unsigned long end)
 		asm volatile("ic ivau, %0" :: "r"(addr));
 	}
 	asm volatile("dsb ish");
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 20, 0)
+	/* make the new instructions visible to every CPU in the inner shareable
+	 * domain (arm64 4.14 CFI text hooks may be executed on any core) */
+	asm volatile("ic ialluis");
+	asm volatile("dsb ish");
+#endif
 	asm volatile("isb");
 }
 
@@ -120,17 +127,101 @@ static unsigned long kp_phys_from_virt(unsigned long addr)
 /* Data (rodata) poke through a fixmap; page-align the phys for set_fixmap_offset
  * and add the offset back. Used only for sys_call_table pointer writes. */
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
-/* 4.14: __set_fixmap not exported / init_mm walk unsafe -> use exported
- * probe_kernel_write + inline-asm cache maintenance (A5 4.9 recipe). */
+/* ---- 4.14 (Y76s): write RO text/rodata via the TTBR1 page tables ----
+ * This kernel has no exported __set_fixmap/set_memory_rw/kprobes and the
+ * linear alias of the kernel image is RO as well.  Geometry: 39-bit VA,
+ * 4K pages, 3 levels (pgd -> pmd -> pte), where pmd may be a 2MB block.
+ * Clear AP[2] on the leaf, write, restore, and flush TLB + caches.
+ * Validated on Y76s with the sugate module (text patch of the su gate). */
+#include <asm/memory.h>
+#define KP414_PHYS_MASK 0x0000fffffffff000UL
+
+static inline unsigned long kp414_ttbr1_pa(void)
+{
+	unsigned long v;
+	asm volatile("mrs %0, ttbr1_el1" : "=r"(v));
+	return v & KP414_PHYS_MASK;
+}
+
+static inline void kp414_tlbi_all(void)
+{
+	asm volatile("dsb ishst\n"
+		     "tlbi vmalle1is\n"
+		     "dsb ish\n"
+		     "isb\n" ::: "memory");
+}
+
+__attribute__((no_sanitize("cfi")))
+static unsigned long *kp414_walk_leaf(unsigned long va, int *block)
+{
+	u64 *l0, *l1;
+	u64 e0, e1;
+
+	l0 = (u64 *)__phys_to_virt((phys_addr_t)kp414_ttbr1_pa());
+	e0 = l0[(va >> 30) & 0x1ffUL];
+	if ((e0 & 3) != 3)
+		return NULL;
+	l1 = (u64 *)__phys_to_virt((phys_addr_t)(e0 & KP414_PHYS_MASK));
+	e1 = l1[(va >> 21) & 0x1ffUL];
+	if ((e1 & 3) == 1) {
+		*block = 1;
+		return (unsigned long *)&l1[(va >> 21) & 0x1ffUL];
+	}
+	if ((e1 & 3) != 3)
+		return NULL;
+	*block = 0;
+	return (unsigned long *)&((u64 *)__phys_to_virt(
+		(phys_addr_t)(e1 & KP414_PHYS_MASK)))[(va >> 12) & 0x1ffUL];
+}
+
 __attribute__((no_sanitize("cfi")))
 static int kp_patch_data(void *dst, const void *src, size_t len)
 {
-	long ret = probe_kernel_write(dst, src, len);
-	if (!ret)
-		kp_flush_dcache((unsigned long)dst, len);
-	else
-		logke("probe_kernel_write failed for %px: %ld\n", dst, ret);
-	return (int)ret;
+	unsigned char *d = dst;
+	const unsigned char *s = src;
+	size_t rem = len;
+
+	while (rem) {
+		unsigned long va = (unsigned long)d;
+		size_t chunk = PAGE_SIZE - (va & (PAGE_SIZE - 1));
+		unsigned long *leaf;
+		u64 saved;
+		unsigned long got, expect;
+		int block = 0;
+
+		if (chunk > rem)
+			chunk = rem;
+		leaf = kp414_walk_leaf(va, &block);
+		if (!leaf) {
+			logke("no page-table leaf for %px\n", d);
+			return -ENOENT;
+		}
+		saved = *leaf;
+		got = saved & KP414_PHYS_MASK;
+		expect = (va - kimage_voffset) & ~(unsigned long)(PAGE_SIZE - 1);
+		if (block) {
+			if ((got & ~0x1fffffUL) != (expect & ~0x1fffffUL)) {
+				logke("leaf phys mismatch (block) va=%px desc=%llx\n",
+				      d, (u64)saved);
+				return -EINVAL;
+			}
+		} else if (got != expect) {
+			logke("leaf phys mismatch va=%px desc=%llx\n", d, (u64)saved);
+			return -EINVAL;
+		}
+
+		WRITE_ONCE(*leaf, saved & ~(1UL << 7)); /* clear AP[2] */
+		kp414_tlbi_all();
+		memcpy(d, s, chunk);
+		WRITE_ONCE(*leaf, saved);
+		kp414_tlbi_all();
+
+		d += chunk;
+		s += chunk;
+		rem -= chunk;
+	}
+	kp_flush_dcache((unsigned long)dst, len);
+	return 0;
 }
 #else
 __attribute__((no_sanitize("cfi")))
@@ -159,7 +250,7 @@ int kp_patch_memory_init(void)
 	 * (kp_patch_data) + inline-asm cache maintenance, so no kernel helper is
 	 * needed at all. */
 #if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
-	logki("patch memory ready (4.14: probe_kernel_write; inline dcache/icache maintenance)\n");
+	logki("patch memory ready (4.14: TTBR1 page-table RO write; inline dcache/icache maintenance)\n");
 #else
 	logki("patch memory ready (fixmap poke; inline dcache/icache maintenance)\n");
 
