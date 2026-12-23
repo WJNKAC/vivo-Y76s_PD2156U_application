@@ -77,3 +77,40 @@ ffffff80081f888c: blr  x19
 
 - `finit_module` 的设备侧工具：`/data/local/tmp/kmload`（源码 `kmload.c`）；testko 在 `final/kmod/testko_final.ko`。
 - 本次实验设备已被看门狗重启（当前 Enforcing、链失效），继续前需按 `projects/root-debug` 重跑链。
+---
+
+## 加载验证结果（2026-12-23）
+
+### 结论：**成功加载**
+
+```
+su_ns -c "/data/local/tmp/kmload /data/local/tmp/testko_cfi.ko"
+finit_module r=0 errno=0(Success)  KM_RC=0
+# /proc/modules:  testko_cfi 20480 0 [permanent], Live 0x0 (O)
+# /sys/module/testko_cfi 存在
+```
+
+模块能加载需要**三个补丁/条件**（缺一不可，逐项经实测）：
+1. **`__cfi_check`**：全局、已定义、**4KB 对齐** 的桩函数（见 `testko_cfi.c`）。
+2. **vermagic**：donor 4.9 树编出来的是 `4.9.82-perf+` → 改为 `4.14.186+`（`patch_vermagic.py`）。
+3. **`struct module` 偏移**：内核 4.14-CFI 的 `init` 在 **0x168**（`do_init_module`: `ldr x0,[mod,#360]`），而 donor 4.9 的 `.gnu.linkonce.this_module` 重定位在 **0x158**；必须把 init/exit 重定位 **+0x10**（`patch_shift.py`: init 0x158→0x168，exit 0x2B8→0x2C8）。否则 0x158 被内核当成 `num_gpl_future_syms`（= init 指针的片段）→ 加载途中崩。
+
+### 实测过程中的关键证据
+
+- **未对齐的 `__cfi_check`**（stub 在 .text+0x0 未对齐）：`__cfi_slowpath`→`cfi_module_add`→`update_shadow`→`add_module_to_shadow+0x94` 触发 `BUG`（`tst x10,#0xfff` 检查 cfi_check 页对齐；x10 正是我们的 stub 地址）→ kmload 挂住 / 看门狗复位（pstore: `add_module_to_shadow+0x94`；x10=`…a020`）。
+- **对齐后、但未 shift**：`load_module+0x2698` NULL 解引用（地址 0x8）。原因 = donor 的 init 指针位于 0x158，被内核按 4.14 读成 `num_gpl_future_syms`（= 0x8799e01）而 `gpl_future_syms`=NULL → 循环解引用 NULL。
+- **无 stub 的 baseline**（testko_final.ko）：加载后静默挂住（无 oops 输出）→ 看门狗复位；并非此前记录的"do_one_initcall CFI failure"（见下"勘误"）。
+- **三补丁齐备**：`finit_module` 返回 0、模块 Live、sysfs 存在 → **CFI slowpath 走了我们对齐的 `__cfi_check` 并返回，随后 `mod->init` 被调用**（若 CFI 仍失败会走 `__cfi_check_fail` 的 brk/死循环）。
+- **卸载**：`rmmod testko_cfi` → `Device or resource busy`；`/proc/modules` 标 `[permanent]`（内核读 `mod->exit`=NULL）→ exit 偏移需再核对（+0x10 的猜测对 exit 不准），本次只完成"加载"验证。
+
+### 勘误（此前结论）
+
+- `final/kmod/README_完整方案.md` 曾写"insmod 被 CFI 阻断（do_one_initcall 对 mod->init 的 cfi_jt 范围检查）"。本次实测表明：**4.9 donor 模块在到达 do_one_initcall 之前就因 struct module 偏移不一致而崩/挂**；CFI 校验本身不是"禁止模块"，而是按 `mod->cfi_check` 放行（存在即可）。当前正确处理 = 上面的三补丁。
+- 由 `__cfi_slowpath` 反汇编：`mod+0xE8` 为 `cfi_check`；`__cfi_check_fail` = printk + `brk #0x800` + 死循环。
+- `add_module_to_shadow` 对 `cfi_check` 做 4K 对齐检查（`tst #0xfff` → BUG）；真实 clang CFI 模块的 `__cfi_check` 也是页对齐的。
+
+### 文件
+
+- `testko_cfi.c` / `Makefile` / `testko_cfi.ko`（已打 vermagic+shift）
+- `patch_vermagic.py`、`patch_shift.py`
+- `kmload.c`
