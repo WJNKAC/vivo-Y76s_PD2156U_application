@@ -41,51 +41,5 @@ echo "[*] push pack -> $DST/pack"
 "$ADB" -s "$SERIAL" push "$PACK" "$DST/" 2>&1 | tail -1
 "$ADB" -s "$SERIAL" shell "chmod 755 $DST/pack/*"
 
-# ---- late-load assets: APD + busybox from the installed APatch manager APK ----
-echo "[*] prepare APD / busybox / kernelpatch.ko / test module ..."
-LATE=/data/local/tmp/replay/pack/late
-"$ADB" -s "$SERIAL" shell "mkdir -p $LATE"
-TMP=$(mktemp -d)
-trap 'rm -rf "$TMP"' 0
-command -v unzip >/dev/null 2>&1 || { echo "[!] host unzip missing"; exit 1; }
-command -v python3 >/dev/null 2>&1 || { echo "[!] host python3 missing"; exit 1; }
-APK=$("$ADB" -s "$SERIAL" shell pm path me.bmax.apatch 2>/dev/null | sed 's/^package://' | tr -d '\r' | head -1)
-[ -n "$APK" ] || { echo "[!] APatch manager (me.bmax.apatch) not installed"; exit 1; }
-"$ADB" -s "$SERIAL" pull "$APK" "$TMP/base.apk" >/dev/null 2>&1 || true
-if [ -s "$TMP/base.apk" ]; then
-  unzip -p "$TMP/base.apk" lib/arm64-v8a/libapd.so > "$TMP/apd" 2>/dev/null || true
-  unzip -p "$TMP/base.apk" lib/arm64-v8a/libbusybox.so > "$TMP/busybox" 2>/dev/null || true
-fi
-APKDIR=$(dirname "$APK")
-if [ ! -s "$TMP/apd" ]; then "$ADB" -s "$SERIAL" pull "$APKDIR/lib/arm64/libapd.so" "$TMP/apd" >/dev/null 2>&1 || true; fi
-if [ ! -s "$TMP/busybox" ]; then "$ADB" -s "$SERIAL" pull "$APKDIR/lib/arm64/libbusybox.so" "$TMP/busybox" >/dev/null 2>&1 || true; fi
-[ -s "$TMP/apd" ] || { echo "[!] cannot extract libapd.so from $APK"; exit 1; }
-[ -s "$TMP/busybox" ] || { echo "[!] cannot extract libbusybox.so from $APK"; exit 1; }
-KO="$HERE/../../root-apatch/work/build/kernelpatch.ko"
-[ -f "$KO" ] || { echo "[!] missing $KO (build kernelpatch.ko first)"; exit 1; }
-python3 - "$PACK/late_module" "$TMP/apatchprobe.zip" <<'PYZIP'
-import os, sys, zipfile
-src, dst = sys.argv[1], sys.argv[2]
-with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
-    for n in sorted(os.listdir(src)):
-        p = os.path.join(src, n)
-        if not os.path.isfile(p):
-            continue
-        zi = zipfile.ZipInfo(n)
-        zi.external_attr = (0o100755 if n.endswith(".sh") else 0o100644) << 16
-        with open(p, "rb") as f:
-            z.writestr(zi, f.read())
-PYZIP
-"$ADB" -s "$SERIAL" push "$TMP/apd" "$LATE/apd" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" push "$TMP/busybox" "$LATE/busybox" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" push "$TMP/apatchprobe.zip" "$LATE/apatchprobe.zip" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" push "$KO" "$LATE/kernelpatch.ko" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" push "$PACK/sctool" "$LATE/sctool" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" shell "chmod 755 $LATE/apd $LATE/busybox $LATE/sctool; chmod 644 $LATE/kernelpatch.ko $LATE/apatchprobe.zip"
-echo "[*] apk=$APK"
-echo "[*] apd sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
-echo "[*] busybox sha256=$(sha256sum "$TMP/busybox" | cut -d' ' -f1)"
-echo "[*] ko sha256=$(sha256sum "$KO" | cut -d' ' -f1)"
-
 echo "[*] ready"
 echo "[*] next: $ADB -s $SERIAL shell \"sh $DST/pack/run_chain.sh\""

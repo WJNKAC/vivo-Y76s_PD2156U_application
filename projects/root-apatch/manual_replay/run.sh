@@ -1,14 +1,13 @@
 #!/bin/sh
-# 03_late_load/run.sh — host-side automated replay:
-#   fresh boot -> clean_push (APD/busybox from installed APatch APK, pack, ko,
-#   test module) -> run_chain.sh (root chain + official `apd late-load` + checks).
-# It parses the chain's markers and returns 0 only when every stage passed.
-# On failure it reboots and retries (default 3 attempts), so LKM is never
-# pre-loaded and /data/adb starts clean for every attempt.
+# run.sh —— root-apatch 重放（主机侧自动流程）：
+#   fresh boot -> clean_push.sh（根链 pack + 官方 APD/busybox + kernelpatch.ko + 测试模块 + sctool）
+#   -> 设备内 run_chain.sh（root 链 → APD 官方 late-load → su/模块/APD 自动检查）
+# 解析 CHAIN-RESULT 与 LATE-LOAD/SU/MODULE/APD 标记；失败重启重试（默认 3 次），每次全新 boot。
+# 用法： SERIAL=3538956564001EV ATTEMPTS=3 sh run.sh
 set -u
 SERIAL=${SERIAL:-3538956564001EV}
 ADB=${ADB:-adb}
-HERE=$(cd "$(dirname "$0")/.." && pwd)
+HERE=$(cd "$(dirname "$0")" && pwd)
 ATTEMPTS=${ATTEMPTS:-3}
 
 i=1
@@ -18,8 +17,8 @@ while [ "$i" -le "$ATTEMPTS" ]; do
 	sleep 5
 	"$ADB" -s "$SERIAL" wait-for-device 2>/dev/null || { echo "[!] no device"; exit 1; }
 	sleep 5
-	sh "$HERE/01_clean_push/clean_push.sh" || { echo "[!] prepare failed"; exit 1; }
-	OUTFILE=/tmp/late_load_attempt$i.log
+	sh "$HERE/clean_push.sh" || { echo "[!] prepare failed"; exit 1; }
+	OUTFILE=/tmp/root_apatch_late_attempt$i.log
 	"$ADB" -s "$SERIAL" shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev/null" > "$OUTFILE" 2>&1
 	OUT=$(cat "$OUTFILE")
 	echo "$OUT" | grep -aE '^\[late\]|^\[' | tail -50

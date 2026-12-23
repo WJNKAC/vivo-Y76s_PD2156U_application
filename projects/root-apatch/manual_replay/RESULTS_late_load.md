@@ -19,3 +19,10 @@
 
 备注：本轮前一次尝试（19:03 左右）在 ghostlock 阶段内核重启（exploit 偶发；日志停在 `sched_setattr[NORMAL]`），
 主机入口在下一轮重启后重放并成功 —— 这是 `run.sh` 重启重试路径的实际用例。
+
+## 迁移到 root-apatch/manual_replay 后的验证（2026-12-23 19:27）
+- 重放迁入 `projects/root-apatch/manual_replay/`（根链 payload 随项目携带；链上源码在 `src/late_load/`），
+  `root-debug/artifical_replay_verify/` 已还原为它自己的根链重放（仍可单独跑通，CHAIN-RESULT=OK）。
+- `manual_replay/run.sh` 首次尝试遇到 ghostlock 阶段内核重启（与 19:03 同类偶发），重试后通过：
+  `CHAIN-RESULT=OK daemon=8917 shx=8950 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_192718.log`。
+- 测试模块 zip 由 `src/late_load/module/` 现场打包；sctool 源码在 `src/late_load/sctool.c`（二进制在 `manual_replay/pack/sctool`）。

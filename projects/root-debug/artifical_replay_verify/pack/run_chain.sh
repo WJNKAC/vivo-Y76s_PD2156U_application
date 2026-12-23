@@ -86,113 +86,10 @@ OUT2=$(/product/bin/su_ns -c 'id' 2>&1 | head -1)
 echo "[chain] su_ns id: $OUT2"
 case "$OUT" in
   *"uid=0(root)"*"REPLAY-OK"*)
-    case "$OUT2" in *"uid=0(root)"*) : ;;
+    case "$OUT2" in *"uid=0(root)"*) echo "CHAIN-RESULT=OK daemon=$DPID shx=$SHXP su_ns=ok log=$LOG";;
       *) echo "CHAIN-RESULT=FAIL(su_ns) daemon=$DPID shx=$SHXP log=$LOG"; exit 1;; esac;;
   *) echo "CHAIN-RESULT=FAIL(verify) daemon=$DPID shx=$SHXP log=$LOG"; exit 1;;
 esac
-
-LFAIL() { echo "CHAIN-RESULT=FAIL(late-$1) daemon=$DPID shx=$SHXP log=$LOG"; exit 1; }
-
-# ---- official APD late-load (no kmload) ----
-echo "[late] late_prepare: clean /data/adb + official apd late-load ..."
-LP=$(/product/bin/su_ns -c "sh $BASE/late_prepare.sh" 2>&1)
-echo "$LP" | tail -10
-echo "$LP" | grep -q 'LATE-PREP=OK' || LFAIL prepare
-[ -e /sys/module/kernelpatch ] || LFAIL no-lkm
-cat /data/local/tmp/replay/late_prepare.log >> "$RUNDIR/late_prepare_$TS.log" 2>/dev/null
-
-# su must be resolved through the official /system/bin/su path (LKM getname
-# probe hook), NOT through any su file mounted by this chain.
-SUPATH=$(command -v su 2>/dev/null)
-echo "[late] command -v su -> ${SUPATH:-<none>}"
-[ "$SUPATH" = "/system/bin/su" ] || LFAIL su-path
-
-SUOUT=$(su -c 'id; cat /proc/self/attr/current; echo SU-INNER-OK' 2>&1)
-echo "$SUOUT" | sed 's/^/[late] su: /'
-case "$SUOUT" in
-  *"uid=0(root)"*"SU-INNER-OK"*) : ;;
-  *) LFAIL su;;
-esac
-case "$SUOUT" in
-  *"u:r:magisk:s0"*) : ;;
-  *"u:r:kernel:s0"*) echo "[late] WARN su domain is kernel (magisk translabel unavailable)";;
-  *) echo "[late] WARN su domain is not magisk";;
-esac
-HELLO=$(su -c "$BASE/late/sctool" 2>&1 | tr -d '\r')
-echo "[late] supercall: $HELLO"
-echo "$HELLO" | grep -q "11581158" || LFAIL supercall
-
-D1=$(su -c "dmesg 2>/dev/null | grep -a 'KernelPatch LKM ready' | tail -1" 2>&1)
-echo "[late] $D1"
-echo "$D1" | grep -q "KernelPatch LKM ready" || LFAIL lkm-ready
-
-JBOUT=$(su -c 'test -f /data/adb/ap/jailbreak && echo JAILBREAK-OK; test -d /data/adb/ap && echo APDIR-OK; /data/adb/apd --version' 2>&1)
-echo "$JBOUT" | sed 's/^/[late] apd: /'
-case "$JBOUT" in *JAILBREAK-OK*) : ;; *) LFAIL jailbreak;; esac
-case "$JBOUT" in *APDIR-OK*) : ;; *) LFAIL ap-dir;; esac
-
-# Official busybox from the manager APK (needed for apd module install/stages).
-# Installed only after late-load; /data/adb/ap itself is created by APD.
-BBOUT=$(su -c "if [ ! -x /data/adb/ap/bin/busybox ]; then mkdir -p /data/adb/ap/bin; cp -f $BASE/late/busybox /data/adb/ap/bin/busybox; chmod 755 /data/adb/ap/bin/busybox; ln -sf /data/adb/apd /data/adb/ap/bin/apd; ln -sf /data/adb/apd /data/adb/ap/bin/magiskpolicy; ln -sf /data/adb/apd /data/adb/ap/bin/resetprop; fi; test -x /data/adb/ap/bin/busybox && echo BUSYBOX-OK" 2>&1)
-echo "$BBOUT" | sed 's/^/[late] busybox: /'
-echo "$BBOUT" | grep -q BUSYBOX-OK || LFAIL busybox
-
-# APatch module via official apd CLI + boot stages + uid-listener.
-rm -f /data/local/tmp/replay/lateprobe.log 2>/dev/null
-MI=$(su -c "/data/adb/apd module install $BASE/late/apatchprobe.zip" 2>&1)
-echo "$MI" | tail -14 | sed 's/^/[late] module-install: /'
-ML=$(su -c "/data/adb/apd module list" 2>&1)
-echo "$ML" | grep -q "apatchprobe" || { echo "$ML" | tail -8 | sed 's/^/[late] module-list: /'; LFAIL module-install; }
-
-# stdin from /dev/null: apd's uid-listener (spawned by boot-completed) and
-# stage scripts must not inherit the adb-shell stdin socket, or adb shell will
-# not return after the chain exits.
-su -c "/data/adb/apd post-fs-data" < /dev/null > "$RUNDIR/late_postfs_$TS.log" 2>&1 || true
-su -c "/data/adb/apd services" < /dev/null > "$RUNDIR/late_services_$TS.log" 2>&1 || true
-su -c "/data/adb/apd boot-completed" < /dev/null > "$RUNDIR/late_boot_$TS.log" 2>&1 || true
-
-i=0
-while [ "$i" -lt 40 ]; do
-  if [ -f /data/local/tmp/replay/lateprobe.log ]; then
-    got=1
-    for st in post-fs-data post-mount service boot-completed; do
-      grep -q "^stage=$st " /data/local/tmp/replay/lateprobe.log 2>/dev/null || got=0
-    done
-    [ "$got" = "1" ] && break
-  fi
-  i=$((i + 1)); sleep 1
-done
-if [ -f /data/local/tmp/replay/lateprobe.log ]; then
-  echo "[late] module markers:"
-  sed 's/^/[late]  /' /data/local/tmp/replay/lateprobe.log
-fi
-got=1
-for st in post-fs-data post-mount service boot-completed; do
-  grep -q "^stage=$st " /data/local/tmp/replay/lateprobe.log 2>/dev/null || got=0
-done
-[ "$got" = "1" ] || LFAIL module-stage
-grep -q "late=1" /data/local/tmp/replay/lateprobe.log 2>/dev/null || LFAIL module-late-env
-grep -q "mod=apatchprobe" /data/local/tmp/replay/lateprobe.log 2>/dev/null || LFAIL module-id-env
-
-i=0; apdok=0
-while [ "$i" -lt 20 ]; do
-  if su -c 'for p in $(pidof apd 2>/dev/null); do tr "\0" " " < /proc/$p/cmdline 2>/dev/null; echo; done' 2>/dev/null | grep -q "uid-listener"; then
-    apdok=1; break
-  fi
-  i=$((i + 1)); sleep 1
-done
-if [ "$apdok" != "1" ]; then
-  su -c 'ps -A 2>/dev/null | grep -E "apd|uid-listener"' 2>&1 | tail -5 | sed 's/^/[late] ps: /'
-  LFAIL apd-listener
-fi
-APDL=$(su -c 'test -d /data/adb/ap/log && echo LOGDIR-OK; ls /data/adb/ap 2>/dev/null' 2>&1)
-echo "$APDL" | sed 's/^/[late] ap: /'
-
-echo "[late] LATE-LOAD=OK"
-echo "[late] SU=OK"
-echo "[late] MODULE=OK"
-echo "[late] APD=OK"
-
 TRACE=$RUNDIR/trace_$TS.txt
 {
   echo "== trace $TS $(date)"
@@ -201,9 +98,6 @@ TRACE=$RUNDIR/trace_$TS.txt
   echo "-- proc/misc"
   cat /proc/misc 2>/dev/null | head -40
   echo "-- enforce=$(getenforce 2>/dev/null) uptime=$(cut -d' ' -f1 /proc/uptime 2>/dev/null)"
-  echo "-- late: module markers"
-  cat /data/local/tmp/replay/lateprobe.log 2>/dev/null
 } > "$TRACE" 2>&1
 echo "[chain] trace=$TRACE"
-echo "CHAIN-RESULT=OK daemon=$DPID shx=$SHXP su_ns=ok late_load=ok su=ok module=ok apd=ok log=$LOG"
 exit 0
