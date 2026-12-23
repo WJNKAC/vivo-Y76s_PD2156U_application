@@ -227,7 +227,10 @@ int kp_kstorage_remove(int gid, long did)
 	}
 
 	spin_unlock(lock);
-	return -ENOENT;
+	/* upstream remove_kstorage() is idempotent (returns 0 when absent);
+	 * APatch's nativeGrantSu/nativeSetUidExclude call remove unconditionally
+	 * and treat any non-zero as failure (su toggle would fail otherwise). */
+	return 0;
 }
 
 int kp_kstorage_init(void)
@@ -239,4 +242,32 @@ int kp_kstorage_init(void)
 	}
 	spin_lock_init(&used_max_group_lock);
 	return 0;
+}
+
+
+/* ---- supercall entry points (SUPERCALL_KSTORAGE_WRITE/READ/LIST_IDS/REMOVE) ---- */
+long kp_kstorage_write_sc(int gid, long did, void *data, int offset, int dlen)
+{
+	if (offset < 0 || dlen <= 0)
+		return -EINVAL;
+	return kp_kstorage_write(gid, did, data, offset, dlen, true);
+}
+
+long kp_kstorage_read_sc(int gid, long did, void *data, int offset, int dlen)
+{
+	if (offset < 0 || dlen < 0)
+		return -EINVAL;
+	return kp_kstorage_read(gid, did, data, offset, dlen, true);
+}
+
+long kp_kstorage_list_ids_sc(int gid, long *ids, int ids_len)
+{
+	if (!ids || ids_len <= 0)
+		return -EINVAL;
+	return kp_kstorage_list_ids(gid, ids, ids_len, true);
+}
+
+long kp_kstorage_remove_sc(int gid, long did)
+{
+	return kp_kstorage_remove(gid, did);
 }

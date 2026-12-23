@@ -42,4 +42,11 @@ int kp_kstorage_remove(int gid, long did);
 
 int kp_kstorage_init(void);
 
+/* supercall entry points (SUPERCALL_KSTORAGE_*); data pointers are user
+ * addresses (the manager passes user buffers). */
+long kp_kstorage_write_sc(int gid, long did, void *data, int offset, int dlen);
+long kp_kstorage_read_sc(int gid, long did, void *data, int offset, int dlen);
+long kp_kstorage_list_ids_sc(int gid, long *ids, int ids_len);
+long kp_kstorage_remove_sc(int gid, long did);
+
 #endif /* _KP_LKM_KSTORAGE_H_ */

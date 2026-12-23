@@ -79,6 +79,10 @@ manual_replay/
   之后 apd 内嵌 magiskpolicy `--live` 成功、`enforce=1`、jailbreak 正常写入。
 - `lkm/supercall/accctl.c`：保持 `prepare_kernel_cred(NULL)` 基，改为**尽力 translabel** 到 `u:r:magisk:s0`
   （policy 注入后成功；否则软失败保持 kernel 域）→ enforcing 下 su/APD/模块脚本在 magisk 域运行。
+- `lkm/supercall/{dispatch,kstorage}.c`：补上 `SUPERCALL_KSTORAGE_ALLOC_GROUP/WRITE/READ/LIST_IDS/REMOVE`
+  （0x1040-0x1044）——管理器的授权页开关（`nativeGrantSu`/`nativeSetUidExclude`/`nativeRevokeSu`）依赖它们
+  维护 su allowlist 与 `KSTORAGE_EXCLUDE_LIST_GROUP(1)`；并把 `kp_kstorage_remove` 改为幂等（不存在返回 0，
+  与上游 `remove_kstorage` 一致），否则 toggleSu 会因 remove 返回 -ENOENT 判定失败。
 
 ## 注意
 - 不做 `apd soft-reboot`（不重启 framework）；不测 Magica（ro.debuggable=0 不适用）。

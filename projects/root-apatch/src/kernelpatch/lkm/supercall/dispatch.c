@@ -6,6 +6,7 @@
  */
 #include "dispatch.h"
 #include "su.h"
+#include "kstorage.h"
 
 #include <linux/errno.h>
 #include <scdefs.h>
@@ -67,6 +68,22 @@ long kp_handle_supercall(long cmd, long a1, long a2, long a3, long a4)
 		return kp_su_get_path_sc((char __user *)a1, (int)a2);
 	case SUPERCALL_SU_RESET_PATH:
 		return kp_su_reset_path_sc((const char __user *)a1);
+
+	/* kstorage (used by the manager to maintain the su allowlist/exclude
+	 * group and to read/write arbitrary kernel storage). Without these the
+	 * manager's toggleSu (grant/revoke + exclude remove/write) fails. */
+	case SUPERCALL_KSTORAGE_ALLOC_GROUP:
+		return kp_kstorage_alloc_group();
+	case SUPERCALL_KSTORAGE_WRITE:
+		return kp_kstorage_write_sc((int)a1, (long)a2, (void *)a3,
+					    (int)(a4 >> 32), (int)a4);
+	case SUPERCALL_KSTORAGE_READ:
+		return kp_kstorage_read_sc((int)a1, (long)a2, (void *)a3,
+					   (int)(a4 >> 32), (int)a4);
+	case SUPERCALL_KSTORAGE_LIST_IDS:
+		return kp_kstorage_list_ids_sc((int)a1, (long *)a2, (int)a3);
+	case SUPERCALL_KSTORAGE_REMOVE:
+		return kp_kstorage_remove_sc((int)a1, (long)a2);
 
 	case SUPERCALL_KPM_LOAD:
 		return kp_kpm_load_sc((const char __user *)a1, (const char __user *)a2,
