@@ -30763,3 +30763,9 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 结果：`usbserial.ko` 加载成功（r=0、Live、/sys/module/usbserial）；`ch341.ko` 首装 EINVAL → “disagrees about version of symbol usb_serial_*”×7（外部模块导出 kcrctab 实际=0/真实 crc，消费者版本条目不符）→ 用 patch_versions_drop.py 把 __versions 节置 0（查名 miss 只警告）→ 进入 Loading/注册（/sys/bus/usb/drivers/ch341 出现）→ 在 `usb_serial_register_drivers+0x144` list_add 写 usb_serial_driver_list(.data+0x30) 时页错误（*pgd=0）→ mrdump/看门狗复位。
 - 下一步：查 usbserial .data 页未映射原因（读 /sys/module/usbserial/sections/ 与实际映射；疑 module_enable_ro/重定位布局）；或按 4.14 头文件重建 usb-serial 核心。
 - 脚本/产物：projects/Kernel-Module/ch341/（usbserial.f.ko、ch341.f.ko、idr14.h、patch_versions_drop.py 等）。
+
+### 103.999 复验：恢复后只装 usbserial（复杂模块装载完成）
+- 恢复链 OK（Permissive/root/CapEff 全满/modules_disabled=0，无残留模块）；只推 `usbserial.ko`（md5 39cc6000…）。
+- `finit_module r=0`；`/proc/modules: usbserial 45056 0 [permanent], Live`；`/sys/module/usbserial`、`/sys/bus/usb/drivers/usbserial`、`/sys/bus/usb-serial` 存在；`/proc/tty/drivers` 有 `usbserial /dev/ttyUSB 188 0-511 serial`；dmesg `usbcore: registered new interface driver usbserial`。
+- 20s 后仍 Live、uptime 连续（1687→1713）无 Oops/重启；未插 USB。
+- 结论：usb-serial 核心（110 个导入/ bus+tty+usb 注册）复杂模块在 Y76s 4.14-CFI 上**装载成功**；ch341 注册崩溃留待后续（见 §103.998）。

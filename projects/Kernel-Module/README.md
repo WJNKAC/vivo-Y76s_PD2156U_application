@@ -144,6 +144,20 @@ finit_module r=0 errno=0(Success)  KM_RC=0
    ⇒ 待查：`usb_serial_driver_list` 的 .data 地址（应为 `usb_serial_driver_list@.data+0x28`，其 next/prev 有自引用 .rela.data 重定位）为什么会落到未映射页——疑似 4.9 usb-serial 核心与 4.14 内核的 **section/relocation 布局** 或 `module_enable_ro` 区域划分差异（下一步：加载后读 `/sys/module/usbserial/sections/` 与实际数据页；或用 4.14 头文件重建 usb-serial 核心）。
 5. 其他 ABI 预检：`struct usb_driver` 4.9/4.14 相同；`tty_driver` 字段相同；`tty_operations` 4.14 多 `show_fdinfo`（在末尾、load 不受影响）；`struct idr` 4.9/4.14 完全不同（已用 idr14.h 解决）。
 
+
+### 复验（2026-12-23 09:58，恢复后**只装 usbserial**）——复杂模块装载实验完成 ✔
+- 先恢复链：`clean_push` + `run_chain` → `CHAIN-RESULT=OK`（Permissive，`su_ns` root，`CapEff=3fffffffff`，`modules_disabled=0`，无残留 usbserial/ch341/testko）。
+- 只推/只装 `usbserial.f.ko`（md5 `39cc6000d02469f1a20ec800fac33da6`），**不装 ch341 / testko**：
+```
+finit_module r=0 errno=0(Success)   RC=0
+/proc/modules: usbserial 45056 0 [permanent], Live 0x0000000000000000 (O)
+/sys/module/usbserial /sys/bus/usb/drivers/usbserial /sys/bus/usb-serial  (存在)
+/proc/tty/drivers: usbserial   /dev/ttyUSB   188 0-511 serial
+dmesg: usbcore: registered new interface driver usbserial
+```
+- 稳定性：20s 后 uptime 1687→1713 连续、模块仍 Live（无 Oops/重启）；不插 USB、无 probe、无 /dev/ttyUSB* 设备。
+- 结论：**复杂模块（4.9-donor 的 usb-serial 核心：110 个未定义符号导入、bus_register + tty_register_driver + usb_register 注册路径）在 Y76s 4.14-CFI 内核上单独装载成功**；ch341 的注册崩溃（见上）是后续待查项，不影响"核心可装载"的结论。
+
 ### 产物
 - `ch341/usbserial.f.ko`、`ch341/ch341.f.ko`（已打 vermagic+shift；ch341 已 drop __versions）
 - `ch341/idr14.h`、`ch341/cfi_stub.c`、`ch341/{usb-serial,generic,bus,ch341}.c`、`ch341/Makefile`
