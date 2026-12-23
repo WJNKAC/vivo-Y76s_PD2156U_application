@@ -30745,3 +30745,13 @@ KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_W2=1 KS_READ=<绝对地址> ./gl ...
 - 更正2（2026-12-22 深夜）：**测试对象是 `su_ns`（`su` 改名副本），不测 `su` 本体**；对比上下文 = ① shell 域 + caps 为 adb 默认(0) → `su_ns -c id` 失败（logcat `Allowing shell.` → `seteuid (root) failed ... EPERM`, rc=1）；② daemon 中 caps 保留(CapEff=3fffffffff)后切 shell 域 → `su_ns -c id` = uid0（logcat `Allowing root/system/radio.`）。两者都 shell 域。复现工程 `projects/su-daemon/`（su_ns 二进制 + README；capchild/capinfo 旁证：KEEPCAPS EPERM、ambient 后 exec CapEff=0、hidepid 下 /proc/1/exe EACCES）。复现时临时重建 /data/data/me.phh.superuser（root:root）以过 su_ns 的 stat，测后删除。
 
 - 继续实验（传统 C/S 对照）：把 su-src 只恢复 `su_main()` 的 `connect_daemon()` 分支（保留 dballow=ALLOW）编 `su_cs`；root 起 `su_cs --daemon`（@SUPERUSER，daemon 侧 run_daemon→su_main_nodaemon），从 adb shell（CapEff=0, shell 域）跑 `su_cs -c id` → uid=0；logcat: `Allowing shell.` → `2000 … executing 0 id` → `client exited 0`。⇒ caps 限制只属于 nodaemon 补丁版旧 su_ns；传统 C/S 与 shx 一样不受客户端 caps 限制。复现见 projects/su-daemon/（su_cs_client.patch + README）。
+
+### 103.997 模块加载成功：`__cfi_check` 桩 + vermagic + struct module 偏移修正（2026-12-23）
+- 目标：验证 `__cfi_check` 桩能否放行 CFI，完成 testko 加载。
+- 静态（backup/y76s_5.22.30_vmlinux.elf）：loader 在 `load_module` 扫描 `mod->kallsyms`（mod+624）找名字 `__cfi_check`（st_shndx!=0）→ 存 `mod+0xE8`（`0x8331ddc-0xe0` `str x8,[x9,#232]`）；`cfi_module_add`→`update_shadow`→`add_module_to_shadow` 要求 `cfi_check` **4K 对齐**（`tst x10,#0xfff` → BUG）；slowpath 为 `__module_address`→`mod+0xE8`→`blr x23`（无递归）；`__cfi_check_fail`=printk+brk+死循环。
+- 关键坑：内核 4.14-CFI 的 `struct module` 比 donor 4.9 大 0x10：`cfi_check` 在 0xE8（4.9 是 param_lock），`init` 在 **0x168**（`do_init_module` 的 `ldr x0,[mod,#360]`），4.9 初始化的 init 重定位在 **0x158** → 被内核读成 `num_gpl_future_syms`，导致 `load_module+0x2698` NULL 解引用（x25=mod->…syms=NULL / x21=0x8799e010）。
+- 三补丁（缺一不可）：① `__cfi_check` 全局已定义 + `__aligned__(4096)`；② vermagic 4.9.82-perf+ → 4.14.186+（`patch_vermagic.py`）；③ `.rela.gnu.linkonce.this_module` 的 init/exit 重定位 +0x10（`patch_shift.py`：0x158→0x168、0x2B8→0x2C8）。
+- 实测：`finit_module r=0 errno=0`；`/proc/modules: testko_cfi 20480 0 [permanent], Live`；`/sys/module/testko_cfi` 存在 → CFI 由桩放行、init 被调用。此前 pstore 证据：未对齐桩 → `add_module_to_shadow+0x94` BUG（x10=桩地址 0x...a020）；对齐未 shift → `load_module+0x2698` NULL。
+- 卸载：`rmmod` EBUSY，模块标 `[permanent]`（内核读 `mod->exit`=NULL）→ exit 偏移待再核；本次只验证"加载"。
+- 勘误：旧结论"insmod 被 do_one_initcall 的 cfi_jt 范围检查阻断"不准确；实际 4.9-donor 模块先在 struct module 偏移处崩/挂，CFI 校验本身是可被 `mod->cfi_check` 放行的。
+- 复现工程：`projects/Kernel-Module/`（testko_cfi.c、patch_vermagic.py、patch_shift.py、testko_cfi.ko、kmload.c、README）。
