@@ -53,7 +53,16 @@ manual_replay/
    - 官方 `apd late-load --module .../kernelpatch.ko --package-name me.bmax.apatch`（daemonize → 轮询 `/sys/module/kernelpatch`、`getenforce`→Enforcing）；
    - su 路径：若 manager 未设，则用官方 supercall `SUPERCALL_SU_RESET_PATH(0x1111)` 设为 `/system/bin/su`
      （与 manager `nativeResetSuPath` 相同；不写 /data/adb 文件、不挂载 su）。
-3. `run_chain.sh` 检查（uid2000 shell；特权经 `su`）：
+3. 管理器启动时序（**超级用户/授权页面加载失败修复**）：
+   - `apd late-load` 官方行为会在末尾重启管理器，但此时链还没把 LKM su 路径设为 `/system/bin/su`（默认 `/system/bin/kp`）。
+     管理器首实例的 libsu root service / shell 会在 `su` 未就绪时启动失败，之后打开「超级用户」页报
+     `SuperUserVM: fetchAppList failed: Unable to connect to the root service`；手动重启 app 后才恢复。
+   - 链的做法：`late_prepare.sh` 在 LKM 刚出现时就用官方 supercall 把 su 路径设成 `/system/bin/su`；
+     同时给 `apd late-load` 传**占位 `--package-name`**（不让它在 su 路径就绪前启动管理器），
+     等 busybox、模块阶段全部完成后，`run_chain.sh` 末尾再由链 `am force-stop/am start` 启动**一次**管理器。
+     此后首次打开「超级用户」页即可加载（列表可见 Shell UID 2000→0、`u:r:magisk:s0`）。
+   - `/data/adb/ap/jailbreak` 仍由官方 `apd late-load` 创建并校验；主页显示「越狱模式」即来自该文件。
+4. `run_chain.sh` 检查（uid2000 shell；特权经 `su`）：
    - `command -v su` → `/system/bin/su`（LKM `getname_flags` 探针把缺失的 su 呈现为 sh）；
    - `su -c 'id; cat /proc/self/attr/current'` → `uid=0(root)`、`u:r:magisk:s0`；dmesg `KernelPatch LKM ready`；
    - `su -c sctool` → HELLO `0x11581158`；`su -c 'test -f /data/adb/ap/jailbreak'`、Enforcing、`apd --version`；
@@ -62,7 +71,7 @@ manual_replay/
      `apd post-fs-data` → `apd services` → `apd boot-completed`（不跑 `soft-reboot`）；
    - `/data/local/tmp/replay/lateprobe.log` 四阶段标记（`late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0`）；
    - `/proc/*/cmdline` 出现 `uid-listener`；`/data/adb/ap/log` 存在。
-4. 汇总 `LATE-LOAD=OK / SU=OK / MODULE=OK / APD=OK` → `CHAIN-RESULT=OK ...`；失败 `FAIL(late-<stage>)` 且 exit 1。
+5. 汇总 `LATE-LOAD=OK / SU=OK / MODULE=OK / APD=OK` → `CHAIN-RESULT=OK ...`；失败 `FAIL(late-<stage>)` 且 exit 1。
 
 ## 依赖的 LKM 4.14 补丁（在 `../src/kernelpatch`）
 - `lkm/core/init.c`：Y76s 的 `security_load_policy()` vendor 守卫（link `0xffffff800954f258`，唯一调用者）返回非 0 → `-EPERM`，

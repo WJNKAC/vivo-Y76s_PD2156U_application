@@ -46,20 +46,37 @@ log "apd installed: $(ls -l /data/adb/apd 2>&1 | head -1)"
 
 # Official late-load.  It daemonizes, loads the module through its own insmod,
 # applies the Magisk policy, creates /data/adb/ap/jailbreak and sets enforcing.
-/data/adb/apd late-load --module "$LATE/kernelpatch.ko" --package-name me.bmax.apatch
+# --package-name is intentionally a dummy: at this point su_path is not yet
+# /system/bin/su.  If late-load restarted the real manager now, its libsu root
+# service would start while su is still the default /system/bin/kp, fail, and
+# the superuser page would keep reporting "Unable to connect to the root
+# service" until the app is restarted (observed on Y76s).  The chain starts the
+# manager itself at the end, after su_path + busybox + module stages are ready.
+/data/adb/apd late-load --module "$LATE/kernelpatch.ko" --package-name apd-no-manager
 log "late-load launch rc=$?"
 
 i=0
-while [ "$i" -lt 30 ]; do
+while [ "$i" -lt 100 ]; do
 	[ -e /sys/module/kernelpatch ] && break
-	i=$((i + 1)); sleep 1
+	i=$((i + 1)); sleep 0.1
 done
 if [ ! -e /sys/module/kernelpatch ]; then
 	log "--- logcat APatchD ---"
 	logcat -d -s APatchD 2>/dev/null | tail -40 >> "$LOG" 2>&1
 	fail "no-lkm"
 fi
-log "lkm present after ${i}s"
+log "lkm present (poll ${i})"
+
+# Su path: the APatch manager normally calls nativeResetSuPath("/system/bin/su")
+# when it starts.  We set it *immediately* (as soon as the LKM is loaded, while
+# apd late-load is still applying the Magisk policy) so that the manager that
+# late-load restarts already sees `su` -> /system/bin/su.  Otherwise the first
+# manager instance starts with the default /system/bin/kp and its libsu root
+# service/daemon fails to start ("Unable to connect to the root service" on the
+# authorized page); a later app restart works.  Same official supercall
+# (SUPERCALL_SU_RESET_PATH); runtime kernel state only, no /data/adb file.
+"$LATE/sctool" reset /system/bin/su >> "$LOG" 2>&1
+log "sctool reset (early) rc=$?"
 
 i=0
 while [ "$i" -lt 20 ]; do
@@ -75,13 +92,10 @@ if [ "$(getenforce 2>/dev/null)" != "Enforcing" ]; then
 fi
 log "enforcing after ${i}s"
 
-# Su path: the APatch manager normally calls nativeResetSuPath("/system/bin/su")
-# after it starts.  If that has not happened yet, do the same official supercall
-# here (runtime kernel state only; no file under /data/adb is written).
 dmesg 2>/dev/null | grep -a "su path reset" | tail -2 >> "$LOG" 2>&1
 if ! dmesg 2>/dev/null | grep -aq "su path reset to /system/bin/su"; then
 	"$LATE/sctool" reset /system/bin/su >> "$LOG" 2>&1
-	log "sctool reset rc=$?"
+	log "sctool reset (late) rc=$?"
 fi
 dmesg 2>/dev/null | grep -aE "su path reset|secctx_to_secid" | tail -4 >> "$LOG" 2>&1
 

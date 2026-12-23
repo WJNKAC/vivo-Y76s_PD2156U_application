@@ -188,6 +188,20 @@ fi
 APDL=$(su -c 'test -d /data/adb/ap/log && echo LOGDIR-OK; ls /data/adb/ap 2>/dev/null' 2>&1)
 echo "$APDL" | sed 's/^/[late] ap: /'
 
+# late-load was given a dummy manager package so it does not start the manager
+# before su_path is /system/bin/su.  Start it now: this first instance sees a
+# complete /data/adb environment (su path, busybox, module stages) and its
+# libsu root service starts cleanly, so the superuser page loads first try.
+am force-stop me.bmax.apatch >/dev/null 2>&1 || true
+am start -n me.bmax.apatch/.ui.MainActivity >/dev/null 2>&1 || true
+i=0; mgrok=0
+while [ "$i" -lt 15 ]; do
+  if pidof me.bmax.apatch >/dev/null 2>&1; then mgrok=1; break; fi
+  i=$((i + 1)); sleep 1
+done
+echo "[late] manager start: pid=$(pidof me.bmax.apatch 2>/dev/null | head -1) ok=$mgrok"
+[ "$mgrok" = "1" ] || echo "[late] WARN manager did not start"
+
 echo "[late] LATE-LOAD=OK"
 echo "[late] SU=OK"
 echo "[late] MODULE=OK"
