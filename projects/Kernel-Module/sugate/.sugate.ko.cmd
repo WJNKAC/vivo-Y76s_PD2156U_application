@@ -1,0 +1,1 @@
+cmd_/tmp/sugate/sugate.ko := aarch64-linux-gnu-ld -EL -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds --build-id  -o /tmp/sugate/sugate.ko /tmp/sugate/sugate.o /tmp/sugate/sugate.mod.o ;  true

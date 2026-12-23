@@ -1,0 +1,1 @@
+cmd_/tmp/sugate/gprobe.ko := aarch64-linux-gnu-ld -EL -r -maarch64linux -T ./scripts/module-common.lds -T ./arch/arm64/kernel/module.lds --build-id  -o /tmp/sugate/gprobe.ko /tmp/sugate/gprobe.o /tmp/sugate/gprobe.mod.o ;  true
