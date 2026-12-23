@@ -26,3 +26,13 @@
 - `manual_replay/run.sh` 首次尝试遇到 ghostlock 阶段内核重启（与 19:03 同类偶发），重试后通过：
   `CHAIN-RESULT=OK daemon=8917 shx=8950 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_192718.log`。
 - 测试模块 zip 由 `src/late_load/module/` 现场打包；sctool 源码在 `src/late_load/sctool.c`（二进制在 `manual_replay/pack/sctool`）。
+
+## 跨重启授权持久化（2026-12-23）
+- 重启前：在超级用户页开启 DeepSeek（com.deepseek.chat，uid 10237）→ dmesg `allow uid 10237 -> 0 (sctx u:r:magisk:s0) rc=0`；
+  `/data/adb/ap/package_config` 写入 `com.deepseek.chat,0,1,10237,0,u:r:magisk:s0`。
+- 重启（不清理 `/data/adb`）→ 只重放根链 + `apd late-load`（`persist_chain.sh`）：
+  dmesg `loading package_config, size: 78`、`allow uid 10237 -> 0 (sctx u:r:magisk:s0) rc=0`、
+  `package_config loaded: 1 entries, skipped: 0`、`su path reset to /system/bin/su`；
+  `su -c id` → uid=0/magisk；管理器「超级用户」页 DeepSeek 仍为开启（`UID 10237 → 0`、`u:r:magisk:s0`）。
+- 结论：**授权信息跨重启保存**（落盘 `/data/adb/ap/package_config`，LKM init 自动加载）；Shell 的默认授权来自 LKM 默认 allowlist。
+- 备注：该模式刻意不清理 `/data/adb`，与标准 `run.sh` 的 clean 环境测试互不影响。

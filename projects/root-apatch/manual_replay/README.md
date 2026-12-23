@@ -89,3 +89,34 @@ manual_replay/
 - 不手工建立 `/data/adb/ap`、`su_path`、`package_config`、`jailbreak`、`modules`；全部由 APD/事件命令创建。
 - 不删除/覆盖厂商文件；`/system/bin/su` 与 `/system/bin/kp` 都是 LKM 探针/路径映射的虚拟呈现（`su_path` 决定）。
 - ghostlock 偶发内核重启（exploit 侧）；`run.sh` 重启重试覆盖。
+
+## 跨重启授权持久化验证（不删除 `/data/adb`）
+
+标准 `run.sh` 每次都会清理 `/data/adb`（测试 clean 环境）；验证「授权跨重启保存」要用**不清理**模式：
+
+1. 先在当前 boot 的「超级用户」页把某个非默认应用打开（如 DeepSeek），管理器会落盘
+   `/data/adb/ap/package_config`（`pkg,exclude,allow,uid,to_uid,sctx`）；Shell 的授权来自 LKM 默认 allowlist（uid 2000/0），
+   不算持久化证据。
+2. 重启（不要清 `/data/adb`）：
+   ```
+   adb -s 3538956564001EV reboot
+   ```
+3. boot 后只重放根链 + late-load，不清 `/data/adb`（`clean_push.sh` 只动 `/data/local/tmp/replay`，可照常跑）：
+   ```
+   cd manual_replay && sh clean_push.sh
+   adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/persist_chain.sh < /dev/null"
+   ```
+   `pack/persist_chain.sh` = 根链（pslide3/ghostlock/shx/su_ns）+ 只跑 `apd late-load --module …`，
+   **不**执行 `late_prepare.sh` 的清理/APD 安装/模块安装，也不删除 `/data/adb` 下任何文件；
+   只移除链自挂的 `/product/bin/su`（不属于 `/data/adb`）。
+4. 结果判据：
+   - dmesg 出现 `loading package_config, size: N`、`allow uid <uid> -> 0 (sctx u:r:magisk:s0) rc=0`、
+     `package_config loaded: K entries, skipped: 0`（LKM init 的 `kp_su_load_config()` 自动加载）；
+   - 「超级用户」页对应应用仍为开启，并显示 `UID <uid> → 0`、`u:r:magisk:s0`。
+   - 机制：`apd late-load` 的 insmod 触发 LKM init → `kp_su_load_config()` 读 `package_config` 写入 kstorage allowlist；
+     无需管理器在重启后重放授权。
+
+实测（2026-12-23）：重启前授权 DeepSeek（uid 10237），`/data/adb/ap/package_config` = `com.deepseek.chat,0,1,10237,0,u:r:magisk:s0`；
+重启不清理后跑 `persist_chain.sh`：dmesg `loading package_config, size: 78` / `allow uid 10237 -> 0 … rc=0` /
+`package_config loaded: 1 entries, skipped: 0`；管理器超级用户页 DeepSeek 仍为开启（UID 10237→0，magisk 域）。
+`/data/adb/ap/{package_config,jailbreak,log,bin}`、`/data/adb/apd` 等均原样保留。
