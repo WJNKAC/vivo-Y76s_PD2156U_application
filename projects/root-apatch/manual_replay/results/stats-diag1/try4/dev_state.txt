@@ -1,0 +1,6 @@
+== state 2026年 12月 23日 星期三 22:54:46 CST
+1
+ 22:54:45 up 0 min,  0 users,  load average: 19.00, 4.43, 1.46
+Enforcing
+ls: /sys/module/kernelpatch: No such file or directory
+ls: /data/adb/ap: Permission denied

@@ -1,0 +1,95 @@
+[   94.433649]  (0)[498:kworker/0:3]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[   94.435262]  (0)[498:kworker/0:3]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[   94.483349] -(0)[8920:Network Dispatc]Internal error: Accessing user space memory outside uaccess.h routines: 9600000f [#1] PREEMPT SMP
+[   94.483381] -(0)[8920:Network Dispatc]disable aee kernel api
+[   94.483386] -(0)[8920:Network Dispatc]Kernel Offset: 0x8d5000000 from 0xffffff8008000000
+[   94.483407] -(0)[8920:Network Dispatc]PHYS_OFFSET: 0xffffffd740000000
+[   94.483418] -(0)[8920:Network Dispatc]Modules linked in: wlan_drv_gen4m ffffff88d9edb000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff88d9ecd000           (null) 32768 0 (O) gps_drv ffffff88d9ea5000           (null) 126976 0 (O) fmradio_drv ffffff88d9e4a000           (null) 299008 0 (O) bt_drv ffffff88d9e35000           (null) 49152 0 (O) wmt_drv ffffff88d9c9e000           (null) 1380352 0 (O) fpsgo ffffff88d9bd2000           (null) 815104 0 (PO) kheaders ffffff88d9880000           (null) 3334144 0 
+[   94.483497] -(0)[8920:Network Dispatc]CPU: 0 PID: 8920 Comm: Network Dispatc Tainted: P S      W  O    4.14.186+ #1
+[   94.483509] -(0)[8920:Network Dispatc]Hardware name: MT6833V/ZA (DT)
+[   94.483523] -(0)[8920:Network Dispatc]task: 0000000093fb81a1 task.stack: 00000000973a98de
+[   94.483546] -(0)[8920:Network Dispatc]pc : misc_open+0x48/0x190
+[   94.483562] -(0)[8920:Network Dispatc]lr : misc_open+0x30/0x190
+[   94.483574] -(0)[8920:Network Dispatc]sp : ffffff8014b13ab0 pstate : 00400145
+[   94.483587] -(0)[8920:Network Dispatc]x29: ffffff8014b13ab0 x28: ffffff88ded023b0 
+[   94.483605] -(0)[8920:Network Dispatc]x27: ffffff88ded023b0 x26: ffffffeaa7088668 
+[   94.483622] -(0)[8920:Network Dispatc]x25: 0000000000000000 x24: 0000000022d80000 
+[   94.483640] -(0)[8920:Network Dispatc]x23: ffffff88df57a558 x22: 0000000022d80000 
+[   94.483657] -(0)[8920:Network Dispatc]x21: 000000000000006b x20: ffffffebea385b10 
+[   94.483675] -(0)[8920:Network Dispatc]x19: ffffffeaa7088640 x18: d29a9bb853000000 
+[   94.483692] -(0)[8920:Network Dispatc]x17: 0000000000000002 x16: 0000000000000150 
+[   94.483710] -(0)[8920:Network Dispatc]x15: ffffffffffffffff x14: 000000000000002a 
+[   94.483727] -(0)[8920:Network Dispatc]x13: 000000000000009b x12: 0000000000000000 
+[   94.483744] -(0)[8920:Network Dispatc]x11: 0000000000000000 x10: 0000000000000000 
+[   94.483761] -(0)[8920:Network Dispatc]x9 : 0000000000000000 x8 : 00000000df57a538 
+[   94.483778] -(0)[8920:Network Dispatc]x7 : 0000000000000000 x6 : 0000000000040006 
+[   94.483795] -(0)[8920:Network Dispatc]x5 : 0000000000000000 x4 : 0000000000000000 
+[   94.483812] -(0)[8920:Network Dispatc]x3 : 0000000000000001 x2 : ffffffeaa7088650 
+[   94.483830] -(0)[8920:Network Dispatc]x1 : ffffffeaa7088640 x0 : ffffff88df57a528 
+[   94.483847] -(0)[8920:Network Dispatc]
+[   94.483847] PC: 0xffffff88dd7e4d9c:
+[   94.483861] -(0)[8920:Network Dispatc]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+[   94.483899] -(0)[8920:Network Dispatc]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+[   94.483935] -(0)[8920:Network Dispatc]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+[   94.483971] -(0)[8920:Network Dispatc]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+[   94.484007] -(0)[8920:Network Dispatc]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+[   94.484043] -(0)[8920:Network Dispatc]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+[   94.484079] -(0)[8920:Network Dispatc]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+[   94.484115] -(0)[8920:Network Dispatc]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+[   94.484152] -(0)[8920:Network Dispatc]
+[   94.484152] LR: 0xffffff88dd7e4d84:
+[   94.484165] -(0)[8920:Network Dispatc]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+[   94.484201] -(0)[8920:Network Dispatc]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+[   94.484236] -(0)[8920:Network Dispatc]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+[   94.484272] -(0)[8920:Network Dispatc]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+[   94.484308] -(0)[8920:Network Dispatc]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+[   94.484343] -(0)[8920:Network Dispatc]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+[   94.484379] -(0)[8920:Network Dispatc]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+[   94.484415] -(0)[8920:Network Dispatc]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+[   94.484451] -(0)[8920:Network Dispatc]
+[   94.484451] SP: 0xffffff8014b13a30:
+[   94.484465] -(0)[8920:Network Dispatc]3a30  22d80000 00000000 00000000 00000000 a7088668 ffffffea ded023b0 ffffff88
+[   94.484500] -(0)[8920:Network Dispatc]3a50  ded023b0 ffffff88 14b13ab0 ffffff80 dd7e4e04 ffffff88 14b13ab0 ffffff80
+[   94.487932] -(0)[8920:Network Dispatc] do_mem_abort+0x70/0x13c
+[   94.487946] -(0)[8920:Network Dispatc] el1_da+0x20/0x38
+[   94.487961] -(0)[8920:Network Dispatc] misc_open+0x48/0x190
+[   94.487979] -(0)[8920:Network Dispatc] chrdev_open+0x1d0/0x294
+[   94.487996] -(0)[8920:Network Dispatc] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+[   94.488013] -(0)[8920:Network Dispatc] path_openat+0xbd0/0x17f4
+[   94.488028] -(0)[8920:Network Dispatc] do_filp_open+0x74/0x11c
+[   94.488043] -(0)[8920:Network Dispatc] do_sys_open+0x138/0x284
+[   94.488057] -(0)[8920:Network Dispatc] SyS_openat+0x10/0x18
+[   94.488071] -(0)[8920:Network Dispatc] el0_irq_naked+0x370/0x3ac
+[   94.488286] -(0)[8920:Network Dispatc]mrdump: cpu[0] tsk:0000000093fb81a1 ti:00000000973a98de
+[   94.488950] -(0)[8920:Network Dispatc][msdc]====== Null msdc0, dump skipped ======
+[   94.488962] -(0)[8920:Network Dispatc][msdc]====== msdc1 dump ======
+[   94.488977] -(0)[8920:Network Dispatc]mrdump: add MSDC:0xffffff88e020b024 sz:0x0 failed
+[   94.492814] -(0)[8920:Network Dispatc]ufshcd bootdevice: cmd history on
+[   94.499600] -(0)[8920:Network Dispatc]mrdump: add CCCI:0xffffffebf13e0000 sz:0x0 failed
+[   94.499615] -(0)[8920:Network Dispatc]mrdump: add MD:0xffffffebf0c00000 sz:0x0 failed
+[   94.499629] -(0)[8920:Network Dispatc]mrdump: add ADSP:0xffffffebf0c00000 sz:0x0 failed
+[   94.500218] -(0)[8920:Network Dispatc]exception reboot
+[   94.500377] -(0)[8920:Network Dispatc]wdt_arch_reset: mode=0x3
+[   94.505280] -(0)[8920:Network Dispatc]wdt_arch_reset: compatible node found: toprgu
+[   94.505452] -(0)[8920:Network Dispatc]wdt_arch_reset: wdt_mode=0x7d
+[   94.505598] -(0)[8920:Network Dispatc]****************dump wdt reg start*************
+[   94.505747] -(0)[8920:Network Dispatc]MTK_WDT_MODE:0x7d
+[   94.505891] -(0)[8920:Network Dispatc]MTK_WDT_LENGTH:0xffe0
+[   94.506035] -(0)[8920:Network Dispatc]MTK_WDT_RESTART:0x0
+[   94.506178] -(0)[8920:Network Dispatc]MTK_WDT_STATUS:0x0
+[   94.506322] -(0)[8920:Network Dispatc]MTK_WDT_INTERVAL:0xfff
+[   94.506467] -(0)[8920:Network Dispatc]MTK_WDT_SWRST:0x0
+[   94.506610] -(0)[8920:Network Dispatc]MTK_WDT_NONRST_REG:0x0
+[   94.506753] -(0)[8920:Network Dispatc]MTK_WDT_NONRST_REG2:0x6c002000
+[   94.506898] -(0)[8920:Network Dispatc]MTK_WDT_REQ_MODE:0x3f00f2
+[   94.507042] -(0)[8920:Network Dispatc]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+[   94.507188] -(0)[8920:Network Dispatc]MTK_WDT_EXT_REQ_CON:0x0
+[   94.507331] -(0)[8920:Network Dispatc]MTK_WDT_DEBUG_CTL:0x0
+[   94.507476] -(0)[8920:Network Dispatc]MTK_WDT_LATCH_CTL:0x21e71
+[   94.507619] -(0)[8920:Network Dispatc]MTK_WDT_DEBUG_CTL2:0x0
+[   94.507763] -(0)[8920:Network Dispatc]MTK_WDT_COUNTER:0xfffb6
+[   94.507901] -(0)[8920:Network Dispatc]MTK_WDT_LAST_KICKED
+[   94.508120] -(0)[8920:Network Dispatc]<6>[283061000] mtk_wdt_probe+0x3a0/0x740
+[   94.508375] -(0)[8920:Network Dispatc]<6>[2570598544] wdk_work_callback+0x274/0x3d8
+[   94.508625] -(0)[8920:Network Dispatc]<7>[2575325929] kwdt_thread+0x388/0x5b4
+[   94.508874] -(0)[8920:Network Dispatc]<5>[17669323426] kwdt_thread+0x388/0x5b4

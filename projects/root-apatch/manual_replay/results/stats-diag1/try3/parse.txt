@@ -1,0 +1,31 @@
+== failure try3 class=ROOT-FAIL(no-result)
+slide(host)=0x5eac00000 slide(selc)=0x5eac00000 rebooted=yes(bootid-changed) bootreason=kernel_panic
+-- last FINM stage --
+FINM w2: about to write caps cred=0xffffffc6aa4ef300
+FINM w2(caps)=40
+FINM mlsave3 r=8/8 next=0xffffff802a11bc98 prev=0xffffffc6b0f83618
+FINM UNLINKF head.next=0xffffff802a11bc98 head.prev=0xffffffc6b0f83618
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a11bc70, g_W=0xffffff802a11bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff85f5210c88
+STAGE0 uhid_slot=0xffffff85f5210c88 R=0xffffff802a11bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff85f5210c88 fo=0 r=-1
+FINM UNLINKF head.next=0xffffff802a11bc98 head.prev=0xffffffc6b0f83618
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Wed Dec 23 22:51:38 CST 2026,1,4261188
+-- pstore crash grep --
+[   93.793157]  (6)[8715:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 15d681cb38
+[   93.793193] -(6)[8715:ghostlock_v5.73]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+[   93.793223] -(6)[8715:ghostlock_v5.73]CPU: 6 PID: 8715 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+[   93.793237] -(6)[8715:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+[   93.793241] -(6)[8715:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+[   93.794024] -(6)[8715:ghostlock_v5.73]CPU: 6 PID: 8715 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+[   93.794078] -(6)[8715:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+[   93.794080] -(6)[8715:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+[   94.098594]  (1)[1272:watchdog]Unable to handle kernel paging request at virtual address ffffffffffffffe8
+[   94.098707] -(1)[1272:watchdog]CPU: 1 PID: 1272 Comm: watchdog Tainted: P S      W  O    4.14.186+ #1
+[   94.098829] -(1)[1272:watchdog] misc_open+0x48/0x190

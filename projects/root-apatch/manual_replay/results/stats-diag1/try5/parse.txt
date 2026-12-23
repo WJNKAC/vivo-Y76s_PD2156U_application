@@ -1,0 +1,25 @@
+== failure try5 class=ROOT-FAIL(no-result)
+slide(host)=0xb9f000000 slide(selc)=0xb9f000000 rebooted=yes(bootid-changed) bootreason=kernel_panic
+-- last FINM stage --
+FINM mlsave next=0(r=-1) prev=0(r=-1)
+FINM mlnow next=0(r=-1) prev=0(r=-1)
+FINM mlsave2 r1=-1 r2=-1 next=0 prev=0
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a02bc70, g_W=0xffffff802a02bce0 off=0x70)
+-- object state --
+UHID slot=0xffffff8ba9610c88
+STAGE0 uhid_slot=0xffffff8ba9610c88 R=0xffffff802a02bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff8ba9610c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Wed Dec 23 22:57:04 CST 2026,1,4427325
+-- pstore crash grep --
+[   94.033589]  (0)[1273:watchdog]Unable to handle kernel paging request at virtual address 04f8ffe8
+[   94.033784] -(0)[1273:watchdog]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+[   94.033947] -(0)[1273:watchdog]CPU: 0 PID: 1273 Comm: watchdog Tainted: P S      W  O    4.14.186+ #1
+[   94.034009] -(0)[1273:watchdog]pc : misc_open+0x48/0x190
+[   94.034030] -(0)[1273:watchdog]lr : misc_open+0x30/0x190
+[   94.039675] -(0)[1273:watchdog]CPU: 0 PID: 1273 Comm: watchdog Tainted: P S      W  O    4.14.186+ #1
+[   94.039958] -(0)[1273:watchdog] misc_open+0x48/0x190

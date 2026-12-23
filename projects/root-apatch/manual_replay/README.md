@@ -34,9 +34,10 @@ adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev
 manual_replay/
 ├── run.sh                  # 主机：重启 → clean_push → 链 → 解析/重试
 ├── clean_push.sh           # 主机：清理 + push pack + 现场取 APD/busybox/ko/测试模块/sctool
-├── stats.sh                # 主机：N 次新 boot 单次尝试统计成功率；失败时抓取诊断日志
-├── README.md / RESULTS_late_load.md / RESULTS_stats.md / BASELINE.md
-├── results/stats-20261223/ # 2026-12-23 三批 16 次统计的逐次 host 日志 + 失败诊断
+├── stats.sh                # 主机：N 次新 boot 单次尝试统计成功率；失败时抓 pstore/AEE/last_kmsg/selc 等
+├── README.md / RESULTS_late_load.md / RESULTS_stats.md / RESULTS_diag.md / BASELINE.md
+├── results/stats-20261223/ # 首批 16 次统计的逐次 host 日志 + 失败诊断
+├── results/stats-diag1|2/  # 增强诊断重跑（各 6 次）的失败全量现场（parse/failure/pstore/AEE 元数据/…）
 └── pack/
     ├── pslide3 ghostlock_v5.73 rd_daemon2.sh shx su_ns   # 根链 payload（不再自建/挂载 su）
     ├── run_chain.sh        # 设备链：root 链 → apatch_start.sh → 自动校验 → 启动管理器
@@ -103,14 +104,25 @@ manual_replay/
 ## 成功率统计（多次运行）
 
 ```
-SERIAL=3538956564001EV TRIES=6 TAG=run4 sh stats.sh
+SERIAL=3538956564001EV TRIES=6 TAG=diag3 sh stats.sh
+sh stats.sh --selftest        # 只验证失败采集/解析路径（不跑链）
 ```
 每次 = 全新 boot 单次尝试（`adb reboot` → `clean_push.sh` → `run_chain.sh`）；分类 OK / ROOT-FAIL（根链/ghostlock 阶段）/
-APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失败时在下一轮 `clean_push` 之前抓取 host tail 与设备侧
-`apatch_start.log`/最新 `selc` 日志/设备状态/dmesg/logcat APatchD/`/data/adb/ap/log`。
-2026-12-23 基线（commit `30503a9`）16 次结果：整链 12/16（75.0%）；根链成功 13/16；根链成功下 APatch 侧 12/13；
-明确 `FAIL(late-*)` 为 0；3 次失败为 ghostlock 重启，1 次 APatch 阶段无结果（当轮未抓到设备日志）。详见
-[RESULTS_stats.md](RESULTS_stats.md) 与 `results/stats-20261223/`。
+APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失败时在下一轮 `clean_push` **之前**立即抓取：
+- host 输出、`/data/local/tmp/replay` 全量顶层文件（selc/trace/apatch_start.log/apd_logs/last_kmsg/late*）；
+- `/sys/fs/pstore/console-ramoops`（shell 可读，≈`/proc/last_kmsg`；`/proc/last_kmsg` shell EACCES，root 时另存）与 pmsg；
+- AEE：`/data/vendor/aee_exp/db_history` 新增行、对应 `db.fatal.*.KE/{ZZ_INTERNAL,BUILD_INFO}`、dbg（gzip 无压缩收益 → 放
+  未入库的 `work/aee/<TAG>/`，结果里留 `dbg_pointer.txt`）；
+- 设备状态/dmesg/logcat APatchD/管理日志/`/data/adb/ap/log` 尾部；
+- `parse.txt`：slide（host=selc=pstore Kernel Offset）、最后 FINM 阶段、最后 w/stamp、对象状态（UHID/STAGE0/CVERIFY/UNLINKF/…）、AEE 异常点、是否重启。
+- **boot_id 会被 ghostlock 中途改值**（本机实测），重启判定用 uptime + bootreason + adb 失联。
+
+2026-12-23 结果：
+- 基线首批 16 次：整链 12/16，根链成功 13/16，根链成功下 APatch 侧 12/13；3 次 ROOT-FAIL（AEE `__cfi_check_fail`/`misc_open`），
+  1 次 APatch 阶段 no-result（AEE `misc_open`，后归因 ghostlock 残留 misc 损坏）。详见 [RESULTS_stats.md](RESULTS_stats.md) 与 `results/stats-20261223/`。
+- 增强诊断重跑 12 次（diag1/diag2）：整链 8/12，4 次 ROOT-FAIL 全部抓齐现场；无 APatch 阶段失败。累计 28 次：整链 20/28、
+  根链成功 21/28、根链成功下 APatch 侧 20/21、明确 `FAIL(late-*)` 0；所有失败均有内核异常证据（ghostlock CFI 失败或
+  任意进程 `misc_open` 崩溃）。详见 [RESULTS_diag.md](RESULTS_diag.md) 与 `results/stats-diag{1,2}/`。
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 

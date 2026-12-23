@@ -1,0 +1,105 @@
+[   93.858020]  (6)[50:kworker/6:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[   93.858030]  (6)[50:kworker/6:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[   94.033589]  (0)[1273:watchdog]Unable to handle kernel paging request at virtual address 04f8ffe8
+[   94.033621]  (0)[1273:watchdog]Mem abort info:
+[   94.033639]  (0)[1273:watchdog]  Exception class = DABT (current EL), IL = 32 bits
+[   94.033655]  (0)[1273:watchdog]  SET = 0, FnV = 0
+[   94.033670]  (0)[1273:watchdog]  EA = 0, S1PTW = 0
+[   94.033684]  (0)[1273:watchdog]Data abort info:
+[   94.033699]  (0)[1273:watchdog]  ISV = 0, ISS = 0x00000006
+[   94.033714]  (0)[1273:watchdog]  CM = 0, WnR = 0
+[   94.033734]  (0)[1273:watchdog]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000d35a77d7
+[   94.033751]  (0)[1273:watchdog][0000000004f8ffe8] *pgd=00000003260ed003, *pud=00000003260ed003, *pmd=0000000000000000
+[   94.033784] -(0)[1273:watchdog]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+[   94.033802] -(0)[1273:watchdog]disable aee kernel api
+[   94.033808] -(0)[1273:watchdog]Kernel Offset: 0xb9f000000 from 0xffffff8008000000
+[   94.033834] -(0)[1273:watchdog]PHYS_OFFSET: 0xffffffdd80000000
+[   94.033848] -(0)[1273:watchdog]Modules linked in: wlan_drv_gen4m ffffff8ba0c0c000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff8ba0bfe000           (null) 32768 0 (O) gps_drv ffffff8ba0bd6000           (null) 126976 0 (O) fmradio_drv ffffff8ba0b79000           (null) 299008 0 (O) bt_drv ffffff8ba0b66000           (null) 49152 0 (O) wmt_drv ffffff8ba09cf000           (null) 1380352 0 (O) fpsgo ffffff8ba0903000           (null) 815104 0 (PO) kheaders ffffff8ba05b1000           (null) 3334144 0 
+[   94.033947] -(0)[1273:watchdog]CPU: 0 PID: 1273 Comm: watchdog Tainted: P S      W  O    4.14.186+ #1
+[   94.033963] -(0)[1273:watchdog]Hardware name: MT6833V/ZA (DT)
+[   94.033980] -(0)[1273:watchdog]task: 000000002eaa3f8e task.stack: 0000000043ea0ea2
+[   94.034009] -(0)[1273:watchdog]pc : misc_open+0x48/0x190
+[   94.034030] -(0)[1273:watchdog]lr : misc_open+0x30/0x190
+[   94.034046] -(0)[1273:watchdog]sp : ffffff80110abab0 pstate : 00400145
+[   94.034062] -(0)[1273:watchdog]x29: ffffff80110abab0 x28: ffffff8ba8d023b0 
+[   94.034086] -(0)[1273:watchdog]x27: ffffff8ba8d023b0 x26: ffffffe49877eb68 
+[   94.034109] -(0)[1273:watchdog]x25: 0000000000000000 x24: 0000000004f90000 
+[   94.034132] -(0)[1273:watchdog]x23: ffffff8ba957a558 x22: 0000000004f90000 
+[   94.034156] -(0)[1273:watchdog]x21: 0000000000000073 x20: ffffffe5a8b2de08 
+[   94.034179] -(0)[1273:watchdog]x19: ffffffe49877eb40 x18: 0000000000080000 
+[   94.034202] -(0)[1273:watchdog]x17: 0000000000000000 x16: 00000000000fffff 
+[   94.034225] -(0)[1273:watchdog]x15: 0000000000080000 x14: 00000000ffffffff 
+[   94.034248] -(0)[1273:watchdog]x13: 000000000000009a x12: 0000000000000000 
+[   94.034271] -(0)[1273:watchdog]x11: 0000000000000000 x10: 0000000000000000 
+[   94.034293] -(0)[1273:watchdog]x9 : 0000000000000000 x8 : 00000000a957a538 
+[   94.034317] -(0)[1273:watchdog]x7 : 0000000000000000 x6 : 0000000000040002 
+[   94.034339] -(0)[1273:watchdog]x5 : 0000000000000000 x4 : 0000000000000000 
+[   94.034362] -(0)[1273:watchdog]x3 : 0000000000000001 x2 : ffffffe49877eb50 
+[   94.034385] -(0)[1273:watchdog]x1 : ffffffe49877eb40 x0 : ffffff8ba957a528 
+[   94.034409] -(0)[1273:watchdog]
+[   94.034409] PC: 0xffffff8ba77e4d9c:
+[   94.034427] -(0)[1273:watchdog]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+[   94.034478] -(0)[1273:watchdog]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+[   94.034526] -(0)[1273:watchdog]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+[   94.034574] -(0)[1273:watchdog]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+[   94.034622] -(0)[1273:watchdog]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+[   94.034670] -(0)[1273:watchdog]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+[   94.034718] -(0)[1273:watchdog]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+[   94.034766] -(0)[1273:watchdog]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+[   94.034815] -(0)[1273:watchdog]
+[   94.034815] LR: 0xffffff8ba77e4d84:
+[   94.034833] -(0)[1273:watchdog]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+[   94.034881] -(0)[1273:watchdog]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+[   94.034929] -(0)[1273:watchdog]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+[   94.034977] -(0)[1273:watchdog]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+[   94.035025] -(0)[1273:watchdog]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+[   94.035072] -(0)[1273:watchdog]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+[   94.035120] -(0)[1273:watchdog]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+[   94.035168] -(0)[1273:watchdog]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+[   94.035217] -(0)[1273:watchdog]
+[   94.035217] SP: 0xffffff80110aba30:
+[   94.035235] -(0)[1273:watchdog]ba30  04f90000 00000000 00000000 00000000 9877eb68 ffffffe4 a8d023b0 ffffff8b
+[   94.035283] -(0)[1273:watchdog]ba50  a8d023b0 ffffff8b 110abab0 ffffff80 a77e4e04 ffffff8b 110abab0 ffffff80
+[   94.039920] -(0)[1273:watchdog] do_mem_abort+0x70/0x13c
+[   94.039938] -(0)[1273:watchdog] el1_da+0x20/0x38
+[   94.039958] -(0)[1273:watchdog] misc_open+0x48/0x190
+[   94.039981] -(0)[1273:watchdog] chrdev_open+0x1d0/0x294
+[   94.040003] -(0)[1273:watchdog] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+[   94.040025] -(0)[1273:watchdog] path_openat+0xbd0/0x17f4
+[   94.040045] -(0)[1273:watchdog] do_filp_open+0x74/0x11c
+[   94.040064] -(0)[1273:watchdog] do_sys_open+0x138/0x284
+[   94.040083] -(0)[1273:watchdog] SyS_openat+0x10/0x18
+[   94.040102] -(0)[1273:watchdog] el0_irq_naked+0x370/0x3ac
+[   94.040389] -(0)[1273:watchdog]mrdump: cpu[0] tsk:000000002eaa3f8e ti:0000000043ea0ea2
+[   94.041322] -(0)[1273:watchdog][msdc]====== Null msdc0, dump skipped ======
+[   94.041339] -(0)[1273:watchdog][msdc]====== msdc1 dump ======
+[   94.041358] -(0)[1273:watchdog]mrdump: add MSDC:0xffffff8baa20b024 sz:0x0 failed
+[   94.044224] -(0)[1273:watchdog]ufshcd bootdevice: cmd history on
+[   94.048658] -(0)[1273:watchdog]mrdump: add CCCI:0xffffffe5b13e0000 sz:0x0 failed
+[   94.048666] -(0)[1273:watchdog]mrdump: add MD:0xffffffe5b0c00000 sz:0x0 failed
+[   94.048673] -(0)[1273:watchdog]mrdump: add ADSP:0xffffffe5b0c00000 sz:0x0 failed
+[   94.048969] -(0)[1273:watchdog]exception reboot
+[   94.049109] -(0)[1273:watchdog]wdt_arch_reset: mode=0x3
+[   94.053632] -(0)[1273:watchdog]wdt_arch_reset: compatible node found: toprgu
+[   94.053786] -(0)[1273:watchdog]wdt_arch_reset: wdt_mode=0x7d
+[   94.053915] -(0)[1273:watchdog]****************dump wdt reg start*************
+[   94.054047] -(0)[1273:watchdog]MTK_WDT_MODE:0x7d
+[   94.054175] -(0)[1273:watchdog]MTK_WDT_LENGTH:0xffe0
+[   94.054302] -(0)[1273:watchdog]MTK_WDT_RESTART:0x0
+[   94.054428] -(0)[1273:watchdog]MTK_WDT_STATUS:0x0
+[   94.054554] -(0)[1273:watchdog]MTK_WDT_INTERVAL:0xfff
+[   94.054681] -(0)[1273:watchdog]MTK_WDT_SWRST:0x0
+[   94.054808] -(0)[1273:watchdog]MTK_WDT_NONRST_REG:0x0
+[   94.054936] -(0)[1273:watchdog]MTK_WDT_NONRST_REG2:0x6c002000
+[   94.055065] -(0)[1273:watchdog]MTK_WDT_REQ_MODE:0x3f00f2
+[   94.055193] -(0)[1273:watchdog]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+[   94.055322] -(0)[1273:watchdog]MTK_WDT_EXT_REQ_CON:0x0
+[   94.055450] -(0)[1273:watchdog]MTK_WDT_DEBUG_CTL:0x0
+[   94.055577] -(0)[1273:watchdog]MTK_WDT_LATCH_CTL:0x21e71
+[   94.055705] -(0)[1273:watchdog]MTK_WDT_DEBUG_CTL2:0x0
+[   94.055832] -(0)[1273:watchdog]MTK_WDT_COUNTER:0xfffbf
+[   94.055953] -(0)[1273:watchdog]MTK_WDT_LAST_KICKED
+[   94.056148] -(0)[1273:watchdog]<6>[288547307] mtk_wdt_probe+0x3a0/0x740
+[   94.056376] -(0)[1273:watchdog]<7>[2606034467] wdk_work_callback+0x274/0x3d8
+[   94.056598] -(0)[1273:watchdog]<7>[2614222390] kwdt_thread+0x388/0x5b4
+[   94.056821] -(0)[1273:watchdog]<7>[17706241810] kwdt_thread+0x388/0x5b4

@@ -1,0 +1,15 @@
+class=ROOT-FAIL(no-result)
+try_boot_id=f4ace40c-4442-40d6-9edd-72825217decc try_uptime=64s
+now_boot_id=ef048224-f374-4366-8fdc-261f7de75ac2 now_uptime=30s rebooted=yes(bootid-changed)
+bootreason=kernel_panic
+date=2026年 12月 23日 星期三 22:54:45 CST
+== host output tail ==
+== CHAIN START Wed Dec 23 22:53:27 CST 2026 log=/data/local/tmp/replay/selc_225327.log mnt=/data/local/tmp/replay/mnt_225327 boot_id=f4ace40c-4442-40d6-9edd-72825217decc uptime=64s
+[chain] slide=0x8d5000000
+== replay files ==
+pack/
+push_info.txt
+selc_225327.log
+pstore console bytes=262132
+last_kmsg(sh)=EACCES-or-empty
+root_available=no

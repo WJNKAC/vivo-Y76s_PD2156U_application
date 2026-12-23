@@ -1,0 +1,31 @@
+== failure try5 class=ROOT-FAIL(no-result)
+slide(host)=0x89a00000 slide(selc)=0x89a00000 rebooted=yes(bootid-changed) bootreason=kernel_panic
+-- last FINM stage --
+FINM cred=0xffffffc82a13b540 real_cred=0xffffffc82a13b540
+FINM EUIDONLY w=8/8 getuid=2000 geteuid=0
+FINM w1(uid)=8 getuid=2000 euid=0
+FINM w2: about to write caps cred=0xffffffc82a13b540
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff8029e33c70, g_W=0xffffff8029e33ce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff8094010c88
+STAGE0 uhid_slot=0xffffff8094010c88 R=0xffffff8029e33cc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff8094010c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Wed Dec 23 23:11:29 CST 2026,1,4364004
+-- pstore crash grep --
+63:[   94.535818] -(7)[8666:ghostlock_v5.73]Internal error: Oops - BUG: 0 [#1] PREEMPT SMP
+70-[   94.535848] -(7)[8666:ghostlock_v5.73]CPU: 7 PID: 8666 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+74:[   94.535862] -(7)[8666:ghostlock_v5.73]pc : __cfi_check_fail+0x30/0x38
+75:[   94.535865] -(7)[8666:ghostlock_v5.73]lr : __cfi_check_fail+0x30/0x38
+316:[   94.537035] -(7)[8666:ghostlock_v5.73] __cfi_check_fail+0x30/0x38
+317-[   94.537038] -(7)[8666:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+1721:[   94.535818] -(7)[8666:ghostlock_v5.73]Internal error: Oops - BUG: 0 [#1] PREEMPT SMP
+1728-[   94.535848] -(7)[8666:ghostlock_v5.73]CPU: 7 PID: 8666 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1731:[   94.535862] -(7)[8666:ghostlock_v5.73]pc : __cfi_check_fail+0x30/0x38
+1733:[   94.535865] -(7)[8666:ghostlock_v5.73]lr : __cfi_check_fail+0x30/0x38
+1973:[   94.537035] -(7)[8666:ghostlock_v5.73] __cfi_check_fail+0x30/0x38
+1974-[   94.537038] -(7)[8666:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764

@@ -1,0 +1,22 @@
+================ APATCH-STATS (diag1) ================
+try1: OK
+try2: OK
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes(bootid-changed) slide(host)=0x5eac00000 slide(selc)=0x5eac00000
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Wed Dec 23 22:51:38 CST 2026,1,4261188
+  last-FINM: FINM UNLINKF head.next=0xffffff802a11bc98 head.prev=0xffffffc6b0f83618
+try4: ROOT-FAIL(no-result)
+== failure try4 class=ROOT-FAIL(no-result)
+  rebooted=yes(bootid-changed) slide(host)=0x8d5000000 slide(selc)=0x8d5000000
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Wed Dec 23 22:54:23 CST 2026,1,4309183
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes(bootid-changed) slide(host)=0xb9f000000 slide(selc)=0xb9f000000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Wed Dec 23 22:57:04 CST 2026,1,4427325
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try6: OK
+trials=6 total=6 ok=3 root_fail=3 apatch_fail=0
+overall_success_rate=3/6
+apatch_side_success_given_root=3/3

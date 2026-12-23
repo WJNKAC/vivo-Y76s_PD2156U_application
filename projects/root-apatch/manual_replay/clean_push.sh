@@ -71,6 +71,9 @@ if [ ! -s "$TMP/busybox" ]; then "$ADB" -s "$SERIAL" pull "$APKDIR/lib/arm64/lib
 [ -f "$KO" ] || { echo "[!] missing $KO (build kernelpatch.ko first)"; exit 1; }
 [ -d "$SRC/module" ] || { echo "[!] missing $SRC/module"; exit 1; }
 [ -x "$PACK/sctool" ] || { echo "[!] missing $PACK/sctool"; exit 1; }
+KO_MD5=$(md5sum "$KO" | cut -d' ' -f1)
+KO_SHA=$(sha256sum "$KO" | cut -d' ' -f1)
+KO_SIZE=$(stat -c %s "$KO")
 python3 - "$SRC/module" "$TMP/apatchprobe.zip" <<'PYZIP'
 import os, sys, zipfile
 src, dst = sys.argv[1], sys.argv[2]
@@ -90,10 +93,23 @@ PYZIP
 "$ADB" -s "$SERIAL" push "$KO" "$LATE/kernelpatch.ko" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" push "$PACK/sctool" "$LATE/sctool" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" shell "chmod 755 $LATE/apd $LATE/busybox $LATE/sctool; chmod 644 $LATE/kernelpatch.ko $LATE/apatchprobe.zip"
+{
+  echo "ts=$(date '+%F %T')"
+  echo "ko_md5=$KO_MD5"
+  echo "ko_sha256=$KO_SHA"
+  echo "ko_size=$KO_SIZE"
+  echo "apd_sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
+  echo "busybox_sha256=$(sha256sum "$TMP/busybox" | cut -d' ' -f1)"
+  echo "apk=$APK"
+} > "$TMP/push_info.txt"
+"$ADB" -s "$SERIAL" push "$TMP/push_info.txt" "$DST/push_info.txt" >/dev/null 2>&1
+DEV_KO_MD5=$("$ADB" -s "$SERIAL" shell "md5sum $LATE/kernelpatch.ko 2>/dev/null" | cut -d' ' -f1 | tr -d '\r')
 echo "[*] apk=$APK"
 echo "[*] apd sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
 echo "[*] busybox sha256=$(sha256sum "$TMP/busybox" | cut -d' ' -f1)"
-echo "[*] ko sha256=$(sha256sum "$KO" | cut -d' ' -f1)"
+echo "[*] ko size=$KO_SIZE md5=$KO_MD5 sha256=$KO_SHA"
+if [ "$DEV_KO_MD5" = "$KO_MD5" ]; then echo "[*] ko md5 verified on device: $DEV_KO_MD5"; else echo "[!] ko md5 MISMATCH device=${DEV_KO_MD5:-?} host=$KO_MD5"; fi
+echo "[*] push_info -> $DST/push_info.txt"
 
 echo "[*] ready"
 echo "[*] next: $ADB -s $SERIAL shell \"sh $DST/pack/run_chain.sh < /dev/null\"   (or ./run.sh)"

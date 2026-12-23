@@ -116,3 +116,18 @@ SERIAL=3538956564001EV TRIES=6 TAG=run4 sh stats.sh
 ```
 结果：`/tmp/apatch_stats_<TAG>_summary.txt`、`/tmp/apatch_stats_<TAG>_<i>.log`，失败诊断
 `/tmp/apatch_stats_<TAG>_<i>_diag.txt`；本报告的三批日志已归档到 `results/stats-20261223/`。
+
+
+## 2026-12-23 后续：增强诊断重跑（diag1/diag2）
+
+- 新增工具见 [RESULTS_diag.md](RESULTS_diag.md)：失败时立即抓 pstore（≈last_kmsg）/AEE（db_history + KE 元数据 + dbg 到未入库
+  `work/aee/`）/完整 selc/trace/apatch_start.log/apd 日志，并解析 slide、最后 FINM 阶段、最后 w/stamp、对象状态。
+- 重跑 12 次（diag1 6 次 3 OK + 3 ROOT-FAIL；diag2 6 次 5 OK + 1 ROOT-FAIL）：**8 OK / 4 ROOT-FAIL / 0 APATCH-FAIL**。
+- 累计 28 次：整链 **20/28（71.4%）**；根链成功 **21/28（75.0%）**；根链成功下 APatch 侧 **20/21（95.2%）**；
+  明确 `CHAIN-RESULT=FAIL(late-*)` **0/28**。
+- 4 次新 ROOT-FAIL 的 AEE/pstore：2 次 `__cfi_check_fail`（ghostlock 自身 pc）、2 次 `misc_open+0x48`（watchdog / Network Dispatcher
+  等无辜进程）；slide 均与 pstore `Kernel Offset` 一致。旧 3 次 ROOT-FAIL 的 AEE 记录为 21:50:18/21:56:54 `__cfi_check_fail+0x8`、
+  22:01:17 `misc_open+0x48`。
+- 旧 run1 try1 的 APatch 阶段 no-result（21:29:26）在 AEE `db_history` 对上 **21:30:55 `misc_open+0x48`**（同型），结合本轮
+  misc_open 无辜进程崩溃证据 → 归因 ghostlock 的 misc 设备伪造残留（kernel panic），**不是 APatch 逻辑失败**。
+- 结论：目前所有失败都指向 ghostlock 稳定性；APatch 侧（APD/LKM/su/模块/管理器）0 逻辑失败。定位下一步见 RESULTS_diag.md §5。

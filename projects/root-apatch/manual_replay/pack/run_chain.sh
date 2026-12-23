@@ -14,7 +14,9 @@ MNT=$RUNDIR/mnt_$TS
 SHXLOG=$RUNDIR/shx_$TS.log
 PSL="$BASE/pslide3"; [ -x "$PSL" ] || PSL=/data/local/tmp/pslide3
 
-echo "== CHAIN START $(date) log=$LOG mnt=$MNT"
+BID0=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)
+UP0=$(cut -d. -f1 /proc/uptime 2>/dev/null)
+echo "== CHAIN START $(date) log=$LOG mnt=$MNT boot_id=$BID0 uptime=${UP0}s"
 rm -rf "$MNT" "$SHXLOG" 2>/dev/null
 mkdir -p "$RUNDIR" 2>/dev/null
 
@@ -124,6 +126,10 @@ echo "$HELLO" | grep -q "11581158" || LFAIL supercall
 D1=$(su -c "dmesg 2>/dev/null | grep -a 'KernelPatch LKM ready' | tail -1" 2>&1)
 echo "[late] $D1"
 echo "$D1" | grep -q "KernelPatch LKM ready" || LFAIL lkm-ready
+# previous-boot ram console (may be from a crash); readable via root/magisk
+LK="$RUNDIR/last_kmsg_$TS.txt"
+su -c 'cat /proc/last_kmsg' > "$LK" 2>/dev/null || true
+[ -s "$LK" ] && echo "[late] last_kmsg saved: $LK ($(wc -c < "$LK") bytes)"
 
 JBOUT=$(su -c 'test -f /data/adb/ap/jailbreak && echo JAILBREAK-OK; test -d /data/adb/ap && echo APDIR-OK; /data/adb/apd --version' 2>&1)
 echo "$JBOUT" | sed 's/^/[late] apd: /'
@@ -199,6 +205,30 @@ done
 echo "[late] manager start: pid=$(pidof me.bmax.apatch 2>/dev/null | head -1) ok=$mg"
 [ "$mg" = "1" ] || LFAIL manager
 
+# manager/APD connection evidence (captured for stats diagnostics)
+APDPS=$(su -c 'for p in $(pidof apd 2>/dev/null); do tr "\0" " " < /proc/$p/cmdline 2>/dev/null; echo; done' 2>&1 | tr '\n' ';')
+echo "[late] apd procs: $APDPS"
+sleep 4
+PSM=$(ps -A 2>/dev/null | grep -E 'me.bmax.apatch|app_process' | grep -v grep | head -8)
+echo "$PSM" | sed 's/^/[late] ps: /'
+MLOG=$(logcat -d 2>/dev/null | grep -aE 'SuperUserVM|Unable to connect|RootServices|libsu|me.bmax.apatch.*(FATAL|Exception)|APatchD' | tail -30)
+echo "$MLOG" | sed 's/^/[late] manager-log: /'
+APDLOG="$RUNDIR/apd_logs_$TS.txt"
+{
+  echo "== apd logs $TS $(date)"
+  su -c 'ls -la /data/adb/ap/log 2>&1'
+  su -c 'tail -300 /data/adb/ap/log/logcat.log 2>/dev/null'
+  su -c 'tail -200 /data/adb/ap/log/dmesg.log 2>/dev/null'
+  echo "== dmesg kernelpatch/module"
+  su -c "dmesg 2>/dev/null | grep -aE 'kernelpatch|KernelPatch|module_layout|init_module'" 2>/dev/null | tail -40
+  echo "== logcat APatchD"
+  su -c 'logcat -d -s APatchD 2>/dev/null' 2>/dev/null | tail -120
+  echo "== package_config"
+  su -c 'cat /data/adb/ap/package_config 2>/dev/null'
+} > "$APDLOG" 2>&1
+chmod 644 "$APDLOG" 2>/dev/null
+echo "[late] apd log tails: $APDLOG ($(wc -c < "$APDLOG") bytes)"
+
 echo "[late] LATE-LOAD=OK"
 echo "[late] SU=OK"
 echo "[late] MODULE=OK"
@@ -216,5 +246,7 @@ TRACE=$RUNDIR/trace_$TS.txt
   cat /data/local/tmp/replay/lateprobe.log 2>/dev/null
 } > "$TRACE" 2>&1
 echo "[chain] trace=$TRACE"
+UP1=$(cut -d. -f1 /proc/uptime 2>/dev/null)
+echo "[chain] end uptime=${UP1}s (start boot_id=$BID0 uptime=${UP0}s; boot_id may change after ghostlock on this device)"
 echo "CHAIN-RESULT=OK daemon=$DPID shx=$SHXP su_ns=ok late_load=ok su=ok module=ok apd=ok log=$LOG"
 exit 0
