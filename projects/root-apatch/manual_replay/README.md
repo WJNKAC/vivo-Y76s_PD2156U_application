@@ -13,7 +13,7 @@ SERIAL=3538956564001EV ATTEMPTS=3 sh run.sh
 `run.sh` 每轮：`adb reboot` → 等 boot → `clean_push.sh` → 设备内 `run_chain.sh`（`< /dev/null`）→ 解析结果。
 `clean_push.sh` 前置需要：
 - 设备已安装 APatch 管理器 `me.bmax.apatch`（APD/busybox 从它的 APK 现场提取，不入库）；
-- `../work/build/kernelpatch.ko` 已按 work/README 构建（4.14 + `CONFIG_KP_414_COMPAT=y`，含 Y76s 两个补丁，见下）；
+- `../work/build/kernelpatch.ko` 已按 work/README 构建（4.14 + `CONFIG_KP_414_COMPAT=y`，含 Y76s 补丁，见下）；
 - 主机 `adb` / `unzip` / `python3`。
 
 成功输出：
@@ -36,41 +36,49 @@ manual_replay/
 ├── clean_push.sh           # 主机：清理 + push pack + 现场取 APD/busybox/ko/测试模块/sctool
 ├── README.md / RESULTS_late_load.md
 └── pack/
-    ├── pslide3 ghostlock_v5.73 rd_daemon2.sh shx su_ns su busybox   # 根链 payload
-    ├── run_chain.sh        # 设备链：root 链（ghostlock）→ late_prepare → 自动校验
-    ├── late_prepare.sh     # root 阶段：clean /data/adb、装 APD、官方 late-load、su 路径
+    ├── pslide3 ghostlock_v5.73 rd_daemon2.sh shx su_ns   # 根链 payload（不再自建/挂载 su）
+    ├── run_chain.sh        # 设备链：root 链 → apatch_start.sh → 自动校验 → 启动管理器
+    ├── persist_chain.sh    # 不清理 /data/adb 的跨重启持久化测试（root 链 → apatch_start --keep → 校验）
+    ├── apatch_start.sh     # 提权后 APatch 侧**单入口**：clean/--keep、APD、官方 late-load、su 路径、busybox
     └── sctool              # supercall helper 二进制（源码 ../src/late_load/sctool.c）
 ```
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
 测试模块 zip 由 `../src/late_load/module/` 现场打包为 `apatchprobe.zip`；**不提交 APD/busybox/ko/zip**。
 
-## 链上步骤（run_chain.sh）
-1. 根链：`pslide3` 取 slide → `ghostlock_v5.73` 起 root daemon → 经 `rd.req` 起 `shx srv` → `shx cli` / `su_ns` 验 root。
-2. `late_prepare.sh`（经 `/product/bin/su_ns -c`，root）：
-   - 断言 `/sys/module/kernelpatch` 不存在（否则需新 boot；run.sh 会重启重试）；
-   - **移除链自挂的 `/product/bin/su`**（保留 `su_ns` root 桥）；清理旧 APD 进程与 `/data/adb/{ap,apd,modules,modules_update}` 并断言干净；
-   - **只**安装官方 `/data/adb/apd`（APK `libapd.so`），不预建 `su_path`/`package_config`/`jailbreak`/`modules`；
-   - 官方 `apd late-load --module .../kernelpatch.ko --package-name me.bmax.apatch`（daemonize → 轮询 `/sys/module/kernelpatch`、`getenforce`→Enforcing）；
-   - su 路径：若 manager 未设，则用官方 supercall `SUPERCALL_SU_RESET_PATH(0x1111)` 设为 `/system/bin/su`
-     （与 manager `nativeResetSuPath` 相同；不写 /data/adb 文件、不挂载 su）。
-3. 管理器启动时序（**超级用户/授权页面加载失败修复**）：
-   - `apd late-load` 官方行为会在末尾重启管理器，但此时链还没把 LKM su 路径设为 `/system/bin/su`（默认 `/system/bin/kp`）。
-     管理器首实例的 libsu root service / shell 会在 `su` 未就绪时启动失败，之后打开「超级用户」页报
-     `SuperUserVM: fetchAppList failed: Unable to connect to the root service`；手动重启 app 后才恢复。
-   - 链的做法：`late_prepare.sh` 在 LKM 刚出现时就用官方 supercall 把 su 路径设成 `/system/bin/su`；
-     同时给 `apd late-load` 传**占位 `--package-name`**（不让它在 su 路径就绪前启动管理器），
-     等 busybox、模块阶段全部完成后，`run_chain.sh` 末尾再由链 `am force-stop/am start` 启动**一次**管理器。
-     此后首次打开「超级用户」页即可加载（列表可见 Shell UID 2000→0、`u:r:magisk:s0`）。
-   - `/data/adb/ap/jailbreak` 仍由官方 `apd late-load` 创建并校验；主页显示「越狱模式」即来自该文件。
-4. `run_chain.sh` 检查（uid2000 shell；特权经 `su`）：
+> 自挂 su 已取消：pack 里不再有 `su`/`busybox`，ghostlock 也不再带 `KS_PROD`，不创建 `/product/bin` 覆盖层；
+> root 命令桥只用 `/data/local/tmp/su_ns`（shx 客户端）。`su` 完全由 APatch（LKM sucompat + `/data/adb/apd`）提供，
+> APD 的 busybox 来自管理器 APK（装到 `/data/adb/ap/bin/busybox`）。
+
+## 链上步骤
+1. **root 链**：`pslide3` 取 slide → `ghostlock_v5.73` 起 root daemon → 经 `rd.req` 起 `shx srv` → `shx cli` /
+   `/data/local/tmp/su_ns` 验 root。不挂载/复制任何自建 su。
+2. **APatch 单入口 `apatch_start.sh`**（经 `/data/local/tmp/su_ns -c`，root；默认 clean，`--keep` 不删 `/data/adb`）：
+   - 断言 `/sys/module/kernelpatch` 不存在（否则需新 boot；`run.sh` 会重启重试）；
+   - clean：清理旧 APD 进程与 `/data/adb/{ap,apd,modules,modules_update}` 并断言干净；keep：不删除 `/data/adb` 下任何文件；
+   - 安装官方 `/data/adb/apd`（APK `libapd.so`；clean 或缺失时），不预建 `su_path`/`package_config`/`jailbreak`/`modules`；
+   - 官方 `apd late-load --module .../kernelpatch.ko --package-name apd-no-manager`（daemonize → 轮询）；
+   - LKM 一出现就立刻用官方 supercall `SUPERCALL_SU_RESET_PATH(0x1111)` 把 su 路径设为 `/system/bin/su`
+     （与 manager `nativeResetSuPath` 相同；重试到 `RC 0`；不写 /data/adb 文件、不挂载 su）；
+   - 等 `getenforce`→Enforcing；失败 dump `logcat APatchD`/dmesg；
+   - 确保官方 busybox（`su -c` 在 magisk 域安装 `/data/adb/ap/bin/busybox` + apd/magiskpolicy/resetprop 链接；
+     enforcing 下 shell 域不能写 `/data/adb`）；
+   - 返回 `APATCH-START=OK mode=clean|keep`。
+   - **不启动管理器**：管理器由 driver 在 busybox + 模块阶段完成后启动（原因见下）。
+3. **管理器启动时序（授权页修复）**：`apd late-load` 默认会在末尾重启管理器，但那一刻 su 路径/环境还没就绪，
+   其 libsu root service 起不来，之后超级用户页报 `Unable to connect to the root service`（手动重启 app 才恢复）。
+   因此 `apd late-load` 用占位 `--package-name` 不做提前启动；`run_chain.sh`（uid2000）在所有检查/模块阶段完成后
+   `am force-stop` + `am start` 启动**一次**管理器（实测首次打开超级用户页即可加载；apatch_start 用 root shell 提前启动不行）。
+   `/data/adb/ap/jailbreak` 仍由官方 late-load 创建并校验（主页「越狱模式」来自它）。
+4. **`run_chain.sh` 检查**（uid2000 shell；特权经 `su`）：
    - `command -v su` → `/system/bin/su`（LKM `getname_flags` 探针把缺失的 su 呈现为 sh）；
    - `su -c 'id; cat /proc/self/attr/current'` → `uid=0(root)`、`u:r:magisk:s0`；dmesg `KernelPatch LKM ready`；
    - `su -c sctool` → HELLO `0x11581158`；`su -c 'test -f /data/adb/ap/jailbreak'`、Enforcing、`apd --version`；
-   - 从 APK 取官方 busybox 装到 `/data/adb/ap/bin/busybox`（+ `apd/magiskpolicy/resetprop` 链接；仅 late-load 之后）；
+   - busybox 存在性（由 apatch_start 安装）；
    - `apd module install` 测试模块 → `apd module list` 含 `apatchprobe`；
      `apd post-fs-data` → `apd services` → `apd boot-completed`（不跑 `soft-reboot`）；
    - `/data/local/tmp/replay/lateprobe.log` 四阶段标记（`late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0`）；
-   - `/proc/*/cmdline` 出现 `uid-listener`；`/data/adb/ap/log` 存在。
+   - `/proc/*/cmdline` 出现 `uid-listener`；`/data/adb/ap/log` 存在；
+   - 末尾 `am force-stop/am start` 启动管理器并校验进程。
 5. 汇总 `LATE-LOAD=OK / SU=OK / MODULE=OK / APD=OK` → `CHAIN-RESULT=OK ...`；失败 `FAIL(late-<stage>)` 且 exit 1。
 
 ## 依赖的 LKM 4.14 补丁（在 `../src/kernelpatch`）
@@ -87,34 +95,28 @@ manual_replay/
 ## 注意
 - 不做 `apd soft-reboot`（不重启 framework）；不测 Magica（ro.debuggable=0 不适用）。
 - 不手工建立 `/data/adb/ap`、`su_path`、`package_config`、`jailbreak`、`modules`；全部由 APD/事件命令创建。
-- 不删除/覆盖厂商文件；`/system/bin/su` 与 `/system/bin/kp` 都是 LKM 探针/路径映射的虚拟呈现（`su_path` 决定）。
+- 不自建/挂载 su，也不修改 `/product/bin`；`/system/bin/su` 与 `/system/bin/kp` 都是 LKM 探针/路径映射的虚拟呈现（`su_path` 决定）。
 - ghostlock 偶发内核重启（exploit 侧）；`run.sh` 重启重试覆盖。
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 
-标准 `run.sh` 每次都会清理 `/data/adb`（测试 clean 环境）；验证「授权跨重启保存」要用**不清理**模式：
+标准 `run.sh` 每次都会清理 `/data/adb`（测试 clean 环境）；验证「授权跨重启保存」要用 `--keep`：
 
-1. 先在当前 boot 的「超级用户」页把某个非默认应用打开（如 DeepSeek），管理器会落盘
+1. 当前 boot 的「超级用户」页给某个非默认应用打开授权（如 DeepSeek），管理器会写
    `/data/adb/ap/package_config`（`pkg,exclude,allow,uid,to_uid,sctx`）；Shell 的授权来自 LKM 默认 allowlist（uid 2000/0），
    不算持久化证据。
-2. 重启（不要清 `/data/adb`）：
-   ```
-   adb -s 3538956564001EV reboot
-   ```
-3. boot 后只重放根链 + late-load，不清 `/data/adb`（`clean_push.sh` 只动 `/data/local/tmp/replay`，可照常跑）：
+2. 重启（不要清 `/data/adb`）：`adb -s 3538956564001EV reboot`。
+3. boot 后（`clean_push.sh` 只动 `/data/local/tmp/replay`，可照常跑）：
    ```
    cd manual_replay && sh clean_push.sh
    adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/persist_chain.sh < /dev/null"
    ```
-   `pack/persist_chain.sh` = 根链（pslide3/ghostlock/shx/su_ns）+ 只跑 `apd late-load --module …`，
-   **不**执行 `late_prepare.sh` 的清理/APD 安装/模块安装，也不删除 `/data/adb` 下任何文件；
-   只移除链自挂的 `/product/bin/su`（不属于 `/data/adb`）。
+   `persist_chain.sh` = 根链 + `apatch_start.sh --keep`（**不**清理/不删除 `/data/adb` 任何文件）+ 校验 + 末尾启动管理器。
 4. 结果判据：
    - dmesg 出现 `loading package_config, size: N`、`allow uid <uid> -> 0 (sctx u:r:magisk:s0) rc=0`、
      `package_config loaded: K entries, skipped: 0`（LKM init 的 `kp_su_load_config()` 自动加载）；
    - 「超级用户」页对应应用仍为开启，并显示 `UID <uid> → 0`、`u:r:magisk:s0`。
-   - 机制：`apd late-load` 的 insmod 触发 LKM init → `kp_su_load_config()` 读 `package_config` 写入 kstorage allowlist；
-     无需管理器在重启后重放授权。
+   - 机制：insmod 触发 LKM init → `kp_su_load_config()` 读 `package_config` 写入 kstorage allowlist；无需管理器重启后重放授权。
 
 实测（2026-12-23）：重启前授权 DeepSeek（uid 10237），`/data/adb/ap/package_config` = `com.deepseek.chat,0,1,10237,0,u:r:magisk:s0`；
 重启不清理后跑 `persist_chain.sh`：dmesg `loading package_config, size: 78` / `allow uid 10237 -> 0 … rc=0` /

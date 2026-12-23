@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # run_chain.sh —— 人工重放：设备内「按链自动执行」
 #   用法（adb shell 里）： sh /data/local/tmp/replay/pack/run_chain.sh
-#   链路：pslide3 取 slide → ghostlock_v5.73(S0+KS_PROD) → 等 daemon spawn
+#   链路：pslide3 取 slide → ghostlock_v5.73(S0) → 等 daemon spawn（不再挂载自建 su）
 #         → 经 daemon(rd.req) 起 shx srv → 从本 shell(uid2000,caps0) 用 shx cli 验 root
 #   每轮用唯一命名的日志/mnt 目录（旧日志可能因权限删不掉，避免假命中）。
 set -u
@@ -35,7 +35,7 @@ echo "[chain] slide=$S"
   KS_APSKIP=01239: KS_FLUSH0=1 KS_PARK_AFTER_EVIDENCE=1 KS_FOPNULL=1 KS_RL_LIGHT=1 \
   KS_HEAL_NOSNAP=1 KS_NOSIDW=1 KS_MLSAVE=1 KS_MLRESTORE_EARLY=1 KS_PREFORK=1 KS_SKIP_LKM=1 \
   KS_EUIDONLY=1 KS_NOELECT=1 KS_MLSAVE3=1 KS_UNLINKF=1 KS_REBUILD2=1 KS_ADD_ION=1 KS_WALKORIG=1 KS_WRITETEST=1 KS_INSTALL=1 \
-  KS_MNTTEST=1 KS_MNTDIR="$MNT" KS_PROD=1 RD_DIR="$BASE" KS_DAEMON=1 KS_FORKCAP=1 \
+  KS_MNTTEST=1 KS_MNTDIR="$MNT" RD_DIR="$BASE" KS_DAEMON=1 KS_FORKCAP=1 \
   KS_FOPNULL_PREINSTALL=1 KS_LOGSYNC=1 KS_LONGSTAMP=1 KS_RETRYSTAMP=1 KS_LOG="$LOG" \
   "$BASE/ghostlock_v5.73" 0xFFFFFFE000000000 0xFFFFFFF000000000
 ) >/dev/null 2>&1 &
@@ -74,15 +74,14 @@ if [ "$ok" != "1" ]; then
   exit 1
 fi
 
-# install the renamed client as su_ns into the /product/bin overlay (+ /data/local/tmp)
-cp "$BASE/su_ns" /product/bin/su_ns 2>/dev/null && chmod 755 /product/bin/su_ns 2>/dev/null
+# install the renamed shx client; no /product/bin overlay / self-mounted su anymore
 cp "$BASE/su_ns" /data/local/tmp/su_ns 2>/dev/null; chmod 755 /data/local/tmp/su_ns 2>/dev/null
-echo "[chain] su_ns: $(ls -l /product/bin/su_ns 2>&1 | head -1)"
+echo "[chain] su_ns: $(ls -l /data/local/tmp/su_ns 2>&1 | head -1)"
 
 # verify through the socket from this adb-shell context (uid 2000, caps 0)
 OUT=$("$BASE/shx" cli -c 'tty; id; echo REPLAY-OK' 2>&1)
 echo "$OUT"
-OUT2=$(/product/bin/su_ns -c 'id' 2>&1 | head -1)
+OUT2=$(/data/local/tmp/su_ns -c 'id' 2>&1 | head -1)
 echo "[chain] su_ns id: $OUT2"
 case "$OUT" in
   *"uid=0(root)"*"REPLAY-OK"*)
@@ -93,13 +92,13 @@ esac
 
 LFAIL() { echo "CHAIN-RESULT=FAIL(late-$1) daemon=$DPID shx=$SHXP log=$LOG"; exit 1; }
 
-# ---- official APD late-load (no kmload) ----
-echo "[late] late_prepare: clean /data/adb + official apd late-load ..."
-LP=$(/product/bin/su_ns -c "sh $BASE/late_prepare.sh" 2>&1)
+# ---- official APD late-load: single entry apatch_start.sh (clean /data/adb) ----
+echo "[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ..."
+LP=$(/data/local/tmp/su_ns -c "sh $BASE/apatch_start.sh" 2>&1)
 echo "$LP" | tail -10
-echo "$LP" | grep -q 'LATE-PREP=OK' || LFAIL prepare
+echo "$LP" | grep -q 'APATCH-START=OK' || LFAIL apatch-start
 [ -e /sys/module/kernelpatch ] || LFAIL no-lkm
-cat /data/local/tmp/replay/late_prepare.log >> "$RUNDIR/late_prepare_$TS.log" 2>/dev/null
+cat /data/local/tmp/replay/apatch_start.log >> "$RUNDIR/apatch_start_$TS.log" 2>/dev/null
 
 # su must be resolved through the official /system/bin/su path (LKM getname
 # probe hook), NOT through any su file mounted by this chain.
@@ -131,9 +130,8 @@ echo "$JBOUT" | sed 's/^/[late] apd: /'
 case "$JBOUT" in *JAILBREAK-OK*) : ;; *) LFAIL jailbreak;; esac
 case "$JBOUT" in *APDIR-OK*) : ;; *) LFAIL ap-dir;; esac
 
-# Official busybox from the manager APK (needed for apd module install/stages).
-# Installed only after late-load; /data/adb/ap itself is created by APD.
-BBOUT=$(su -c "if [ ! -x /data/adb/ap/bin/busybox ]; then mkdir -p /data/adb/ap/bin; cp -f $BASE/late/busybox /data/adb/ap/bin/busybox; chmod 755 /data/adb/ap/bin/busybox; ln -sf /data/adb/apd /data/adb/ap/bin/apd; ln -sf /data/adb/apd /data/adb/ap/bin/magiskpolicy; ln -sf /data/adb/apd /data/adb/ap/bin/resetprop; fi; test -x /data/adb/ap/bin/busybox && echo BUSYBOX-OK" 2>&1)
+# apatch_start.sh installed the official busybox from the manager APK after late-load.
+BBOUT=$(su -c 'test -x /data/adb/ap/bin/busybox && echo BUSYBOX-OK' 2>&1)
 echo "$BBOUT" | sed 's/^/[late] busybox: /'
 echo "$BBOUT" | grep -q BUSYBOX-OK || LFAIL busybox
 
@@ -188,19 +186,18 @@ fi
 APDL=$(su -c 'test -d /data/adb/ap/log && echo LOGDIR-OK; ls /data/adb/ap 2>/dev/null' 2>&1)
 echo "$APDL" | sed 's/^/[late] ap: /'
 
-# late-load was given a dummy manager package so it does not start the manager
-# before su_path is /system/bin/su.  Start it now: this first instance sees a
-# complete /data/adb environment (su path, busybox, module stages) and its
-# libsu root service starts cleanly, so the superuser page loads first try.
+# Start the manager once the APatch stages/module are done (uid2000 shell):
+# a fresh instance with su_path=/system/bin/su + busybox + apd stages ready has
+# a working libsu root service, so the superuser page loads first try.
 am force-stop me.bmax.apatch >/dev/null 2>&1 || true
 am start -n me.bmax.apatch/.ui.MainActivity >/dev/null 2>&1 || true
-i=0; mgrok=0
+i=0; mg=0
 while [ "$i" -lt 15 ]; do
-  if pidof me.bmax.apatch >/dev/null 2>&1; then mgrok=1; break; fi
+  if pidof me.bmax.apatch >/dev/null 2>&1; then mg=1; break; fi
   i=$((i + 1)); sleep 1
 done
-echo "[late] manager start: pid=$(pidof me.bmax.apatch 2>/dev/null | head -1) ok=$mgrok"
-[ "$mgrok" = "1" ] || echo "[late] WARN manager did not start"
+echo "[late] manager start: pid=$(pidof me.bmax.apatch 2>/dev/null | head -1) ok=$mg"
+[ "$mg" = "1" ] || LFAIL manager
 
 echo "[late] LATE-LOAD=OK"
 echo "[late] SU=OK"

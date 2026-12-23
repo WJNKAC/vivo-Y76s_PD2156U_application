@@ -1,7 +1,7 @@
 #!/system/bin/sh
 # run_chain.sh —— 人工重放：设备内「按链自动执行」
 #   用法（adb shell 里）： sh /data/local/tmp/replay/pack/run_chain.sh
-#   链路：pslide3 取 slide → ghostlock_v5.73(S0+KS_PROD) → 等 daemon spawn
+#   链路：pslide3 取 slide → ghostlock_v5.73(S0) → 等 daemon spawn（不再挂载自建 su）
 #         → 经 daemon(rd.req) 起 shx srv → 从本 shell(uid2000,caps0) 用 shx cli 验 root
 #   每轮用唯一命名的日志/mnt 目录（旧日志可能因权限删不掉，避免假命中）。
 set -u
@@ -35,7 +35,7 @@ echo "[chain] slide=$S"
   KS_APSKIP=01239: KS_FLUSH0=1 KS_PARK_AFTER_EVIDENCE=1 KS_FOPNULL=1 KS_RL_LIGHT=1 \
   KS_HEAL_NOSNAP=1 KS_NOSIDW=1 KS_MLSAVE=1 KS_MLRESTORE_EARLY=1 KS_PREFORK=1 KS_SKIP_LKM=1 \
   KS_EUIDONLY=1 KS_NOELECT=1 KS_MLSAVE3=1 KS_UNLINKF=1 KS_REBUILD2=1 KS_ADD_ION=1 KS_WALKORIG=1 KS_WRITETEST=1 KS_INSTALL=1 \
-  KS_MNTTEST=1 KS_MNTDIR="$MNT" KS_PROD=1 RD_DIR="$BASE" KS_DAEMON=1 KS_FORKCAP=1 \
+  KS_MNTTEST=1 KS_MNTDIR="$MNT" RD_DIR="$BASE" KS_DAEMON=1 KS_FORKCAP=1 \
   KS_FOPNULL_PREINSTALL=1 KS_LOGSYNC=1 KS_LONGSTAMP=1 KS_RETRYSTAMP=1 KS_LOG="$LOG" \
   "$BASE/ghostlock_v5.73" 0xFFFFFFE000000000 0xFFFFFFF000000000
 ) >/dev/null 2>&1 &
@@ -74,15 +74,14 @@ if [ "$ok" != "1" ]; then
   exit 1
 fi
 
-# install the renamed client as su_ns into the /product/bin overlay (+ /data/local/tmp)
-cp "$BASE/su_ns" /product/bin/su_ns 2>/dev/null && chmod 755 /product/bin/su_ns 2>/dev/null
+# install the renamed shx client; no /product/bin overlay / self-mounted su anymore
 cp "$BASE/su_ns" /data/local/tmp/su_ns 2>/dev/null; chmod 755 /data/local/tmp/su_ns 2>/dev/null
-echo "[chain] su_ns: $(ls -l /product/bin/su_ns 2>&1 | head -1)"
+echo "[chain] su_ns: $(ls -l /data/local/tmp/su_ns 2>&1 | head -1)"
 
 # verify through the socket from this adb-shell context (uid 2000, caps 0)
 OUT=$("$BASE/shx" cli -c 'tty; id; echo REPLAY-OK' 2>&1)
 echo "$OUT"
-OUT2=$(/product/bin/su_ns -c 'id' 2>&1 | head -1)
+OUT2=$(/data/local/tmp/su_ns -c 'id' 2>&1 | head -1)
 echo "[chain] su_ns id: $OUT2"
 case "$OUT" in
   *"uid=0(root)"*"REPLAY-OK"*)
@@ -95,23 +94,19 @@ esac
 # ---- cross-reboot authorization persistence test: DO NOT touch /data/adb ----
 #    Precondition: a non-default app was granted in the superuser page on the
 #    previous boot (the manager writes /data/adb/ap/package_config).
-NS=/product/bin/su_ns
+NS=/data/local/tmp/su_ns
 echo "[persist] /data/adb is kept; package_config:"
 $NS -c 'cat /data/adb/ap/package_config' 2>&1 | head -10
 $NS -c 'test -x /data/adb/apd' || { echo "PERSIST-CHAIN=FAIL(no-persisted-apd)"; exit 1; }
-# official late-load; LKM init auto-loads /data/adb/ap/su_path + package_config
-$NS -c "/data/adb/apd late-load --module $BASE/late/kernelpatch.ko --package-name apd-no-manager" >/dev/null 2>&1
-i=0; while [ "$i" -lt 300 ]; do [ -e /sys/module/kernelpatch ] && break; i=$((i + 1)); sleep 0.1; done
-[ -e /sys/module/kernelpatch ] || { echo "PERSIST-CHAIN=FAIL(no-lkm)"; exit 1; }
-$NS -c "$BASE/late/sctool reset /system/bin/su" >/dev/null 2>&1
-i=0; while [ "$i" -lt 20 ]; do [ "$(getenforce 2>/dev/null)" = "Enforcing" ] && break; i=$((i + 1)); sleep 1; done
-# remove our chain-mounted old su (not under /data/adb) so the official su resolves
-$NS -c 'rm -f /product/bin/su' >/dev/null 2>&1
-sleep 1
+# single entry with --keep: no /data/adb deletion; LKM init auto-loads package_config
+ST=$($NS -c "sh $BASE/apatch_start.sh --keep" 2>&1)
+echo "$ST" | tail -8
+echo "$ST" | grep -q 'APATCH-START=OK' || { echo "PERSIST-CHAIN=FAIL(apatch-start)"; exit 1; }
 echo "[persist] dmesg (LKM auto-loaded allowlist + su path):"
 su -c 'dmesg 2>/dev/null | grep -aE "loading package_config|package_config loaded|allow uid|su path reset|KernelPatch LKM ready" | tail -14' 2>&1
 echo "[persist] su check:"
 su -c 'id; cat /proc/self/attr/current' 2>&1 | head -3
+# start the manager from the uid2000 shell after APatch is up (validated ordering)
 am force-stop me.bmax.apatch >/dev/null 2>&1 || true
 am start -n me.bmax.apatch/.ui.MainActivity >/dev/null 2>&1 || true
 sleep 3

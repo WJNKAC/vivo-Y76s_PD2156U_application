@@ -1,6 +1,6 @@
 #!/bin/sh
 # clean_push.sh —— root-apatch 重放（主机侧）：清理设备 + push 链与 APD 资产。
-#   pack/                根链（ghostlock/pslide3/shx/su_ns/...）+ run_chain.sh + late_prepare.sh
+#   pack/                根链（pslide3/ghostlock/shx/su_ns/rd_daemon2.sh）+ run_chain.sh + persist_chain.sh + apatch_start.sh（无自建 su）
 #   ../src/late_load/    测试模块源码（module/）与 sctool 源码（sctool.c）
 #   ../work/build/       kernelpatch.ko（4.14 CONFIG_KP_414_COMPAT=y，由 work/scripts 生成；不入库）
 #   设备 APK             从已安装 *官方* APatch 管理器 APK 取 libapd.so / libbusybox.so

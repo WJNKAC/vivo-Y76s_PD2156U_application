@@ -36,3 +36,15 @@
   `su -c id` → uid=0/magisk；管理器「超级用户」页 DeepSeek 仍为开启（`UID 10237 → 0`、`u:r:magisk:s0`）。
 - 结论：**授权信息跨重启保存**（落盘 `/data/adb/ap/package_config`，LKM init 自动加载）；Shell 的默认授权来自 LKM 默认 allowlist。
 - 备注：该模式刻意不清理 `/data/adb`，与标准 `run.sh` 的 clean 环境测试互不影响。
+
+
+## 取消自建 su + 单入口 apatch_start（2026-12-23）
+- 重放 pack 删除 `su`/`busybox`，ghostlock 去掉 `KS_PROD=1`（不再创建 `/product/bin` 覆盖层）；root 命令桥改为
+  `/data/local/tmp/su_ns`。实测 `/product/bin` 仅剩原始 `dmabuf_dump`（无 su/su_ns/busybox），`command -v su`=`/system/bin/su`。
+- APatch 侧合并为**单入口** `pack/apatch_start.sh`（默认 clean；`--keep` 不删 `/data/adb`）：APD 安装 → 官方
+  `apd late-load --module ... --package-name apd-no-manager` → LKM 出现即 supercall 设 `su_path` → 等 Enforcing →
+  `su -c` 装官方 busybox。管理器由 driver（`run_chain.sh`/`persist_chain.sh`，uid2000）在 APD 阶段/模块完成后启动。
+- 验证：`run.sh` 新 boot attempt 1：`CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`
+  （`selc_211154.log`，`manager start: pid=9355 ok=1`）；管理器超级用户页首次打开即加载、开关可用。
+- 验证 `--keep`：重启后跑 `persist_chain.sh`（不删 `/data/adb`）：`APATCH-START=OK mode=keep`、su uid=0/magisk、
+  manager 启动，`PERSIST-CHAIN=OK`（该轮为 clean boot 无 package_config，此前一轮已验证 DeepSeek 授权跨重启保存）。
