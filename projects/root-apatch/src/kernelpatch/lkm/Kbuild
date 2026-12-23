@@ -93,3 +93,15 @@ CFLAGS_hook/hook_engine.o += -fno-sanitize=shadow-call-stack
 CFLAGS_hook/hook_engine.o += -mbranch-protection=bti
 
 # Keep a trailing newline so config can be appended.
+
+# ── PD2156 / arm64 4.14 设备兼容层（显式开关）────────────────────────────
+ifeq ($(CONFIG_KP_414_COMPAT),y)
+ccflags-y += -std=gnu11
+ccflags-y += -include $(KP_LKM_DIR)/compat_4_14/kp414_compat.h
+ccflags-y += -Wno-strict-prototypes -Wno-error=strict-prototypes
+ccflags-y += -Wno-error=implicit-int
+endif
+
+ifeq ($(CONFIG_KP_414_COMPAT),y)
+kernelpatch-objs += compat_4_14/kp414_compat.o
+endif

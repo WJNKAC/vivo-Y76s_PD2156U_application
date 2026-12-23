@@ -159,10 +159,19 @@ int kp_hook_runtime_init(void)
 	kp_hook_set_memory_x = (int (*)(unsigned long, int))kp_resolve_symbol("set_memory_x");
 	if (!kp_hook_module_alloc)
 		logkw("module_alloc not found; using execmem_alloc/vmalloc for hook memory\n");
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 20, 0)
+	/* 4.14 arm64: module_alloc() returns PAGE_KERNEL_EXEC; set_memory_x is not
+	 * in kallsyms (KALLSYMS_ALL off). module_alloc alone is a valid path. */
+	if (!kp_hook_module_alloc) {
+		logke("no executable-memory path (module_alloc missing)\n");
+		return -ENOSYS;
+	}
+#else
 	if (!kp_hook_set_memory_x && !kp_hook_execmem_alloc) {
 		logke("no executable-memory path (set_memory_x/execmem_alloc missing)\n");
 		return -ENOSYS;
 	}
+#endif
 	logki("KPM hook runtime ready (module_alloc=%px execmem_alloc=%px set_memory_x=%px)\n",
 	      kp_hook_module_alloc, kp_hook_execmem_alloc, kp_hook_set_memory_x);
 	return 0;

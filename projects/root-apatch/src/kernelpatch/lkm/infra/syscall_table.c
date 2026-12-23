@@ -9,6 +9,7 @@
 #include <linux/compiler.h>
 #include <linux/errno.h>
 #include <linux/string.h>
+#include <linux/version.h>
 
 #include "../include/kp_lkm.h"
 
@@ -19,6 +20,17 @@ int kp_syscall_table_init(void)
 	/* sys_call_table is not exported; find it by name. On arm64 the symbol
 	 * exists in kallsyms when CONFIG_KALLSYMS_ALL=y (GKI default). */
 	kp_sys_call_table = (kp_syscall_fn_t *)kp_resolve_symbol("sys_call_table");
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 20, 0)
+	/* PD2156 / 4.14: CONFIG_KALLSYMS_ALL off -> data symbol not in kallsyms.
+	 * Link-time sys_call_table=0xffffff8009ba5000, _stext=0xffffff8008081000
+	 * (from Y76s image el0_svc adrp x27). Add KASLR slide via runtime _stext. */
+	if (!kp_sys_call_table) {
+		unsigned long stext = kp_resolve_symbol("_stext");
+		if (stext)
+			kp_sys_call_table = (kp_syscall_fn_t *)(stext - 0xffffff8008081000UL +
+							       0xffffff8009ba5000UL);
+	}
+#endif
 	if (!kp_sys_call_table) {
 		logke("failed to resolve sys_call_table\n");
 		return -ENOENT;

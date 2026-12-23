@@ -31,6 +31,14 @@
 #define KP_SH_PATH SH_PATH       /* /system/bin/sh */
 
 static kp_syscall_fn_t kp_orig_execve;
+
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+#define KP_CALL_ORIG_EXECVE(regs)                                             \
+	(kp_orig_execve((regs)->regs[0], (regs)->regs[1], (regs)->regs[2],      \
+			(regs)->regs[3], (regs)->regs[4], (regs)->regs[5]))
+#else
+#define KP_CALL_ORIG_EXECVE(regs) (kp_orig_execve(regs))
+#endif
 /* Resolved getname_flags address, kept so the inline hook can be removed on
  * module exit (otherwise rmmod leaves a branch into freed module memory). */
 static unsigned long kp_getname_flags_addr;
@@ -151,11 +159,11 @@ static long kp_redirect_to_sh(const struct pt_regs *regs, const char *what, uid_
 		}
 	}
 
-	return kp_orig_execve(regs);
+	return KP_CALL_ORIG_EXECVE(regs);
 
 passthrough:
 	if (kp_orig_execve)
-		return kp_orig_execve(regs);
+		return KP_CALL_ORIG_EXECVE(regs);
 	return -ENOSYS;
 }
 
@@ -294,13 +302,29 @@ static long kp_execve_handler(const struct pt_regs *regs)
 
 passthrough:
 	if (kp_orig_execve)
-		return kp_orig_execve(regs);
+		return KP_CALL_ORIG_EXECVE(regs);
 	return -ENOSYS;
 }
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+static long kp_execve_handler_entry(unsigned long a0, unsigned long a1, unsigned long a2,
+				    unsigned long a3, unsigned long a4, unsigned long a5)
+{
+	struct pt_regs r;
+
+	memset(&r, 0, sizeof(r));
+	r.regs[0] = a0; r.regs[1] = a1; r.regs[2] = a2;
+	r.regs[3] = a3; r.regs[4] = a4; r.regs[5] = a5;
+	return kp_execve_handler(&r);
+}
+#define KP_EXECVE_HOOK_FN kp_execve_handler_entry
+#else
+#define KP_EXECVE_HOOK_FN kp_execve_handler
+#endif
+
 int kp_sucompat_hook_init(void)
 {
-	int rc = kp_syscall_hook(KP_EXECVE_NR, kp_execve_handler, &kp_orig_execve);
+	int rc = kp_syscall_hook(KP_EXECVE_NR, KP_EXECVE_HOOK_FN, &kp_orig_execve);
 	if (rc)
 		return rc;
 	logki("sucompat: execve hook installed (su path %s -> %s)\n", kp_su_get_path(), KP_SH_PATH);

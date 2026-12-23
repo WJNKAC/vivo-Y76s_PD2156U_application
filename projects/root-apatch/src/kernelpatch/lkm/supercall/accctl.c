@@ -32,6 +32,53 @@
 /* security_secctx_to_secid is EXPORT_SYMBOL on 5.15 — link it directly. */
 extern int security_secctx_to_secid(const char *secdata, u32 seclen, u32 *secid);
 
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+/* 4.14 device compat: no LSM blob infra; cred->security points directly to
+ * struct task_security_struct (security/selinux/include/objsec.h):
+ *   { u32 osid; u32 sid; u32 exec_sid; u32 create_sid; ... }
+ * sid is the second u32 (offset 4). security_secctx_to_secid is EXPORT_SYMBOL. */
+struct kp414_task_security {
+	u32 osid;
+	u32 sid;
+	u32 exec_sid;
+	u32 create_sid;
+	u32 keycreate_sid;
+	u32 sockcreate_sid;
+};
+
+static inline bool kp_selinux_ok(void) { return true; }
+
+int kp_accctl_init(void)
+{
+	logki("accctl: 4.14 selinux translabel (direct task_security_struct)\n");
+	return 0;
+}
+
+static int kp_selinux_set_cred_context(struct cred *new, const char *sctx)
+{
+	struct kp414_task_security *tsec;
+	u32 sid;
+	int rc;
+
+	if (!sctx || !sctx[0])
+		return -EINVAL;
+	if (!new->security) {
+		logke("cred->security NULL; SELinux disabled?\n");
+		return -EINVAL;
+	}
+
+	rc = security_secctx_to_secid(sctx, strlen(sctx), &sid);
+	if (rc || !sid) {
+		logkw("secctx_to_secid(%s) failed: %d sid=%u\n", sctx, rc, sid);
+		return rc ? rc : -EINVAL;
+	}
+
+	tsec = (struct kp414_task_security *)new->security;
+	tsec->sid = sid;
+	return 0;
+}
+#endif
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0)
 /* selinux_blob_sizes is a global; resolve via kallsyms. cred->security is a
  * pointer to the LSM cred blob; the selinux part lives at +lbs_cred. */
 struct kp_lsm_blob_sizes {
@@ -46,6 +93,7 @@ struct kp_lsm_blob_sizes {
 
 static struct kp_lsm_blob_sizes *kp_selinux_blob_sizes;
 
+#endif
 typedef int (*kp_task_work_add_t)(struct task_struct *task, struct callback_head *work,
 				  enum task_work_notify_mode mode);
 
@@ -53,10 +101,14 @@ static kp_task_work_add_t kp_task_work_add;
 
 /* task_security_struct { osid, sid, ... } — RANDSTRUCT is off, so sid is the
  * second u32 (offset 4). */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0)
 struct kp_task_sec {
 	u32 osid;
 	u32 sid;
 };
+
+static inline bool kp_selinux_ok(void) { return kp_selinux_blob_sizes != NULL; }
+#endif /* >=4.17 */
 
 /*
  * Disable seccomp enforcement for the current task without manually releasing
@@ -89,6 +141,7 @@ static bool kp_disable_current_seccomp(void)
 	return true;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 17, 0)
 int kp_accctl_init(void)
 {
 	kp_task_work_add = (kp_task_work_add_t)kp_resolve_symbol_variant("task_work_add");
@@ -113,7 +166,7 @@ static int kp_selinux_set_cred_context(struct cred *new, const char *sctx)
 	u32 sid = 0;
 	int rc;
 
-	if (!kp_selinux_blob_sizes || !sctx || !sctx[0])
+	if (!kp_selinux_ok() || !sctx || !sctx[0])
 		return -EINVAL;
 
 	rc = security_secctx_to_secid(sctx, strlen(sctx), &sid);
@@ -126,6 +179,8 @@ static int kp_selinux_set_cred_context(struct cred *new, const char *sctx)
 	tsec->sid = sid;
 	return 0;
 }
+
+#endif
 
 /* Fill every capability in a kernel_cap_t. */
 static void fill_caps(struct cred *new)
@@ -171,8 +226,12 @@ static int commit_common_su(uid_t to_uid, const char *sctx)
 		int rc = kp_selinux_set_cred_context(new, sctx);
 		if (rc) {
 			logkw("selinux set context(%s) failed: %d\n", sctx, rc);
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+			/* 4.14: domain is a soft requirement; keep uid/caps. */
+#else
 			abort_creds(new);
 			return rc;
+#endif
 		}
 	}
 
@@ -192,7 +251,7 @@ int kp_commit_su(uid_t to_uid, const char *sctx)
 	 * u:r:magisk:s0, resolved via security_secctx_to_secid. Fall back to
 	 * kernel cred only if the domain is unavailable. */
 	if (!sctx || !sctx[0]) {
-		if (kp_selinux_blob_sizes) {
+		if (kp_selinux_ok()) {
 			rc = commit_common_su(to_uid, ALL_ALLOW_SCONTEXT_MAGISK);
 			if (!rc) {
 				kp_disable_current_seccomp();

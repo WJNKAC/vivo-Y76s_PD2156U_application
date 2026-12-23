@@ -54,7 +54,11 @@ struct kp_kpm_task_struct_offset {
 static struct kp_kpm_task_struct_offset kp_kpm_task_struct_offset = {
 	.pid_offset = offsetof(struct task_struct, pid),
 	.tgid_offset = offsetof(struct task_struct, tgid),
+	#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 19, 0)
+	.thread_pid_offset = offsetof(struct task_struct, pids[PIDTYPE_PID].pid),
+#else
 	.thread_pid_offset = offsetof(struct task_struct, thread_pid),
+#endif
 	.ptracer_cred_offset = offsetof(struct task_struct, ptracer_cred),
 	.real_cred_offset = offsetof(struct task_struct, real_cred),
 	.cred_offset = offsetof(struct task_struct, cred),

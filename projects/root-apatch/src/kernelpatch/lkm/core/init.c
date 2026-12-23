@@ -151,3 +151,12 @@ MODULE_IMPORT_NS("VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver");
 #else
 MODULE_IMPORT_NS(VFS_internal_I_am_really_a_filesystem_and_am_NOT_a_driver);
 #endif
+
+/* PD2156 / 4.14 CFI: loader looks up this global symbol by name and stores it
+ * into mod->cfi_check; slowpath calls it for any CFI-checked call into this
+ * module. Must be 4K aligned (add_module_to_shadow checks tst #0xfff). */
+#include <linux/types.h>
+__attribute__((__used__, __aligned__(4096)))
+void __cfi_check(uint64_t id, void *ptr, void *diag)
+{
+}

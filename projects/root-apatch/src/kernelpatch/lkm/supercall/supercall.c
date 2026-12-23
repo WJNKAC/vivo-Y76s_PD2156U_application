@@ -25,7 +25,29 @@
 
 static kp_syscall_fn_t kp_orig_truncate;
 
-static long kp_supercall_handler(const struct pt_regs *regs)
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+/* 4.14 arm64: syscall entry passes x0..x5 (no pt_regs). */
+static long kp_supercall_handler(unsigned long a0, unsigned long a1, unsigned long a2,
+				 unsigned long a3, unsigned long a4, unsigned long a5)
+{
+	uid_t uid = from_kuid(current_user_ns(), current_uid());
+
+	if (!kp_is_manager_uid(uid) && !kp_is_su_allow_uid(uid)) {
+		logkd("supercall: uid %u not authorized (manager?%d allow?%d)\n", uid,
+		      kp_is_manager_uid(uid), kp_is_su_allow_uid(uid));
+		return kp_orig_truncate ? kp_orig_truncate(a0, a1, a2, a3, a4, a5) : -ENOSYS;
+	}
+
+	long ver_xx_cmd = (long)a1;
+	long cmd = ver_xx_cmd & 0xFFFF;
+	if (cmd < SUPERCALL_HELLO || cmd > SUPERCALL_MAX) {
+		logkd("bad supercall cmd 0x%lx\n", cmd);
+		return kp_orig_truncate ? kp_orig_truncate(a0, a1, a2, a3, a4, a5) : -EINVAL;
+	}
+
+	return kp_handle_supercall(cmd, (long)a2, (long)a3, (long)a4, (long)a5);
+}
+#else
 {
 	uid_t uid = from_kuid(current_user_ns(), current_uid());
 
@@ -48,6 +70,8 @@ static long kp_supercall_handler(const struct pt_regs *regs)
 
 	return kp_handle_supercall(cmd, regs->regs[2], regs->regs[3], regs->regs[4], regs->regs[5]);
 }
+
+#endif
 
 int kp_supercall_install(void)
 {

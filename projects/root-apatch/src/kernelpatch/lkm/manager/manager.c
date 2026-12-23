@@ -189,15 +189,14 @@ static FILLDIR_RETURN kp_dir_actor(struct dir_context *ctx, const char *name, in
 static void kp_scan_apk_dir(const char *dir, int depth, bool *found, int use_tmp)
 {
 	struct file *fp;
-	struct kp_scan_ctx sc;
+	/* 4.14: struct dir_context.actor is const filldir_t -> designated init. */
+	struct kp_scan_ctx sc = { .ctx = { .actor = kp_dir_actor, .pos = 0 } };
 
 	if (*found)
 		return;
 	fp = filp_open(dir, O_RDONLY | O_DIRECTORY | O_NOFOLLOW, 0);
 	if (IS_ERR(fp))
 		return;
-	memset(&sc, 0, sizeof(sc));
-	sc.ctx.actor = kp_dir_actor;
 	strscpy(sc.parent, dir, sizeof(sc.parent));
 	sc.depth = depth;
 	sc.use_tmp = use_tmp;

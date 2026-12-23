@@ -23,6 +23,7 @@
 #include <asm/pgtable.h>
 #include <asm/barrier.h>
 
+#include <linux/version.h>
 #include "../include/kp_lkm.h"
 
 /* Cache maintenance is done with inline asm instead of calling the kernel's
@@ -118,6 +119,20 @@ static unsigned long kp_phys_from_virt(unsigned long addr)
 
 /* Data (rodata) poke through a fixmap; page-align the phys for set_fixmap_offset
  * and add the offset back. Used only for sys_call_table pointer writes. */
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+/* 4.14: __set_fixmap not exported / init_mm walk unsafe -> use exported
+ * probe_kernel_write + inline-asm cache maintenance (A5 4.9 recipe). */
+__attribute__((no_sanitize("cfi")))
+static int kp_patch_data(void *dst, const void *src, size_t len)
+{
+	long ret = probe_kernel_write(dst, src, len);
+	if (!ret)
+		kp_flush_dcache((unsigned long)dst, len);
+	else
+		logke("probe_kernel_write failed for %px: %ld\n", dst, ret);
+	return (int)ret;
+}
+#else
 __attribute__((no_sanitize("cfi")))
 static int kp_patch_data(void *dst, const void *src, size_t len)
 {
@@ -134,6 +149,7 @@ static int kp_patch_data(void *dst, const void *src, size_t len)
 		kp_flush_dcache((unsigned long)dst, len);
 	return ret;
 }
+#endif
 
 int kp_patch_memory_init(void)
 {
@@ -142,11 +158,15 @@ int kp_patch_memory_init(void)
 	 * Text and data are now both patched through the fixmap poke
 	 * (kp_patch_data) + inline-asm cache maintenance, so no kernel helper is
 	 * needed at all. */
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 17, 0)
+	logki("patch memory ready (4.14: probe_kernel_write; inline dcache/icache maintenance)\n");
+#else
 	logki("patch memory ready (fixmap poke; inline dcache/icache maintenance)\n");
 
 	kp_patch_init_mm = (struct mm_struct *)kp_resolve_symbol("init_mm");
 	if (!kp_patch_init_mm)
 		logkw("failed to resolve init_mm; data (sys_call_table) patch disabled\n");
+#endif
 	return 0;
 }
 
