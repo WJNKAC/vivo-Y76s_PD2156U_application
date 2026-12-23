@@ -1,0 +1,10 @@
+== CHAIN START Wed Dec 23 21:29:26 CST 2026 log=/data/local/tmp/replay/selc_212926.log mnt=/data/local/tmp/replay/mnt_212926
+[chain] slide=0x1dda200000
+[chain] daemon spawn pid=8862
+[chain] shx ready=1 pid=8888 (wait 2s)
+[chain] su_ns: -rwxr-xr-x 1 shell shell 2175248 2026-12-23 21:30 /data/local/tmp/su_ns
+/dev/pts/24
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+REPLAY-OK
+[chain] su_ns id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ...

@@ -34,7 +34,9 @@ adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev
 manual_replay/
 ├── run.sh                  # 主机：重启 → clean_push → 链 → 解析/重试
 ├── clean_push.sh           # 主机：清理 + push pack + 现场取 APD/busybox/ko/测试模块/sctool
-├── README.md / RESULTS_late_load.md
+├── stats.sh                # 主机：N 次新 boot 单次尝试统计成功率；失败时抓取诊断日志
+├── README.md / RESULTS_late_load.md / RESULTS_stats.md / BASELINE.md
+├── results/stats-20261223/ # 2026-12-23 三批 16 次统计的逐次 host 日志 + 失败诊断
 └── pack/
     ├── pslide3 ghostlock_v5.73 rd_daemon2.sh shx su_ns   # 根链 payload（不再自建/挂载 su）
     ├── run_chain.sh        # 设备链：root 链 → apatch_start.sh → 自动校验 → 启动管理器
@@ -97,6 +99,18 @@ manual_replay/
 - 不手工建立 `/data/adb/ap`、`su_path`、`package_config`、`jailbreak`、`modules`；全部由 APD/事件命令创建。
 - 不自建/挂载 su，也不修改 `/product/bin`；`/system/bin/su` 与 `/system/bin/kp` 都是 LKM 探针/路径映射的虚拟呈现（`su_path` 决定）。
 - ghostlock 偶发内核重启（exploit 侧）；`run.sh` 重启重试覆盖。
+
+## 成功率统计（多次运行）
+
+```
+SERIAL=3538956564001EV TRIES=6 TAG=run4 sh stats.sh
+```
+每次 = 全新 boot 单次尝试（`adb reboot` → `clean_push.sh` → `run_chain.sh`）；分类 OK / ROOT-FAIL（根链/ghostlock 阶段）/
+APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失败时在下一轮 `clean_push` 之前抓取 host tail 与设备侧
+`apatch_start.log`/最新 `selc` 日志/设备状态/dmesg/logcat APatchD/`/data/adb/ap/log`。
+2026-12-23 基线（commit `30503a9`）16 次结果：整链 12/16（75.0%）；根链成功 13/16；根链成功下 APatch 侧 12/13；
+明确 `FAIL(late-*)` 为 0；3 次失败为 ghostlock 重启，1 次 APatch 阶段无结果（当轮未抓到设备日志）。详见
+[RESULTS_stats.md](RESULTS_stats.md) 与 `results/stats-20261223/`。
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 

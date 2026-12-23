@@ -1,0 +1,49 @@
+== host output tail ==
+== CHAIN START Wed Dec 23 21:49:22 CST 2026 log=/data/local/tmp/replay/selc_214922.log mnt=/data/local/tmp/replay/mnt_214922
+[chain] slide=0x9f9c00000
+== chain markers ==
+[chain] slide=0x9f9c00000
+== device: /data/local/tmp/replay/apatch_start.log (tail) ==
+== device: latest selc log (tail) ==
+file=/data/local/tmp/replay/selc_214922.log
+FINM LINKCHK nodes=30 dup=0
+FINM WALKORIG ion=0xffffffee70427a00
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+== device: state ==
+
+ 21:50:18 up 0 min,  0 users,  load average: 2.48, 0.51, 0.17
+Enforcing
+ls: /sys/module/kernelpatch: No such file or directory
+total 106
+drwxrwxrwx   3 shell shell   3488 2026-12-23 21:49 .
+drwxrwx--x 130 shell shell 122880 2026-12-23 21:49 ..
+drwxrwxr-x   3 shell shell   3488 2026-12-23 21:49 pack
+-rw-r--r--   1 shell shell   9015 2026-12-23 21:49 selc_214922.log
+== device: dmesg (kernelpatch/oops/panic) ==
+/system/bin/sh: su: inaccessible or not found
+== device: logcat APatchD ==
+/system/bin/sh: su: inaccessible or not found
+== device: /data/adb/ap/log list ==
+/system/bin/sh: su: inaccessible or not found

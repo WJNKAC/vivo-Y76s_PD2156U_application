@@ -1,0 +1,57 @@
+== CHAIN START Wed Dec 23 21:40:37 CST 2026 log=/data/local/tmp/replay/selc_214037.log mnt=/data/local/tmp/replay/mnt_214037
+[chain] slide=0xd6400000
+[chain] daemon spawn pid=8815
+[chain] shx ready=1 pid=8842 (wait 2s)
+[chain] su_ns: -rwxr-xr-x 1 shell shell 2175248 2026-12-23 21:41 /data/local/tmp/su_ns
+/dev/pts/24
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+REPLAY-OK
+[chain] su_ns id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ...
+clean /data/adb:
+apd: -rwxr-xr-x 1 root root 3557608 2026-12-23 21:41 /data/adb/apd
+late-load launch rc=0
+lkm present (poll 2)
+sctool reset tries=4
+enforcing (poll 2)
+busybox ok
+APATCH-START=OK mode=clean
+[late] command -v su -> /system/bin/su
+[late] su: uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+[late] su: u:r:magisk:s0SU-INNER-OK
+[late] supercall: HELLO 0x0000000011581158
+[late] [   99.238901] (6)[8887:apd]kernelpatch-lkm: KernelPatch LKM ready
+[late] apd: JAILBREAK-OK
+[late] apd: APDIR-OK
+[late] apd: apd 11307
+[late] busybox: BUSYBOX-OK
+[late] module-install:  by labs 
+[late] module-install: **************
+[late] module-install: *******************
+[late] module-install:  Powered by APatch 
+[late] module-install: *******************
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install: - Extracting module files
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install:   inflating: boot-completed.sh
+[late] module-install:   inflating: module.prop
+[late] module-install:   inflating: post-fs-data.sh
+[late] module-install:   inflating: post-mount.sh
+[late] module-install:   inflating: service.sh
+[late] module-install: - Done
+[late] module markers:
+[late]  stage=post-fs-data late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=post-mount late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=service late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=boot-completed late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late] ap: LOGDIR-OK
+[late] ap: bin
+[late] ap: jailbreak
+[late] ap: log
+[late] manager start: pid=9285 ok=1
+[late] LATE-LOAD=OK
+[late] SU=OK
+[late] MODULE=OK
+[late] APD=OK
+[chain] trace=/data/local/tmp/replay/trace_214037.txt
+CHAIN-RESULT=OK daemon=8815 shx=8842 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_214037.log

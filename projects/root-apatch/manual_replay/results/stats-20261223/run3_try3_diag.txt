@@ -1,0 +1,49 @@
+== host output tail ==
+== CHAIN START Wed Dec 23 22:00:21 CST 2026 log=/data/local/tmp/replay/selc_220021.log mnt=/data/local/tmp/replay/mnt_220021
+[chain] slide=0x18e6800000
+== chain markers ==
+[chain] slide=0x18e6800000
+== device: /data/local/tmp/replay/apatch_start.log (tail) ==
+== device: latest selc log (tail) ==
+file=/data/local/tmp/replay/selc_220021.log
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff98f0cdbcb8
+STAGE0 uhid_slot=0xffffff98f0e10c88 R=0xffffff802ae13cc0 KS_W13=- KS_W14=-
+kread: pread fail r=-1 errno=9 fd=-1
+kread: pread fail r=-1 errno=9 fd=-1
+FINM mlnow next=0(r=-1) prev=0(r=-1)
+EARLY-BR open fd=500 errno=9 stamp=0 ok (window healed) gap=4756382 us [open=68 cmd=28 paused=7]
+kread: pread fail r=-1 errno=29 fd=500
+kread: pread fail r=-1 errno=29 fd=500
+FINM mlsave2 r1=-1 r2=-1 next=0 prev=0
+kread: pread fail r=-1 errno=29 fd=500
+EARLYFOPS2 uhid_slot=0xffffff98f0e10c88 fo=0 r=-1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+CVERIFY C=0xffffff802ae13c50 minor=0(r=-1) fops=0(r=-1) expect minor=239 fops=C+0x20=0xffffff802ae13c70
+ARMED-WAIT-DONE w=0 armed=1
+forged=1 armed=1
+WAITER_WCHAN=0
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+PRE-TRIGGER-HEAL st=0 ok
+TRIGGER stage=0 armed=1
+sched_setattr[NORMAL n0] ret=0 errno=0
+== device: state ==
+
+ 22:01:17 up 0 min,  0 users,  load average: 2.40, 0.50, 0.16
+Enforcing
+ls: /sys/module/kernelpatch: No such file or directory
+total 102
+drwxrwxrwx   3 shell shell   3488 2026-12-23 22:00 .
+drwxrwx--x 130 shell shell 122880 2026-12-23 22:00 ..
+drwxrwxr-x   3 shell shell   3488 2026-12-23 22:00 pack
+-rw-r--r--   1 shell shell   5624 2026-12-23 22:00 selc_220021.log
+== device: dmesg (kernelpatch/oops/panic) ==
+/system/bin/sh: su: inaccessible or not found
+== device: logcat APatchD ==
+/system/bin/sh: su: inaccessible or not found
+== device: /data/adb/ap/log list ==
+/system/bin/sh: su: inaccessible or not found

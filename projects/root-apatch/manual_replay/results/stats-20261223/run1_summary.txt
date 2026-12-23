@@ -1,0 +1,6 @@
+try1: ROOT-FAIL(no-result)
+try2: OK
+try3: OK
+try4: OK
+try5: OK
+try6: OK

@@ -1,0 +1,49 @@
+== host output tail ==
+== CHAIN START Wed Dec 23 21:55:58 CST 2026 log=/data/local/tmp/replay/selc_215558.log mnt=/data/local/tmp/replay/mnt_215558
+[chain] slide=0x1062a00000
+== chain markers ==
+[chain] slide=0x1062a00000
+== device: /data/local/tmp/replay/apatch_start.log (tail) ==
+== device: latest selc log (tail) ==
+file=/data/local/tmp/replay/selc_215558.log
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+FINM WALKORIG dup minor=107 'ashmem'
+FINM WALKORIG dup minor=106 'alarm'
+FINM WALKORIG dup minor=103 'smartpa'
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+FINM REBUILD2 nodes=41 ok=41 lastw=8/8
+FINM REBUILD2 rb head.next=0xffffff906d010c90 head.prev=0xffffff9065503aa8
+== device: state ==
+
+ 21:56:54 up 0 min,  0 users,  load average: 2.40, 0.50, 0.16
+Enforcing
+ls: /sys/module/kernelpatch: No such file or directory
+total 106
+drwxrwxrwx   3 shell shell   3488 2026-12-23 21:56 .
+drwxrwx--x 130 shell shell 122880 2026-12-23 21:55 ..
+drwxrwxr-x   3 shell shell   3488 2026-12-23 21:55 pack
+-rw-r--r--   1 shell shell   9365 2026-12-23 21:56 selc_215558.log
+== device: dmesg (kernelpatch/oops/panic) ==
+/system/bin/sh: su: inaccessible or not found
+== device: logcat APatchD ==
+/system/bin/sh: su: inaccessible or not found
+== device: /data/adb/ap/log list ==
+/system/bin/sh: su: inaccessible or not found
