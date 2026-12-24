@@ -1,8 +1,9 @@
 #!/system/bin/sh
 # apatch_start.sh —— 提权后启动 APatch 官方链路（**单入口**脚本）。
-#   usage (as root): sh .../apatch_start.sh [--keep]
-#     default : 清理 /data/adb（干净环境验收）
-#     --keep  : 不删除 /data/adb（跨重启持久化测试）
+#   usage (as root): sh .../apatch_start.sh [--keep|--fresh|--clean]
+#     default : 保留 /data/adb（不删除授权/模块/APD 状态；缺少 APD 时补装）
+#     --fresh : 清理 /data/adb 后重放（旧“全新重放”行为，显式选项）
+#     --keep  : 与默认相同，兼容旧调用
 #   steps: clean/keep -> 安装官方 APD（来自管理器 APK）-> 官方
 #          `apd late-load --module kernelpatch.ko`（占位 --package-name，避免在 su 路径就绪前起管理器）
 #          -> LKM 出现即用官方 supercall 设 su 路径 /system/bin/su -> 等 Enforcing
@@ -15,9 +16,13 @@ set -u
 BASE=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
 [ -n "$BASE" ] || BASE=/data/local/tmp/replay/pack
 LATE="$BASE/late"
-MODE=${1:-clean}
-CLEAN=1
-[ "$MODE" = "--keep" ] && CLEAN=0
+MODE=${1:-keep}
+CLEAN=0
+case "$MODE" in
+	--fresh|--clean|fresh|clean) CLEAN=1;;
+	--keep|keep) CLEAN=0;;
+	*) echo "APATCH-START=FAIL(bad-mode:$MODE)"; exit 2;;
+esac
 LOG=/data/local/tmp/replay/apatch_start.log
 mkdir -p /data/local/tmp/replay 2>/dev/null
 : > "$LOG" 2>/dev/null
@@ -77,6 +82,15 @@ if [ "$CLEAN" = "1" ]; then
 	if [ -e /data/adb/ap ] || [ -e /data/adb/apd ]; then fail "dirty-data-adb"; fi
 	log "clean /data/adb:"
 	ls -la /data/adb >> "$LOG" 2>&1
+fi
+
+# 默认 keep 模式也必须能从“全新 /data/adb”启动：目录不存在时创建，
+# 不删除已有授权信息；随后若 APD 不存在则从 APK 提取物补装。
+if [ ! -d /data/adb ]; then
+	mkdir -p /data/adb || fail "mkdir-data-adb"
+	chmod 755 /data/adb 2>/dev/null
+	if command -v restorecon >/dev/null 2>&1; then restorecon /data/adb 2>/dev/null; fi
+	log "created fresh /data/adb"
 fi
 
 # Install only the official APD binary (taken from the APatch manager APK).

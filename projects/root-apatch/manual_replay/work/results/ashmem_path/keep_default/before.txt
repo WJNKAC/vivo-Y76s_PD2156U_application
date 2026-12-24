@@ -1,0 +1,3 @@
+93e53ab87c3242cd9d880e652b3ea6a0  /data/adb/apd
+apatchprobe
+APDIR-OK

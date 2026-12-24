@@ -10,6 +10,9 @@
 - **设备侧 `pack/busybox` 是运行必需项**：ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动。
   host `pack/` 不提交该二进制；`clean_push.sh` 从设备上的官方 APatch APK 提取 busybox 时，
   同时推送到设备侧 `pack/busybox`（否则会出现 `daemon spawn` 后 `no-shx`）。
+- **默认重放保留 `/data/adb`**：`apatch_start.sh` 默认 `keep`，不清理 APatch 授权/APD/模块信息；
+  仅显式 `--fresh`（`work/run.sh --fresh`、`run_chain.sh --fresh`、`apatch_start.sh --fresh`）才清理。
+  默认 keep 在 `/data/adb` 不存在时也会创建目录并补装 APD，已在“全新 /data/adb”上验证。
 - **当前 `run_chain.sh` 不启用 shx daemon/socket**：root daemon 通过 `rd.req` 直接执行
   `pack/root_payload.sh`，payload 以 root 运行 `apatch_start.sh`（官方 APD late-load）；
   之后统一使用 `/system/bin/su`。`shx`/`su_ns` 文件仅为旧 persistence/A-B 路径保留，不参与本基线完整链。

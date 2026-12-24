@@ -45,7 +45,8 @@
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay
-SERIAL=3538956564001EV ATTEMPTS=3 sh work/run.sh
+SERIAL=3538956564001EV ATTEMPTS=3 sh work/run.sh          # 默认 keep，保留 /data/adb 授权
+sh work/run.sh --fresh                                 # 显式全新重放，清理 /data/adb
 ```
 `work/run.sh` 每轮：`adb reboot` → 等 boot → `clean_push.sh` → 设备内 `run_chain.sh`（`< /dev/null`）→ 解析结果。
 `clean_push.sh` 前置需要：

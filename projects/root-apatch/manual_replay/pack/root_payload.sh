@@ -5,12 +5,13 @@ set -u
 BASE=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
 : "${RUNDIR:=/data/local/tmp/replay}"
 : "${TS:=$(date +%H%M%S)}"
+: "${APATCH_MODE:=keep}"
 RESULT="$RUNDIR/root_payload.result"
 
 echo "ROOT-PAYLOAD begin date=$(date) uptime=$(cut -d. -f1 /proc/uptime 2>/dev/null)"
-echo "ROOT-PAYLOAD base=$BASE rundir=$RUNDIR ts=$TS"
+echo "ROOT-PAYLOAD base=$BASE rundir=$RUNDIR ts=$TS mode=$APATCH_MODE"
 
-sh "$BASE/apatch_start.sh"
+sh "$BASE/apatch_start.sh" "$APATCH_MODE"
 rc=$?
 echo "ROOT-PAYLOAD apatch_start rc=$rc"
 if [ "$rc" = "0" ] && [ -e /sys/module/kernelpatch ]; then

@@ -8,6 +8,10 @@ set -u
 BASE=$(cd "$(dirname "$0")" 2>/dev/null && pwd)
 [ -n "$BASE" ] || BASE=/data/local/tmp/replay/pack
 RUNDIR=/data/local/tmp/replay
+FRESH=0
+[ "${1:-}" = "--fresh" ] && FRESH=1
+APATCH_MODE=keep
+[ "$FRESH" = "1" ] && APATCH_MODE=fresh
 TS=$(date +%H%M%S)
 LOG=$RUNDIR/selc_$TS.log
 MNT=$RUNDIR/mnt_$TS
@@ -81,8 +85,8 @@ echo "[chain] daemon spawn pid=$DPID"
 # 由 root daemon 直接执行 root_payload.sh；不启动 shx daemon/socket。
 RPRES="$RUNDIR/root_payload.result"
 rm -f "$RPRES" 2>/dev/null
-printf '( export RUNDIR=%s TS=%s; sh %s/root_payload.sh ) > %s/root_payload_%s.log 2>&1\n' \
-  "$RUNDIR" "$TS" "$BASE" "$RUNDIR" "$TS" > "$MNT/rd.req.tmp"
+printf '( export RUNDIR=%s TS=%s APATCH_MODE=%s; sh %s/root_payload.sh ) > %s/root_payload_%s.log 2>&1\n' \
+  "$RUNDIR" "$TS" "$APATCH_MODE" "$BASE" "$RUNDIR" "$TS" > "$MNT/rd.req.tmp"
 mv "$MNT/rd.req.tmp" "$MNT/rd.req"
 echo "[chain] root payload launched (no shx)"
 
