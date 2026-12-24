@@ -78,72 +78,36 @@ fi
 DPID=$(grep -a 'daemon spawn' "$LOG" | sed -n 's/.*daemon spawn pid=\([0-9]*\).*/\1/p' | tail -1)
 echo "[chain] daemon spawn pid=$DPID"
 
-# start shx srv through the root daemon (rd.req)
-printf '( %s/shx srv > %s 2>&1 & )\n' "$BASE" "$SHXLOG" > "$MNT/rd.req.tmp"
+# 由 root daemon 直接执行 root_payload.sh；不启动 shx daemon/socket。
+RPRES="$RUNDIR/root_payload.result"
+rm -f "$RPRES" 2>/dev/null
+printf '( export RUNDIR=%s TS=%s; sh %s/root_payload.sh ) > %s/root_payload_%s.log 2>&1\n' \
+  "$RUNDIR" "$TS" "$BASE" "$RUNDIR" "$TS" > "$MNT/rd.req.tmp"
 mv "$MNT/rd.req.tmp" "$MNT/rd.req"
+echo "[chain] root payload launched (no shx)"
 
-# wait until the socket actually accepts (poll with a real client)
-ok=0; i=0
-while [ "$i" -lt 60 ]; do
-  if "$BASE/shx" cli -c true >/dev/null 2>&1; then ok=1; break; fi
+i=0
+while [ "$i" -lt 300 ]; do
+  [ -s "$RPRES" ] && break
   i=$((i+1)); sleep 1
 done
-SHXP=$(ps -A 2>/dev/null | awk '$9=="shx"{print $2}' | head -1)
-echo "[chain] shx ready=$ok pid=${SHXP:-none} (wait ${i}s)"
-if [ "$ok" != "1" ]; then
-  echo "CHAIN-RESULT=FAIL(no-shx) daemon=$DPID"
-  tail -3 "$SHXLOG" 2>/dev/null
+if [ ! -s "$RPRES" ]; then
+  echo "CHAIN-RESULT=FAIL(no-root-payload) daemon=$DPID"
+  tail -20 "$RUNDIR/root_payload_$TS.log" 2>/dev/null
   exit 1
 fi
+echo "[chain] root payload result: $(cat "$RPRES")"
+grep -q 'ROOT-PAYLOAD=OK' "$RPRES" || { echo "CHAIN-RESULT=FAIL(root-payload) daemon=$DPID"; exit 1; }
+[ -e /sys/module/kernelpatch ] || { echo "CHAIN-RESULT=FAIL(no-lkm) daemon=$DPID"; exit 1; }
+echo "[late] LKM=OK; su is now provided by APatch"
+cat "$RUNDIR/apatch_start.log" >> "$RUNDIR/apatch_start_$TS.log" 2>/dev/null
 
-# install the renamed shx client; no /product/bin overlay / self-mounted su anymore
-cp "$BASE/su_ns" /data/local/tmp/su_ns 2>/dev/null; chmod 755 /data/local/tmp/su_ns 2>/dev/null
-echo "[chain] su_ns: $(ls -l /data/local/tmp/su_ns 2>&1 | head -1)"
-
-# verify through the socket from this adb-shell context (uid 2000, caps 0)
-OUT=$("$BASE/shx" cli -c 'tty; id; echo REPLAY-OK' 2>&1)
-echo "$OUT"
-OUT2=$(/data/local/tmp/su_ns -c 'id' 2>&1 | head -1)
-echo "[chain] su_ns id: $OUT2"
-case "$OUT" in
-  *"uid=0(root)"*"REPLAY-OK"*)
-    case "$OUT2" in *"uid=0(root)"*) : ;;
-      *) echo "CHAIN-RESULT=FAIL(su_ns) daemon=$DPID shx=$SHXP log=$LOG"; exit 1;; esac;;
-  *) echo "CHAIN-RESULT=FAIL(verify) daemon=$DPID shx=$SHXP log=$LOG"; exit 1;;
-esac
-
+SHXP=direct
 LFAIL() { echo "CHAIN-RESULT=FAIL(late-$1) daemon=$DPID shx=$SHXP log=$LOG"; exit 1; }
 
-# A/B: stop sampler; optional post-root / pre-late misc validator (permissive, root via su_ns)
+# A/B: stop sampler. M1 is disabled in the no-shx path (run_chain no longer has a pre-APatch root channel).
 [ -n "${TRACEPID:-}" ] && kill "$TRACEPID" 2>/dev/null || true
-if [ "${AB_MISC_M1:-0}" = "1" ] && [ -f "$BASE/misc_check.sh" ]; then
-  echo "[ab] M1 misc check (post-root/pre-late)..."
-  M1=$(/data/local/tmp/su_ns -c "sh $BASE/misc_check.sh --mode m1" 2>&1)
-  echo "$M1" | tail -25
-  M1RES=$(echo "$M1" | grep -a 'MISC-CHECK=' | tail -1 | sed 's/.*MISC-CHECK=//' | cut -d' ' -f1)
-  echo "MISC-CHECK=${M1RES:-FAIL(no-output)}" > "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
-  chmod 644 "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
-  echo "[ab] M1=${M1RES:-FAIL(no-output)}"
-  if [ "${M1RES:-FAIL(no-output)}" != "OK" ]; then
-    echo "CHAIN-RESULT=FAIL(root-unsafe) m1=${M1RES:-FAIL(no-output)} daemon=$DPID shx=$SHXP log=$LOG"
-    exit 1
-  fi
-else
-  if [ "${AB_MISC_M1:-0}" = "1" ]; then
-    echo "MISC-CHECK=FAIL(no-script)" > "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
-    echo "[ab] M1=FAIL(no-script)"
-    echo "CHAIN-RESULT=FAIL(root-unsafe) m1=FAIL(no-script) daemon=$DPID shx=$SHXP log=$LOG"
-    exit 1
-  fi
-fi
-
-# ---- official APD late-load: single entry apatch_start.sh (clean /data/adb) ----
-echo "[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ..."
-LP=$(/data/local/tmp/su_ns -c "sh $BASE/apatch_start.sh" 2>&1)
-echo "$LP" | tail -10
-echo "$LP" | grep -q 'APATCH-START=OK' || LFAIL apatch-start
-[ -e /sys/module/kernelpatch ] || LFAIL no-lkm
-cat /data/local/tmp/replay/apatch_start.log >> "$RUNDIR/apatch_start_$TS.log" 2>/dev/null
+[ "${AB_MISC_M1:-0}" = "1" ] && echo "[ab] WARN: M1 skipped in no-shx path"
 
 # su must be resolved through the official /system/bin/su path (LKM getname
 # probe hook), NOT through any su file mounted by this chain.
@@ -291,5 +255,5 @@ TRACE=$RUNDIR/trace_$TS.txt
 echo "[chain] trace=$TRACE"
 UP1=$(cut -d. -f1 /proc/uptime 2>/dev/null)
 echo "[chain] end uptime=${UP1}s (start boot_id=$BID0 uptime=${UP0}s; boot_id may change after ghostlock on this device)"
-echo "CHAIN-RESULT=OK daemon=$DPID shx=$SHXP su_ns=ok late_load=ok su=ok module=ok apd=ok log=$LOG"
+echo "CHAIN-RESULT=OK daemon=$DPID payload=ok late_load=ok su=ok module=ok apd=ok log=$LOG"
 exit 0

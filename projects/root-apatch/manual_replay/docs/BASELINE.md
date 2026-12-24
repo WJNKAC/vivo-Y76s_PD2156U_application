@@ -10,8 +10,11 @@
 - **设备侧 `pack/busybox` 是运行必需项**：ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动。
   host `pack/` 不提交该二进制；`clean_push.sh` 从设备上的官方 APatch APK 提取 busybox 时，
   同时推送到设备侧 `pack/busybox`（否则会出现 `daemon spawn` 后 `no-shx`）。
-- `shx`/`su_ns` 是 APatch LKM 加载前的临时 root 命令桥（`run_chain.sh` 用它执行 `apatch_start.sh`
-  并验证 root），不是 APatch late-load 本身要求的组件；完整链加载 LKM 后统一使用 `/system/bin/su`。
+- **当前 `run_chain.sh` 不启用 shx daemon/socket**：root daemon 通过 `rd.req` 直接执行
+  `pack/root_payload.sh`，payload 以 root 运行 `apatch_start.sh`（官方 APD late-load）；
+  之后统一使用 `/system/bin/su`。`shx`/`su_ns` 文件仅为旧 persistence/A-B 路径保留，不参与本基线完整链。
+- 无 shx 完整链已验证 5/5：`CHAIN-RESULT=OK ... payload=ok late_load=ok su=ok module=ok apd=ok`，
+  全程无 shx 进程，酷安正常、无 crash/ashmem AVC。
 - 调试/历史变体（ghostlock v5.73–v5.81d、v5.83，以及 o3debug/v582/v583 env）已移到
   `work/tools/`，不随 `clean_push.sh` 推送。
 - 完整 root-APatch 链验证结果：

@@ -72,7 +72,8 @@ manual_replay/
 ├── clean_push.sh          # 唯一推送脚本（主机）：清理 + 只推 pack/ 到设备，补 late/ 资产
 ├── pack/                  # 当前基线运行包：pslide3、ghostlock v5.82、run_chain.sh、apatch_start.sh、env 等
 │   ├── pslide3 ghostlock_v5.82 rd_daemon2.sh shx su_ns
-│   ├── run_chain.sh       # 设备链：root 链 → apatch_start.sh → 校验 → 启动管理器
+│   ├── run_chain.sh       # 设备链：root 链 → rd.req 直接投递 root_payload → APatch late-load → 校验/管理器
+│   ├── root_payload.sh    # root 获取后直接执行的脚本（调用 apatch_start.sh；无 shx/su_ns）
 │   ├── persist_chain.sh   # 不清理 /data/adb 的跨重启持久化测试
 │   ├── apatch_start.sh    # 提权后 APatch 侧单入口：clean/--keep、APD、官方 late-load、su/busybox
 │   ├── ghost_env.base.sh  # ghostlock_v5.73 基线 env
@@ -98,6 +99,8 @@ manual_replay/
 `pack/late/`；测试 env 以 `pack/ghost_env.override` 形式推送（仅 A/B/调试时）。
 另外 `clean_push.sh` 会把从 APatch APK 提取的 busybox 同时放到设备侧 `pack/busybox`：
 ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动，缺少它会在 `daemon spawn` 后出现 `FAIL(no-shx)`。
+当前完整链**不启用 shx daemon/socket**：`rd.req` 直接执行 `pack/root_payload.sh`，由 root 调用
+`apatch_start.sh` 完成官方 APD late-load；随后统一使用 `/system/bin/su`。
 测试后用 `work/tools/cleanup_tmp.sh` 清理 root 产生的 `del_me`/`prod-*`/`rd-upper`/`rd-work` 等临时项，
 并把 replay 日志权限设为可读写；`apatch_start.log`、`shx_*.log`、`rd.log` 为 0666。
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
