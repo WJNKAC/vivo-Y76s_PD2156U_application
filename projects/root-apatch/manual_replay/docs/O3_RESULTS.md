@@ -1,4 +1,9 @@
 
+> **2026-12-24 19:39 O3 探针结论**：v5.81d 探针显示 O3 前后 `file->private_data` 都是 F（非空），
+> f_op 正确切到 stable T；`B` 是每次 `br_stamp()` 动态重建的，直接复制 B/private_data 到固定区会破坏
+> 后续 bridge target 更新。原“复制 B/private_data”修复与 stamp 机制冲突，尚未实施。
+
+
 > **2026-12-24 18:03 回归（O3）**：完整 v5.80 链在 root 阶段、`FINM STABLET ok` 之后
 > `configfs_read_file+0x50` 空指针（`file->private_data`/fake configfs_buffer 为空）并
 > stack-protector panic；未到 APatch。O3 只稳定了 T（file_operations），未稳定配套的 B/private_data。
