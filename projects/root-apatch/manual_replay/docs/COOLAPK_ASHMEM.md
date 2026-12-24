@@ -40,3 +40,7 @@ baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open
 
 补充（18:38）：clean vs full-chain 的 getprop / mounts diff 只见系统状态和 ghostlock overlay，
 没有 APatch/root/ashmem 属性或 APatch mount 变化，属性/挂载解释被排除。
+
+
+补充（18:40）：`load_policy` 也未能替换现有 post policy（policy 仍 979398 字节）；
+`setprop sys.use_memfd true` 未生效（仍 false）。
