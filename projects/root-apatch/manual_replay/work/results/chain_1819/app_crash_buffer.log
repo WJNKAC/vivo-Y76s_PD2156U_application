@@ -1,0 +1,57 @@
+--------- beginning of crash
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: Process: com.coolapk.market, PID: 10017
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.netease.nis.wrapper.MyApplication: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7381)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.ActivityThread.access$1700(ActivityThread.java:274)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2240)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:257)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8393)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:631)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1032)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: Caused by: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.AbstractWindowedCursor.clearOrCreateWindow(AbstractWindowedCursor.java:202)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:147)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at nr2.ހ(DbHelper.java:14)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at sf3.<init>(DownloadStore.java:21)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at xk2.ཅ(DataManager.java:76)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at com.coolapk.market.CoolMarketApplication.ޔ(CoolMarketApplication.kt:67)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at com.coolapk.market.CoolMarketApplication.onCreate(Native Method)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at com.netease.nis.wrapper.MyApplication.onCreate(Unknown Source:40)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1242)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7371)
+12-24 18:20:18.400 10017 10017 E AndroidRuntime: 	... 8 more
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: FATAL EXCEPTION: main
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: Process: com.coolapk.market, PID: 10145
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.netease.nis.wrapper.MyApplication: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7381)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.ActivityThread.access$1700(ActivityThread.java:274)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2240)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:257)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8393)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:631)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1032)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: Caused by: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.AbstractWindowedCursor.clearOrCreateWindow(AbstractWindowedCursor.java:202)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.sqlite.SQLiteCursor.fillWindow(SQLiteCursor.java:147)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.database.sqlite.SQLiteCursor.getCount(SQLiteCursor.java:140)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at nr2.ހ(DbHelper.java:14)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at sf3.<init>(DownloadStore.java:21)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at xk2.ཅ(DataManager.java:76)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at com.coolapk.market.CoolMarketApplication.ޔ(CoolMarketApplication.kt:67)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at com.coolapk.market.CoolMarketApplication.onCreate(Native Method)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at com.netease.nis.wrapper.MyApplication.onCreate(Unknown Source:40)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.Instrumentation.callApplicationOnCreate(Instrumentation.java:1242)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:7371)
+12-24 18:20:21.800 10145 10145 E AndroidRuntime: 	... 8 more

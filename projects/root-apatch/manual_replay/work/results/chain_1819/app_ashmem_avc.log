@@ -1,0 +1,37 @@
+12-24 18:19:56.272  9824  9824 I auditd  : type=1400 audit(0.0:23979): avc: denied { open } for comm="me.bmax.apatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c246,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=me.bmax.apatch
+12-24 18:19:56.276  9824  9824 I auditd  : type=1400 audit(0.0:23983): avc: denied { open } for comm="me.bmax.apatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c246,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=me.bmax.apatch
+12-24 18:19:58.268  9824  9824 I auditd  : type=1400 audit(0.0:23992): avc: denied { open } for comm="FinalizerDaemon" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c246,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=me.bmax.apatch
+12-24 18:19:58.268  9824  9824 I auditd  : type=1400 audit(0.0:23995): avc: denied { open } for comm="FinalizerDaemon" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c246,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=me.bmax.apatch
+12-24 18:20:18.252 10017 10017 I auditd  : type=1400 audit(0.0:24055): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.252 10017 10017 W DefaultDispatch: type=1400 audit(0.0:24055): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.252 10017 10017 W DefaultDispatch: type=1400 audit(0.0:24056): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.252 10017 10017 W DefaultDispatch: type=1400 audit(0.0:24057): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.252 10017 10017 I auditd  : type=1400 audit(0.0:24057): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.277 10017 10071 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:18.272 10017 10017 I auditd  : type=1400 audit(0.0:24058): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.272 10017 10017 W DefaultDispatch: type=1400 audit(0.0:24058): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.399 10017 10017 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:18.396 10017 10017 I auditd  : type=1400 audit(0.0:24059): avc: denied { open } for comm=".coolapk.market" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:18.396 10017 10017 W .coolapk.market: type=1400 audit(0.0:24059): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.388 10145 10145 I auditd  : type=1400 audit(0.0:24073): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.388 10145 10145 W DefaultDispatch: type=1400 audit(0.0:24073): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.388 10145 10145 W DefaultDispatch: type=1400 audit(0.0:24075): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.408 10145 10193 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.490 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.495 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.507 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.511 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.514 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.520 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.522 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.533 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.539 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.548 10145 10198 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.553 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.567 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.576 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.590 10145 10161 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.799 10145 10145 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 18:20:21.388 10145 10145 I auditd  : type=1400 audit(0.0:24075): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.796 10145 10145 I auditd  : type=1400 audit(0.0:24091): avc: denied { open } for comm=".coolapk.market" path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 18:20:21.796 10145 10145 W .coolapk.market: type=1400 audit(0.0:24091): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=1133 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market

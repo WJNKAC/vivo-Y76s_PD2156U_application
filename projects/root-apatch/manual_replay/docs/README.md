@@ -30,6 +30,9 @@
 > `pack/late/kernelpatch.ko` md5=`efefff...`，host=`ca332f...`；17:55 clean_push 曾校验 ca332。
 > 需要检查设备侧 KO 被谁改写/恢复并复测；详见 `work/results/chain_1810/RESULT.md`。
 
+> **2026-12-24 18:19**：重新 clean_push 后 KO 恢复 `ca332...`，完整链 `CHAIN-RESULT=OK`（O3 本次通过）；
+> 但酷安在完整链后仍稳定崩溃（ashmem AVC）；18:03 O3/STABLET 失败与 18:10 KO 资产不一致均为间歇/独立问题。
+
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay
