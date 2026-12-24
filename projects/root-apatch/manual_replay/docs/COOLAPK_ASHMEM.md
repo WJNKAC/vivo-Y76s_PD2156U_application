@@ -44,3 +44,7 @@ baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open
 
 补充（18:40）：`load_policy` 也未能替换现有 post policy（policy 仍 979398 字节）；
 `setprop sys.use_memfd true` 未生效（仍 false）。
+
+补充（18:42）：尝试用 tracefs 的 syscall openat 事件观察 app 路径，但设备 tracefs 没有
+syscalls/sys_enter_openat 事件；`runcon u:r:untrusted_app:s0` 也被拒绝（Permission denied），
+无法直接在 untrusted_app 域测试 `/dev/ashmem<uuid>` 与 `/dev/ashmem` 的 open 差异。
