@@ -210,7 +210,8 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 
-标准 `work/run.sh` 每次都会清理 `/data/adb`（测试 clean 环境）；验证「授权跨重启保存」要用 `--keep`：
+当前默认 `work/run.sh` 不清理 `/data/adb`（keep，保留授权/APD/模块）；只有 `work/run.sh --fresh`
+才做全新重放。验证「授权跨重启保存」直接使用默认 `work/run.sh` 或 `persist_chain.sh`：
 
 1. 当前 boot 的「超级用户」页给某个非默认应用打开授权（如 DeepSeek），管理器会写
    `/data/adb/ap/package_config`（`pkg,exclude,allow,uid,to_uid,sctx`）；Shell 的授权来自 LKM 默认 allowlist（uid 2000/0），
