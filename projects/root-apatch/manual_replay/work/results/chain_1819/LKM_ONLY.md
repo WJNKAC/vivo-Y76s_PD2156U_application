@@ -10,3 +10,7 @@
 - 对照：root-only（无 LKM）多次新进程正常；policy diff 无 app 规则变化。
 - 当前未定位 LKM 的哪一段逻辑（AVC hook/avc_mode/selinux_hide/seccomp/其它）改变了 app 的 ashmem 路径；
   下一步需围绕 LKM 运行时继续。
+
+补充（18:25）：尝试不经过 APatch late-load、直接在 root-only（无 LKM）root shell 里 `insmod` kernelpatch.ko，
+结果 `insmod: failed to load ... Operation not permitted`（SELinux 仍 Enforcing，root shell 不能写 enforce），
+无法得到“LKM-only + stock policy”对照；因此 LKM 与 APatch policy 注入目前仍耦合。

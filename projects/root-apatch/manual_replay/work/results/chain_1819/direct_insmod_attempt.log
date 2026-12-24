@@ -1,0 +1,7 @@
+Enforcing
+Enforcing
+/system/bin/insmod
+insmod: failed to load /data/local/tmp/replay/pack/late/kernelpatch.ko: Operation not permitted
+insmod_rc=1
+no-LKM
+Enforcing
