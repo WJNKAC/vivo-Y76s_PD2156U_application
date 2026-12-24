@@ -19,7 +19,14 @@
 - 结论：问题来自 **链的 APatch late-load/LKM 之后的 SELinux 策略状态**，不是酷安，也不是数据库/包损坏；
   **所有使用 CursorWindow/ashmem 的应用都会崩**。若修复，不应只针对酷安。
 
-## 根因判断
+## 根因修正（17:20-17:27）
+后续 policy 对比发现：stock 与 APatch post policy 的 app/asmem 规则**完全相同**，post 是 stock 的纯超集
+（+1029，removed 0）；stock 本身就没有 `untrusted_app` open `/dev/ashmem` 的规则。
+因此**不能归因于“APatch 注入删掉 app ashmem allow”**。对照：root-only+setenforce 1（无 LKM）酷安正常，
+完整链（含 LKM）崩溃。触发与 **APatch LKM 运行时行为**相关，尚需继续定位。
+详见 `../selinux_policy/RESULT.md` 与 `../../docs/SELINUX_POLICY_DIFF.md`。
+
+## 根因判断（早期记录，已被上面的 policy 对比修正）
 - 直接原因：SELinux policy 不再允许 app 域打开 `/dev/ashmem`（AVC `open`），
   `ashmem_create_region` 返回 EACCES(-13)，CursorWindow 分配失败，Java 层异常退出。
 - 时间点：链日志 `apd::late_load: SELinux set to enforcing`、policy-load guard bypassed、

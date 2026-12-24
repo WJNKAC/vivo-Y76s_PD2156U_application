@@ -1,0 +1,4 @@
+allow kernel adb_data_file file { ioctl read write create getattr setattr lock relabelfrom relabelto append map unlink link rename execute quotaon mounton audit_access open execmod watch watch_mount watch_sb watch_with_perm watch_reads execute_no_trans entrypoint }
+allow kernel dev_type file { read write }
+allow kernel file_type file { read write }
+allow kernel fs_type file { read write }
