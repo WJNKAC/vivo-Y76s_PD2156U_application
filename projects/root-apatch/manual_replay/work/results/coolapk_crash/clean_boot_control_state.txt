@@ -1,0 +1,7 @@
+Thu Dec 24 16:47:46 CST 2026
+ 16:47:46 up 1 min,  0 users,  load average: 33.59, 10.32, 3.59
+reboot
+no-LKM
+Enforcing
+6650
+    mResumedActivity: ActivityRecord{2cda74d u0 com.coolapk.market/.view.main.MainActivity t195 d0}

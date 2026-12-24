@@ -19,3 +19,7 @@
 补充：链完成后立即手动触发 `misc` 列表遍历（`/proc/misc` + `misc_check --mode m2`，官方 `su`）
 已测试通过（41 项、四个 misc 设备 open OK），未复现 Oops；见
 `work/results/post_chain_traverse/RESULT.md`。30min 空闲后的遍历/对照仍待做。
+
+
+另：2026-12-24 16:43 打开酷安崩溃是另一类问题（链后 app `/dev/ashmem` SELinux 被拒），
+见 [COOLAPK_ASHMEM.md](COOLAPK_ASHMEM.md)，不要与本次页表 panic 混淆。

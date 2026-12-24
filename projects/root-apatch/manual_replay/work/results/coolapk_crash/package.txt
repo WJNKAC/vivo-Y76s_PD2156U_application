@@ -1,0 +1,3 @@
+    userId=10239
+    primaryCpuAbi=arm64-v8a
+    versionCode=2612081 minSdk=24 targetSdk=34

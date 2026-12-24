@@ -11,6 +11,10 @@
 > `work/results/termux_app_domain/`。不要把包复制到 Termux 或 SD 卡后直接运行。
 
 
+> **2026-12-24 16:43 app 回归**：v5.80 链后 APatch late-load/LKM 的 SELinux policy 拒绝 app 打开
+> `/dev/ashmem`，CursorWindow 失败，酷安/图库/输入法等均崩溃（`error -13`）；干净 boot 正常。
+> 见 [COOLAPK_ASHMEM.md](COOLAPK_ASHMEM.md) 与 `work/results/coolapk_crash/`；链后需增加 app smoke test。
+
 > **2026-12-24 16:13 长稳回归**：v5.80 链后约 30min 空闲发生 kernel panic（`unmap_page_range`/页表损坏），
 > 见 [REBOOT_1613.md](REBOOT_1613.md) 与 `work/results/reboot_1613/`。此前 21/21 只覆盖 20/60s soak，
 > **当前实验版本不能视为长稳通过**；长稳需另做 30–60min idle soak。
