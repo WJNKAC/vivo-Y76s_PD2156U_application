@@ -52,6 +52,7 @@ projects/root-debug/work/
 !final/ghostlock_y76s_v5.79.c
 !final/ghostlock_y76s_v5.80.c
 !final/ghostlock_v5.80
+!final/*.c 
 # 最终候选运行包（clean_push 从 pack 推送）
 !projects/root-apatch/manual_replay/pack/ghostlock_v5.80
 
