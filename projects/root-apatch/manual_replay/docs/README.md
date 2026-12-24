@@ -26,6 +26,10 @@
 > `configfs_read_file`：`file->private_data`/fake configfs_buffer 为空（NULL+0x58）→ stack-protector panic；
 > 未到 APatch。O3 仅稳定 T，未稳定 B/private_data。见 `work/results/chain_1803/RESULT.md`。
 
+> **2026-12-24 18:10 资产回归**：完整链在 late-apatch-start 失败（`no-lkm`）；设备侧
+> `pack/late/kernelpatch.ko` md5=`efefff...`，host=`ca332f...`；17:55 clean_push 曾校验 ca332。
+> 需要检查设备侧 KO 被谁改写/恢复并复测；详见 `work/results/chain_1810/RESULT.md`。
+
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay

@@ -1,0 +1,55 @@
+== apatch_start begin date=Thu Dec 24 18:10:09 CST 2026 mode=clean boot_id=00808af2-6acb-ffff-ff90-ffe425caffff uptime=136 bootreason=reboot enforce=Permissive
+ko path=/data/local/tmp/replay/pack/late/kernelpatch.ko size=2276624 md5=efefff0be2fb406bbf83f8e235034828 sha256=7c2b6008d41f5641f32d63fda95933d4614e69eed10f25cef843bb12c47190c7
+push_info: 
+clean /data/adb:
+total 11
+drwx------  2 root   root   3488 2026-12-24 18:10 .
+drwxrwx--x 85 system system 4096 2026-12-24 18:08 ..
+apd: -rwxr-xr-x 1 root root 3557608 2026-12-24 18:10 /data/adb/apd version=
+== before late-load date=Thu Dec 24 18:10:11 CST 2026 uptime=137 lkm=ls: /sys/module/kernelpatch: No such file or directory
+late-load launch rc=0 date=Thu Dec 24 18:10:11 CST 2026 uptime=137
+lkm absent after poll=300 date=Thu Dec 24 18:10:49 CST 2026 uptime=175
+--- APatchD new lines since before late-load (before=2) ---
+--- probe: apd insmod (synchronous, diagnostics only) ---
+apd insmod rc=0
+
+FAIL(no-lkm)
+--- diag Thu Dec 24 18:10:50 CST 2026 uptime=176 boot_id=00808af2-6acb-ffff-ff90-ffe425caffff ---
+--- dmesg module/exception grep ---
+[    6.936846] -(4)[1057:vendor.vivo.har] dump_backtrace.cfi_jt+0x0/0x4
+[    7.012774] -(5)[1057:vendor.vivo.har] dump_backtrace.cfi_jt+0x0/0x4
+[   24.736117] -(7)[1206:bootanimation] dump_backtrace.cfi_jt+0x0/0x4
+[   40.052546] (4)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   40.474419] (5)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   40.989849] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   41.291573] (6)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   41.496473] (2)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   41.724032] (7)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   42.542793] (4)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   44.971937] (4)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 00000000bb8e294e 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   55.425101] (0)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   55.630645] (6)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   55.883917] (5)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   56.548905] (4)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   57.398930] (2)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   63.820082] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   70.643170] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   81.125431] (3)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   87.886386] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   92.139963] (6)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[   98.631950] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  108.824967] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  122.345669] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  136.991911] (3)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  137.239579] (4)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  147.699643] (3)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  153.066012] (0)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+[  176.873509] (1)[1744:main_thread][wlan][1744]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 0000000032f49ef7 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+--- APatchD tail ---
+--------- beginning of system
+--------- beginning of main
+--- /data/adb/ap/log ---
+ls: /data/adb/ap/log: No such file or directory
+--- ps apd/manager ---
+root            145      2       0      0 kswapd              0 S [kswapd0]
+root            345      2       0      0 rsc_vswapd          0 S [vswapd0]

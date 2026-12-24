@@ -1,0 +1,23 @@
+== CHAIN START Thu Dec 24 18:09:48 CST 2026 log=/data/local/tmp/replay/selc_180948.log mnt=/data/local/tmp/replay/mnt_180948 boot_id=b6f9b16a-6b25-46fb-93c8-cd698d50078b uptime=114s
+[chain] slide=0x539c00000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.80 ghost_md5=c304f1594a998b3865faae9e83e83722
+[chain] daemon spawn pid=9104
+[chain] shx ready=1 pid=9130 (wait 2s)
+[chain] su_ns: -rwxr-xr-x 1 shell shell 2175248 2026-12-24 18:10 /data/local/tmp/su_ns
+/dev/pts/24
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+REPLAY-OK
+[chain] su_ns id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ...
+ko path=/data/local/tmp/replay/pack/late/kernelpatch.ko size=2276624 md5=efefff0be2fb406bbf83f8e235034828 sha256=7c2b6008d41f5641f32d63fda95933d4614e69eed10f25cef843bb12c47190c7
+clean /data/adb:
+apd: -rwxr-xr-x 1 root root 3557608 2026-12-24 18:10 /data/adb/apd version=
+== before late-load date=Thu Dec 24 18:10:11 CST 2026 uptime=137 lkm=ls: /sys/module/kernelpatch: No such file or directory
+late-load launch rc=0 date=Thu Dec 24 18:10:11 CST 2026 uptime=137
+lkm absent after poll=300 date=Thu Dec 24 18:10:49 CST 2026 uptime=175
+--- probe: apd insmod (synchronous, diagnostics only) ---
+apd insmod rc=0
+FAIL(no-lkm)
+APATCH-START=FAIL(no-lkm)
+CHAIN-RESULT=FAIL(late-apatch-start) daemon=9104 shx=9130 log=/data/local/tmp/replay/selc_180948.log
