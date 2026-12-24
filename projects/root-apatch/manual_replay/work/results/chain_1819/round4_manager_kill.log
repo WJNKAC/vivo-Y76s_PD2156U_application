@@ -1,0 +1,18 @@
+before manager=9608 apd=9566
+LKM
+after manager= apd=9566
+  bash arg: -p
+  bash arg: com.coolapk.market
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.coolapk.market, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.coolapk.market"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.coolapk.market"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=93ms (0ms mobile, 0ms wifi, 93ms not connected)

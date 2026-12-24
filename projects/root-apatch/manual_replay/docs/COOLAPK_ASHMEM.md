@@ -22,3 +22,6 @@
 
 补充：root-only 复现为**间歇性**（17:46/17:52 崩，17:58 连续 5 次正常；见 `work/results/coolapk_crash/ROOTONLY_5X.md`）。
 baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open）；当前仍需锁定可重复条件与步骤。
+
+
+补充（18:23）：杀掉 APatch manager 与 APD 后，LKM 仍加载，酷安仍崩；触发剩下 LKM 及其运行时状态。
