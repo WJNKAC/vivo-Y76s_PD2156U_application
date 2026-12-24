@@ -13,8 +13,8 @@
 
 > **2026-12-24 16:43 app 回归**：链后 app 打开 `/dev/ashmem` 被拒（CursorWindow `error -13`），
 > 酷安/图库/输入法等崩溃；干净 boot 正常。**policy 对比显示 APatch 注入没有改 app 规则**
-> （纯追加 +1029，含 Magisk 1025 与 kernel 4）。进一步对照：**root-only（无 APatch/LKM）时 force-stop 后
-> 新启动酷安也崩溃**，说明触发在 root/ghostlock 状态，不是 APatch policy 或 LKM 必需。
+> （纯追加 +1029，含 Magisk 1025 与 kernel 4）。进一步对照（间歇）：root-only 17:46/17:52 崩，17:58 连续 5 次新进程正常；
+> 不能把 root-only 单次结果当作稳定复现。
 > 见 [COOLAPK_ASHMEM.md](COOLAPK_ASHMEM.md)、[SELINUX_POLICY_DIFF.md](SELINUX_POLICY_DIFF.md)、
 > `work/results/coolapk_crash/`、`work/results/selinux_policy/`；链后需增加 app smoke test。
 

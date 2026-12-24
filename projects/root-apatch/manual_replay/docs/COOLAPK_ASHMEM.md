@@ -18,3 +18,7 @@
   SELinux/节点状态；临时 `setenforce 0` 或追加 allow 只能验证/绕过。链后需增加 app smoke test。
 
 完整证据与日志：[work/results/coolapk_crash/RESULT.md](../work/results/coolapk_crash/RESULT.md)
+
+
+补充：root-only 复现为**间歇性**（17:46/17:52 崩，17:58 连续 5 次正常；见 `work/results/coolapk_crash/ROOTONLY_5X.md`）。
+baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open）；当前仍需锁定可重复条件与步骤。

@@ -10,3 +10,6 @@
 - 当前仍未解释：clean boot 的酷安为何不触发该 ashmem 路径（root 后新进程却触发）。
   注意 clean boot 存在 `/dev/ashmem4d...`（label `ashmem_libcutils_device`），
   需继续检查根/ghostlock 是否改变 libcutils 的路径选择或 `/dev/ashmem*` 布局。
+
+
+补充（17:58）：后续 root-only 新进程重复 5/5 正常（见 ROOTONLY_5X.md）；17:46/17:52 的两次崩溃不能稳定复现，root-only 结论为“间歇性”，不再声称 root 必然触发。
