@@ -1,0 +1,115 @@
+== apatch_start begin date=Thu Dec 24 21:43:09 CST 2026 mode=clean boot_id=57ee3e5e-4e86-48e8-8154-110153eb1bf8 uptime=284 bootreason=reboot enforce=Permissive
+ko path=/data/local/tmp/replay/pack/late/kernelpatch.ko size=2276624 md5=ca332fc1e00d4818244eb2cb4419b28f sha256=0429287f57446ae23812c8e7d4571d6da2aa4d8acd6ad4a23294e1b3d74b5684
+push_info: ts=2026-12-24 18:19:20 ko_md5=ca332fc1e00d4818244eb2cb4419b28f ko_sha256=0429287f57446ae23812c8e7d4571d6da2aa4d8acd6ad4a23294e1b3d74b5684 ko_size=2276624 apd_md5=93e53ab87c3242cd9d880e652b3ea6a0 apd_sha256=0dda7b5297cdfdaf99c633fb1968845370b09302d2145bd5bc075e57ea676a63 busybox_sha256=4d60ab3f5a59ebb2ca863f2f514e6924401b581e9b64f602665c008177626651 apk=/data/app/~~2KjIO21iFedYzLPa6fEvyQ==/me.bmax.apatch--TqWEdPWHbiVGzlAqhZ36Q==/base.apk 
+clean /data/adb:
+total 11
+drwx------  2 root   root   3488 2026-12-24 21:43 .
+drwxrwx--x 86 system system 4096 2026-12-24 21:38 ..
+apd: -rwxr-xr-x 1 root root 3557608 2026-12-24 21:43 /data/adb/apd version=apd 11307
+== before late-load date=Thu Dec 24 21:43:10 CST 2026 uptime=285 lkm=ls: /sys/module/kernelpatch: No such file or directory
+late-load launch rc=0 date=Thu Dec 24 21:43:10 CST 2026 uptime=285
+lkm present poll=3 date=Thu Dec 24 21:43:11 CST 2026 uptime=286 lkm=drwxr-xr-x 5 root root 0 2026-12-24 21:43 /sys/module/kernelpatch
+--- dmesg kernelpatch/module lines ---
+[  286.191364] (7)[9316:apd]kernelpatch: no symbol version for module_layout
+[  286.192347] (7)[9316:apd]kernelpatch-lkm: KernelPatch LKM loading (version e00, kernel 40eba)
+[  286.192570] (3)[437:ueventd]selinux: begin to execute selinux_android_restorecon_common, pathname_orig=/sys/module/kernelpatch, uid=4294967295, flags=4
+[  286.193261] (7)[9316:apd]kernelpatch-lkm: symbol resolver ready (on_each_symbol=ffffff9fe6735854)
+[  286.194642] (3)[437:ueventd]selinux: SELinux: Skipping restorecon_recursive(/sys/module/kernelpatch) for (/data/media/0/), count 0
+[  286.211159] (7)[9316:apd]kernelpatch-lkm: sys_call_table at ffffff9fe7fa5000
+[  286.211169] (7)[9316:apd]kernelpatch-lkm: patch memory ready (4.14: TTBR1 page-table RO write; inline dcache/icache maintenance)
+[  286.211173] (7)[9316:apd]kernelpatch-lkm: accctl: 4.14 selinux translabel (direct task_security_struct)
+[  286.211541] (7)[9316:apd]kernelpatch-lkm: allow uid 2000 -> 0 (sctx u:r:magisk:s0) rc=0
+[  286.211546] (7)[9316:apd]kernelpatch-lkm: allow uid 0 -> 0 (sctx u:r:magisk:s0) rc=0
+[  286.211548] (7)[9316:apd]kernelpatch-lkm: su allowlist ready (group 0)
+[  286.211564] (7)[9316:apd]kernelpatch-lkm: open /data/adb/ap/su_path failed: -2
+[  286.211568] (7)[9316:apd]kernelpatch-lkm: open /data/adb/ap/package_config failed: -2
+[  286.284278] (7)[9316:apd]kernelpatch-lkm: KPM hook runtime ready (module_alloc=ffffff9fe6611d70 execmem_alloc=          (null) set_memory_x=          (null))
+[  286.302147] (7)[9316:apd]kernelpatch-lkm: find_check_fn not found; KPM kallsyms CFI check unshielded
+[  286.339081] (7)[9316:apd]kernelpatch-lkm: CFI bypass ready
+[  286.472052] (0)[9316:apd]kernelpatch-lkm: kpm stack facts: stack_in_task=112 stack_end=16384 has_syscall_wrapper=0
+[  286.472114] (0)[9316:apd]kernelpatch-lkm: kpm compatibility symbol table ready (62 symbols) printk=ffffff9fe3499d00 kallsyms_lookup_name=ffffff9fe673570c kf_strncat=ffffff9fe794613c kf_strcmp=ffffff9fe648a16c
+[  286.658268] (0)[9316:apd]kernelpatch-lkm: kpm runtime: module_alloc=ffffff9fe6611d70 execmem_alloc=          (null) set_memory_x=          (null) init_mm=          (null)
+[  286.659851] (0)[9316:apd]kernelpatch-lkm: kpm loader ready (module_alloc=ffffff9fe6611d70 flush_icache_all=ffffff9fe3495ae0 tramp=ffffff9fe3424000)
+[  286.659862] (0)[9316:apd]kernelpatch-lkm: hooked syscall 45: ffffff9fe7970a88 -> ffffff9fe3491760
+[  286.659867] (0)[9316:apd]kernelpatch-lkm: supercall installed on syscall 45
+[  286.659874] (0)[9316:apd]kernelpatch-lkm: hooked syscall 221: ffffff9fe6484d44 -> ffffff9fe3493520
+[  286.659879] (0)[9316:apd]kernelpatch-lkm: sucompat: execve hook installed (su path /system/bin/kp -> /system/bin/sh)
+[  286.682872] (6)[9316:apd]kernelpatch-lkm: sucompat: getname_flags at ffffff9fe68753e4
+[  286.682896] (6)[9316:apd]kernelpatch-lkm: sucompat: getname_flags hook installed
+[  286.682902] (6)[9316:apd]kernelpatch-lkm: 4.14: policy-load guard bypassed at ffffff9fe794f258
+[  287.001197] (4)[9329:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/kp)
+--- APatchD tail after lkm ---
+--------- beginning of system
+--------- beginning of main
+12-24 21:43:10.698  9314  9314 I APatchD : apd::cli: command: LateLoad { module: Some("/data/local/tmp/replay/pack/late/kernelpatch.ko"), kmi: None, magica: None, post_magica: false, package_name: Some("apd-no-manager") }
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: prepare_kernel_cred
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: commit_creds
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: memstart_addr
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: kmalloc_caches
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: __stack_chk_guard
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: kimage_voffset
+12-24 21:43:13.141  9316  9316 I APatchD : apd::late_load: SELinux set to enforcing
+12-24 21:43:13.141  9316  9316 I APatchD : apd::late_load: restarting manager apd-no-manager...
+sctool HELLO: HELLO 0x0000000011581158 
+RESET 0x0000007fcbbf9d0d
+RC 0x0000000000000000
+sctool reset tries=1 last=RESET 0x0000007fcbbf9d0d RC 0x0000000000000000 
+enforcing poll=0 date=Thu Dec 24 21:43:13 CST 2026 uptime=288
+--- APatchD tail after enforce ---
+--------- beginning of system
+--------- beginning of main
+12-24 21:43:10.698  9314  9314 I APatchD : apd::cli: command: LateLoad { module: Some("/data/local/tmp/replay/pack/late/kernelpatch.ko"), kmi: None, magica: None, post_magica: false, package_name: Some("apd-no-manager") }
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: prepare_kernel_cred
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: commit_creds
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: memstart_addr
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: kmalloc_caches
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: __stack_chk_guard
+12-24 21:43:11.055  9316  9316 W APatchD : apd::insmod: cannot find kernel symbol: kimage_voffset
+12-24 21:43:13.141  9316  9316 I APatchD : apd::late_load: SELinux set to enforcing
+12-24 21:43:13.141  9316  9316 I APatchD : apd::late_load: restarting manager apd-no-manager...
+BUSYBOX-OK
+busybox ok
+--- dmesg kernelpatch/module lines (end; via su when enforcing) ---
+[  288.377912] (1)[9342:sctool]kernelpatch-lkm: supercall cmd 0x1000 a1=0 a2=0 a3=0 a4=0
+[  288.377940] (1)[9342:sctool]kernelpatch-lkm: hello1158
+[  288.411029] (1)[9344:sh]kernelpatch-lkm: execve uid=0 path=/data/local/tmp/replay/pack/late/sctool (su_path=/system/bin/kp)
+[  288.412886] (0)[9344:sctool]kernelpatch-lkm: supercall cmd 0x1111 a1=7fcbbf9d0d a2=0 a3=0 a4=0
+[  288.412920] (0)[9344:sctool]kernelpatch-lkm: su path reset to /system/bin/su
+[  288.416562] (6)[9346:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/grep (su_path=/system/bin/su)
+[  288.458052] (0)[9348:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tr (su_path=/system/bin/su)
+[  288.499461] (2)[9349:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/getenforce (su_path=/system/bin/su)
+[  288.521354] (2)[9350:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/getenforce (su_path=/system/bin/su)
+[  288.551251] (0)[9351:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/date (su_path=/system/bin/su)
+[  288.587967] (2)[9352:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/cut (su_path=/system/bin/su)
+[  288.631520] (2)[9353:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/logcat (su_path=/system/bin/su)
+[  288.632876] (2)[9354:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  289.014604] (4)[9356:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/su)
+[  289.279410] (3)[9357:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/su (su_path=/system/bin/su)
+[  289.279432] (3)[9357:sh]kernelpatch-lkm: execve /system/bin/su by uid 0: granting root (sctx=u:r:magisk:s0)
+[  289.279467] (3)[9357:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  289.279581] (3)[9357:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  289.312647] (4)[9358:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  289.332248] (6)[9361:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/mkdir (su_path=/system/bin/su)
+[  289.340419] (0)[9362:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/cp (su_path=/system/bin/su)
+[  289.362308] (3)[9363:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/chmod (su_path=/system/bin/su)
+[  289.376893] (2)[9364:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/ln (su_path=/system/bin/su)
+[  289.390744] (3)[9365:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/ln (su_path=/system/bin/su)
+[  289.403980] (3)[9366:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/ln (su_path=/system/bin/su)
+[  289.422512] (3)[9368:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/grep (su_path=/system/bin/su)
+[  289.461728] (2)[9369:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/su (su_path=/system/bin/su)
+[  289.461767] (2)[9369:sh]kernelpatch-lkm: execve /system/bin/su by uid 0: granting root (sctx=u:r:magisk:s0)
+[  289.461825] (2)[9369:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  289.461880] (2)[9369:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  289.497043] (3)[9370:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  289.527208] (0)[9370:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/id (su_path=/system/bin/su)
+[  289.558663] (1)[9373:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/su (su_path=/system/bin/su)
+[  289.558701] (1)[9373:sh]kernelpatch-lkm: execve /system/bin/su by uid 0: granting root (sctx=u:r:magisk:s0)
+[  289.558756] (1)[9373:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  289.558810] (1)[9373:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  289.560044] (2)[9374:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/grep (su_path=/system/bin/su)
+[  289.561638] (2)[9375:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  289.594641] (2)[9376:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  289.617497] (7)[9376:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/dmesg (su_path=/system/bin/su)
+--- /data/adb/ap/log ---
+ls: /data/adb/ap/log: No such file or directory
+== apatch_start end date=Thu Dec 24 21:43:15 CST 2026 uptime=291 boot_id=57ee3e5e-4e86-48e8-8154-110153eb1bf8

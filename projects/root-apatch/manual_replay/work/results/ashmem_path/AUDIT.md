@@ -43,3 +43,9 @@
 - 曾尝试在 v5.83 加 direct-read 验证/pointer trace；两次 root-only 测试均导致设备重启/掉线，未取得可用的 pointer 日志；已回退到 v5.82，v5.83 不作为稳定版本。
 - 因此“直接指针证据”和“br_kread(g_bootid_orig) 可用性”仍未验证；v5.82 只消除了链后残留，写入窗口仍在。
 - APatch LKM 最终验收尝试中，root-only 后 `apatch_start.sh --keep` 在 `cp /data/adb/apd` 处返回 Permission denied，LKM 未加载；未取得 APatch LKM 最终结果。
+
+
+## 补充（21:43）：完整 root-APatch 链已通过
+- 完整 `run_chain.sh` 中 APatch late-load/LKM/su/APD/module/manager 均 OK；不是单独 root-only。
+- LKM 已加载时 boot_id=57ee...，与 UUID 节点一致；酷安正常启动、无 crash/ashmem AVC；最小 App CursorWindow/SQLite PASS。
+- 因此上一节“APatch LKM 最终验收被 /data/adb 权限阻塞”只适用于单独 root-only 后直跑 apatch_start 的路径，不适用于完整链。

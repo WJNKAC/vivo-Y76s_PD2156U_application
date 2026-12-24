@@ -1,0 +1,4 @@
+9942
+u:r:untrusted_app:s0:c239,c256,c512,c768 u0_a239 9942 555 9864268 605724 0                   0 S com.coolapk.market
+Enforcing
+LKM

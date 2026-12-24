@@ -67,3 +67,9 @@ syscalls/sys_enter_openat 事件；`runcon u:r:untrusted_app:s0` 也被拒绝（
 ### 同类原语审计
 - `br_kread_bid` 是 final 环境唯一使用的 `boot_id` proc 指针读原语；v5.82 已做到首次写前保存、每次读后恢复（含 kwrite/pread/parse 失败路径），幂等。
 - 仍待补强：恢复写返回值检查、FIN 改用 `g_bootid_orig`、禁用/审计可选 `KS_READ2`/`KS_BOOTID_DATA` 直接写 `g_bootid_data` 的路径。详见 `work/results/ashmem_path/AUDIT.md`。
+
+
+### 完整 root-APatch 链最终验证（v5.82）
+- `run_chain.sh` 完整链：`CHAIN-RESULT=OK`、APatch LKM 已加载、su 为 `u:r:magisk`，boot_id 与 UUID 节点一致；
+- 酷安正常启动（pid 9942），无 crash/ashmem AVC；最小 App CursorWindow/SQLite PASS。
+- 详见 `work/results/ashmem_path/full_chain_v582/RESULT.md`。
