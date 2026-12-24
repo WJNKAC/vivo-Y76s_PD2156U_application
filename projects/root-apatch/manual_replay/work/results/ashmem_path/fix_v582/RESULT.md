@@ -11,7 +11,9 @@ ghostlock 通过 `br_kread_bid()` 借用 `boot_id` 的 `ctl_table.data` 指针�
 
 证据：
 
-- K1 v5.80：shell boot_id=d223fe3b-...，app boot_id=0000d933-...，而真实 UUID 节点仍是 `/dev/ashmemd223...`；
+- K0 20:29（更早一次 boot）：shell/app boot_id=d223...，节点也是 d223；
+- K1 20:33（boot_id=3e315...，节点 3e315）：链开始；K1 20:34 链后 shell 读到 `00c0f022-...`，app 读到 `0000d933-...`，真实节点仍为 3e315；
+- 因此 d223 是 K0 20:29 那次 boot 的值，不是 K1 链后的值；K1 链后 shell 与 app 读到的是两个不同的垃圾值。
 - K0：boot_id、UUID 节点、app 读到的 boot_id 三者一致（3e315...）；
 - K1 v5.80 最小 App：直接 open `/dev/ashmem` EACCES，直接 open UUID 成功（含 ioctl/mmap），但 CursorWindow/SQLite 仍失败；
 - 说明节点本身没变、UUID 可用，是 framework 拿不到正确的 boot_id 来构造 UUID 路径，回退到 legacy 被拒。

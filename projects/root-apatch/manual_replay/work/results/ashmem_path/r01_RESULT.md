@@ -24,3 +24,8 @@
 - 触发逻辑：GhostLock 的 `br_kread_bid()` 修改 `boot_id ctl_table.data` 后，原指针没有在第一次修改前保存，FIN 才“保存”的 `orig_bid` 实际是临时目标地址，恢复错误；
 - 结果：`/proc/sys/kernel/random/boot_id` 读出垃圾，framework 无法构造真实 `/dev/ashmem<boot_id>`，回退到 `/dev/ashmem`，被 stock policy 拒绝；
 - 不是 node 缺失，不是 policy 规则差异，不是 APatch。
+
+
+## 读取时刻更正
+- d223 属于 K0 20:29 那次 boot；K0 20:32 已重启为 3e315；K1 20:33 链 start=3e315；K1 20:34 链后 shell=00c0，app=0000d933，节点=3e315。
+- K1 链后 shell 与 app 都读到垃圾值，不是 shell 读到真实值。

@@ -37,3 +37,9 @@
 - v5.82 的“首次写前保存 + 每次读后恢复”已覆盖正常与已知失败路径，且幂等；
 - 仍需补强：恢复结果检查、FIN 改用 `g_bootid_orig`、对可选 `KS_READ2`/`KS_BOOTID_DATA` 路径做同样的保存/恢复或禁用；
 - 没有发现第二个在 final 路径中使用的同类 proc 指针原语。
+
+
+## v5.83 尝试记录（未采用）
+- 曾尝试在 v5.83 加 direct-read 验证/pointer trace；两次 root-only 测试均导致设备重启/掉线，未取得可用的 pointer 日志；已回退到 v5.82，v5.83 不作为稳定版本。
+- 因此“直接指针证据”和“br_kread(g_bootid_orig) 可用性”仍未验证；v5.82 只消除了链后残留，写入窗口仍在。
+- APatch LKM 最终验收尝试中，root-only 后 `apatch_start.sh --keep` 在 `cp /data/adb/apd` 处返回 Permission denied，LKM 未加载；未取得 APatch LKM 最终结果。
