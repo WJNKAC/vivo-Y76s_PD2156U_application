@@ -1,0 +1,20 @@
+id=uid=10353(u0_a353) gid=10353(u0_a353) groups=10353(u0_a353),3003(inet),9997(everybody),20353(u0_a353_cache),50353(all_a353),99909997 context=u:r:untrusted_app_27:s0:c97,c257,c512,c768
+ctx=u:r:untrusted_app_27:s0:c97,c257,c512,c768
+proc_misc=head: cannot open '/proc/misc' for reading: Permission denied
+modprobe=cat: /proc/sys/kernel/modprobe: Permission denied
+bootid=266b1f5e-791b-4a5e-85d7-65c9ecd569bc
+perf_par=-1
+sdcard_touch=rc=0
+tmp_touch=touch: cannot touch '/data/local/tmp/app_test': Permission denied
+rc=1
+tmp_replay_touch=touch: cannot touch '/data/local/tmp/replay/app_test': No such file or directory
+rc=1
+home_touch=rc=0
+/data/data/com.termux/files/home/replay_sd_pack/termux_probe.sh: 13: cannot create /dev/uhid: Permission denied
+uhid=
+ashmem=rc=0
+/data/data/com.termux/files/home/replay_sd_pack/termux_probe.sh: 15: cannot create /dev/ion: Permission denied
+ion=
+pslide3:
+Bad system call (core dumped)
+pslide3_rc=0

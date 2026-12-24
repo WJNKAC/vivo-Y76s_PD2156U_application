@@ -1,0 +1,5 @@
+setup_start ctx=u:r:untrusted_app_27:s0:c97,c257,c512,c768
+copy_rc=0
+chmod_rc=0
+home_pack=20 files
+pslide3=-rwxr-xr-x. 1 u0_a353 u0_a353 705992 Dec 24 15:34 /data/data/com.termux/files/home/replay_sd_pack/pack/pslide3

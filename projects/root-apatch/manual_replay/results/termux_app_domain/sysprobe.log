@@ -1,0 +1,15 @@
+=== perf
+Bad system call (core dumped)
+rc=159
+=== mount
+Bad system call (core dumped)
+rc=159
+=== unshare
+Bad system call (core dumped)
+rc=159
+=== finit_module
+Bad system call (core dumped)
+rc=159
+=== setresuid
+Bad system call (core dumped)
+rc=159

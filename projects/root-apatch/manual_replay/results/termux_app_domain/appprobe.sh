@@ -1,0 +1,15 @@
+#!/system/bin/sh
+exec > "$HOME/appprobe.log" 2>&1
+echo "id=$(id)"
+echo "ctx=$(cat /proc/self/attr/current 2>&1)"
+echo "proc_misc=$(head -1 /proc/misc 2>&1)"
+echo "bootid=$(cat /proc/sys/kernel/random/boot_id 2>&1)"
+echo "perf_par=$(cat /proc/sys/kernel/perf_event_paranoid 2>&1)"
+echo "modprobe=$(cat /proc/sys/kernel/modprobe 2>&1)"
+echo "sdcard_list=$(ls /sdcard/Download 2>&1 | head -1)"
+echo "sdcard_touch=$(touch /sdcard/Download/termux_app_test 2>&1; echo rc=$?)"
+echo "tmp_touch=$(touch /data/local/tmp/app_test 2>&1; echo rc=$?)"
+echo "tmp_replay_touch=$(touch /data/local/tmp/replay/app_test 2>&1; echo rc=$?)"
+echo "home_touch=$(touch $HOME/app_test 2>&1; echo rc=$?)"
+echo "tmp_ls=$(ls -ld /data/local/tmp /data/local/tmp/replay 2>&1)"
+echo "uhid=$(head -c 1 /dev/uhid 2>&1 | od -An -tx1; echo rc=$?)"

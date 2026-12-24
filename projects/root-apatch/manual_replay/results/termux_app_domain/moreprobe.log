@@ -1,0 +1,10 @@
+kallsyms=head: cannot open '/proc/kallsyms' for reading: Permission denied
+kptr_restrict=cat: /proc/sys/kernel/kptr_restrict: Permission denied
+modules=head: cannot open '/proc/modules' for reading: Permission denied
+uptime=cat: /proc/uptime: Permission denied
+meminfo=MemTotal:       11955536 kB
+stat_self=9638 (head) R 9632 9632 7186 34840 9632 4210688 651 0 0 0 0 1 0 0 10 -10 1 0 10118 2193858560 1299 18446744073709551615 383633080320 383634384928 549720484336 0 0 0 0 1 1073775864 0 0 0 17 7 0 0 0 0 0 383634469568 383634471824 383943229440 549720486131 549720486155 549720486155 549720489935 0
+syscall_self=63 0x3 0xb400007f8de0d000 0x40000 0xffffffffffffffff 0xffffffffffffffff 0x1 0x7fd2943040 0x7f8e4753b8
+seccomp=NoNewPrivs:	0
+Seccomp:	2
+shizuku=

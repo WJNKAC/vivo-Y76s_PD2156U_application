@@ -1,0 +1,4 @@
+id=uid=10353(u0_a353) gid=10353(u0_a353) groups=10353(u0_a353),3003(inet),9997(everybody),20353(u0_a353_cache),50353(all_a353),99909997 context=u:r:untrusted_app_27:s0:c97,c257,c512,c768
+ctx=u:r:untrusted_app_27:s0:c97,c257,c512,c768
+Bad system call (core dumped)
+RC=159

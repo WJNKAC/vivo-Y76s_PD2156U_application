@@ -1,0 +1,15 @@
+=== setresgid
+Bad system call (core dumped)
+rc=159
+=== setgroups
+Bad system call (core dumped)
+rc=159
+=== sched_setattr
+Bad system call (core dumped)
+rc=159
+=== init_module
+Bad system call (core dumped)
+rc=159
+=== capset
+Bad system call (core dumped)
+rc=159
