@@ -1,5 +1,22 @@
 # GhostLock (CVE-2026-43499) — vivo Y76s (PD2156) 移植
 
+## 当前基线（2026-12-24）
+
+- 当前主线版本：**v5.82**，源码 `ghostlock_y76s_v5.82.c`，二进制
+  `ghostlock_v5.82` / `projects/root-apatch/manual_replay/pack/ghostlock_v5.82`。
+- 当前完整链不在本页的旧手动步骤里，而在 `projects/root-apatch/manual_replay/`：
+  `pslide3 → ghostlock_v5.82 → rd_daemon → root_payload.sh → apatch_start.sh → APatch late-load/LKM → /system/bin/su`；
+  **不启用 shx daemon/socket**，默认保留 `/data/adb`，`--fresh` 才全新重放。
+- 2026-12-24 修复：`br_kread_bid()` 改写 `boot_id` ctl_table.data 指针前未保存原指针，
+  FIN 恢复的是临时目标地址，导致链后 `/proc/sys/kernel/random/boot_id` 读到垃圾；
+  这会让 framework 无法构造 `/dev/ashmem<boot_id>`，回退 `/dev/ashmem` 后被 SELinux 拒绝，
+  酷安/图库等报 `CursorWindowAllocationException`。v5.82 每次读后恢复原指针，问题修复。
+- 完整 root-APatch 链下酷安已恢复；最终基线、验收、限制见
+  [manual_replay/docs/BASELINE.md](../projects/root-apatch/manual_replay/docs/BASELINE.md)
+  与 [COOLAPK_ASHMEM.md](../projects/root-apatch/manual_replay/docs/COOLAPK_ASHMEM.md)。
+
+> 下面的“root + permissive”内容保留为 2026-12-18 的历史阶段记录，不代表当前 APatch 完整链状态。
+
 ## ★ 状态更新（2026-12-18）：root + permissive 已达成（桥路线）；insmod 被 CFI 阻断
 
 - **桥**：GhostLock pair write 换 `misc_list` → 假 miscdevice/fops 放窗内 → `open("/dev/uhid")` 成功（fd=8）。
@@ -44,6 +61,7 @@ ps:     9222  0  sleep
 |---|---|
 | `ghostlock_y76s` | 编译好的 aarch64 静态二进制（md5 `66eea13c44d73f244d5675fdb47d6f9a`）|
 | `ghostlock_y76s.c` | 完整源码（单文件，含 KernelSnitch 调用）|
+| `ghostlock_y76s_v5.82.c` / `ghostlock_v5.82` | 当前 v5.82 基线；boot_id 指针恢复修复，完整 APatch 链已验收 |
 | `kernelsnitch/` | KernelSnitch 头文件依赖 |
 
 ## 编译

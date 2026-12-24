@@ -162,4 +162,17 @@
 | v5.70 | ghostlock_v5.70 | wlan 放宽 fops 校验（该 miscdevice fops 本为 NULL）；minor=94+nameptr+字符串 wlan；节点 base+0x1e4aa8 → **/proc/misc=36 含 94 wlan**，两轮可复现、无回归；md5 1409b1baf52029ef1bf042a75d9fcfc2（当前基线） | 修复（wlan） |
 | v5.71 | ghostlock_v5.71 | `KS_ADD_MMP`（全局 0xffffff800aa06de0 → mmp 126）与 `KS_ADD_LOGS`（日志链 0xffffff800a4c19a0 → log_common 104/log_drop 105）；md5 3ce152727da2c8c6eae8865d14b65eb6 | 动态节点 |
 | v5.72 | ghostlock_v5.72 | `KS_WALKORIG` 诊断：从 ion 沿原始 misc_list prev/next 走 → 枚举 40+ion=41 个真实节点（含 nq-nci 109、usb_accessory 96） | 突破 |
-| v5.73 | ghostlock_v5.73 | `KS_WALKORIG` 改收集模式（双向+校验+去重，数组 64）；run_chain 改 `KS_ADD_ION=1 KS_WALKORIG=1`（去掉单独 ADD_*）；**nodes=41 ok=41 closed=1、/proc/misc=41 全恢复**，两轮一致、无回归；md5 b7b220aea338ff4a2e57d12a078c5b26（当前基线） | 修复（全部） |
+| v5.73 | ghostlock_v5.73 | `KS_WALKORIG` 改收集模式（双向+校验+去重，数组 64）；run_chain 改 `KS_ADD_ION=1 KS_WALKORIG=1`（去掉单独 ADD_*）；**nodes=41 ok=41 closed=1、/proc/misc=41 全恢复**，两轮一致、无回归；md5 b7b220aea338ff4a2e57d12a078c5b26（当时基线） | 修复（全部） |
+
+## 2026-12-24 后续（v5.74–v5.82）
+
+- v5.74–v5.79：O1/O2/O3 诊断与候选（TDIAG/TPROBE、FASTHEAD 等），详见
+  `projects/root-apatch/manual_replay/docs/O1_RESULTS.md`、`O2_RESULTS.md`、`O3_RESULTS.md`。
+- v5.80：O2+O3+O4 最终候选（FASTHEAD + STABLE_T + FASTOPEN，关闭 SNAP/FDS）。
+- v5.81d：O3 `private_data` 调试探针；未改变 `FP/fops` 恢复逻辑。
+- **v5.82（当前基线）**：修复 `br_kread_bid()` 改写 `boot_id` ctl_table.data 后恢复原指针错误；
+  链后 `/proc/sys/kernel/random/boot_id` 不再读出垃圾，恢复 `/dev/ashmem<boot_id>` 路径；
+  完整 root-APatch 链 Coolapk 正常。相关说明见 `manual_replay/docs/COOLAPK_ASHMEM.md`、
+  `r01_RESULT.md`、`fix_v582/RESULT.md`。
+- v5.83：直接读 `g_bootid_orig` / 指针 trace 实验版；两次 root-only 导致设备重启，未采用；
+  指针级直接证据/窗口关闭仍待补。
