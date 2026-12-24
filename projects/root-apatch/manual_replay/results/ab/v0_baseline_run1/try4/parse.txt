@@ -1,0 +1,48 @@
+== failure try4 class=ROOT-FAIL(no-result)
+slide(host)=0x102b000000 slide(selc)=0x102b000000 rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802708bc70, g_W=0xffffff802708bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+FINM WALKORIG dup minor=107 'ashmem'
+FINM WALKORIG dup minor=106 'alarm'
+FINM WALKORIG dup minor=103 'smartpa'
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at ipanic+0x90/0xcc,Thu Dec 24 07:22:05 CST 2026,1,4495619
+-- pstore crash grep --
+1800:[   93.766551] -(6)[9197:ghostlock_v5.73]Kernel panic - not syncing: stack-protector: Kernel stack is corrupted in: 00000000f4a4abd1
+1807-[   93.766657] -(6)[9197:ghostlock_v5.73]CPU: 6 PID: 9197 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1

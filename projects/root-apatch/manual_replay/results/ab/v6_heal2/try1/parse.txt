@@ -1,0 +1,49 @@
+== failure try1 class=ROOT-FAIL(no-result)
+slide(host)=0x1000800000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM heal-walk h=4 cur=0xffffffd47017a248 pv=0xffffffd47017a248
+FINM heal-walk h=5 cur=0xffffffd47017a248 pv=0xffffffd47017a248
+FINM heal-walk h=6 cur=0xffffffd47017a248 pv=0xffffffd47017a248
+FINM heal-walk h=7 cur=0xffffffd47017a248 pv=0xffffffd47017a248
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802341bc70, g_W=0xffffff802341bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff900ae10c88
+STAGE0 uhid_slot=0xffffff900ae10c88 R=0xffffff802341bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff900ae10c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:18:49 CST 2026,1,4383447
+-- pstore crash grep --
+130-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+133:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+134-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+276:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+277-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+302:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+698:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+708:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+713-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+716:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+717-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+859:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+860-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+885:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+1281:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+1291:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1296-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1299:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1300-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1442:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+1443-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+1468:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+1864:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+1874:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1879-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1882:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1883-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+2025:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+2026-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+2051:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea

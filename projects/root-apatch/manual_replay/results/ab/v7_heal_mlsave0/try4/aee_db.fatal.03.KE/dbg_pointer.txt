@@ -1,0 +1,5 @@
+aee_dbg_host=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/../work/aee/ab_v7_heal_mlsave0/try4_db.fatal.03.KE/db.fatal.03.KE.dbg.gz
+aee_dbg_device=/data/vendor/aee_exp/db.fatal.03.KE/db.fatal.03.KE.dbg
+aee_dbg_gz_size=4444958
+aee_dbg_gz_sha256=2351ca5258068854e7f2b5a642aa18b3c584bcb4263a2e42a63525350cd3d25e
+aee_dbg_device_sha256=f7e31ce8ac00bdfded4de51003d550eae66ef94a36b9ca2b870822ff75d16d67

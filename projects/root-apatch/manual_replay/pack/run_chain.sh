@@ -26,21 +26,34 @@ if [ -z "$S" ]; then echo "CHAIN-RESULT=FAIL(no-slide)"; exit 1; fi
 if [ "$S" = "0" ] || [ "$S" = "0x0" ]; then echo "CHAIN-RESULT=RETRY(slide-zero)"; exit 2; fi
 echo "[chain] slide=$S"
 
+# ---- ghostlock env: base + optional per-variant override (A/B) ----
+ENVF="$BASE/ghost_env.base.sh"
+[ -f "$ENVF" ] || { echo "CHAIN-RESULT=FAIL(no-env-base)"; exit 1; }
+set -a
+. "$ENVF"
+OVR=""
+if [ -f "$RUNDIR/ghost_env.override" ]; then . "$RUNDIR/ghost_env.override"; OVR="+override"; fi
+KS_SLIDE="$S"; KS_LOG="$LOG"; KS_MNTDIR="$MNT"; RD_DIR="$BASE"
+set +a
+echo "[chain] env: base$OVR"
+
+TRACEPID=""
+if [ "${AB_TRACE:-0}" = "1" ]; then
+  (
+    j=0
+    while [ "$j" -lt 180 ]; do
+      printf '%s %s\n' "$(cut -d. -f1 /proc/uptime 2>/dev/null)" "$(tail -1 "$LOG" 2>/dev/null)"
+      j=$((j+1)); sleep 0.5
+    done
+  ) > "$RUNDIR/selc_time_$TS.txt" 2>&1 < /dev/null &
+  TRACEPID=$!
+fi
+
+GOREDIR=/dev/null
+[ "${AB_GHOST_OUT:-0}" = "1" ] && GOREDIR="$RUNDIR/ghost_out_$TS.log"
 (
-  KS_LIVE=1 KS_PARK=1 KS_NOMO=1 KS_SLIDE="$S" KS_CREDSTAMP=1 KS_CRED=1 KS_COMM=ghostloc \
-  KS_MISC1=1 KS_NOCREDOVR=1 KS_NOHEAL1=1 KS_RESTORE=1 KS_SNAP=1 KS_FDS=1 KS_EARLYSELF=1 \
-  KS_TRAPFIRST=1 KS_FIN_MIN=1 KS_PERM=1 KS_EARLYBR=1 KS_WSTAMP=1 KS_YIELD=1 KS_FASTYIELD=1 \
-  KS_NOSLEEP=1 KS_NOPRINT=1 KS_EARLYFOPS2=1 KS_EARLYMEM=1 KS_SCHED_SELF=1 KS_SCHED_NORMAL=1 \
-  KS_IP4STAMP=1 KS_COFF=0x70 KS_WOFF=0x70 KS_V3=1 KS_PRESTAMP=1 KS_PRESTAMP2=1 \
-  KS_T_OPEN_SIMPLE=1 KS_PSTAMP_OFF=0x48 KS_NOPAUSED=1 KS_EARLYHEAL=1 KS_QUIET=1 KS_TEXTREAD=1 \
-  KS_G1STAMP=1 KS_NOATTR=1 KS_NOSTATUS=1 KS_NOWRITES=1 KS_NOOOPSPANIC=1 KS_APATCH=1 \
-  KS_APSKIP=01239: KS_FLUSH0=1 KS_PARK_AFTER_EVIDENCE=1 KS_FOPNULL=1 KS_RL_LIGHT=1 \
-  KS_HEAL_NOSNAP=1 KS_NOSIDW=1 KS_MLSAVE=1 KS_MLRESTORE_EARLY=1 KS_PREFORK=1 KS_SKIP_LKM=1 \
-  KS_EUIDONLY=1 KS_NOELECT=1 KS_MLSAVE3=1 KS_UNLINKF=1 KS_REBUILD2=1 KS_ADD_ION=1 KS_WALKORIG=1 KS_WRITETEST=1 KS_INSTALL=1 \
-  KS_MNTTEST=1 KS_MNTDIR="$MNT" RD_DIR="$BASE" KS_DAEMON=1 KS_FORKCAP=1 \
-  KS_FOPNULL_PREINSTALL=1 KS_LOGSYNC=1 KS_LONGSTAMP=1 KS_RETRYSTAMP=1 KS_LOG="$LOG" \
   "$BASE/ghostlock_v5.73" 0xFFFFFFE000000000 0xFFFFFFF000000000
-) >/dev/null 2>&1 &
+) > "$GOREDIR" 2>&1 &
 
 i=0
 while [ "$i" -lt 90 ]; do
@@ -93,6 +106,18 @@ case "$OUT" in
 esac
 
 LFAIL() { echo "CHAIN-RESULT=FAIL(late-$1) daemon=$DPID shx=$SHXP log=$LOG"; exit 1; }
+
+# A/B: stop sampler; optional post-root / pre-late misc validator (permissive, root via su_ns)
+[ -n "${TRACEPID:-}" ] && kill "$TRACEPID" 2>/dev/null || true
+if [ "${AB_MISC_M1:-0}" = "1" ] && [ -f "$BASE/misc_check.sh" ]; then
+  echo "[ab] M1 misc check (post-root/pre-late)..."
+  M1=$(/data/local/tmp/su_ns -c "sh $BASE/misc_check.sh --mode m1" 2>&1)
+  echo "$M1" | tail -25
+  M1RES=$(echo "$M1" | grep -a 'MISC-CHECK=' | tail -1 | sed 's/.*MISC-CHECK=//' | cut -d' ' -f1)
+  echo "MISC-CHECK=${M1RES:-FAIL(no-output)}" > "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
+  chmod 644 "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
+  echo "[ab] M1=${M1RES:-FAIL(no-output)}"
+fi
 
 # ---- official APD late-load: single entry apatch_start.sh (clean /data/adb) ----
 echo "[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ..."

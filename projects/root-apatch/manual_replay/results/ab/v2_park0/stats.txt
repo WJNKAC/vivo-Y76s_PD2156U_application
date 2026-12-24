@@ -1,0 +1,16 @@
+================ APATCH-STATS (ab_v2_park0) ================
+try1: OK
+try2: ROOT-FAIL(no-result)
+== failure try2 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x8db800000 slide(selc)=0x8db800000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 08:01:14 CST 2026,1,4421064
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1e41800000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 08:03:54 CST 2026,1,4437002
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+trials=3 total=3 ok=1 root_fail=2 apatch_fail=0
+overall_success_rate=1/3
+apatch_side_success_given_root=1/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_park0/verdicts.txt

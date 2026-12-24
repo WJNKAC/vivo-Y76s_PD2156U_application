@@ -1,0 +1,23 @@
+== failure try1 class=ROOT-FAIL(no-result)
+slide(host)=0x14e0c00000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM perm state bytes=0x1010101000000 r=8 (init byte3=1)
+FINM perm enforce now='0'
+FINM cfipatch pva=0xffffff94e8df8888 pa=0xffffffc3ffffcfc0 pte=0x500000401f8f93 linc=0xffffffc1001f8000 pa2=0xffffffc3ffff5fc0 pte2=0x600000401f8f93
+FINM cfipatch pte wr q1=8 q2=8
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802899bc70, g_W=0xffffff802899bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff94eb210c88
+STAGE0 uhid_slot=0xffffff94eb210c88 R=0xffffff802899bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff94eb210c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at report_usercopy+0x58/0x60,Thu Dec 24 10:23:29 CST 2026,1,4345233
+-- pstore crash grep --
+1509:[   82.519130] -(2)[8832:ghostlock_v5.73]Internal error: Oops - BUG: 0 [#1] PREEMPT SMP
+1514-[   82.519296] -(2)[8832:ghostlock_v5.73]CPU: 2 PID: 8832 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1517-[   82.519366] -(2)[8832:ghostlock_v5.73]pc : report_usercopy+0x58/0x60
+1518-[   82.519387] -(2)[8832:ghostlock_v5.73]lr : report_usercopy+0x58/0x60

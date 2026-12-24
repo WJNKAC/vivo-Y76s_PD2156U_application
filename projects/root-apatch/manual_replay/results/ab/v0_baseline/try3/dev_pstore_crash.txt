@@ -1,0 +1,54 @@
+15-[   93.873596] -(3)[2427:Binder:1798_5] do_mem_abort+0x70/0x13c
+16-[   93.873614] -(3)[2427:Binder:1798_5] el1_da+0x20/0x38
+17:[   93.873635] -(3)[2427:Binder:1798_5] misc_open+0x48/0x190
+18-[   93.873657] -(3)[2427:Binder:1798_5] chrdev_open+0x1d0/0x294
+19-[   93.873680] -(3)[2427:Binder:1798_5] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+20-[   93.873702] -(3)[2427:Binder:1798_5] path_openat+0xbd0/0x17f4
+21-[   93.873722] -(3)[2427:Binder:1798_5] do_filp_open+0x74/0x11c
+22-[   93.873741] -(3)[2427:Binder:1798_5] do_sys_open+0x138/0x284
+23-[   93.873761] -(3)[2427:Binder:1798_5] SyS_openat+0x10/0x18
+24-[   93.873779] -(3)[2427:Binder:1798_5] el0_irq_naked+0x370/0x3ac
+25-[   93.874068] -(3)[2427:Binder:1798_5]mrdump: cpu[3] tsk:00000000fb3fc4ea ti:00000000d7dd9a5f
+26-[   93.874357] -(3)[2427:Binder:1798_5][msdc]====== Null msdc0, dump skipped ======
+27-[   93.874363] -(3)[2427:Binder:1798_5][msdc]====== msdc1 dump ======
+28-[   93.874369] -(3)[2427:Binder:1798_5]mrdump: add MSDC:0xffffff8c7f00b024 sz:0x0 failed
+29-[   93.875944] -(3)[2427:Binder:1798_5]ufshcd bootdevice: cmd history on
+30-[   93.880613] -(3)[2427:Binder:1798_5]mrdump: add CCCI:0xffffffecb13d0000 sz:0x0 failed
+31-[   93.880623] -(3)[2427:Binder:1798_5]mrdump: add MD:0xffffffecb0c00000 sz:0x0 failed
+32-[   93.880629] -(3)[2427:Binder:1798_5]mrdump: add ADSP:0xffffffecb0c00000 sz:0x0 failed
+33-[   93.880881] -(3)[2427:Binder:1798_5]exception reboot
+34-[   93.881021] -(3)[2427:Binder:1798_5]wdt_arch_reset: mode=0x3
+35-[   93.885594] -(3)[2427:Binder:1798_5]wdt_arch_reset: compatible node found: toprgu
+36-[   93.886005]  (1)[463:logd.auditd]type=1400 audit(1798073734.780:23905): avc: denied { setgid } for comm="ghostlock_v5.73" capability=6 scontext=u:r:shell:s0 tcontext=u:r:shell:s0 tclass=capability permissive=1
+37-[   93.890412]  (5)[8812:ghostlock_v5.73]audit: audit_lost=15579 audit_rate_limit=5 audit_backlog_limit=64
+38-[   93.923821]  (6)[49:kworker/6:1]usb_state<CONFIGURED>
+39-[   93.933816]  (2)[1745:hif_thread][wlan][1745]halSetFWOwn:(INIT INFO) FW OWN:1
+40-[   93.987819]  (1)[125:kworker/1:1]STM32: stm32l011_chg_monitor_work: usb_present=1
+41-[   93.992473]  (1)[125:kworker/1:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x58c1, adc_result=4368
+42-[   93.993008]  (1)[125:kworker/1:1]STM32: stm32l011_chg_monitor_work: vbus_exception=0, dp_dm_ovp=0, usb_type=6
+43-[   93.993011]  (1)[125:kworker/1:1]STM32: stm32l011_check_vbus_status: usbsel_state not switched,not to check vbus
+44-[   94.027324]  (1)[125:kworker/1:1]STM32: stm32l011_check_usb_present: usbin_mv=4943,vbat_mv=4368 ibat_ma=-1
+45-[   94.045544]  (1)[125:kworker/1:1]STM32: stm32l011_check_dchg_error_state: chg_enable=0,slave_chg_enable=0,dchg_state=waiting..6_0x80_0x80_0x00_0x00_0x00_0x00.
+46-[   94.045562]  (1)[125:kworker/1:1]STM32: stm32l011_chg_monitor_work: irqA:0x80 irqB:0x80 irqC:0x00 irqD:0x00 reg04:0x00 reg05:0x00(0x00) ibus:0 req_ibus:0 req_vbus:0 vbus:0 vbat:4395 cable:0 batTem:-10 batConnTem:-10 masterBatConnTem:-10 usbConnTem:-10 adapterTem:-10 adapterConnTem:-10 BqDieTemp:-10 dp:0 dm:0 dpdmovp:0 cableID:0 chgEnable:0 ptmValue:0 adjust_stop:0 is_ldo:0 ldo_count:0 08:0x00 0A:0x20 0B:0x00 0E:0x00 11:0x00 2D:0x00 dchg_status:0 handshakeid:[0x34 0x34 0x00 0x00] dchg_state:[waiting..6_0x80_0x80_0x00_0x00_0x00_0x00] cable_id:unknow_cable[-1,-1] IcableR=8000 time_count:80(0s) exit_event:0(4) usbsel_state=0 cout_count=0
+47-[   94.055994]  (1)[125:kworker/1:1]STM32: stm32l011_chg_monitor_work: mcu expception monitor=0,0,0,0,0,0,0,0,0x0,0,VIVO | fw=0xc6, burn_result=1, bl=1, adapter_power=(0x00, 0x00, 0), VFC=0,
+48-[   94.056001]  (1)[125:kworker/1:1]VOTER: get_votable_info: ===== votable name:DCHG_DISABLE, effective_result:(0,0) =====
+49-[   94.056005]  (1)[125:kworker/1:1]VOTER: get_votable_info: MCU_FOLLOW_VOTER:enable=0,value=0
+50-[   94.056008]  (1)[125:kworker/1:1]VOTER: get_votable_info: DCHG_RESTART_EVENT:enable=0,value=0
+51-[   94.056011]  (1)[125:kworker/1:1]VOTER: get_votable_info: BSP_CTRL_CHG_VOTER:enable=0,value=0
+52-[   94.056015]  (1)[125:kworker/1:1]VOTER: get_votable_info: USER_CTRL_CHG_VOTER:enable=0,value=0
+53-[   94.056019]  (1)[125:kworker/1:1]VOTER: get_votable_info: FFC_VOTER:enable=0,value=0
+54-[   94.056022]  (1)[125:kworker/1:1]VOTER: get_votable_info: CAMERA_EVENT_VOTER:enable=0,value=0
+55-[   94.056025]  (1)[125:kworker/1:1]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+56-[   94.056028]  (1)[125:kworker/1:1]VOTER: get_votable_info: ===== votable name:DCHG_FCC, effective_result:(0,8000) =====
+57-[   94.056032]  (1)[125:kworker/1:1]VOTER: get_votable_info: TOTAL_DCHG_FCC_LIMIT_MAX:enable=1,value=8000
+--
+2053-[   93.786545] -(7)[9006:ghostlock_v5.73][wlan] In HIF ISR.
+2054-[   93.787741]  (1)[1745:hif_thread][wlan][1745]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1080 us]
+2055:[   93.871237]  (3)[2427:Binder:1798_5]Unable to handle kernel paging request at virtual address ffffffffffffffe8
+2056-[   93.871257]  (3)[2427:Binder:1798_5]Mem abort info:
+2057-[   93.871263]  (3)[2427:Binder:1798_5]  Exception class = DABT (current EL), IL = 32 bits
+2058-[   93.871269]  (3)[2427:Binder:1798_5]  SET = 0, FnV = 0
+2059-[   93.871274]  (3)[2427:Binder:1798_5]  EA = 0, S1PTW = 0
+2060-[   93.871278]  (3)[2427:Binder:1798_5]Data abort info:
+2061-[   93.871283]  (3)[2427:Binder:1798_5]  ISV = 0, ISS = 0x00000005
+2062-[   93.871296]  (3)[2427:Binder:1798_5]swapper pgtable: 4

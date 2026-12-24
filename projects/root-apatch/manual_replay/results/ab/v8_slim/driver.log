@@ -1,0 +1,28 @@
+===== try 1/3 =====
+  override: # mlsave0 + slim reads: drop SNAP/FDS/TEXTREAD/EARLYFOPS2 + diagnostic stamps (keep LOGSYNC/LONGSTAMP/RETRYSTAMP);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS KS_TEXTREAD KS_EARLYFOPS2 KS_CREDSTA
+try1: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try1
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try1_chain.log
+===== try 2/3 =====
+  override: # mlsave0 + slim reads: drop SNAP/FDS/TEXTREAD/EARLYFOPS2 + diagnostic stamps (keep LOGSYNC/LONGSTAMP/RETRYSTAMP);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS KS_TEXTREAD KS_EARLYFOPS2 KS_CREDSTA
+try2: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try2
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try2_chain.log
+===== try 3/3 =====
+  override: # mlsave0 + slim reads: drop SNAP/FDS/TEXTREAD/EARLYFOPS2 + diagnostic stamps (keep LOGSYNC/LONGSTAMP/RETRYSTAMP);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS KS_TEXTREAD KS_EARLYFOPS2 KS_CREDSTA
+try3: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try3
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/try3_chain.log
+================ APATCH-STATS (ab_v8_slim) ================
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x17c3e00000 slide(selc)=0x17c3e00000
+try2: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try2 class=ROOT-FAIL
+  rebooted=no slide(host)=0xc9c800000 slide(selc)=0xc9c800000
+try3: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try3 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1100400000 slide(selc)=0x1100400000
+trials=3 total=3 ok=0 root_fail=3 apatch_fail=0
+overall_success_rate=0/3
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/verdicts.txt

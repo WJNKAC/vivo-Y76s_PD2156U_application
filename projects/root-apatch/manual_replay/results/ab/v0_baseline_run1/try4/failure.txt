@@ -1,0 +1,18 @@
+class=ROOT-FAIL(no-result)
+try_boot_id=c786b129-bf24-4bf9-bd0c-f58d14863d81 try_uptime=63s
+now_boot_id=20f766c3-a7c0-47de-aab3-112d22f0a34c now_uptime=32s rebooted=yes
+bootreason=kernel_panic
+date=2026年 12月 24日 星期四 07:22:29 CST
+== host output tail ==
+== CHAIN START Thu Dec 24 07:21:09 CST 2026 log=/data/local/tmp/replay/selc_072109.log mnt=/data/local/tmp/replay/mnt_072109 boot_id=c786b129-bf24-4bf9-bd0c-f58d14863d81 uptime=63s
+[chain] slide=0x102b000000
+[chain] env: base+override
+== replay files ==
+ghost_env.override
+pack/
+push_info.txt
+selc_072109.log
+selc_time_072109.txt
+pstore console bytes=262132
+last_kmsg(sh)=EACCES-or-empty
+root_available=no

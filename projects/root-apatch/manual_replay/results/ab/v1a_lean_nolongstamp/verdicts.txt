@@ -1,0 +1,4 @@
+try1: FAIL class=ROOT-FAIL m1=na cfi=0 miscopen=0 newaee=0 other=0
+try2: FAIL class=ROOT-FAIL m1=na cfi=0 miscopen=0 newaee=0 other=0
+try3: FAIL class=ROOT-FAIL m1=na cfi=0 miscopen=0 newaee=0 other=0
+try4: FAIL class=ROOT-FAIL m1=na cfi=0 miscopen=0 newaee=0 other=0

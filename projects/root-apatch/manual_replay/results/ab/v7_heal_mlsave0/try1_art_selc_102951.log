@@ -1,0 +1,277 @@
+SNAP open fail errno=13
+PREFORK child=8785
+EARLYMEM fd=600 errno=13
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8782 want_tid=8786 total=5462 kern=5462 n_tids=1
+PERFDBG   tid=8782 count=5462
+SCRATCH_MIN tid=8786 base=0xffffff80277d0000 win=0xffffff80277d3cb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8791
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8782 want_tid=8791 total=815 kern=815 n_tids=1
+PERFDBG   tid=8782 count=815
+PERFDBG pid=8782 want_tid=8791 total=20 kern=20 n_tids=1
+PERFDBG   tid=8782 count=20
+CALIB K=0xfffffffffffffdf0 masked=0xffffff802a238000 raw=0xffffff802a23bec0
+PERF stack_base=0xffffff802a238000  W=0xffffff802a23bce0
+KSP ok=1 (stack-probe handshake)
+PERF top1=0xc16600000/98  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff8c1e681f58 minip_slide=0xc16600000 (2MB-aligned=1) kn=512
+PERF slide=0xc16600000 hits=98/512 CONFIDENT(minip-agree)
+SLIDE-OVERRIDE=0xc16600000 (perf gave 0xc16600000)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff8c20c10c88 n=8
+UHID slot=0xffffff8c20c10c88
+MINEXP misc_list=0xffffff8c20b7a558 R=0xffffff80277d3cb0
+PERF misc_list=0xffffff8c20b7a558 minor=255
+TID 8782 state=[R ] wchan=0
+TID 8786 state=[S ] wchan=do_select
+TID 8791 state=[S ] wchan=hrtimer_nanosleep
+TID 8792 state=[S ] wchan=rt_mutex_wait_proxy_lock
+SLIDE-READY 0xc16600000 (waited 0ms)
+CSIP-TID tid=8864 total=2487 base=0xffffff8028f28000 : 0xffffff8c1fb5d008/8 0xffffff8c1fb5b654/14 0xffffff8c1e909ecc/2 0xffffff8c1e6844fc/14 0xffffff8c1e684794/153 0xffffff8c1e6847b8/2 0xffffff8c1e6847bc/15 0xffffff8c1fb6bcac/5
+CREDSTAMP-READBACK target=0xffffff8028f2bc00
+CREDSTAMP tid=8864 base=0xffffff8028f28000 raw_sp=0 doipv6_sp=0xffffff8028f2bbd0 win=0xffffff8028f2bc00 (W=base+0x3C00; SP+0x30 should match)
+CSIP nips=512 : 0xffffff8c1e684794/46 0xffffff8c1e921aec/6 0xffffff8c1e9239a8/10 0xffffff8c1e926f00/4 0xffffff8c1ea22290/82 0xffffff8c1e928398/4
+  CSIP[0] ip=0xffffff8c1e684794 sp? n=46
+  CSIP[1] ip=0xffffff8c1e921aec sp? n=6
+  CSIP[2] ip=0xffffff8c1e9239a8 sp? n=10
+  CSIP[3] ip=0xffffff8c1e926f00 sp? n=4
+  CSIP[4] ip=0xffffff8c1ea22290 sp? n=82
+  CSIP[5] ip=0xffffff8c1e928398 sp? n=4
+  CSIP[6] ip=0xffffff8c1e926fc0 sp? n=4
+  CSIP[7] ip=0xffffff8c1e9285a0 sp? n=4
+  CSIP[8] ip=0xffffff8c1e923a74 sp? n=10
+  CSIP[9] ip=0xffffff8c1e9262c0 sp? n=6
+  CSIP[10] ip=0xffffff8c1e928100 sp? n=12
+  CSIP[11] ip=0xffffff8c1e926f10 sp? n=8
+  CSIP[12] ip=0xffffff8c1e9262a0 sp? n=24
+  CSIP[13] ip=0xffffff8c1e921ac0 sp? n=14
+  CSIP[14] ip=0xffffff8c1e923980 sp? n=4
+  CSIP[15] ip=0xffffff8c1e923a4c sp? n=4
+CREDSTAMP stamped win=0xffffff8028f2bc00 rc=-1 errno=99
+CSIP-TID tid=8864 total=125 base=0xffffff8028f28000 : 0xffffff8c1e909410/1 0xffffff8c1fb5cfc0/25 0xffffff8c1fb5d008/1 0xffffff8c1e681f58/2 0xffffff8c1e681fe0/4 0xffffff8c1ca52c2c/2 0xffffff8c1e907874/4 0xffffff8c1ca52b6c/2
+CREDSTAMP stamp-sp=0xffffff8028f2bbd0 expect(W-0x30)=0xffffff8028f2bbd0
+PERFDBG pid=8782 want_tid=8867 total=5459 kern=5459 n_tids=1
+PERFDBG   tid=8782 count=5459
+SC2 0 tid=8867 base=0xffffff802a360000 win=0xffffff802a363cb0
+PERFDBG pid=8782 want_tid=8868 total=4681 kern=4681 n_tids=1
+PERFDBG   tid=8782 count=4681
+SC2 1 tid=8868 base=0xffffff802a2e0000 win=0xffffff802a2e3cb0
+SC2 B=0xffffff802a363cb0 C=0xffffff802a2e3cb0
+M: go t=76654719
+REQUEUE-PRE waiter_waiting=1 waited=0ms
+W: gogot t=76655024
+M: req t=76905310
+M: futexpre fw=0 ft=0x2258 fc=0x80002257
+REQUEUE try=1 ret=-1 errno=35  -> EDEADLK (hit) t=76907595
+M: futexpost fw=0 ft=0x80002258 fc=0x80002257 hit=1 r=-1 eno=35
+WAKE waiter ret=-1 errno=22
+GEO gate: W=0xffffff802a23bce0 uhid=0xffffff8c20c10c88 sel=0xffffff8c20b7a558 ok=1
+W: WAIT_REQUEUE_PI ret=-1 errno=110
+W: requeue_complete=1 spins=0 waiter_wait_ok=1
+WAITER UNLOCK chain ret=0 errno=110
+OWNER chain done ret=0 errno=0 chain_done=1
+WAITER wait owner_chain_done=1 (spins 0)
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a23bc70, g_W=0xffffff802a23bce0 off=0x70)
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff8c20adbcb8
+STAGE0 uhid_slot=0xffffff8c20c10c88 R=0xffffff802a23bcc0 KS_W13=- KS_W14=-
+EARLY-BR open fd=500 errno=35 stamp=0 ok (window healed) gap=4756650 us [open=82 cmd=4755425 paused=2]
+kread: pread fail r=-1 errno=29 fd=500
+EARLYFOPS2 uhid_slot=0xffffff8c20c10c88 fo=0 r=-1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+CVERIFY C=0xffffff802a23bc50 minor=0(r=-1) fops=0(r=-1) expect minor=239 fops=C+0x20=0xffffff802a23bc70
+ARMED-WAIT-DONE w=0 armed=1
+forged=1 armed=1
+WAITER_WCHAN=0
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+PRE-TRIGGER-HEAL st=0 ok
+TRIGGER stage=0 armed=1
+sched_setattr[NORMAL n0] ret=0 errno=0
+BRIDGE0 open /dev/uhid fd=10 errno=0
+BRIDGE0 earlyheal w=8 h1=0xffffff8c20c10ca0
+FINM uhid_fops orig=0xffffff8c202a1c10
+FINM preload ko=0xa67c400 size=86352
+FINM after-preload
+FINM heal1-enter
+FINM heal1 skipped (KS_NOHEAL1)
+FINM heal1-done
+FINM heal-f0: head.prev=0xfffffff530e83418
+FINM heal-fw h=0 cur=0xfffffff530e83418 pv=0xffffff8c20b57b38
+FINM heal-fw h=1 cur=0xffffff8c20b57b38 pv=0xffffff8c20b7a580
+FINM heal-fw h=2 cur=0xffffff8c20b7a580 pv=0xffffff8c20b85198
+FINM heal-fw h=3 cur=0xffffff8c20b85198 pv=0xfffffff52fdd7c18
+FINM heal-fw h=4 cur=0xfffffff52fdd7c18 pv=0xffffff8c20bb9b20
+FINM heal-fw h=5 cur=0xffffff8c20bb9b20 pv=0xffffff8c20bbac78
+FINM heal-fw h=6 cur=0xffffff8c20bbac78 pv=0xffffff8c20bbad78
+FINM heal-fw h=7 cur=0xffffff8c20bbad78 pv=0xffffff8c20bbbf78
+FINM heal-fw h=8 cur=0xffffff8c20bbbf78 pv=0xffffff8c20bbccb8
+FINM heal-fw h=9 cur=0xffffff8c20bbccb8 pv=0xfffffff52f4e0040
+FINM heal-fw h=10 cur=0xfffffff52f4e0040 pv=0xffffff8c20bc6668
+FINM heal-fw h=11 cur=0xffffff8c20bc6668 pv=0xffffff8c20bc7260
+FINM heal-fw h=12 cur=0xffffff8c20bc7260 pv=0xffffff8c20be8790
+FINM heal-fw h=13 cur=0xffffff8c20be8790 pv=0xffffff8c20be87e0
+FINM heal-node13 cur=0xffffff8c20be8790 next=0xffffff8c20bc7260 prev=0xffffff8c20be87e0
+FINM heal-fw h=14 cur=0xffffff8c20be87e0 pv=0xffffff8c20be8ab8
+FINM heal-fw h=15 cur=0xffffff8c20be8ab8 pv=0xffffff8c20bea450
+FINM heal-fw h=16 cur=0xffffff8c20bea450 pv=0xffffff8c216e2978
+FINM heal-fw h=17 cur=0xffffff8c216e2978 pv=0xffffff8c216e26c8
+FINM heal-fw h=18 cur=0xffffff8c216e26c8 pv=0xffffff8c20bf3968
+FINM heal-fw h=19 cur=0xffffff8c20bf3968 pv=0xffffff8c20bf3d28
+FINM heal-fw h=20 cur=0xffffff8c20bf3d28 pv=0xffffff8c20bfd048
+FINM heal-fw h=21 cur=0xffffff8c20bfd048 pv=0xffffff8c20ab3488
+FINM heal-fw h=22 cur=0xffffff8c20ab3488 pv=0xfffffff53194acc8
+FINM heal-fw h=23 cur=0xfffffff53194acc8 pv=0xffffff8c20c0da90
+FINM heal-fw h=24 cur=0xffffff8c20c0da90 pv=0xffffff8c20c103e0
+FINM heal-fw h=25 cur=0xffffff8c20c103e0 pv=0xffffff8c20c10c90
+FINM heal-fw h=26 cur=0xffffff8c20c10c90 pv=0xffffff8c20c11718
+FINM heal-fw h=27 cur=0xffffff8c20c11718 pv=0xffffff8c20c117b0
+FINM heal-fw h=28 cur=0xffffff8c20c117b0 pv=0xfffffff52e614820
+FINM heal-fw h=29 cur=0xfffffff52e614820 pv=0xfffffff52e614720
+FINM heal-fw h=30 cur=0xfffffff52e614720 pv=0xffffff8c20c23aa8
+FINM heal-fw h=31 cur=0xffffff8c20c23aa8 pv=0xffffff8c20c24048
+FINM heal-fw h=32 cur=0xffffff8c20c24048 pv=0xffffff8c20c30240
+FINM heal-fw h=33 cur=0xffffff8c20c30240 pv=0xffffff8c20ae5ad0
+FINM heal-fw h=34 cur=0xffffff8c20ae5ad0 pv=0xffffff8c20ae5b30
+FINM heal-fw h=35 cur=0xffffff8c20ae5b30 pv=0xffffff8c20ae5b90
+FINM heal-fw h=36 cur=0xffffff8c20ae5b90 pv=0xffffff8c20ae5bf0
+FINM heal-fw h=37 cur=0xffffff8c20ae5bf0 pv=0xffffff8c20c071c0
+FINM heal-fw h=38 cur=0xffffff8c20c071c0 pv=0xffffff8c20c07618
+FINM heal-fw h=39 cur=0xffffff8c20c07618 pv=0xffffff8c1cf3caa8
+FINM heal-fw h=40 cur=0xffffff8c1cf3caa8 pv=0xffffff8c20b7a558
+FINM heal-f0: F=0xffffff8c1cf3caa8 w=8 head.next=0xffffff8c1cf3caa8
+FINM perm-enter
+G1STAMP rc=0
+PERM-HEAL ok
+FINM perm va=0xffffff8c20302af8 pa_i=0xfffffff53fffa810 pte_i=0x60000041d02f93 g1=0xffffffce00000000
+FINM perm linva=0xfffffff241d02000 pa_l=0xfffffff53fff4810 pte_l=0x60000041d02f93
+FINM perm pte un-ro w1=8 w2=8
+FINM perm write enforcing(byte+1)=0 via lin -> 1
+FINM perm state bytes=0x1010101000000 r=8 (init byte3=1)
+FINM perm enforce now='0'
+FINM panic_on_oops=0
+FINM perm ok, continuing
+FINM node0=0xfffffff3d6a66208
+FINM rq-pco cpu=0 base=0x691f9b9000
+FINM rq-cur cpu=0 rq=0xfffffff53fe61c40 cur=0xffffff8c20acd900
+FINM rq-cur cpu=0 comm='swapper/' (no match)
+FINM rq-pco cpu=1 base=0x691f9d0000
+FINM rq-cur cpu=1 rq=0xfffffff53fe78c40 cur=0xfffffff5321a4d80
+FINM rq-cur cpu=1 comm='swapper/' (no match)
+FINM rq-pco cpu=2 base=0x691f9e7000
+FINM rq-cur cpu=2 rq=0xfffffff53fe8fc40 cur=0xfffffff5321a5d00
+FINM rq-cur cpu=2 comm='swapper/' (no match)
+FINM rq-pco cpu=3 base=0x691f9fe000
+FINM rq-cur cpu=3 rq=0xfffffff53fea6c40 cur=0xfffffff404a10000
+FINM rq-cur cpu=3 comm='sh' (no match)
+FINM rq-pco cpu=4 base=0x691fa15000
+FINM rq-cur cpu=4 rq=0xfffffff53febdc40 cur=0xfffffff5321a6c80
+FINM rq-cur cpu=4 comm='swapper/' (no match)
+FINM rq-pco cpu=5 base=0x691fa2c000
+FINM rq-cur cpu=5 rq=0xfffffff53fed4c40 cur=0xfffffff5321a0000
+FINM rq-cur cpu=5 comm='swapper/' (no match)
+FINM rq-pco cpu=6 base=0x691fa43000
+FINM rq-cur cpu=6 rq=0xfffffff53feebc40 cur=0xfffffff3b46b8000
+FINM rq-cur MATCH cpu=6 task=0xfffffff3b46b8000 comm='ghostloc'
+FINM walk done steps=0 self=0xfffffff3b46b8000
+FINM cred=0xfffffff52a009600 real_cred=0xfffffff52a009600
+FINM EUIDONLY w=8/8 getuid=2000 geteuid=0
+FINM w1(uid)=8 getuid=2000 euid=0
+FINM w2: about to write caps cred=0xfffffff52a009600
+FINM w2(caps)=40
+FINM mlsave3 r=8/8 next=0xffffff8c1cf3caa8 prev=0xfffffff530e83418
+FINM UNLINKF head.next=0xffffff8c1cf3caa8 head.prev=0xfffffff530e83418
+FINM UNLINKF fakechk name=0xffffff8c1fee4c74 fops=0xffffff8c202a34d0 isFake=0
+FINM UNLINKF SKIP (not fake, keep node)
+FINM UNLINKF no-stack-F (prev not stack)
+FINM ION-PTR r=8 p=0xfffffff530e83400
+FINM ION-PTR minor=127 r=8 namep=0xffffff8c1fee4c74(r=8) fops=0xffffff8c202a34d0(r=8) node=0xfffffff530e83418
+FINM ION-ADD node=0xfffffff530e83418
+FINM LINKCHK nodes=30 dup=0
+FINM WALKORIG ion=0xfffffff530e83400
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+FINM WALKORIG dup minor=107 'ashmem'
+FINM WALKORIG dup minor=106 'alarm'
+FINM WALKORIG dup minor=103 'smartpa'
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+FINM REBUILD2 nodes=41 ok=41 lastw=8/8
+FINM REBUILD2 rb head.next=0xffffff8c20c10c90 head.prev=0xffffff8c1cf3caa8
+FINM LINKCHK walked=41 closed=1
+FINM WTEST addr=0xffffff8c21858428 r0=8 v0=0xfffffff530e83400 w=8 r1=8 v1=0xfffffff530e83400 eq=1
+FINM preinstall uhid_fops restored=0xffffff8c202a1c10
+FOPNULLDBG fd=10 file=0xfffffff3c274f040 fop=0xffffff802a23bca0 T=0xffffff802a23bca0 isT=1
+FOPNULLDBG write r=8 new=0xffffff8c20188960
+FINM preinstall fopnull r=0
+FINM install: enter uid=2000 euid=0
+FINM install: setresuid r1=0 r2=0 errno=0 uid=0
+FINM install: CapEff:	0000003fffffffff
+FINM install: Uid:	0	0	0	0
+FINM install: probe /system/bin/sh fd=13 errno=0
+FINM install: probe x.sh fd=13 errno=0
+FINM install: A dir=/data/local/tmp/replay/pack
+FINM install: B s=/data/local/tmp/replay/pack/busybox
+FINM install: calling rd_copy
+rdc: enter
+rdc: about-to-open-src
+ rdc: src fd=-1 errno=2
+FINM install: copy-to-data test=-1
+FINM install: setns pid1-mnt -> -1 errno=22
+FINM install: mounting...
+FINM install: overlay /data/local/tmp/replay/mnt_102951 -> 0 errno=17
+rdc: enter
+rdc: about-to-open-src
+ rdc: src fd=-1 errno=2
+rdc: enter
+rdc: about-to-open-src
+ rdc: src fd=-1 errno=2
+FINM install: busybox=-1 su=-1 (su=/data/local/tmp/replay/mnt_102951/su access=0)
+rdc: enter
+rdc: about-to-open-src
+ rdc: src fd=13 errno=2
+rdc: about-to-open-dst
+ rdc: dst fd=14 errno=2
+rdc: read 1052 total=1052
+rdc: done total=1052
+FINM install: daemon copy=0 (/data/local/tmp/replay/mnt_102951/rd_daemon.sh)
+FINM install: daemon spawn pid=8928
+FINM install: holding (sleep) FINM ambient: capset ok raised=38
+

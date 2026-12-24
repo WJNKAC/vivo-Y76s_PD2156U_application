@@ -1,0 +1,49 @@
+70 sprayed=0 (old spray disabled, using reference reclaim)
+70 KSP ok=1 (stack-probe handshake)
+71 KSP ok=1 (stack-probe handshake)
+71 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+72 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+73 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+73 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+74 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+74 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+75 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+76 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+76 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+77 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+77 SLIDE-OVERRIDE=0x1f10200000 (perf gave 0x1f10200000)
+78 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+79 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+79 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+80 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+80 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+81 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+82 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+82 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+83 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+83 kread: stamp fail addr=0xffffff9f1a77a558 n=8
+84 FINM mlsave next=0(r=-1) prev=0(r=-1)
+85 FINM mlsave next=0(r=-1) prev=0(r=-1)
+85 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+87 FINM mlsave next=0(r=-1) prev=0(r=-1)
+87 FINM mlsave next=0(r=-1) prev=0(r=-1)
+88 FINM mlsave next=0(r=-1) prev=0(r=-1)
+89 FINM mlsave next=0(r=-1) prev=0(r=-1)
+89 FINM mlsave next=0(r=-1) prev=0(r=-1)
+90 W: gogot t=90261675
+90 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+91 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+92 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+92 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+93 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+93 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+94 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+95 GEO gate: W=0xffffff80283bbce0 uhid=0xffffff9f1a810c88 sel=0xffffff9f1a77a558 ok=1
+95 sched_setattr[NORMAL n0] ret=0 errno=0
+96 
+96 
+97 
+98 
+98 

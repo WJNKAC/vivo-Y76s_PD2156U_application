@@ -1,0 +1,9 @@
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x17c3e00000 slide(selc)=0x17c3e00000
+try2: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try2 class=ROOT-FAIL
+  rebooted=no slide(host)=0xc9c800000 slide(selc)=0xc9c800000
+try3: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try3 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1100400000 slide(selc)=0x1100400000

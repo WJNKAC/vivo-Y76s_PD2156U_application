@@ -1,0 +1,4 @@
+# V1 lean-window (conservative): drop snapshot/fd/textread/logsync/earlyfops2 diagnostics; keep stamps & LONGSTAMP/RETRYSTAMP
+unset KS_SNAP KS_FDS KS_TEXTREAD KS_LOGSYNC KS_EARLYFOPS2
+AB_MISC_M1=1
+AB_TRACE=1

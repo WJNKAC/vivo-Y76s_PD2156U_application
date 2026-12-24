@@ -17,10 +17,15 @@ ADB=${ADB:-adb}
 HERE=$(cd "$(dirname "$0")" && pwd)
 TAG=${TAG:-diag}
 TRIES=${TRIES:-6}
-RESDIR="$HERE/results/stats-${TAG}"
+RESDIR=${RESDIR:-"$HERE/results/stats-${TAG}"}
 mkdir -p "$RESDIR"
 SUMMARY="$RESDIR/summary.txt"
-: > "$SUMMARY"
+VERDICTS="$RESDIR/verdicts.txt"
+: > "$SUMMARY"; : > "$VERDICTS"
+OVERRIDE_FILE=${OVERRIDE:-}
+MISC_CHECK=${MISC_CHECK:-0}
+SOAK=${SOAK:-60}
+DST=/data/local/tmp/replay
 ok=0; rootfail=0; apatchfail=0
 i=1
 TRY_BID=""; TRY_UP=""; TRY_AEE_LINES=0
@@ -60,7 +65,8 @@ collect_failure() {
 		BID_NOW=$(bootid); UP_NOW=$(uptime_s); BR=$(bootreason)
 		REBOOTED=no
 		case "${UP_NOW:-}" in ''|*[!0-9]*) ;; *) [ "$UP_NOW" -lt "${TRY_UP:-0}" ] && REBOOTED=yes;; esac
-		[ "$BID_NOW" != "$TRY_BID" ] && REBOOTED="$REBOOTED(bootid-changed)"
+		# note: /proc/sys/kernel/random/boot_id is altered by ghostlock on this device; do not use it for reboot detection
+		case "$BID_NOW" in "$TRY_BID") :;; *) echo "note: boot_id changed (ghostlock alters it): $TRY_BID -> $BID_NOW" >> "$TDIR/failure.txt";; esac
 		{
 			echo "class=$CLASS"
 			echo "try_boot_id=$TRY_BID try_uptime=${TRY_UP}s"
@@ -183,6 +189,47 @@ collect_failure() {
 	echo "  diag dir: $TDIR"
 }
 
+push_override() {
+	OV=/tmp/ghost_env.override.$$
+	if [ -n "${OVERRIDE_FILE:-}" ] && [ -f "$OVERRIDE_FILE" ]; then cp "$OVERRIDE_FILE" "$OV"; else : > "$OV"; fi
+	if [ "${MISC_CHECK:-0}" = "1" ]; then
+		grep -q '^AB_MISC_M1=' "$OV" 2>/dev/null || echo 'AB_MISC_M1=1' >> "$OV"
+		grep -q '^AB_TRACE=' "$OV" 2>/dev/null || echo 'AB_TRACE=1' >> "$OV"
+	fi
+	if [ -s "$OV" ]; then
+		"$ADB" -s "$SERIAL" push "$OV" "$DST/ghost_env.override" >/dev/null 2>&1
+		echo "  override: $(tr '\n' ';' < "$OV" | cut -c1-200)"
+	fi
+	rm -f "$OV"
+}
+
+pull_replay_ok() {
+	RF=$(dev 'ls -p /data/local/tmp/replay 2>/dev/null' | tr -d '\r')
+	echo "$RF" | while IFS= read -r f; do
+		case "$f" in ''|*/|pack|*.old.*) continue;; esac
+		"$ADB" -s "$SERIAL" exec-out cat "/data/local/tmp/replay/$f" > "$RESDIR/try${i}_art_$f" 2>/dev/null
+	done
+}
+
+aee_flags() {
+	CFI=0; MISC=0
+	if [ -s "$1" ]; then
+		grep -aq 'cfi_check_fail' "$1" && CFI=1
+		grep -aq 'misc_open' "$1" && MISC=1
+	fi
+}
+
+verdict_fail() {
+	M1=$(grep -a '\[ab\] M1=' "$OUT" | tail -1 | sed 's/.*\[ab\] M1=//'); [ -z "$M1" ] && M1=na
+	CFI=0; MISC=0; NEWAEE=0; OTHER=0
+	TD="$RESDIR/try$i"
+	if [ -s "$TD/aee_history_new.txt" ]; then NEWAEE=1; aee_flags "$TD/aee_history_new.txt"; fi
+	[ -f "$TD/dev_pstore_crash.txt" ] && grep -aq 'cfi_check_fail' "$TD/dev_pstore_crash.txt" && CFI=1
+	[ -f "$TD/dev_pstore_crash.txt" ] && grep -aq 'misc_open' "$TD/dev_pstore_crash.txt" && MISC=1
+	if [ "$NEWAEE" = "1" ] && [ "$CFI" = "0" ] && [ "$MISC" = "0" ]; then OTHER=1; fi
+	echo "try$i: FAIL class=$1 m1=$M1 cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER" >> "$VERDICTS"
+}
+
 # ---------- selftest ----------
 if [ "${1:-}" = "--selftest" ]; then
 	i=0; RESDIR="$HERE/results/stats-selftest"; mkdir -p "$RESDIR"; SUMMARY="$RESDIR/summary.txt"; : > "$SUMMARY"
@@ -215,6 +262,7 @@ while [ "$i" -le "$TRIES" ]; do
 		cp "$RESDIR/try${i}_prep.log" "$RESDIR/try${i}_prep_fail.log" 2>/dev/null
 		i=$((i + 1)); continue
 	fi
+	push_override
 	TRY_BID=$(bootid); TRY_UP=$(uptime_s); TRY_AEE_LINES=$(aee_lines)
 	OUT="$RESDIR/try${i}_chain.log"
 	"$ADB" -s "$SERIAL" shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev/null" > "$OUT" 2>&1
@@ -222,22 +270,61 @@ while [ "$i" -le "$TRIES" ]; do
 	if echo "$RES" | grep -q 'CHAIN-RESULT=OK'; then
 		echo "try$i: OK   ($RES)"
 		echo "try$i: OK" >> "$SUMMARY"; ok=$((ok + 1))
+		M1=$(grep -a '\[ab\] M1=' "$OUT" | tail -1 | sed 's/.*\[ab\] M1=//'); [ -z "$M1" ] && M1=na
+		M2=na; SOAKRES=na
+		if [ "$MISC_CHECK" = "1" ]; then
+			M2OUT="$RESDIR/try${i}_misc_m2.txt"
+			"$ADB" -s "$SERIAL" shell "su -c 'sh /data/local/tmp/replay/pack/misc_check.sh --mode m2 --soak $SOAK'" > "$M2OUT" 2>&1
+			M2=$(grep -a 'MISC-CHECK=' "$M2OUT" | tail -1 | sed 's/.*MISC-CHECK=//' | tr -d '\r' | cut -d' ' -f1); [ -z "$M2" ] && M2="FAIL(no-output)"
+			SOAKRES=$(grep -a 'SOAK=' "$M2OUT" | tail -1 | sed 's/.*SOAK=//' | tr -d '\r' | cut -d' ' -f1); [ -z "$SOAKRES" ] && SOAKRES="FAIL(no-output)"
+			[ "${SOAK:-0}" = "0" ] && SOAKRES=skip
+		fi
+		AEE_AFTER=$(aee_lines); NEWAEE=0
+		if [ "${AEE_AFTER:-0}" -gt "${TRY_AEE_LINES:-0}" ]; then
+			NEWAEE=1
+			dev "tail -n +$((TRY_AEE_LINES + 1)) /data/vendor/aee_exp/db_history" > "$RESDIR/try${i}_aee_new.txt" 2>/dev/null
+		else
+			: > "$RESDIR/try${i}_aee_new.txt"
+		fi
+		aee_flags "$RESDIR/try${i}_aee_new.txt"
+		UP_NOW=$(uptime_s); REB=no
+		case "${UP_NOW:-}" in ''|*[!0-9]*) ;; *) [ "$UP_NOW" -lt "${TRY_UP:-0}" ] && REB=yes;; esac
+		pull_replay_ok
+		OTHER=0
+		if [ "$NEWAEE" = "1" ] && [ "$CFI" = "0" ] && [ "$MISC" = "0" ]; then OTHER=1; fi
+		echo "try$i: OK late=ok m1=$M1 m2=$M2 soak=$SOAKRES cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER reboot=$REB" >> "$VERDICTS"
+		GATE_FAIL=0
+		case "$M1" in OK) :;; *) [ "$MISC_CHECK" = "1" ] && GATE_FAIL=1;; esac
+		case "$M2" in OK) :;; *) [ "$MISC_CHECK" = "1" ] && GATE_FAIL=1;; esac
+		case "$SOAKRES" in OK|skip) :;; *) [ "$MISC_CHECK" = "1" ] && GATE_FAIL=1;; esac
+		[ "$CFI" = "1" ] && GATE_FAIL=1
+		[ "$MISC" = "1" ] && GATE_FAIL=1
+		[ "$NEWAEE" = "1" ] && GATE_FAIL=1
+		[ "$REB" = "yes" ] && GATE_FAIL=1
+		if [ "$GATE_FAIL" = "1" ]; then
+			echo "try$i: GATE-FAIL (m1=$M1 m2=$M2 soak=$SOAKRES cfi=$CFI miscopen=$MISC newaee=$NEWAEE reboot=$REB)"
+			collect_failure "LATE-OK-GATE-FAIL" "$OUT"
+		fi
 	elif echo "$RES" | grep -q 'CHAIN-RESULT=FAIL('; then
 		if echo "$RES" | grep -q 'CHAIN-RESULT=FAIL(late-'; then
 			echo "try$i: APATCH-FAIL ($RES)"; echo "try$i: APATCH-FAIL $RES" >> "$SUMMARY"; apatchfail=$((apatchfail + 1))
 			collect_failure "APATCH-FAIL" "$OUT"
+			verdict_fail "APATCH-FAIL"
 		else
 			echo "try$i: ROOT-FAIL ($RES)"; echo "try$i: ROOT-FAIL $RES" >> "$SUMMARY"; rootfail=$((rootfail + 1))
 			collect_failure "ROOT-FAIL" "$OUT"
+			verdict_fail "ROOT-FAIL"
 		fi
 	elif grep -aq '\[chain\] su_ns id: uid=0(root)' "$OUT" && grep -aq '\[late\]' "$OUT"; then
 		echo "try$i: APATCH-FAIL(no-result; device lost/reboot during APatch phase)"
 		echo "try$i: APATCH-FAIL(no-result)" >> "$SUMMARY"; apatchfail=$((apatchfail + 1))
 		collect_failure "APATCH-FAIL(no-result)" "$OUT"
+		verdict_fail "APATCH-FAIL(no-result)"
 	else
 		echo "try$i: ROOT-FAIL(no-result; ghostlock crash/reboot)"
 		echo "try$i: ROOT-FAIL(no-result)" >> "$SUMMARY"; rootfail=$((rootfail + 1))
 		collect_failure "ROOT-FAIL(no-result)" "$OUT"
+		verdict_fail "ROOT-FAIL(no-result)"
 	fi
 	echo "  detail log: $OUT"
 	sleep 3
@@ -252,5 +339,6 @@ rootok=$((ok + apatchfail))
 	echo "trials=$TRIES total=$total ok=$ok root_fail=$rootfail apatch_fail=$apatchfail"
 	[ "$total" -gt 0 ] && echo "overall_success_rate=$ok/$total"
 	[ "$rootok" -gt 0 ] && echo "apatch_side_success_given_root=$ok/$rootok"
+	echo "verdicts=$VERDICTS"
 } | tee "$RESDIR/stats.txt"
 exit 0

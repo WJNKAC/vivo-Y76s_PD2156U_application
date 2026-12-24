@@ -35,6 +35,9 @@ manual_replay/
 ├── run.sh                  # 主机：重启 → clean_push → 链 → 解析/重试
 ├── clean_push.sh           # 主机：清理 + push pack + 现场取 APD/busybox/ko/测试模块/sctool
 ├── stats.sh                # 主机：N 次新 boot 单次尝试统计成功率；失败时抓 pstore/AEE/last_kmsg/selc 等
+├── ab.sh                   # 主机：A/B 驱动（OVERRIDE variant + MISC_CHECK），汇总 O1/O2/O3
+├── ab/*.env                # ghostlock env 变体（v0 baseline、v2_mlsave0、v5_... 等）
+├── AB_RESULTS.md           # A/B 结果、根因定位与剩余问题
 ├── README.md / RESULTS_late_load.md / RESULTS_stats.md / RESULTS_diag.md / BASELINE.md
 ├── results/stats-20261223/ # 首批 16 次统计的逐次 host 日志 + 失败诊断
 ├── results/stats-diag1|2/  # 增强诊断重跑（各 6 次）的失败全量现场（parse/failure/pstore/AEE 元数据/…）
@@ -43,6 +46,9 @@ manual_replay/
     ├── run_chain.sh        # 设备链：root 链 → apatch_start.sh → 自动校验 → 启动管理器
     ├── persist_chain.sh    # 不清理 /data/adb 的跨重启持久化测试（root 链 → apatch_start --keep → 校验）
     ├── apatch_start.sh     # 提权后 APatch 侧**单入口**：clean/--keep、APD、官方 late-load、su 路径、busybox
+    ├── ghost_env.base.sh   # ghostlock_v5.73 基线 env（静态 flag）
+    ├── ghost_env.final.sh  # A/B 候选最终 env（unset KS_MLSAVE KS_MLRESTORE_EARLY）
+    ├── misc_check.sh       # O1：misc 41 项/ sysfs / golden 校验 + open 探针 + soak
     └── sctool              # supercall helper 二进制（源码 ../src/late_load/sctool.c）
 ```
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
@@ -123,6 +129,25 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
 - 增强诊断重跑 12 次（diag1/diag2）：整链 8/12，4 次 ROOT-FAIL 全部抓齐现场；无 APatch 阶段失败。累计 28 次：整链 20/28、
   根链成功 21/28、根链成功下 APatch 侧 20/21、明确 `FAIL(late-*)` 0；所有失败均有内核异常证据（ghostlock CFI 失败或
   任意进程 `misc_open` 崩溃）。详见 [RESULTS_diag.md](RESULTS_diag.md) 与 `results/stats-diag{1,2}/`。
+
+## A/B：ghostlock flag 与 O1/O2/O3
+
+- `pack/ghost_env.base.sh` 保存基线 env；`run_chain.sh` 在 base 后 source 可选
+  `/data/local/tmp/replay/ghost_env.override`（`KEY=VAL` 或 `unset KEY`）。无 override 时与基线等价。
+- `clean_push.sh` 支持 `ENV_FILE=<env>`（push 为 override）；`pack/ghost_env.final.sh` 为当前候选：
+  `unset KS_MLSAVE KS_MLRESTORE_EARLY`（保留 MLSAVE3/LOGSYNC）。
+- `pack/misc_check.sh` 校验 `/proc/misc` 41 项与 `/sys/class/misc`/golden 一致、开 `/dev/{ashmem,ion,uhid,alarm}`、
+  可选 soak；`stats.sh` 的 `OVERRIDE=`/`MISC_CHECK=1`/`SOAK=` 会在 root 后（M1）与 late 后（M2/soak）跑校验。
+- 用法：
+  ```
+  # 单个 variant，3 次全新 boot，soak 60s
+  SERIAL=... TRIES=3 SOAK=60 sh ab.sh v2_mlsave0
+  # 普通 run 使用候选 env
+  ENV_FILE=pack/ghost_env.final.sh sh run.sh
+  ```
+- 结果/结论见 [AB_RESULTS.md](AB_RESULTS.md)：`v2_mlsave0` 18 次 17 OK（仅 1 次 forge-window misc_open、0 CFI），
+  成功 run 的 M1/M2/soak 全部通过、late 阶段 17/17；但严格零失败/零 CFI 仍需二进制级改造
+  （CFI 精确目标为伪造 `T.read`=`configfs_read_file.cfi_jt` 的运行地址高 32 位被清零；见 AB_RESULTS §3）。
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 

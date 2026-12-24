@@ -1,0 +1,46 @@
+== failure try2 class=ROOT-FAIL(no-result)
+slide(host)=0x44c600000 slide(selc)=0x44c600000 rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM install: probe x.sh fd=13 errno=0
+FINM install: A dir=/data/local/tmp/replay/pack
+FINM install: B s=/data/local/tmp/replay/pack/busybox
+FINM install: calling rd_copy
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff80257abc70, g_W=0xffffff80257abce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+FINM WALKORIG dup minor=107 'ashmem'
+FINM WALKORIG dup minor=106 'alarm'
+FINM WALKORIG dup minor=103 'smartpa'
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+FINM REBUILD2 nodes=41 ok=41 lastw=8/8
+FINM REBUILD2 rb head.next=0xffffff8456c10c90 head.prev=0xffffff8450d01aa8
+FINM WTEST addr=0xffffff8457858428 r0=8 v0=0xffffffeaf0fb0600 w=8 r1=8 v1=0xffffffeaf0fb0600 eq=1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 08:09:31 CST 2026,1,4423040
+-- pstore crash grep --

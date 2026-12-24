@@ -1,0 +1,22 @@
+== failure try1 class=ROOT-FAIL(no-result)
+slide(host)=0xfdd000000 slide(selc)=0xfdd000000 rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM mlsave next=0(r=-1) prev=0(r=-1)
+FINM mlnow next=0(r=-1) prev=0(r=-1)
+FINM mlsave2 r1=-1 r2=-1 next=0 prev=0
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff8025c8bc70, g_W=0xffffff8025c8bce0 off=0x70)
+-- object state --
+UHID slot=0xffffff8fe7610c88
+STAGE0 uhid_slot=0xffffff8fe7610c88 R=0xffffff8025c8bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff8fe7610c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:11:01 CST 2026,1,4434867
+-- pstore crash grep --
+1525-[   94.470181] -(1)[7877:Binder:7852_3]CPU: 1 PID: 7877 Comm: Binder:7852_3 Tainted: P S      W  O    4.14.186+ #1
+1528:[   94.470207] -(1)[7877:Binder:7852_3]pc : misc_open+0x48/0x190
+1529:[   94.470214] -(1)[7877:Binder:7852_3]lr : misc_open+0x30/0x190
+1699:[   94.472250] -(1)[7877:Binder:7852_3] misc_open+0x48/0x190

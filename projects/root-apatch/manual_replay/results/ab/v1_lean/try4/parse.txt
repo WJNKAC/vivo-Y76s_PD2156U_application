@@ -1,0 +1,11 @@
+== failure try4 class=ROOT-FAIL(no-result)
+slide(host)=0x18e1400000 slide(selc)=0x18e1400000 rebooted=yes bootreason=reboot
+-- last FINM stage --
+FINM mlsave next=0(r=-1) prev=0(r=-1)
+-- last stamps --
+
+-- object state --
+UHID slot=0xffffff98eba10c88
+-- AEE new history --
+androidboot.bootreason=reboot @ 2026-12-24 07:47:21.818043
+-- pstore crash grep --

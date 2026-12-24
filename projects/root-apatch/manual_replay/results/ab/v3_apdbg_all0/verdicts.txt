@@ -1,0 +1,2 @@
+try1: OK late=ok m1=OK m2=OK soak=skip cfi=0 miscopen=0 newaee=0 other=0 reboot=no
+try2: OK late=ok m1=OK m2=OK soak=skip cfi=0 miscopen=0 newaee=0 other=0 reboot=no

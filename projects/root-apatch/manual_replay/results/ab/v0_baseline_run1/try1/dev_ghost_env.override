@@ -1,0 +1,3 @@
+# V0 baseline: same flags as ghost_env.base.sh (no overrides)
+AB_MISC_M1=1
+AB_TRACE=1

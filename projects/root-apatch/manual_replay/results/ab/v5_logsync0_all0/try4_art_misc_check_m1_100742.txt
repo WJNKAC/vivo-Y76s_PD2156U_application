@@ -1,0 +1,8 @@
+MISC-MODE=m1 date=Thu Dec 24 10:07:42 CST 2026 enforce=Permissive
+MISC-LIST=OK(count=41,proc==sysfs==golden)
+PROBE=OK /dev/ashmem
+PROBE=OK /dev/ion
+PROBE=OK /dev/uhid
+PROBE=OK /dev/alarm
+PROBES= ashmem=ok ion=ok uhid=ok alarm=ok
+MISC-CHECK=OK mode=m1

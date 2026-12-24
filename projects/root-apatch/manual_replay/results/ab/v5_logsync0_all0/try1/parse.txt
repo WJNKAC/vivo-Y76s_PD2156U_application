@@ -1,0 +1,18 @@
+== failure try1 class=ROOT-FAIL(no-result)
+slide(host)=0xb47800000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+
+-- last stamps --
+
+-- object state --
+
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:00:20 CST 2026,1,4385773
+-- pstore crash grep --
+1476:[   81.950554]  (0)[8792:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 50d83e00
+1486:[   81.950669] -(0)[8792:ghostlock_v5.73]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1491-[   81.950765] -(0)[8792:ghostlock_v5.73]CPU: 0 PID: 8792 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1494:[   81.950796] -(0)[8792:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1495-[   81.950808] -(0)[8792:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1637:[   81.952457] -(0)[8792:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+1638-[   81.952463] -(0)[8792:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764

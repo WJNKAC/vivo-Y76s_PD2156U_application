@@ -1,0 +1,4 @@
+try1: FAIL class=ROOT-FAIL(no-result) m1=na cfi=0 miscopen=1
+try2: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 reboot=no
+try3: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 reboot=no
+try4: FAIL class=ROOT-FAIL(no-result) m1=na cfi=0 miscopen=0

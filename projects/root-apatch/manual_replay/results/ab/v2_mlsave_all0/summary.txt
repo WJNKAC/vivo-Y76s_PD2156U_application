@@ -1,0 +1,9 @@
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x18b0e00000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 09:35:05 CST 2026,1,4350616
+  last-FINM: FINM WALKORIG dup minor=223 'uinput'

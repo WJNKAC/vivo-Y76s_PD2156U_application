@@ -1,0 +1,1 @@
+try1: FAIL class=ROOT-FAIL(no-result) m1=na cfi=0 miscopen=0 newaee=1 other=1

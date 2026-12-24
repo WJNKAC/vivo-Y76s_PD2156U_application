@@ -1,0 +1,40 @@
+===== try 1/4 =====
+  override: # V1 lean-window: drop diagnostic/stamp/snapshot/long-wait flags; skip early mlsave read;unset KS_CREDSTAMP KS_SNAP KS_FDS KS_WSTAMP KS_IP4STAMP KS_PRESTAMP KS_PRESTAMP2 KS_TEXTREAD KS_G1STAMP KS_LOGS
+try1: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try1
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try1_chain.log
+===== try 2/4 =====
+  override: # V1 lean-window: drop diagnostic/stamp/snapshot/long-wait flags; skip early mlsave read;unset KS_CREDSTAMP KS_SNAP KS_FDS KS_WSTAMP KS_IP4STAMP KS_PRESTAMP KS_PRESTAMP2 KS_TEXTREAD KS_G1STAMP KS_LOGS
+try2: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try2
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try2_chain.log
+===== try 3/4 =====
+  override: # V1 lean-window: drop diagnostic/stamp/snapshot/long-wait flags; skip early mlsave read;unset KS_CREDSTAMP KS_SNAP KS_FDS KS_WSTAMP KS_IP4STAMP KS_PRESTAMP KS_PRESTAMP2 KS_TEXTREAD KS_G1STAMP KS_LOGS
+try3: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try3
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try3_chain.log
+===== try 4/4 =====
+  override: # V1 lean-window: drop diagnostic/stamp/snapshot/long-wait flags; skip early mlsave read;unset KS_CREDSTAMP KS_SNAP KS_FDS KS_WSTAMP KS_IP4STAMP KS_PRESTAMP KS_PRESTAMP2 KS_TEXTREAD KS_G1STAMP KS_LOGS
+try4: ROOT-FAIL (CHAIN-RESULT=FAIL(no-daemon))
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try4
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try4_chain.log
+================ APATCH-STATS (ab_v1_lean) ================
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1d8e000000 slide(selc)=
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try2: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try2 class=ROOT-FAIL
+  rebooted=no slide(host)=0x144aa00000 slide(selc)=0x144aa00000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try3: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try3 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1080000000 slide(selc)=0x1080000000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try4: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try4 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1018600000 slide(selc)=0x1018600000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+trials=4 total=4 ok=0 root_fail=4 apatch_fail=0
+overall_success_rate=0/4
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/verdicts.txt

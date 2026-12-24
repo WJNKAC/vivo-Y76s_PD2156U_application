@@ -1,0 +1,26 @@
+== failure try3 class=ROOT-FAIL(no-result)
+slide(host)=0x7a600000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM heal1 skipped (KS_NOHEAL1)
+FINM heal1-done
+FINM perm-enter
+FINM perm va=0xffffff8084302af8 pa_i=0xffffffdd7fffa810 pte_i=0x60000041d02f93 g1=0xffffffe5c0000000
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff8027fb3c70, g_W=0xffffff8027fb3ce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff8084c10c88
+STAGE0 uhid_slot=0xffffff8084c10c88 R=0xffffff8027fb3cc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff8084c10c88 fo=0 r=-1
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:59:21 CST 2026,1,4364242
+-- pstore crash grep --
+1710:[   82.099708]  (0)[8704:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 83b83e00
+1720:[   82.099902] -(0)[8704:ghostlock_v5.73]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1725-[   82.100068] -(0)[8704:ghostlock_v5.73]CPU: 0 PID: 8704 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1728:[   82.100130] -(0)[8704:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1729-[   82.100153] -(0)[8704:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1871:[   82.105306] -(0)[8704:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+1872-[   82.105325] -(0)[8704:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764

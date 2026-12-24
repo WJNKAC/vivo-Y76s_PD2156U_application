@@ -1,0 +1,67 @@
+PREFORK child=8752
+EARLYMEM fd=600 errno=0
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8749 want_tid=8753 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8749 count=5461
+SCRATCH_MIN tid=8753 base=0xffffff8029230000 win=0xffffff8029233cb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8758
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8749 want_tid=8758 total=625 kern=625 n_tids=1
+PERFDBG   tid=8749 count=625
+PERFDBG pid=8749 want_tid=8758 total=0 kern=0 n_tids=0
+PERF stack_base=0xffffff802a5a0000  W=0xffffff802a5a3ce0
+KSP ok=1 (stack-probe handshake)
+PERF top1=0x1080000000/88  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff9088081f58 minip_slide=0x1080000000 (2MB-aligned=1) kn=512
+PERF slide=0x1080000000 hits=88/512 CONFIDENT(minip-agree)
+SLIDE-OVERRIDE=0x1080000000 (perf gave 0x1080000000)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff908a610c88 n=8
+UHID slot=0xffffff908a610c88
+MINEXP misc_list=0xffffff908a57a558 R=0xffffff8029233cb0
+PERF misc_list=0xffffff908a57a558 minor=255
+TID 8749 state=[R ] wchan=0
+TID 8753 state=[S ] wchan=do_select
+TID 8758 state=[S ] wchan=hrtimer_nanosleep
+TID 8759 state=[S ] wchan=rt_mutex_wait_proxy_lock
+SLIDE-READY 0x1080000000 (waited 0ms)
+PERFDBG pid=8749 want_tid=8826 total=5459 kern=5459 n_tids=1
+PERFDBG   tid=8749 count=5459
+SC2 0 tid=8826 base=0xffffff802a6f0000 win=0xffffff802a6f3cb0
+PERFDBG pid=8749 want_tid=8827 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8749 count=5461
+SC2 1 tid=8827 base=0xffffff802a728000 win=0xffffff802a72bcb0
+SC2 B=0xffffff802a6f3cb0 C=0xffffff802a72bcb0
+M: go t=76987310
+REQUEUE-PRE waiter_waiting=1 waited=0ms
+W: gogot t=76988174
+M: req t=77238590
+M: futexpre fw=0 ft=0x2237 fc=0x80002236
+REQUEUE try=1 ret=-1 errno=35  -> EDEADLK (hit) t=77238796
+M: futexpost fw=0 ft=0x80002237 fc=0x80002236 hit=1 r=-1 eno=35
+WAKE waiter ret=-1 errno=22
+GEO gate: W=0xffffff802a5a3ce0 uhid=0xffffff908a610c88 sel=0xffffff908a57a558 ok=1
+W: WAIT_REQUEUE_PI ret=-1 errno=110
+W: requeue_complete=1 spins=0 waiter_wait_ok=1
+WAITER UNLOCK chain ret=0 errno=110
+WAITER wait owner_chain_done=1 (spins 0)
+OWNER chain done ret=0 errno=0 chain_done=1
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff908a4dbcb8
+STAGE0 uhid_slot=0xffffff908a610c88 R=0xffffff802a5a3cc0 KS_W13=- KS_W14=-
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff908a57a558 n=8
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff908a57a560 n=8
+FINM mlnow next=0(r=-1) prev=0(r=-1)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+EARLY-BR open fd=500 errno=35 stamp=-1 fail gap=18000278 us [open=66 cmd=0 paused=0]
+g_stamp_done=2 — stamp fail, abort (no bridge)

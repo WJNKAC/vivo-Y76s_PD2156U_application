@@ -1,0 +1,9 @@
+================ APATCH-STATS (ab_v6_cfipatch) ================
+try1: ROOT-FAIL(no-result)
+== failure try1 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x14e0c00000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at report_usercopy+0x58/0x60,Thu Dec 24 10:23:29 CST 2026,1,4345233
+  last-FINM: FINM cfipatch pte wr q1=8 q2=8
+trials=1 total=1 ok=0 root_fail=1 apatch_fail=0
+overall_success_rate=0/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v6_cfipatch/verdicts.txt

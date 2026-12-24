@@ -1,0 +1,20 @@
+===== try 1/3 =====
+  override: # v2_mlsave0 (from baseline);unset KS_MLSAVE KS_MLRESTORE_EARLY;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8964 shx=9006 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_081428.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave0/try1_chain.log
+===== try 2/3 =====
+  override: # v2_mlsave0 (from baseline);unset KS_MLSAVE KS_MLRESTORE_EARLY;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=8937 shx=8981 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_081710.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave0/try2_chain.log
+===== try 3/3 =====
+  override: # v2_mlsave0 (from baseline);unset KS_MLSAVE KS_MLRESTORE_EARLY;AB_MISC_M1=1;AB_TRACE=1;
+try3: OK   (CHAIN-RESULT=OK daemon=8895 shx=8921 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_081953.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave0/try3_chain.log
+================ APATCH-STATS (ab_v2_mlsave0) ================
+try1: OK
+try2: OK
+try3: OK
+trials=3 total=3 ok=3 root_fail=0 apatch_fail=0
+overall_success_rate=3/3
+apatch_side_success_given_root=3/3
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave0/verdicts.txt

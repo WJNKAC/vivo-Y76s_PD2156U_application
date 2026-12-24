@@ -1,0 +1,35 @@
+===== try 1/5 =====
+  override: # V2 final candidate: disable all early/later misc-head save/restore flags (mlsave/mlrestore_early/mlsave3);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8964 shx=9007 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_091832.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try1_chain.log
+===== try 2/5 =====
+  override: # V2 final candidate: disable all early/later misc-head save/restore flags (mlsave/mlrestore_early/mlsave3);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=8926 shx=8969 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_092224.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try2_chain.log
+===== try 3/5 =====
+  override: # V2 final candidate: disable all early/later misc-head save/restore flags (mlsave/mlrestore_early/mlsave3);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;AB_MISC_M1=1;AB_TRACE=1;
+try3: OK   (CHAIN-RESULT=OK daemon=8863 shx=8905 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_092623.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try3_chain.log
+===== try 4/5 =====
+  override: # V2 final candidate: disable all early/later misc-head save/restore flags (mlsave/mlrestore_early/mlsave3);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;AB_MISC_M1=1;AB_TRACE=1;
+try4: OK   (CHAIN-RESULT=OK daemon=8977 shx=9020 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_093023.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try4_chain.log
+===== try 5/5 =====
+  override: # V2 final candidate: disable all early/later misc-head save/restore flags (mlsave/mlrestore_early/mlsave3);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;AB_MISC_M1=1;AB_TRACE=1;
+try5: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try5
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/try5_chain.log
+================ APATCH-STATS (ab_v2_mlsave_all0) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x18b0e00000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 09:35:05 CST 2026,1,4350616
+  last-FINM: FINM WALKORIG dup minor=223 'uinput'
+trials=5 total=5 ok=4 root_fail=1 apatch_fail=0
+overall_success_rate=4/5
+apatch_side_success_given_root=4/4
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave_all0/verdicts.txt

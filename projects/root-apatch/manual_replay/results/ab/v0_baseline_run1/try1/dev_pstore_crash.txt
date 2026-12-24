@@ -1,0 +1,96 @@
+1518-[   94.446714]  (4)[1526:kworker/u16:19]BATTERY_LIB: battery_lib_get_tbat: tbat=175,res=[143458,143458],ntc_volt=[1939,1939],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+1519-[   94.448575]  (4)[1526:kworker/u16:19]FUELSUMMARY: fex_running: scene:2
+1520:[   94.470105] -(1)[7877:Binder:7852_3]Internal error: Accessing user space memory outside uaccess.h routines: 9600000f [#1] PREEMPT SMP
+1521-[   94.470126] -(1)[7877:Binder:7852_3]disable aee kernel api
+1522-[   94.470129] -(1)[7877:Binder:7852_3]Kernel Offset: 0xfdd000000 from 0xffffff8008000000
+1523-[   94.470138] -(1)[7877:Binder:7852_3]PHYS_OFFSET: 0xfffffff640000000
+1524-[   94.470143] -(1)[7877:Binder:7852_3]Modules linked in: wlan_drv_gen4m ffffff8fdfb7e000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff8fdfb70000           (null) 32768 0 (O) gps_drv ffffff8fdfb48000           (null) 126976 0 (O) fmradio_drv ffffff8fdfaeb000           (null) 299008 0 (O) bt_drv ffffff8fdfad8000           (null) 49152 0 (O) wmt_drv ffffff8fdf941000           (null) 1380352 0 (O) fpsgo ffffff8fdf875000           (null) 815104 0 (PO) kheaders ffffff8fdf523000           (null) 3334144 0 
+1525-[   94.470181] -(1)[7877:Binder:7852_3]CPU: 1 PID: 7877 Comm: Binder:7852_3 Tainted: P S      W  O    4.14.186+ #1
+1526-[   94.470186] -(1)[7877:Binder:7852_3]Hardware name: MT6833V/ZA (DT)
+1527-[   94.470193] -(1)[7877:Binder:7852_3]task: 0000000073d55838 task.stack: 000000001190db53
+1528:[   94.470207] -(1)[7877:Binder:7852_3]pc : misc_open+0x48/0x190
+1529:[   94.470214] -(1)[7877:Binder:7852_3]lr : misc_open+0x30/0x190
+1530-[   94.470219] -(1)[7877:Binder:7852_3]sp : ffffff8023433ab0 pstate : 00400145
+1531-[   94.470224] -(1)[7877:Binder:7852_3]x29: ffffff8023433ab0 x28: ffffff8fe6d023b0 
+1532-[   94.470232] -(1)[7877:Binder:7852_3]x27: ffffff8fe6d023b0 x26: ffffffcbee122668 
+1533-[   94.470239] -(1)[7877:Binder:7852_3]x25: 0000000000000000 x24: 000000001ec50000 
+1534-[   94.470247] -(1)[7877:Binder:7852_3]x23: ffffff8fe757a558 x22: 000000001ec50000 
+1535-[   94.470254] -(1)[7877:Binder:7852_3]x21: 000000000000006b x20: ffffffccea051818 
+1536-[   94.470261] -(1)[7877:Binder:7852_3]x19: ffffffcbee122640 x18: ffffffa794000000 
+1537-[   94.470269] -(1)[7877:Binder:7852_3]x17: 0000000000000002 x16: 0000000000000150 
+1538-[   94.470276] -(1)[7877:Binder:7852_3]x15: ffffffffffffffff x14: 000000000000002a 
+1539-[   94.470283] -(1)[7877:Binder:7852_3]x13: 000000000000008c x12: 0000000000000000 
+1540-[   94.470290] -(1)[7877:Binder:7852_3]x11: 0000000000000000 x10: 0000000000000000 
+1541-[   94.470297] -(1)[7877:Binder:7852_3]x9 : 0000000000000000 x8 : 00000000e757a538 
+1542-[   94.470305] -(1)[7877:Binder:7852_3]x7 : 0000000000000000 x6 : 0000000000040006 
+1543-[   94.470312] -(1)[7877:Binder:7852_3]x5 : 0000000000000000 x4 : 0000000000000000 
+1544-[   94.470319] -(1)[7877:Binder:7852_3]x3 : 0000000000000001 x2 : ffffffcbee122650 
+1545-[   94.470326] -(1)[7877:Binder:7852_3]x1 : ffffffcbee122640 x0 : ffffff8fe757a528 
+1546-[   94.470334] -(1)[7877:Binder:7852_3]
+1547-[   94.470334] PC: 0xffffff8fe57e4d9c:
+1548-[   94.470340] -(1)[7877:Binder:7852_3]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+1549-[   94.470357] -(1)[7877:Binder:7852_3]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+1550-[   94.470372] -(1)[7877:Binder:7852_3]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+1551-[   94.470387] -(1)[7877:Binder:7852_3]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+1552-[   94.470402] -(1)[7877:Binder:7852_3]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+1553-[   94.470417] -(1)[7877:Binder:7852_3]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+1554-[   94.470432] -(1)[7877:Binder:7852_3]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+1555-[   94.470446] -(1)[7877:Binder:7852_3]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+1556-[   94.470462] -(1)[7877:Binder:7852_3]
+1557-[   94.470462] LR: 0xffffff8fe57e4d84:
+1558-[   94.470468] -(1)[7877:Binder:7852_3]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+1559-[   94.470483] -(1)[7877:Binder:7852_3]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+1560-[   94.470498] -(1)[7877:Binder:7852_3]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+1561-[   94.470512] -(1)[7877:Binder:7852_3]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+1562-[   94.470527] -(1)[7877:Binder:7852_3]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+1563-[   94.470542] -(1)[7877:Binder:7852_3]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+1564-[   94.470557] -(1)[7877:Binder:7852_3]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+1565-[   94.470572] -(1)[7877:Binder:7852_3]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+1566-[   94.470587] -(1)[7877:Binder:7852_3]
+1567-[   94.470587] SP: 0xffffff8023433a30:
+1568-[   94.470593] -(1)[7877:Binder:7852_3]3a30  1ec50000 00000000 00000000 00000000 ee122668 ffffffcb e6d023b0 ffffff8f
+1569-[   94.470608] -(1)[7877:Binder:7852_3]3a50  e6d023b0 ffffff8f 23433ab0 ffffff80 e57e4e04 ffffff8f 23433ab0 ffffff80
+--
+1697-[   94.472220] -(1)[7877:Binder:7852_3] do_mem_abort+0x70/0x13c
+1698-[   94.472234] -(1)[7877:Binder:7852_3] el1_da+0x20/0x38
+1699:[   94.472250] -(1)[7877:Binder:7852_3] misc_open+0x48/0x190
+1700-[   94.472267] -(1)[7877:Binder:7852_3] chrdev_open+0x1d0/0x294
+1701-[   94.472284] -(1)[7877:Binder:7852_3] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+1702-[   94.472300] -(1)[7877:Binder:7852_3] path_openat+0xbd0/0x17f4
+1703-[   94.472315] -(1)[7877:Binder:7852_3] do_filp_open+0x74/0x11c
+1704-[   94.472330] -(1)[7877:Binder:7852_3] do_sys_open+0x138/0x284
+1705-[   94.472344] -(1)[7877:Binder:7852_3] SyS_openat+0x10/0x18
+1706-[   94.472358] -(1)[7877:Binder:7852_3] el0_irq_naked+0x370/0x3ac
+1707-[   94.472570] -(1)[7877:Binder:7852_3]mrdump: cpu[1] tsk:0000000073d55838 ti:000000001190db53
+1708-[   94.473198] -(1)[7877:Binder:7852_3][msdc]====== Null msdc0, dump skipped ======
+1709-[   94.473211] -(1)[7877:Binder:7852_3][msdc]====== msdc1 dump ======
+1710-[   94.473225] -(1)[7877:Binder:7852_3]mrdump: add MSDC:0xffffff8fe820b024 sz:0x0 failed
+1711-[   94.477407] -(1)[7877:Binder:7852_3]ufshcd bootdevice: cmd history on
+1712-[   94.486867] -(1)[7877:Binder:7852_3]mrdump: add CCCI:0xffffffccf13d0000 sz:0x0 failed
+1713-[   94.486886] -(1)[7877:Binder:7852_3]mrdump: add MD:0xffffffccf0c00000 sz:0x0 failed
+1714-[   94.486899] -(1)[7877:Binder:7852_3]mrdump: add ADSP:0xffffffccf0c00000 sz:0x0 failed
+1715-[   94.487487] -(1)[7877:Binder:7852_3]exception reboot
+1716-[   94.487644] -(1)[7877:Binder:7852_3]wdt_arch_reset: mode=0x3
+1717-[   94.492587] -(1)[7877:Binder:7852_3]wdt_arch_reset: compatible node found: toprgu
+1718-[   94.492769] -(1)[7877:Binder:7852_3]wdt_arch_reset: wdt_mode=0x7d
+1719-[   94.492921] -(1)[7877:Binder:7852_3]****************dump wdt reg start*************
+1720-[   94.493077] -(1)[7877:Binder:7852_3]MTK_WDT_MODE:0x7d
+1721-[   94.493228] -(1)[7877:Binder:7852_3]MTK_WDT_LENGTH:0xffe0
+1722-[   94.493378] -(1)[7877:Binder:7852_3]MTK_WDT_RESTART:0x0
+1723-[   94.493527] -(1)[7877:Binder:7852_3]MTK_WDT_STATUS:0x0
+1724-[   94.493677] -(1)[7877:Binder:7852_3]MTK_WDT_INTERVAL:0xfff
+1725-[   94.493826] -(1)[7877:Binder:7852_3]MTK_WDT_SWRST:0x0
+1726-[   94.493976] -(1)[7877:Binder:7852_3]MTK_WDT_NONRST_REG:0x0
+1727-[   94.494128] -(1)[7877:Binder:7852_3]MTK_WDT_NONRST_REG2:0x6c002000
+1728-[   94.494280] -(1)[7877:Binder:7852_3]MTK_WDT_REQ_MODE:0x3f00f2
+1729-[   94.494432] -(1)[7877:Binder:7852_3]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+1730-[   94.494585] -(1)[7877:Binder:7852_3]MTK_WDT_EXT_REQ_CON:0x0
+1731-[   94.494736] -(1)[7877:Binder:7852_3]MTK_WDT_DEBUG_CTL:0x0
+1732-[   94.494887] -(1)[7877:Binder:7852_3]MTK_WDT_LATCH_CTL:0x21e71
+1733-[   94.495039] -(1)[7877:Binder:7852_3]MTK_WDT_DEBUG_CTL2:0x0
+1734-[   94.495189] -(1)[7877:Binder:7852_3]MTK_WDT_COUNTER:0xfffb2
+1735-[   94.495335] -(1)[7877:Binder:7852_3]MTK_WDT_LAST_KICKED
+1736-[   94.495563] -(1)[7877:Binder:7852_3]<6>[282958769] mtk_wdt_probe+0x3a0/0x740
+1737-[   94.495830] -(1)[7877:Binder:7852_3]<0>[2640849852] wdk_work_callback+0x274/0x3d8
+1738-[   94.496077] -(1)[7877:Binder:7852_3]<7>[2667714159] kwdt_thread+0x388/0x5b4
+1739-[   94.496319] -(1)[7877:Binder:7852_3]<4>[17739772349] kwdt_thread+0x388/0x5b4

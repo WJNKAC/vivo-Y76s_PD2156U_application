@@ -1,0 +1,5 @@
+try1: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no
+try2: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no
+try3: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no
+try4: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no
+try5: FAIL class=ROOT-FAIL(no-result) m1=na cfi=1 miscopen=0 newaee=1 other=0

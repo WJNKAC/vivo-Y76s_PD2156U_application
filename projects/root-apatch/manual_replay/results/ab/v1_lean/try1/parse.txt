@@ -1,0 +1,17 @@
+== failure try1 class=ROOT-FAIL(no-result)
+slide(host)=0x171b800000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM mlsave next=0(r=-1) prev=0(r=-1)
+-- last stamps --
+
+-- object state --
+
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:38:22 CST 2026,1,4422126
+-- pstore crash grep --
+688:[   94.780767]  (1)[2989:Binder:1790_6]Unable to handle kernel paging request at virtual address 0bacffe8
+698:[   94.780928] -(1)[2989:Binder:1790_6]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+703-[   94.781063] -(1)[2989:Binder:1790_6]CPU: 1 PID: 2989 Comm: Binder:1790_6 Tainted: P S      W  O    4.14.186+ #1
+706:[   94.781114] -(1)[2989:Binder:1790_6]pc : misc_open+0x48/0x190
+707:[   94.781131] -(1)[2989:Binder:1790_6]lr : misc_open+0x30/0x190
+869:[   94.785951] -(1)[2989:Binder:1790_6] misc_open+0x48/0x190

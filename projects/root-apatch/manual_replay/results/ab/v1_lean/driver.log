@@ -1,0 +1,43 @@
+===== try 1/4 =====
+  override: # V1 lean-window (conservative): drop snapshot/fd/textread/logsync/earlyfops2 diagnostics; keep stamps & LONGSTAMP/RETRYSTAMP;unset KS_SNAP KS_FDS KS_TEXTREAD KS_LOGSYNC KS_EARLYFOPS2;AB_MISC_M1=1;AB_
+try1: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try1
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try1_chain.log
+===== try 2/4 =====
+  override: # V1 lean-window (conservative): drop snapshot/fd/textread/logsync/earlyfops2 diagnostics; keep stamps & LONGSTAMP/RETRYSTAMP;unset KS_SNAP KS_FDS KS_TEXTREAD KS_LOGSYNC KS_EARLYFOPS2;AB_MISC_M1=1;AB_
+try2: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try2
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try2_chain.log
+===== try 3/4 =====
+  override: # V1 lean-window (conservative): drop snapshot/fd/textread/logsync/earlyfops2 diagnostics; keep stamps & LONGSTAMP/RETRYSTAMP;unset KS_SNAP KS_FDS KS_TEXTREAD KS_LOGSYNC KS_EARLYFOPS2;AB_MISC_M1=1;AB_
+try3: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try3
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try3_chain.log
+===== try 4/4 =====
+  override: # V1 lean-window (conservative): drop snapshot/fd/textread/logsync/earlyfops2 diagnostics; keep stamps & LONGSTAMP/RETRYSTAMP;unset KS_SNAP KS_FDS KS_TEXTREAD KS_LOGSYNC KS_EARLYFOPS2;AB_MISC_M1=1;AB_
+try4: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try4
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/try4_chain.log
+================ APATCH-STATS (ab_v1_lean) ================
+try1: ROOT-FAIL(no-result)
+== failure try1 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x171b800000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:38:22 CST 2026,1,4422126
+  last-FINM: FINM mlsave next=0(r=-1) prev=0(r=-1)
+try2: ROOT-FAIL(no-result)
+== failure try2 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x7ad400000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:41:35 CST 2026,1,4753420
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x134a000000 slide(selc)=0x134a000000
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:44:48 CST 2026,1,4677472
+  last-FINM: FINM mlsave next=0(r=-1) prev=0(r=-1)
+try4: ROOT-FAIL(no-result)
+== failure try4 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x18e1400000 slide(selc)=0x18e1400000
+androidboot.bootreason=reboot @ 2026-12-24 07:47:21.818043
+  last-FINM: FINM mlsave next=0(r=-1) prev=0(r=-1)
+trials=4 total=4 ok=0 root_fail=4 apatch_fail=0
+overall_success_rate=0/4
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v1_lean/verdicts.txt

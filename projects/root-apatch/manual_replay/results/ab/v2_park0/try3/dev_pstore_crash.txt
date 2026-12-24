@@ -1,0 +1,106 @@
+1474-[   94.689287]  (3)[9052:logd.reader.per][name:spm&][SPM] MCUSYSOFF wake up by  R12_SYS_TIMER_EVENT_B, timer_out = 970, r13 = 0x84000a80, debug_flag = 0xfc1e1800 0x40000002, r12 = 0x10000, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x1c00000 0x180000 0x50000017 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff dram_sw_con_3 = 0x0, raw_ext_sta = 0x180255, wake_misc = 0x390000, pcm_flag = 0x7400502 0x0 0x7400102 0x7400102, req = 0x9b,  clk_settle = 0x60fe, 
+1475-[   94.770074]  (3)[9052:logd.reader.per]logd: Del, log_reader_count: 1 
+1476:[   94.773313]  (5)[4261:Binder:4239_1]Unable to handle kernel paging request at virtual address 10a4ffe8
+1477-[   94.773329]  (5)[4261:Binder:4239_1]Mem abort info:
+1478-[   94.773335]  (5)[4261:Binder:4239_1]  Exception class = DABT (current EL), IL = 32 bits
+1479-[   94.773339]  (5)[4261:Binder:4239_1]  SET = 0, FnV = 0
+1480-[   94.773344]  (5)[4261:Binder:4239_1]  EA = 0, S1PTW = 0
+1481-[   94.773347]  (5)[4261:Binder:4239_1]Data abort info:
+1482-[   94.773352]  (5)[4261:Binder:4239_1]  ISV = 0, ISS = 0x00000006
+1483-[   94.773356]  (5)[4261:Binder:4239_1]  CM = 0, WnR = 0
+1484-[   94.773363]  (5)[4261:Binder:4239_1]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000a3779ba5
+1485-[   94.773368]  (5)[4261:Binder:4239_1][0000000010a4ffe8] *pgd=0000000236c40003, *pud=0000000236c40003, *pmd=0000000000000000
+1486:[   94.773383] -(5)[4261:Binder:4239_1]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1487-[   94.773396] -(5)[4261:Binder:4239_1]disable aee kernel api
+1488-[   94.773401] -(5)[4261:Binder:4239_1]Kernel Offset: 0x1e41800000 from 0xffffff8008000000
+1489-[   94.773426] -(5)[4261:Binder:4239_1]PHYS_OFFSET: 0xffffffec00000000
+1490-[   94.773440] -(5)[4261:Binder:4239_1]Modules linked in: wlan_drv_gen4m ffffff9e48f55000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff9e48f47000           (null) 32768 0 (O) gps_drv ffffff9e48f1f000           (null) 126976 0 (O) fmradio_drv ffffff9e48ec4000           (null) 299008 0 (O) bt_drv ffffff9e48eaf000           (null) 49152 0 (O) wmt_drv ffffff9e48d18000           (null) 1380352 0 (O) fpsgo ffffff9e48c4c000           (null) 815104 0 (PO) kheaders ffffff9e488fa000           (null) 3334144 0 
+1491-[   94.773537] -(5)[4261:Binder:4239_1]CPU: 5 PID: 4261 Comm: Binder:4239_1 Tainted: P S      W  O    4.14.186+ #1
+1492-[   94.773552] -(5)[4261:Binder:4239_1]Hardware name: MT6833V/ZA (DT)
+1493-[   94.773569] -(5)[4261:Binder:4239_1]task: 0000000077ef02ed task.stack: 00000000cd01aebe
+1494:[   94.773599] -(5)[4261:Binder:4239_1]pc : misc_open+0x48/0x190
+1495:[   94.773620] -(5)[4261:Binder:4239_1]lr : misc_open+0x30/0x190
+1496-[   94.773635] -(5)[4261:Binder:4239_1]sp : ffffff8019333ab0 pstate : 00400145
+1497-[   94.773651] -(5)[4261:Binder:4239_1]x29: ffffff8019333ab0 x28: ffffff9e4b5023b0 
+1498-[   94.773675] -(5)[4261:Binder:4239_1]x27: ffffff9e4b5023b0 x26: ffffffd5cdd822a8 
+1499-[   94.773698] -(5)[4261:Binder:4239_1]x25: 0000000000000000 x24: 0000000010a50000 
+1500-[   94.773722] -(5)[4261:Binder:4239_1]x23: ffffff9e4bd7a558 x22: 0000000010a50000 
+1501-[   94.773744] -(5)[4261:Binder:4239_1]x21: 000000000000006b x20: ffffffd72a1b8940 
+1502-[   94.773767] -(5)[4261:Binder:4239_1]x19: ffffffd5cdd82280 x18: 656e69676e000000 
+1503-[   94.773790] -(5)[4261:Binder:4239_1]x17: 0000000000000002 x16: 0000000000000150 
+1504-[   94.773812] -(5)[4261:Binder:4239_1]x15: ffffffffffffffff x14: 000000000000002a 
+1505-[   94.773835] -(5)[4261:Binder:4239_1]x13: 0000000000000085 x12: 0000000000000000 
+1506-[   94.773857] -(5)[4261:Binder:4239_1]x11: 0000000000000000 x10: 0000000000000000 
+1507-[   94.773879] -(5)[4261:Binder:4239_1]x9 : 0000000000000000 x8 : 000000004bd7a538 
+1508-[   94.773902] -(5)[4261:Binder:4239_1]x7 : 0000000000000000 x6 : 0000000000040006 
+1509-[   94.773924] -(5)[4261:Binder:4239_1]x5 : 0000000000000000 x4 : 0000000000000000 
+1510-[   94.773946] -(5)[4261:Binder:4239_1]x3 : 0000000000000001 x2 : ffffffd5cdd82290 
+1511-[   94.773969] -(5)[4261:Binder:4239_1]x1 : ffffffd5cdd82280 x0 : ffffff9e4bd7a528 
+1512-[   94.773992] -(5)[4261:Binder:4239_1]
+1513-[   94.773992] PC: 0xffffff9e49fe4d9c:
+1514-[   94.774010] -(5)[4261:Binder:4239_1]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+1515-[   94.774060] -(5)[4261:Binder:4239_1]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+1516-[   94.774108] -(5)[4261:Binder:4239_1]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+1517-[   94.774156] -(5)[4261:Binder:4239_1]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+1518-[   94.774203] -(5)[4261:Binder:4239_1]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+1519-[   94.774251] -(5)[4261:Binder:4239_1]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+1520-[   94.774298] -(5)[4261:Binder:4239_1]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+1521-[   94.774345] -(5)[4261:Binder:4239_1]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+1522-[   94.774394] -(5)[4261:Binder:4239_1]
+1523-[   94.774394] LR: 0xffffff9e49fe4d84:
+1524-[   94.774411] -(5)[4261:Binder:4239_1]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+1525-[   94.774459] -(5)[4261:Binder:4239_1]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+1526-[   94.774506] -(5)[4261:Binder:4239_1]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+1527-[   94.774553] -(5)[4261:Binder:4239_1]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+1528-[   94.774600] -(5)[4261:Binder:4239_1]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+1529-[   94.774647] -(5)[4261:Binder:4239_1]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+1530-[   94.774695] -(5)[4261:Binder:4239_1]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+1531-[   94.774742] -(5)[4261:Binder:4239_1]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+1532-[   94.774790] -(5)[4261:Binder:4239_1]
+1533-[   94.774790] SP: 0xffffff8019333a30:
+1534-[   94.774808] -(5)[4261:Binder:4239_1]3a30  10a50000 00000000 00000000 00000000 cdd822a8 ffffffd5 4b5023b0 ffffff9e
+1535-[   94.774855] -(5)[4261:Binder:4239_1]3a50  4b5023b0 ffffff9e 19333ab0 ffffff80 49fe4e04 ffffff9e 19333ab0 ffffff80
+--
+1655-[   94.779499] -(5)[4261:Binder:4239_1] do_mem_abort+0x70/0x13c
+1656-[   94.779518] -(5)[4261:Binder:4239_1] el1_da+0x20/0x38
+1657:[   94.779538] -(5)[4261:Binder:4239_1] misc_open+0x48/0x190
+1658-[   94.779560] -(5)[4261:Binder:4239_1] chrdev_open+0x1d0/0x294
+1659-[   94.779583] -(5)[4261:Binder:4239_1] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+1660-[   94.779604] -(5)[4261:Binder:4239_1] path_openat+0xbd0/0x17f4
+1661-[   94.779624] -(5)[4261:Binder:4239_1] do_filp_open+0x74/0x11c
+1662-[   94.779644] -(5)[4261:Binder:4239_1] do_sys_open+0x138/0x284
+1663-[   94.779663] -(5)[4261:Binder:4239_1] SyS_openat+0x10/0x18
+1664-[   94.779682] -(5)[4261:Binder:4239_1] el0_irq_naked+0x370/0x3ac
+1665-[   94.779965] -(5)[4261:Binder:4239_1]mrdump: cpu[5] tsk:0000000077ef02ed ti:00000000cd01aebe
+1666-[   94.780839] -(5)[4261:Binder:4239_1][msdc]====== Null msdc0, dump skipped ======
+1667-[   94.780856] -(5)[4261:Binder:4239_1][msdc]====== msdc1 dump ======
+1668-[   94.780874] -(5)[4261:Binder:4239_1]mrdump: add MSDC:0xffffff9e4ca0b024 sz:0x0 failed
+1669-[   94.786061] -(5)[4261:Binder:4239_1]ufshcd bootdevice: cmd history on
+1670-[   94.798115] -(5)[4261:Binder:4239_1]mrdump: add CCCI:0xffffffd7313e0000 sz:0x0 failed
+1671-[   94.798135] -(5)[4261:Binder:4239_1]mrdump: add MD:0xffffffd730c00000 sz:0x0 failed
+1672-[   94.798154] -(5)[4261:Binder:4239_1]mrdump: add ADSP:0xffffffd730c00000 sz:0x0 failed
+1673-[   94.798941] -(5)[4261:Binder:4239_1]exception reboot
+1674-[   94.799107] -(5)[4261:Binder:4239_1]wdt_arch_reset: mode=0x3
+1675-[   94.803859] -(5)[4261:Binder:4239_1]wdt_arch_reset: compatible node found: toprgu
+1676-[   94.804009] -(5)[4261:Binder:4239_1]wdt_arch_reset: wdt_mode=0x7d
+1677-[   94.804136] -(5)[4261:Binder:4239_1]****************dump wdt reg start*************
+1678-[   94.804266] -(5)[4261:Binder:4239_1]MTK_WDT_MODE:0x7d
+1679-[   94.804390] -(5)[4261:Binder:4239_1]MTK_WDT_LENGTH:0xffe0
+1680-[   94.804514] -(5)[4261:Binder:4239_1]MTK_WDT_RESTART:0x0
+1681-[   94.804638] -(5)[4261:Binder:4239_1]MTK_WDT_STATUS:0x0
+1682-[   94.804762] -(5)[4261:Binder:4239_1]MTK_WDT_INTERVAL:0xfff
+1683-[   94.804886] -(5)[4261:Binder:4239_1]MTK_WDT_SWRST:0x0
+1684-[   94.805010] -(5)[4261:Binder:4239_1]MTK_WDT_NONRST_REG:0x0
+1685-[   94.805137] -(5)[4261:Binder:4239_1]MTK_WDT_NONRST_REG2:0x6c002000
+1686-[   94.805263] -(5)[4261:Binder:4239_1]MTK_WDT_REQ_MODE:0x3f00f2
+1687-[   94.805388] -(5)[4261:Binder:4239_1]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+1688-[   94.805515] -(5)[4261:Binder:4239_1]MTK_WDT_EXT_REQ_CON:0x0
+1689-[   94.805641] -(5)[4261:Binder:4239_1]MTK_WDT_DEBUG_CTL:0x0
+1690-[   94.805766] -(5)[4261:Binder:4239_1]MTK_WDT_LATCH_CTL:0x21e71
+1691-[   94.805892] -(5)[4261:Binder:4239_1]MTK_WDT_DEBUG_CTL2:0x0
+1692-[   94.806017] -(5)[4261:Binder:4239_1]MTK_WDT_COUNTER:0xfffc0
+1693-[   94.806137] -(5)[4261:Binder:4239_1]MTK_WDT_LAST_KICKED
+1694-[   94.806328] -(5)[4261:Binder:4239_1]<6>[283124384] mtk_wdt_probe+0x3a0/0x740
+1695-[   94.806551] -(5)[4261:Binder:4239_1]<7>[2575324313] wdk_work_callback+0x274/0x3d8
+1696-[   94.806769] -(5)[4261:Binder:4239_1]<7>[2595504390] kwdt_thread+0x388/0x5b4
+1697-[   94.806986] -(5)[4261:Binder:4239_1]<4>[17673323811] kwdt_thread+0x388/0x5b4

@@ -1,0 +1,25 @@
+===== try 1/3 =====
+  override: # v2_prefork0 (from baseline);unset KS_PREFORK;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=9120 shx=9190 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_074816.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_prefork0/try1_chain.log
+===== try 2/3 =====
+  override: # v2_prefork0 (from baseline);unset KS_PREFORK;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=9032 shx=9080 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_075111.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_prefork0/try2_chain.log
+===== try 3/3 =====
+  override: # v2_prefork0 (from baseline);unset KS_PREFORK;AB_MISC_M1=1;AB_TRACE=1;
+try3: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_prefork0/try3
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_prefork0/try3_chain.log
+================ APATCH-STATS (ab_v2_prefork0) ================
+try1: OK
+try2: OK
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1010000000 slide(selc)=0x1010000000
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,,Thu Dec 24 07:55:34 CST 2026,1,4410321
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+trials=3 total=3 ok=2 root_fail=1 apatch_fail=0
+overall_success_rate=2/3
+apatch_side_success_given_root=2/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_prefork0/verdicts.txt

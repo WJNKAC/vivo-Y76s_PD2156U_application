@@ -1,0 +1,43 @@
+1798-[   93.707519]  (1)[499:kworker/1:3]STM32: stm32l011_check_usb_present: usbin_mv=4950,vbat_mv=4359 ibat_ma=1
+1799-[   93.707557]  (1)[499:kworker/1:3]STM32: stm32l011_chg_monitor_work: factory_mode_state=0,enable_slave_charger=0
+1800:[   93.766551] -(6)[9197:ghostlock_v5.73]Kernel panic - not syncing: stack-protector: Kernel stack is corrupted in: 00000000f4a4abd1
+1801-[   93.766551] 
+1802-[   93.766570] -(6)[9197:ghostlock_v5.73]SMP: stopping secondary CPUs
+1803-[   93.766591] -(6)[9197:ghostlock_v5.73]disable aee kernel api
+1804-[   93.766595] -(6)[9197:ghostlock_v5.73]Kernel Offset: 0x102b000000 from 0xffffff8008000000
+1805-[   93.766606] -(6)[9197:ghostlock_v5.73]PHYS_OFFSET: 0xffffffdf40000000
+1806-[   93.766612] -(6)[9197:ghostlock_v5.73]Modules linked in: wlan_drv_gen4m ffffff902ce35000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff902ce27000           (null) 32768 0 (O) gps_drv ffffff902cdff000           (null) 126976 0 (O) fmradio_drv ffffff902cda4000           (null) 299008 0 (O) bt_drv ffffff902cd91000           (null) 49152 0 (O) wmt_drv ffffff902cbf8000           (null) 1380352 0 (O) fpsgo ffffff902cb2c000           (null) 815104 0 (PO) kheaders ffffff902c7da000           (null) 3334144 0 
+1807-[   93.766657] -(6)[9197:ghostlock_v5.73]CPU: 6 PID: 9197 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1808-[   93.766663] -(6)[9197:ghostlock_v5.73]Hardware name: MT6833V/ZA (DT)
+1809-[   93.766670] -(6)[9197:ghostlock_v5.73]Call trace:
+1810-[   93.766686] -(6)[9197:ghostlock_v5.73] dump_backtrace.cfi_jt+0x0/0x4
+1811-[   93.766697] -(6)[9197:ghostlock_v5.73] dump_stack+0xd4/0x10c
+1812-[   93.766709] -(6)[9197:ghostlock_v5.73] mrdump_common_die+0x1d4/0x278
+1813-[   93.766717] -(6)[9197:ghostlock_v5.73] ipanic+0xa0/0xcc
+1814-[   93.766731] -(6)[9197:ghostlock_v5.73] atomic_notifier_call_chain+0x6c/0xd0
+1815-[   93.766740] -(6)[9197:ghostlock_v5.73] panic+0x150/0x304
+1816-[   93.766750] -(6)[9197:ghostlock_v5.73] trace_event_raw_event_cpuhp_enter+0x0/0xbc
+1817-[   93.766759] -(6)[9197:ghostlock_v5.73] __schedule+0x1448/0x14b8
+1818-[   93.766767] -(6)[9197:ghostlock_v5.73] schedule+0x70/0x90
+1819-[   93.766777] -(6)[9197:ghostlock_v5.73] do_notify_resume+0x74/0x1860
+1820-[   93.766787] -(6)[9197:ghostlock_v5.73] el0_irq_naked+0x1a0/0x3ac
+1821-[   93.767223] -(6)[9197:ghostlock_v5.73]mrdump: cpu[6] tsk:000000003bb58ea0 ti:00000000c7eaf11a
+1822-[   93.767788] -(6)[9197:ghostlock_v5.73][msdc]====== Null msdc0, dump skipped ======
+1823-[   93.767790] -(6)[9197:ghostlock_v5.73][msdc]====== msdc1 dump ======
+1824-[   93.767793] -(6)[9197:ghostlock_v5.73]mrdump: add MSDC:0xffffff903620b024 sz:0x0 failed
+1825-[   93.768271] -(6)[9197:ghostlock_v5.73]ufshcd bootdevice: cmd history on
+1826-[   93.769581] -(6)[9197:ghostlock_v5.73]mrdump: add CCCI:0xffffffe3f0d00000 sz:0x0 failed
+1827-[   93.769585] -(6)[9197:ghostlock_v5.73]mrdump: add MD:0xffffffe3f0c00000 sz:0x0 failed
+1828-[   93.769587] -(6)[9197:ghostlock_v5.73]mrdump: add ADSP:0xffffffe3f0c00000 sz:0x0 failed
+1829-[   93.769723] -(6)[9197:ghostlock_v5.73]exception reboot
+1830-[   93.769784] -(6)[9197:ghostlock_v5.73]wdt_arch_reset: mode=0x3
+1831-[   93.771275] -(6)[9197:ghostlock_v5.73]wdt_arch_reset: compatible node found: toprgu
+1832-[   93.771339] -(6)[9197:ghostlock_v5.73]wdt_arch_reset: wdt_mode=0x7d
+1833-[   93.771393] -(6)[9197:ghostlock_v5.73]****************dump wdt reg start*************
+1834-[   93.771443] -(6)[9197:ghostlock_v5.73]MTK_WDT_MODE:0x7d
+1835-[   93.771492] -(6)[9197:ghostlock_v5.73]MTK_WDT_LENGTH:0xffe0
+1836-[   93.771541] -(6)[9197:ghostlock_v5.73]MTK_WDT_RESTART:0x0
+1837-[   93.771591] -(6)[9197:ghostlock_v5.73]MTK_WDT_STATUS:0x0
+1838-[   93.771640] -(6)[9197:ghostlock_v5.73]MTK_WDT_INTERVAL:0xfff
+1839-[   93.771690] -(6)[9197:ghostlock_v5.73]MTK_WDT_SWRST:0x0
+1840-[   93.771739] -(6)[9197:ghostlock_v5.73]MTK_WDT_NONRST_REG:0x0

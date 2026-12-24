@@ -1,0 +1,51 @@
+68 sprayed=0 (old spray disabled, using reference reclaim)
+68 PERFDBG   tid=8749 count=5461
+69 PERFDBG   tid=8749 count=1508
+70 OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+70 KSP ok=1 (stack-probe handshake)
+71 KSP ok=1 (stack-probe handshake)
+72 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+72 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+73 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+73 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+74 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+75 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+75 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+76 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+76 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+77 SLIDE-OVERRIDE=0xfb9400000 (perf gave 0xfb9400000)
+78 kread: stamp fail addr=0xffffff8fc397a558 n=8
+78 kread: stamp fail addr=0xffffff8fc397a558 n=8
+79 kread: stamp fail addr=0xffffff8fc397a558 n=8
+79 kread: stamp fail addr=0xffffff8fc397a558 n=8
+80 kread: stamp fail addr=0xffffff8fc397a558 n=8
+80 kread: stamp fail addr=0xffffff8fc397a558 n=8
+81 kread: stamp fail addr=0xffffff8fc397a558 n=8
+82 kread: stamp fail addr=0xffffff8fc397a558 n=8
+82 kread: stamp fail addr=0xffffff8fc397a558 n=8
+83 kread: stamp fail addr=0xffffff8fc397a558 n=8
+84 FINM mlsave next=0(r=-1) prev=0(r=-1)
+84 FINM mlsave next=0(r=-1) prev=0(r=-1)
+85 FINM mlsave next=0(r=-1) prev=0(r=-1)
+85 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+87 FINM mlsave next=0(r=-1) prev=0(r=-1)
+88 FINM mlsave next=0(r=-1) prev=0(r=-1)
+88 FINM mlsave next=0(r=-1) prev=0(r=-1)
+89 FINM mlsave next=0(r=-1) prev=0(r=-1)
+89 CREDSTAMP stamp-sp=0xffffff80254e3bd0 expect(W-0x30)=0xffffff80254e3bd0
+90 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+91 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+91 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+92 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+92 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+93 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+94 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+94 GEO gate: W=0xffffff8025433ce0 uhid=0xffffff8fc3a10c88 sel=0xffffff8fc397a558 ok=1
+95 WAITER_WCHAN=0
+95 FINM ambient: capset ok raised=38
+96 FINM ambient: capset ok raised=38
+97 FINM ambient: capset ok raised=38
+97 FINM ambient: capset ok raised=38
+98 FINM ambient: capset ok raised=38

@@ -1,0 +1,13 @@
+================ APATCH-STATS (ab_v8_slim) ================
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x17c3e00000 slide(selc)=0x17c3e00000
+try2: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try2 class=ROOT-FAIL
+  rebooted=no slide(host)=0xc9c800000 slide(selc)=0xc9c800000
+try3: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try3 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1100400000 slide(selc)=0x1100400000
+trials=3 total=3 ok=0 root_fail=3 apatch_fail=0
+overall_success_rate=0/3
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_slim/verdicts.txt

@@ -1,0 +1,17 @@
+== failure try2 class=ROOT-FAIL(no-result)
+slide(host)=0x7ad400000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+
+-- last stamps --
+
+-- object state --
+
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 07:41:35 CST 2026,1,4753420
+-- pstore crash grep --
+1775:[   94.075215]  (1)[1274:watchdog]Unable to handle kernel paging request at virtual address 04f9ffe8
+1785:[   94.075281] -(1)[1274:watchdog]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1790-[   94.075334] -(1)[1274:watchdog]CPU: 1 PID: 1274 Comm: watchdog Tainted: P S      W  O    4.14.186+ #1
+1793:[   94.075356] -(1)[1274:watchdog]pc : misc_open+0x48/0x190
+1794:[   94.075362] -(1)[1274:watchdog]lr : misc_open+0x30/0x190
+1956:[   94.079390] -(1)[1274:watchdog] misc_open+0x48/0x190

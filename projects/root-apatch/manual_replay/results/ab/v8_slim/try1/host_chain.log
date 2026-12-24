@@ -1,0 +1,11 @@
+== CHAIN START Thu Dec 24 10:43:41 CST 2026 log=/data/local/tmp/replay/selc_104341.log mnt=/data/local/tmp/replay/mnt_104341 boot_id=5328d4a2-f45a-4259-a88c-0595ade9c1a3 uptime=64s
+[chain] slide=0x17c3e00000
+[chain] env: base+override
+CHAIN-RESULT=FAIL(no-daemon)
+-- log tail:
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff97ce2dbcb8
+STAGE0 uhid_slot=0xffffff97ce410c88 R=0xffffff80282dbcc0 KS_W13=- KS_W14=-
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+EARLY-BR open fd=500 errno=35 stamp=-1 fail gap=6002631 us [open=156 cmd=0 paused=0]
+g_stamp_done=2 — stamp fail, abort (no bridge)

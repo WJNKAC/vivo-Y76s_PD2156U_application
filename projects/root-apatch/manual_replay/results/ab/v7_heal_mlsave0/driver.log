@@ -1,0 +1,45 @@
+===== try 1/5 =====
+  override: # mlsave0 + KS_HEAL (heal misc head right after BRIDGE0 via prev-chain walk);unset KS_MLSAVE KS_MLRESTORE_EARLY;KS_HEAL=1;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8928 shx=8971 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_102951.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try1_chain.log
+===== try 2/5 =====
+  override: # mlsave0 + KS_HEAL (heal misc head right after BRIDGE0 via prev-chain walk);unset KS_MLSAVE KS_MLRESTORE_EARLY;KS_HEAL=1;AB_MISC_M1=1;AB_TRACE=1;
+try2: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try2
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try2_chain.log
+===== try 3/5 =====
+  override: # mlsave0 + KS_HEAL (heal misc head right after BRIDGE0 via prev-chain walk);unset KS_MLSAVE KS_MLRESTORE_EARLY;KS_HEAL=1;AB_MISC_M1=1;AB_TRACE=1;
+try3: OK   (CHAIN-RESULT=OK daemon=8895 shx=8939 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_103503.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try3_chain.log
+===== try 4/5 =====
+  override: # mlsave0 + KS_HEAL (heal misc head right after BRIDGE0 via prev-chain walk);unset KS_MLSAVE KS_MLRESTORE_EARLY;KS_HEAL=1;AB_MISC_M1=1;AB_TRACE=1;
+try4: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try4
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try4_chain.log
+===== try 5/5 =====
+  override: # mlsave0 + KS_HEAL (heal misc head right after BRIDGE0 via prev-chain walk);unset KS_MLSAVE KS_MLRESTORE_EARLY;KS_HEAL=1;AB_MISC_M1=1;AB_TRACE=1;
+try5: ROOT-FAIL(no-result; ghostlock crash/reboot)
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try5
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/try5_chain.log
+================ APATCH-STATS (ab_v7_heal_mlsave0) ================
+try1: OK
+try2: ROOT-FAIL(no-result)
+== failure try2 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x53f600000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:33:21 CST 2026,1,4358498
+  last-FINM: FINM WALKORIG dup minor=200 'tun'
+try3: OK
+try4: ROOT-FAIL(no-result)
+== failure try4 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x171ee00000 slide(selc)=0x171ee00000
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 10:38:30 CST 2026,1,4446506
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1867000000 slide(selc)=0x1867000000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:40:59 CST 2026,1,4391196
+  last-FINM: FINM WALKORIG dup minor=95 'mtp_usb'
+trials=5 total=5 ok=2 root_fail=3 apatch_fail=0
+overall_success_rate=2/5
+apatch_side_success_given_root=2/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v7_heal_mlsave0/verdicts.txt

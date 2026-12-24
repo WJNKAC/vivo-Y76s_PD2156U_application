@@ -1,0 +1,1 @@
+AB-SUMMARY runs=3 late_ok=1 fail=2 m1_ok=1 m2_ok=1 soak_ok=1 cfi=0 miscopen=2 other=0 newaee=2

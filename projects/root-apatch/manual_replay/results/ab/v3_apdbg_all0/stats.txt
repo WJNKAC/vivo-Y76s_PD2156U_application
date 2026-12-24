@@ -1,0 +1,7 @@
+================ APATCH-STATS (ab_v3_apdbg_all0) ================
+try1: OK
+try2: OK
+trials=2 total=2 ok=2 root_fail=0 apatch_fail=0
+overall_success_rate=2/2
+apatch_side_success_given_root=2/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v3_apdbg_all0/verdicts.txt

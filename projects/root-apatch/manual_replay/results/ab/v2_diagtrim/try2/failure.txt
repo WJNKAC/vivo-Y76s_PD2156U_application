@@ -1,0 +1,18 @@
+class=ROOT-FAIL(no-result)
+try_boot_id=892904ae-0d5c-4220-815e-a86355af7909 try_uptime=63s
+now_boot_id=67fa162c-9cb7-4c6f-863f-c96a0331ef98 now_uptime=30s rebooted=yes
+bootreason=kernel_panic
+date=2026年 12月 24日 星期四 08:09:53 CST
+== host output tail ==
+== CHAIN START Thu Dec 24 08:08:36 CST 2026 log=/data/local/tmp/replay/selc_080836.log mnt=/data/local/tmp/replay/mnt_080836 boot_id=892904ae-0d5c-4220-815e-a86355af7909 uptime=63s
+[chain] slide=0x44c600000
+[chain] env: base+override
+== replay files ==
+ghost_env.override
+pack/
+push_info.txt
+selc_080836.log
+selc_time_080836.txt
+pstore console bytes=262132
+last_kmsg(sh)=EACCES-or-empty
+root_available=no

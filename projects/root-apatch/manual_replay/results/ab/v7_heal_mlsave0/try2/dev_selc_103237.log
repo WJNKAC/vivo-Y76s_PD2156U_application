@@ -1,0 +1,204 @@
+SNAP open fail errno=13
+PREFORK child=8747
+EARLYMEM fd=600 errno=13
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8744 want_tid=8748 total=5463 kern=5463 n_tids=1
+PERFDBG   tid=8744 count=5463
+SCRATCH_MIN tid=8748 base=0xffffff80280e8000 win=0xffffff80280ebcb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8753
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8744 want_tid=8753 total=920 kern=920 n_tids=1
+PERFDBG   tid=8744 count=920
+PERFDBG pid=8744 want_tid=8753 total=0 kern=0 n_tids=0
+PERF stack_base=0xffffff8025068000  W=0xffffff802506bce0
+KSP ok=1 (stack-probe handshake)
+PERF top1=0x53f600000/68  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff8541be9c50 minip_slide=0x539a00000 (2MB-aligned=1) kn=512
+PERF SLIDE-DISAGREE (match=0x53f600000 minip=0x539a00000) -> use match, wrapper must verify
+SLIDE-OVERRIDE=0x53f600000 (perf gave 0x53f600000)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff8549c10c88 n=8
+UHID slot=0xffffff8549c10c88
+MINEXP misc_list=0xffffff8549b7a558 R=0xffffff80280ebcb0
+PERF misc_list=0xffffff8549b7a558 minor=255
+TID 8744 state=[R ] wchan=0
+TID 8748 state=[S ] wchan=do_select
+TID 8753 state=[S ] wchan=hrtimer_nanosleep
+TID 8754 state=[S ] wchan=rt_mutex_wait_proxy_lock
+SLIDE-READY 0x53f600000 (waited 0ms)
+CSIP-TID tid=8821 total=2582 base=0xffffff80280d0000 : 0xffffff854890d3d0/3 0xffffff8547c88800/2 0xffffff8547c88840/9 0xffffff8547c88954/2 0xffffff8548b5d0e8/2 0xffffff8547c9f888/4 0xffffff8547c9f96c/2 0xffffff8547c9fb14/2
+CREDSTAMP-READBACK target=0xffffff80280d3c00
+CREDSTAMP tid=8821 base=0xffffff80280d0000 raw_sp=0 doipv6_sp=0xffffff80280d3bd0 win=0xffffff80280d3c00 (W=base+0x3C00; SP+0x30 should match)
+CSIP nips=512 : 0xffffff8547684794/66 0xffffff85476847bc/18 0xffffff85479261d8/4 0xffffff8547921c88/8 0xffffff8547923998/4 0xffffff854792807c/16
+  CSIP[0] ip=0xffffff8547684794 sp? n=66
+  CSIP[1] ip=0xffffff85476847bc sp? n=18
+  CSIP[2] ip=0xffffff85479261d8 sp? n=4
+  CSIP[3] ip=0xffffff8547921c88 sp? n=8
+  CSIP[4] ip=0xffffff8547923998 sp? n=4
+  CSIP[5] ip=0xffffff854792807c sp? n=16
+  CSIP[6] ip=0xffffff8547a22290 sp? n=80
+  CSIP[7] ip=0xffffff85479284e0 sp? n=4
+  CSIP[8] ip=0xffffff8547927200 sp? n=4
+  CSIP[9] ip=0xffffff85479228fc sp? n=4
+  CSIP[10] ip=0xffffff8547921d5c sp? n=8
+  CSIP[11] ip=0xffffff8547923960 sp? n=8
+  CSIP[12] ip=0xffffff85479283c4 sp? n=4
+  CSIP[13] ip=0xffffff8547926ec0 sp? n=8
+  CSIP[14] ip=0xffffff8547928614 sp? n=4
+  CSIP[15] ip=0xffffff854792729c sp? n=4
+CREDSTAMP stamped win=0xffffff80280d3c00 rc=-1 errno=99
+CSIP-TID tid=8821 total=62 base=0xffffff80280d0000 : 0xffffff8548b5b558/1 0xffffff8547909054/4 0xffffff8547684794/3 0xffffff85479141c4/1 0xffffff8548b5cfc0/4 0xffffff8547c89770/2 0xffffff8548954e40/1 0xffffff8548a74dcc/1
+CREDSTAMP stamp-sp=0xffffff80280d3bd0 expect(W-0x30)=0xffffff80280d3bd0
+PERFDBG pid=8744 want_tid=8823 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8744 count=5461
+SC2 0 tid=8823 base=0xffffff8026ae0000 win=0xffffff8026ae3cb0
+PERFDBG pid=8744 want_tid=8824 total=4538 kern=4538 n_tids=1
+PERFDBG   tid=8744 count=4538
+SC2 1 tid=8824 base=0xffffff8028238000 win=0xffffff802823bcb0
+SC2 B=0xffffff8026ae3cb0 C=0xffffff802823bcb0
+M: go t=76389130
+REQUEUE-PRE waiter_waiting=1 waited=0ms
+W: gogot t=76389244
+M: req t=76639909
+M: futexpre fw=0 ft=0x2232 fc=0x80002231
+REQUEUE try=1 ret=-1 errno=35  -> EDEADLK (hit) t=76642181
+M: futexpost fw=0 ft=0x80002232 fc=0x80002231 hit=1 r=-1 eno=35
+WAKE waiter ret=-1 errno=22
+GEO gate: W=0xffffff802506bce0 uhid=0xffffff8549c10c88 sel=0xffffff8549b7a558 ok=1
+W: WAIT_REQUEUE_PI ret=-1 errno=110
+W: requeue_complete=1 spins=0 waiter_wait_ok=1
+WAITER UNLOCK chain ret=0 errno=110
+OWNER chain done ret=0 errno=0 chain_done=1
+WAITER wait owner_chain_done=1 (spins 0)
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802506bc70, g_W=0xffffff802506bce0 off=0x70)
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff8549adbcb8
+STAGE0 uhid_slot=0xffffff8549c10c88 R=0xffffff802506bcc0 KS_W13=- KS_W14=-
+EARLY-BR open fd=500 errno=35 stamp=0 ok (window healed) gap=4755117 us [open=84 cmd=4754052 paused=3]
+kread: pread fail r=-1 errno=29 fd=500
+EARLYFOPS2 uhid_slot=0xffffff8549c10c88 fo=0 r=-1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+CVERIFY C=0xffffff802506bc50 minor=0(r=-1) fops=0(r=-1) expect minor=239 fops=C+0x20=0xffffff802506bc70
+ARMED-WAIT-DONE w=0 armed=1
+forged=1 armed=1
+WAITER_WCHAN=0
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+PRE-TRIGGER-HEAL st=0 ok
+TRIGGER stage=0 armed=1
+sched_setattr[NORMAL n0] ret=0 errno=0
+BRIDGE0 open /dev/uhid fd=10 errno=0
+BRIDGE0 earlyheal w=8 h1=0xffffff8549c10ca0
+FINM uhid_fops orig=0xffffff85492a1c10
+FINM preload ko=0x36a49400 size=86352
+FINM after-preload
+FINM heal1-enter
+FINM heal1 skipped (KS_NOHEAL1)
+FINM heal1-done
+FINM heal-f0: head.prev=0xffffffe530f0e218
+FINM heal-fw h=0 cur=0xffffffe530f0e218 pv=0xffffff8549b57b38
+FINM heal-fw h=1 cur=0xffffff8549b57b38 pv=0xffffff8549b7a580
+FINM heal-fw h=2 cur=0xffffff8549b7a580 pv=0xffffff8549b85198
+FINM heal-fw h=3 cur=0xffffff8549b85198 pv=0xffffffe52fd3c898
+FINM heal-fw h=4 cur=0xffffffe52fd3c898 pv=0xffffff8549bb9b20
+FINM heal-fw h=5 cur=0xffffff8549bb9b20 pv=0xffffff8549bbac78
+FINM heal-fw h=6 cur=0xffffff8549bbac78 pv=0xffffff8549bbad78
+FINM heal-fw h=7 cur=0xffffff8549bbad78 pv=0xffffff8549bbbf78
+FINM heal-fw h=8 cur=0xffffff8549bbbf78 pv=0xffffff8549bbccb8
+FINM heal-fw h=9 cur=0xffffff8549bbccb8 pv=0xffffffe52f480040
+FINM heal-fw h=10 cur=0xffffffe52f480040 pv=0xffffff8549bc6668
+FINM heal-fw h=11 cur=0xffffff8549bc6668 pv=0xffffff8549bc7260
+FINM heal-fw h=12 cur=0xffffff8549bc7260 pv=0xffffff8549be8790
+FINM heal-fw h=13 cur=0xffffff8549be8790 pv=0xffffff8549be87e0
+FINM heal-node13 cur=0xffffff8549be8790 next=0xffffff8549bc7260 prev=0xffffff8549be87e0
+FINM heal-fw h=14 cur=0xffffff8549be87e0 pv=0xffffff8549be8ab8
+FINM heal-fw h=15 cur=0xffffff8549be8ab8 pv=0xffffff8549bea450
+FINM heal-fw h=16 cur=0xffffff8549bea450 pv=0xffffff854a6e2978
+FINM heal-fw h=17 cur=0xffffff854a6e2978 pv=0xffffff854a6e26c8
+FINM heal-fw h=18 cur=0xffffff854a6e26c8 pv=0xffffff8549bf3968
+FINM heal-fw h=19 cur=0xffffff8549bf3968 pv=0xffffff8549bf3d28
+FINM heal-fw h=20 cur=0xffffff8549bf3d28 pv=0xffffff8549bfd048
+FINM heal-fw h=21 cur=0xffffff8549bfd048 pv=0xffffff8549ab3488
+FINM heal-fw h=22 cur=0xffffff8549ab3488 pv=0xffffffe53236a6c8
+FINM heal-fw h=23 cur=0xffffffe53236a6c8 pv=0xffffff8549c0da90
+FINM heal-fw h=24 cur=0xffffff8549c0da90 pv=0xffffff8549c103e0
+FINM heal-fw h=25 cur=0xffffff8549c103e0 pv=0xffffff8549c10c90
+FINM heal-fw h=26 cur=0xffffff8549c10c90 pv=0xffffff8549c11718
+FINM heal-fw h=27 cur=0xffffff8549c11718 pv=0xffffff8549c117b0
+FINM heal-fw h=28 cur=0xffffff8549c117b0 pv=0xffffffe52e676520
+FINM heal-fw h=29 cur=0xffffffe52e676520 pv=0xffffffe52e677320
+FINM heal-fw h=30 cur=0xffffffe52e677320 pv=0xffffff8549c23aa8
+FINM heal-fw h=31 cur=0xffffff8549c23aa8 pv=0xffffff8549c24048
+FINM heal-fw h=32 cur=0xffffff8549c24048 pv=0xffffff8549c30240
+FINM heal-fw h=33 cur=0xffffff8549c30240 pv=0xffffff8549ae5ad0
+FINM heal-fw h=34 cur=0xffffff8549ae5ad0 pv=0xffffff8549ae5b30
+FINM heal-fw h=35 cur=0xffffff8549ae5b30 pv=0xffffff8549ae5b90
+FINM heal-fw h=36 cur=0xffffff8549ae5b90 pv=0xffffff8549ae5bf0
+FINM heal-fw h=37 cur=0xffffff8549ae5bf0 pv=0xffffff8549c071c0
+FINM heal-fw h=38 cur=0xffffff8549c071c0 pv=0xffffff8549c07618
+FINM heal-fw h=39 cur=0xffffff8549c07618 pv=0xffffff85420d3aa8
+FINM heal-fw h=40 cur=0xffffff85420d3aa8 pv=0xffffff8549b7a558
+FINM heal-f0: F=0xffffff85420d3aa8 w=8 head.next=0xffffff85420d3aa8
+FINM perm-enter
+G1STAMP rc=0
+PERM-HEAL ok
+FINM perm va=0xffffff8549302af8 pa_i=0xffffffe53fffa810 pte_i=0x60000041d02f93 g1=0xffffffde00000000
+FINM perm linva=0xffffffe241d02000 pa_l=0xffffffe53fff4810 pte_l=0x60000041d02f93
+FINM perm pte un-ro w1=8 w2=8
+FINM perm write enforcing(byte+1)=0 via lin -> 1
+FINM perm state bytes=0x1010101000000 r=8 (init byte3=1)
+FINM perm enforce now='0'
+FINM panic_on_oops=0
+FINM perm ok, continuing
+FINM node0=0xffffffe3ce3e3388
+FINM rq-pco cpu=0 base=0x5ff69b9000
+FINM rq-cur cpu=0 rq=0xffffffe53fe61c40 cur=0xffffffe3ce1e4d80
+FINM rq-cur MATCH cpu=0 task=0xffffffe3ce1e4d80 comm='ghostloc'
+FINM walk done steps=0 self=0xffffffe3ce1e4d80
+FINM cred=0xffffffe52a109b40 real_cred=0xffffffe52a109b40
+FINM EUIDONLY w=8/8 getuid=2000 geteuid=0
+FINM w1(uid)=8 getuid=2000 euid=0
+FINM w2: about to write caps cred=0xffffffe52a109b40
+FINM w2(caps)=40
+FINM mlsave3 r=8/8 next=0xffffff85420d3aa8 prev=0xffffffe530f0e218
+FINM UNLINKF head.next=0xffffff85420d3aa8 head.prev=0xffffffe530f0e218
+FINM UNLINKF fakechk name=0xffffff8548ee4c74 fops=0xffffff85492a34d0 isFake=0
+FINM UNLINKF SKIP (not fake, keep node)
+FINM UNLINKF no-stack-F (prev not stack)
+FINM ION-PTR r=8 p=0xffffffe530f0e200
+FINM ION-PTR minor=127 r=8 namep=0xffffff8548ee4c74(r=8) fops=0xffffff85492a34d0(r=8) node=0xffffffe530f0e218
+FINM ION-ADD node=0xffffffe530f0e218
+FINM LINKCHK nodes=30 dup=0
+FINM WALKORIG ion=0xffffffe530f0e200
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'

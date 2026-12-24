@@ -1,0 +1,49 @@
+68 sprayed=0 (old spray disabled, using reference reclaim)
+68 KSP ok=1 (stack-probe handshake)
+69 KSP ok=1 (stack-probe handshake)
+70 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+70 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+71 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+71 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+72 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+73 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+73 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+74 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+74 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+75 SLIDE-OVERRIDE=0x10ec000000 (perf gave 0x10ec000000)
+75 kread: stamp fail addr=0xffffff90f657a558 n=8
+76 kread: stamp fail addr=0xffffff90f657a558 n=8
+77 kread: stamp fail addr=0xffffff90f657a558 n=8
+77 kread: stamp fail addr=0xffffff90f657a558 n=8
+78 kread: stamp fail addr=0xffffff90f657a558 n=8
+78 kread: stamp fail addr=0xffffff90f657a558 n=8
+79 kread: stamp fail addr=0xffffff90f657a558 n=8
+80 kread: stamp fail addr=0xffffff90f657a558 n=8
+80 kread: stamp fail addr=0xffffff90f657a558 n=8
+81 kread: stamp fail addr=0xffffff90f657a558 n=8
+81 FINM mlsave next=0(r=-1) prev=0(r=-1)
+82 FINM mlsave next=0(r=-1) prev=0(r=-1)
+83 FINM mlsave next=0(r=-1) prev=0(r=-1)
+83 FINM mlsave next=0(r=-1) prev=0(r=-1)
+84 FINM mlsave next=0(r=-1) prev=0(r=-1)
+84 FINM mlsave next=0(r=-1) prev=0(r=-1)
+85 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+86 FINM mlsave next=0(r=-1) prev=0(r=-1)
+87 FINM mlsave next=0(r=-1) prev=0(r=-1)
+87 FINM mlsave next=0(r=-1) prev=0(r=-1)
+88 W: gogot t=88373099
+89 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+89 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+90 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+90 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+91 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+92 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+92 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+93 GEO gate: W=0xffffff80263b3ce0 uhid=0xffffff90f6610c88 sel=0xffffff90f657a558 ok=1
+93 WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+94 FINM install: holding (sleep) 
+95 FINM install: holding (sleep) 
+95 FINM install: holding (sleep) 
+96 FINM install: holding (sleep) 
+96 FINM install: holding (sleep) 

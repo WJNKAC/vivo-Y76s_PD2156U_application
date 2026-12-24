@@ -1,0 +1,10 @@
+===== try 1/1 =====
+  override: # v6_prerestore (all0 + flags);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;KS_PRERESTORE=1;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8929 shx=8971 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_101548.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v6_prerestore/try1_chain.log
+================ APATCH-STATS (ab_v6_prerestore) ================
+try1: OK
+trials=1 total=1 ok=1 root_fail=0 apatch_fail=0
+overall_success_rate=1/1
+apatch_side_success_given_root=1/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v6_prerestore/verdicts.txt

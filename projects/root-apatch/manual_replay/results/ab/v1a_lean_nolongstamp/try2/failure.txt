@@ -1,0 +1,26 @@
+class=ROOT-FAIL
+try_boot_id=bf257423-9d98-434e-a7d9-6c76cc567beb try_uptime=64s
+now_boot_id=bf257423-9d98-434e-a7d9-6c76cc567beb now_uptime=180s rebooted=no
+bootreason=reboot
+date=2026年 12月 24日 星期四 07:29:23 CST
+== host output tail ==
+== CHAIN START Thu Dec 24 07:27:25 CST 2026 log=/data/local/tmp/replay/selc_072725.log mnt=/data/local/tmp/replay/mnt_072725 boot_id=bf257423-9d98-434e-a7d9-6c76cc567beb uptime=64s
+[chain] slide=0x144aa00000
+[chain] env: base+override
+CHAIN-RESULT=FAIL(no-daemon)
+-- log tail:
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff9454f7a560 n=8
+FINM mlnow next=0(r=-1) prev=0(r=-1)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+EARLY-BR open fd=500 errno=35 stamp=-1 fail gap=18000245 us [open=39 cmd=0 paused=0]
+g_stamp_done=2 — stamp fail, abort (no bridge)
+== replay files ==
+ghost_env.override
+pack/
+push_info.txt
+selc_072725.log
+selc_time_072725.txt
+pstore console bytes=262132
+last_kmsg(sh)=EACCES-or-empty
+root_available=no

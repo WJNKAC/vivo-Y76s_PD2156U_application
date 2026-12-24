@@ -1,0 +1,16 @@
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1d8e000000 slide(selc)=
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try2: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try2 class=ROOT-FAIL
+  rebooted=no slide(host)=0x144aa00000 slide(selc)=0x144aa00000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try3: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try3 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1080000000 slide(selc)=0x1080000000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)
+try4: ROOT-FAIL CHAIN-RESULT=FAIL(no-daemon)
+== failure try4 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1018600000 slide(selc)=0x1018600000
+  last-FINM: FINM mlnow next=0(r=-1) prev=0(r=-1)

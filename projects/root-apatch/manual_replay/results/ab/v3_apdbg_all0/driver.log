@@ -1,0 +1,15 @@
+===== try 1/2 =====
+  override: # all0 + APDBG to locate apatch t= stages (diagnostic);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;KS_APDBG=1;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8882 shx=8927 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_093705.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v3_apdbg_all0/try1_chain.log
+===== try 2/2 =====
+  override: # all0 + APDBG to locate apatch t= stages (diagnostic);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_MLSAVE3;KS_APDBG=1;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=8933 shx=8977 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_093913.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v3_apdbg_all0/try2_chain.log
+================ APATCH-STATS (ab_v3_apdbg_all0) ================
+try1: OK
+try2: OK
+trials=2 total=2 ok=2 root_fail=0 apatch_fail=0
+overall_success_rate=2/2
+apatch_side_success_given_root=2/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v3_apdbg_all0/verdicts.txt

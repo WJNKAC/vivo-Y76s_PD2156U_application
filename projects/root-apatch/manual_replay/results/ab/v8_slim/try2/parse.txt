@@ -1,0 +1,11 @@
+== failure try2 class=ROOT-FAIL
+slide(host)=0xc9c800000 slide(selc)=0xc9c800000 rebooted=no bootreason=reboot
+-- last FINM stage --
+
+-- last stamps --
+
+-- object state --
+UHID slot=0xffffff8ca6e10c88
+STAGE0 uhid_slot=0xffffff8ca6e10c88 R=0xffffff80283c3cc0 KS_W13=- KS_W14=-
+-- AEE new history --
+-- pstore crash grep --

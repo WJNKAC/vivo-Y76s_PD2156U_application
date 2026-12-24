@@ -1,0 +1,500 @@
+113-[   82.279072]  (0)[366:kworker/0:2]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+114-[   82.279093]  (0)[366:kworker/0:2]CMS: battery_R: meter get capacity error
+115:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+116-[   82.370029]  (7)[8726:ghostlock_v5.73]Mem abort info:
+117-[   82.370032]  (7)[8726:ghostlock_v5.73]  Exception class = DABT (current EL), IL = 32 bits
+118-[   82.370034]  (7)[8726:ghostlock_v5.73]  SET = 0, FnV = 0
+119-[   82.370037]  (7)[8726:ghostlock_v5.73]  EA = 0, S1PTW = 0
+120-[   82.370039]  (7)[8726:ghostlock_v5.73]Data abort info:
+121-[   82.370041]  (7)[8726:ghostlock_v5.73]  ISV = 0, ISS = 0x00000006
+122-[   82.370044]  (7)[8726:ghostlock_v5.73]  CM = 0, WnR = 0
+123-[   82.370047]  (7)[8726:ghostlock_v5.73]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000a5ac6d09
+124-[   82.370050]  (7)[8726:ghostlock_v5.73][0000000009d83e00] *pgd=00000002d58e3003, *pud=00000002d58e3003, *pmd=0000000000000000
+125:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+126-[   82.370060] -(7)[8726:ghostlock_v5.73]disable aee kernel api
+127-[   82.370061] -(7)[8726:ghostlock_v5.73]Kernel Offset: 0x1000800000 from 0xffffff8008000000
+128-[   82.370065] -(7)[8726:ghostlock_v5.73]PHYS_OFFSET: 0xffffffeec0000000
+129-[   82.370068] -(7)[8726:ghostlock_v5.73]Modules linked in: wlan_drv_gen4m ffffff90032c5000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff90032b7000           (null) 32768 0 (O) gps_drv ffffff900328f000           (null) 126976 0 (O) fmradio_drv ffffff9003234000           (null) 299008 0 (O) bt_drv ffffff900321f000           (null) 49152 0 (O) wmt_drv ffffff9003088000           (null) 1380352 0 (O) fpsgo ffffff9002fbc000           (null) 815104 0 (PO) kheaders ffffff9002c6a000           (null) 3334144 0 
+130-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+131-[   82.370089] -(7)[8726:ghostlock_v5.73]Hardware name: MT6833V/ZA (DT)
+132-[   82.370091] -(7)[8726:ghostlock_v5.73]task: 00000000f3f9e9f2 task.stack: 00000000d7704646
+133:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+134-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+135-[   82.370107] -(7)[8726:ghostlock_v5.73]sp : ffffff801c03bd40 pstate : 20400145
+136-[   82.370110] -(7)[8726:ghostlock_v5.73]x29: ffffff801c03bd40 x28: ffffffd31c9abe00 
+137-[   82.370113] -(7)[8726:ghostlock_v5.73]x27: ffffff900a3a5000 x26: 0000000000000043 
+138-[   82.370117] -(7)[8726:ghostlock_v5.73]x25: 00000000000001b3 x24: 0000000000000015 
+139-[   82.370120] -(7)[8726:ghostlock_v5.73]x23: ffffff9008990000 x22: ffffffd31c9abe00 
+140-[   82.370123] -(7)[8726:ghostlock_v5.73]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+141-[   82.370126] -(7)[8726:ghostlock_v5.73]x19: 0000000009d83e00 x18: 0000000000000000 
+142-[   82.370130] -(7)[8726:ghostlock_v5.73]x17: 0000000000440ac0 x16: ffffff9009d6e080 
+143-[   82.370133] -(7)[8726:ghostlock_v5.73]x15: 000015c684ec5458 x14: 0010366404c13960 
+144-[   82.370137] -(7)[8726:ghostlock_v5.73]x13: 000000006b2c80f0 x12: 0000000000000000 
+145-[   82.370140] -(7)[8726:ghostlock_v5.73]x11: 0000015203ee03ee x10: 0000015303ee03ee 
+146-[   82.370143] -(7)[8726:ghostlock_v5.73]x9 : ffffff9002c6a000 x8 : 0000001c00000099 
+147-[   82.370147] -(7)[8726:ghostlock_v5.73]x7 : 0000000000000000 x6 : 0000000000000000 
+148-[   82.370150] -(7)[8726:ghostlock_v5.73]x5 : 0000000000000000 x4 : 0000000000000008 
+149-[   82.370153] -(7)[8726:ghostlock_v5.73]x3 : ffffff801c03be80 x2 : 0000000000000008 
+150-[   82.370156] -(7)[8726:ghostlock_v5.73]x1 : 0000000009d83e00 x0 : 0000000000000008 
+151-[   82.370160] -(7)[8726:ghostlock_v5.73]
+152-[   82.370160] PC: 0xffffff9008bb6164:
+153-[   82.370163] -(7)[8726:ghostlock_v5.73]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+154-[   82.370171] -(7)[8726:ghostlock_v5.73]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+155-[   82.370179] -(7)[8726:ghostlock_v5.73]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+156-[   82.370187] -(7)[8726:ghostlock_v5.73]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+157-[   82.370195] -(7)[8726:ghostlock_v5.73]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+158-[   82.370203] -(7)[8726:ghostlock_v5.73]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+159-[   82.370211] -(7)[8726:ghostlock_v5.73]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+160-[   82.370219] -(7)[8726:ghostlock_v5.73]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+161-[   82.370227] -(7)[8726:ghostlock_v5.73]
+162-[   82.370227] LR: 0xffffff90089ed1ac:
+163-[   82.370230] -(7)[8726:ghostlock_v5.73]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+164-[   82.370241] -(7)[8726:ghostlock_v5.73]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+165-[   82.370258] -(7)[8726:ghostlock_v5.73]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+166-[   82.370281] -(7)[8726:ghostlock_v5.73]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+167-[   82.370305] -(7)[8726:ghostlock_v5.73]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+168-[   82.370329] -(7)[8726:ghostlock_v5.73]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+169-[   82.370353] -(7)[8726:ghostlock_v5.73]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+170-[   82.370376] -(7)[8726:ghostlock_v5.73]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+171-[   82.370400] -(7)[8726:ghostlock_v5.73]
+172-[   82.370400] SP: 0xffffff801c03bcc0:
+173-[   82.370407] -(7)[8726:ghostlock_v5.73]bcc0  00000015 00000000 000001b3 00000000 00000043 00000000 0a3a5000 ffffff90
+--
+274-[   82.372329] -(7)[8726:ghostlock_v5.73] do_mem_abort+0x70/0x13c
+275-[   82.372336] -(7)[8726:ghostlock_v5.73] el1_da+0x20/0x38
+276:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+277-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+278-[   82.372362] -(7)[8726:ghostlock_v5.73] __vfs_read+0x178/0x1a0
+279-[   82.372371] -(7)[8726:ghostlock_v5.73] vfs_read+0xb8/0x150
+280-[   82.372379] -(7)[8726:ghostlock_v5.73] SyS_pread64+0x78/0xb8
+281-[   82.372387] -(7)[8726:ghostlock_v5.73] el0_irq_naked+0x318/0x3ac
+282-[   82.372650] -(7)[8726:ghostlock_v5.73]mrdump: cpu[7] tsk:00000000f3f9e9f2 ti:00000000d7704646
+283-[   82.372953] -(7)[8726:ghostlock_v5.73][msdc]====== Null msdc0, dump skipped ======
+284-[   82.372959] -(7)[8726:ghostlock_v5.73][msdc]====== msdc1 dump ======
+285-[   82.372966] -(7)[8726:ghostlock_v5.73]mrdump: add MSDC:0xffffff900ba0b024 sz:0x0 failed
+286-[   82.374366] -(7)[8726:ghostlock_v5.73]ufshcd bootdevice: cmd history on
+287-[   82.376182] -(7)[8726:ghostlock_v5.73]mrdump: add CCCI:0xffffffd4713d8000 sz:0x0 failed
+288-[   82.376186] -(7)[8726:ghostlock_v5.73]mrdump: add MD:0xffffffd470c80000 sz:0x0 failed
+289-[   82.376188] -(7)[8726:ghostlock_v5.73]mrdump: add ADSP:0xffffffd470c80000 sz:0x0 failed
+290-[   82.376338] -(7)[8726:ghostlock_v5.73]exception reboot
+291-[   82.376396] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: mode=0x3
+292-[   82.377937] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: compatible node found: toprgu
+293-[   82.378005] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: wdt_mode=0x7d
+294-[   82.378062] -(7)[8726:ghostlock_v5.73]****************dump wdt reg start*************
+295-[   82.378118] -(7)[8726:ghostlock_v5.73]MTK_WDT_MODE:0x7d
+296-[   82.378174] -(7)[8726:ghostlock_v5.73]MTK_WDT_LENGTH:0xffe0
+297-[   82.378233] -(7)[8726:ghostlock_v5.73]MTK_WDT_RESTART:0x0
+298-[   82.378289] -(7)[8726:ghostlock_v5.73]MTK_WDT_STATUS:0x0
+299-[   82.378342] -(7)[8726:ghostlock_v5.73]MTK_WDT_INTERVAL:0xfff
+300-[   82.378401] -(7)[8726:ghostlock_v5.73]MTK_WDT_SWRST:0x0
+301-[   82.378456] -(7)[8726:ghostlock_v5.73]MTK_WDT_NONRST_REG:0x0
+302:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+303-[   82.392470] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout start time: 82382458657
+304-[   82.392481] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout cur time: 82392458965
+305-[   82.392487] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout elapse time: 10000308
+306-[   82.392495] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout set timeout: 10000000
+307-[   82.392502] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] FSM Timeout
+308-[   82.392512] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump SWINF Info
+309-[   82.392519] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_ACC=0x1708
+310-[   82.392526] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_WDATA_31_0=0x1
+311-[   82.392533] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_RDATA_31_0=0x0
+312-[   82.392540] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_STA=0x28b99
+313-[   82.392546] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump Monitor Info
+314-[   82.392555] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_CTRL=0x5
+315-[   82.392562] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_TARGET_WRITE=0x1
+316-[7959390389.041129]     § ë    ∆ (7)[1:swapper/0]STM32: stm32l011_of
+317-[5567396025.895904] attery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3645 mAh, 405] õè‘ç    à w    ∆ (0)[1:swapper/0]CMS: cms_Battery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3605 mAh, 450] 
+318-[11470386775.939497] 
+319-[121424.688144] p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready   ñ%ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16018000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16018000.vdec_gcon  º≤%ö    p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready  ®Ì(ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16010000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16010000.vdec_gcon  4
+320-[8029390792.864112] t¸≠»    p _    Ñ (6)[437:ueventd]synth uevent: /devices/platform/charge/power_supply/usb: failed to send uevent ÷
+321-[33776997.205347] 
+322-[8227004728.189599]  qæ€   x e    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=99,volt=3490,res=489   ¨—€   x f    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=100,volt=3400,res=396  Ôˆ€   t c    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t2:dod=0,volt=4402,res=93 *
+323-[   74.564090]  (2)[313:psl_thd]VOTER: vote: CHG_SUSPEND: KEEP_CHG_SOC_VOTER,5 Ignoring similar vote off of val=0
+324-[   74.564109]  (2)[313:psl_thd]CHARGE: charge_keep_chg_soc: 0.0,keep_chg_soc=100,soc=100
+325-[   74.564127]  (2)[313:psl_thd]PSYL: power_supply_lite_change: [110]
+326-[   74.564145]  (2)[313:psl_thd]CHARGE: charge_full_or_rechg: plugout or not need chg hiz
+327-[   74.564166]  (2)[313:psl_thd]VOTER: get_votable_info: ===== votable name:USER_IBAT, effective_result:(12,50) =====
+328-[   74.564192]  (2)[313:psl_thd]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+329-[   74.564209]  (2)[313:psl_thd]VOTER: get_votable_info: WEIXIN_CALLING_EVENT:enable=0,value=0
+330-[   74.564226]  (2)[313:psl_thd]VOTER: get_votable_info: CARLIFE_EVENT:enable=0,value=0
+331-[   74.564243]  (2)[313:psl_thd]VOTER: get_votable_info: SWITCH_EVENT:enable=0,value=0
+332-[   74.564259]  (2)[313:psl_thd]VOTER: get_votable_info: FBON_EVENT:enable=0,value=0
+333-[   74.564276]  (2)[313:psl_thd]VOTER: get_votable_info: ABNORMAL_EVENT:enable=0,value=0
+334-[   74.564293]  (2)[313:psl_thd]VOTER: get_votable_info: DCHG_NTC_EVENT:enable=0,value=0
+335-[   74.564309]  (2)[313:psl_thd]VOTER: get_votable_info: DEBUGFS_EVENT:enable=0,value=0
+336-[   74.564326]  (2)[313:psl_thd]VOTER: get_votable_info: USBID_WATER_EVENT:enable=0,value=0
+337-[   74.564343]  (2)[313:psl_thd]VOTER: get_votable_info: USB_CONN_HEAT_EVENT:enable=0,value=0
+338-[   74.564359]  (2)[313:psl_thd]VOTER: get_votable_info: NORMAL_CHARGE:enable=1,value=120
+339-[   74.564376]  (2)[313:psl_thd]VOTER: get_votable_info: BAT_CYCLE_CHARGE:enable=1,value=194
+340-[   74.564393]  (2)[313:psl_thd]VOTER: get_votable_info: INTELL_CHARGE:enable=1,value=50
+341-[   74.564409]  (2)[313:psl_thd]VOTER: get_votable_info: FIXED_CHARGE:enable=0,value=0
+342-[   74.564426]  (2)[313:psl_thd]VOTER: get_votable_info: DISABLE_CHARGE:enable=0,value=0
+--
+696-[   82.279072]  (0)[366:kworker/0:2]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+697-[   82.279093]  (0)[366:kworker/0:2]CMS: battery_R: meter get capacity error
+698:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+699-[   82.370029]  (7)[8726:ghostlock_v5.73]Mem abort info:
+700-[   82.370032]  (7)[8726:ghostlock_v5.73]  Exception class = DABT (current EL), IL = 32 bits
+701-[   82.370034]  (7)[8726:ghostlock_v5.73]  SET = 0, FnV = 0
+702-[   82.370037]  (7)[8726:ghostlock_v5.73]  EA = 0, S1PTW = 0
+703-[   82.370039]  (7)[8726:ghostlock_v5.73]Data abort info:
+704-[   82.370041]  (7)[8726:ghostlock_v5.73]  ISV = 0, ISS = 0x00000006
+705-[   82.370044]  (7)[8726:ghostlock_v5.73]  CM = 0, WnR = 0
+706-[   82.370047]  (7)[8726:ghostlock_v5.73]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000a5ac6d09
+707-[   82.370050]  (7)[8726:ghostlock_v5.73][0000000009d83e00] *pgd=00000002d58e3003, *pud=00000002d58e3003, *pmd=0000000000000000
+708:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+709-[   82.370060] -(7)[8726:ghostlock_v5.73]disable aee kernel api
+710-[   82.370061] -(7)[8726:ghostlock_v5.73]Kernel Offset: 0x1000800000 from 0xffffff8008000000
+711-[   82.370065] -(7)[8726:ghostlock_v5.73]PHYS_OFFSET: 0xffffffeec0000000
+712-[   82.370068] -(7)[8726:ghostlock_v5.73]Modules linked in: wlan_drv_gen4m ffffff90032c5000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff90032b7000           (null) 32768 0 (O) gps_drv ffffff900328f000           (null) 126976 0 (O) fmradio_drv ffffff9003234000           (null) 299008 0 (O) bt_drv ffffff900321f000           (null) 49152 0 (O) wmt_drv ffffff9003088000           (null) 1380352 0 (O) fpsgo ffffff9002fbc000           (null) 815104 0 (PO) kheaders ffffff9002c6a000           (null) 3334144 0 
+713-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+714-[   82.370089] -(7)[8726:ghostlock_v5.73]Hardware name: MT6833V/ZA (DT)
+715-[   82.370091] -(7)[8726:ghostlock_v5.73]task: 00000000f3f9e9f2 task.stack: 00000000d7704646
+716:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+717-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+718-[   82.370107] -(7)[8726:ghostlock_v5.73]sp : ffffff801c03bd40 pstate : 20400145
+719-[   82.370110] -(7)[8726:ghostlock_v5.73]x29: ffffff801c03bd40 x28: ffffffd31c9abe00 
+720-[   82.370113] -(7)[8726:ghostlock_v5.73]x27: ffffff900a3a5000 x26: 0000000000000043 
+721-[   82.370117] -(7)[8726:ghostlock_v5.73]x25: 00000000000001b3 x24: 0000000000000015 
+722-[   82.370120] -(7)[8726:ghostlock_v5.73]x23: ffffff9008990000 x22: ffffffd31c9abe00 
+723-[   82.370123] -(7)[8726:ghostlock_v5.73]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+724-[   82.370126] -(7)[8726:ghostlock_v5.73]x19: 0000000009d83e00 x18: 0000000000000000 
+725-[   82.370130] -(7)[8726:ghostlock_v5.73]x17: 0000000000440ac0 x16: ffffff9009d6e080 
+726-[   82.370133] -(7)[8726:ghostlock_v5.73]x15: 000015c684ec5458 x14: 0010366404c13960 
+727-[   82.370137] -(7)[8726:ghostlock_v5.73]x13: 000000006b2c80f0 x12: 0000000000000000 
+728-[   82.370140] -(7)[8726:ghostlock_v5.73]x11: 0000015203ee03ee x10: 0000015303ee03ee 
+729-[   82.370143] -(7)[8726:ghostlock_v5.73]x9 : ffffff9002c6a000 x8 : 0000001c00000099 
+730-[   82.370147] -(7)[8726:ghostlock_v5.73]x7 : 0000000000000000 x6 : 0000000000000000 
+731-[   82.370150] -(7)[8726:ghostlock_v5.73]x5 : 0000000000000000 x4 : 0000000000000008 
+732-[   82.370153] -(7)[8726:ghostlock_v5.73]x3 : ffffff801c03be80 x2 : 0000000000000008 
+733-[   82.370156] -(7)[8726:ghostlock_v5.73]x1 : 0000000009d83e00 x0 : 0000000000000008 
+734-[   82.370160] -(7)[8726:ghostlock_v5.73]
+735-[   82.370160] PC: 0xffffff9008bb6164:
+736-[   82.370163] -(7)[8726:ghostlock_v5.73]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+737-[   82.370171] -(7)[8726:ghostlock_v5.73]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+738-[   82.370179] -(7)[8726:ghostlock_v5.73]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+739-[   82.370187] -(7)[8726:ghostlock_v5.73]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+740-[   82.370195] -(7)[8726:ghostlock_v5.73]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+741-[   82.370203] -(7)[8726:ghostlock_v5.73]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+742-[   82.370211] -(7)[8726:ghostlock_v5.73]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+743-[   82.370219] -(7)[8726:ghostlock_v5.73]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+744-[   82.370227] -(7)[8726:ghostlock_v5.73]
+745-[   82.370227] LR: 0xffffff90089ed1ac:
+746-[   82.370230] -(7)[8726:ghostlock_v5.73]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+747-[   82.370241] -(7)[8726:ghostlock_v5.73]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+748-[   82.370258] -(7)[8726:ghostlock_v5.73]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+749-[   82.370281] -(7)[8726:ghostlock_v5.73]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+750-[   82.370305] -(7)[8726:ghostlock_v5.73]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+751-[   82.370329] -(7)[8726:ghostlock_v5.73]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+752-[   82.370353] -(7)[8726:ghostlock_v5.73]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+753-[   82.370376] -(7)[8726:ghostlock_v5.73]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+754-[   82.370400] -(7)[8726:ghostlock_v5.73]
+755-[   82.370400] SP: 0xffffff801c03bcc0:
+756-[   82.370407] -(7)[8726:ghostlock_v5.73]bcc0  00000015 00000000 000001b3 00000000 00000043 00000000 0a3a5000 ffffff90
+--
+857-[   82.372329] -(7)[8726:ghostlock_v5.73] do_mem_abort+0x70/0x13c
+858-[   82.372336] -(7)[8726:ghostlock_v5.73] el1_da+0x20/0x38
+859:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+860-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+861-[   82.372362] -(7)[8726:ghostlock_v5.73] __vfs_read+0x178/0x1a0
+862-[   82.372371] -(7)[8726:ghostlock_v5.73] vfs_read+0xb8/0x150
+863-[   82.372379] -(7)[8726:ghostlock_v5.73] SyS_pread64+0x78/0xb8
+864-[   82.372387] -(7)[8726:ghostlock_v5.73] el0_irq_naked+0x318/0x3ac
+865-[   82.372650] -(7)[8726:ghostlock_v5.73]mrdump: cpu[7] tsk:00000000f3f9e9f2 ti:00000000d7704646
+866-[   82.372953] -(7)[8726:ghostlock_v5.73][msdc]====== Null msdc0, dump skipped ======
+867-[   82.372959] -(7)[8726:ghostlock_v5.73][msdc]====== msdc1 dump ======
+868-[   82.372966] -(7)[8726:ghostlock_v5.73]mrdump: add MSDC:0xffffff900ba0b024 sz:0x0 failed
+869-[   82.374366] -(7)[8726:ghostlock_v5.73]ufshcd bootdevice: cmd history on
+870-[   82.376182] -(7)[8726:ghostlock_v5.73]mrdump: add CCCI:0xffffffd4713d8000 sz:0x0 failed
+871-[   82.376186] -(7)[8726:ghostlock_v5.73]mrdump: add MD:0xffffffd470c80000 sz:0x0 failed
+872-[   82.376188] -(7)[8726:ghostlock_v5.73]mrdump: add ADSP:0xffffffd470c80000 sz:0x0 failed
+873-[   82.376338] -(7)[8726:ghostlock_v5.73]exception reboot
+874-[   82.376396] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: mode=0x3
+875-[   82.377937] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: compatible node found: toprgu
+876-[   82.378005] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: wdt_mode=0x7d
+877-[   82.378062] -(7)[8726:ghostlock_v5.73]****************dump wdt reg start*************
+878-[   82.378118] -(7)[8726:ghostlock_v5.73]MTK_WDT_MODE:0x7d
+879-[   82.378174] -(7)[8726:ghostlock_v5.73]MTK_WDT_LENGTH:0xffe0
+880-[   82.378233] -(7)[8726:ghostlock_v5.73]MTK_WDT_RESTART:0x0
+881-[   82.378289] -(7)[8726:ghostlock_v5.73]MTK_WDT_STATUS:0x0
+882-[   82.378342] -(7)[8726:ghostlock_v5.73]MTK_WDT_INTERVAL:0xfff
+883-[   82.378401] -(7)[8726:ghostlock_v5.73]MTK_WDT_SWRST:0x0
+884-[   82.378456] -(7)[8726:ghostlock_v5.73]MTK_WDT_NONRST_REG:0x0
+885:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+886-[   82.392470] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout start time: 82382458657
+887-[   82.392481] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout cur time: 82392458965
+888-[   82.392487] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout elapse time: 10000308
+889-[   82.392495] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout set timeout: 10000000
+890-[   82.392502] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] FSM Timeout
+891-[   82.392512] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump SWINF Info
+892-[   82.392519] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_ACC=0x1708
+893-[   82.392526] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_WDATA_31_0=0x1
+894-[   82.392533] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_RDATA_31_0=0x0
+895-[   82.392540] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_STA=0x28b99
+896-[   82.392546] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump Monitor Info
+897-[   82.392555] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_CTRL=0x5
+898-[   82.392562] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_TARGET_WRITE=0x1
+899-[7959390389.041129]     § ë    ∆ (7)[1:swapper/0]STM32: stm32l011_of
+900-[5567396025.895904] attery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3645 mAh, 405] õè‘ç    à w    ∆ (0)[1:swapper/0]CMS: cms_Battery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3605 mAh, 450] 
+901-[11470386775.939497] 
+902-[121424.688144] p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready   ñ%ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16018000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16018000.vdec_gcon  º≤%ö    p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready  ®Ì(ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16010000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16010000.vdec_gcon  4
+903-[8029390792.864112] t¸≠»    p _    Ñ (6)[437:ueventd]synth uevent: /devices/platform/charge/power_supply/usb: failed to send uevent ÷
+904-[33776997.205347] 
+905-[8227004728.189599]  qæ€   x e    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=99,volt=3490,res=489   ¨—€   x f    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=100,volt=3400,res=396  Ôˆ€   t c    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t2:dod=0,volt=4402,res=93 *
+906-[   74.564090]  (2)[313:psl_thd]VOTER: vote: CHG_SUSPEND: KEEP_CHG_SOC_VOTER,5 Ignoring similar vote off of val=0
+907-[   74.564109]  (2)[313:psl_thd]CHARGE: charge_keep_chg_soc: 0.0,keep_chg_soc=100,soc=100
+908-[   74.564127]  (2)[313:psl_thd]PSYL: power_supply_lite_change: [110]
+909-[   74.564145]  (2)[313:psl_thd]CHARGE: charge_full_or_rechg: plugout or not need chg hiz
+910-[   74.564166]  (2)[313:psl_thd]VOTER: get_votable_info: ===== votable name:USER_IBAT, effective_result:(12,50) =====
+911-[   74.564192]  (2)[313:psl_thd]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+912-[   74.564209]  (2)[313:psl_thd]VOTER: get_votable_info: WEIXIN_CALLING_EVENT:enable=0,value=0
+913-[   74.564226]  (2)[313:psl_thd]VOTER: get_votable_info: CARLIFE_EVENT:enable=0,value=0
+914-[   74.564243]  (2)[313:psl_thd]VOTER: get_votable_info: SWITCH_EVENT:enable=0,value=0
+915-[   74.564259]  (2)[313:psl_thd]VOTER: get_votable_info: FBON_EVENT:enable=0,value=0
+916-[   74.564276]  (2)[313:psl_thd]VOTER: get_votable_info: ABNORMAL_EVENT:enable=0,value=0
+917-[   74.564293]  (2)[313:psl_thd]VOTER: get_votable_info: DCHG_NTC_EVENT:enable=0,value=0
+918-[   74.564309]  (2)[313:psl_thd]VOTER: get_votable_info: DEBUGFS_EVENT:enable=0,value=0
+919-[   74.564326]  (2)[313:psl_thd]VOTER: get_votable_info: USBID_WATER_EVENT:enable=0,value=0
+920-[   74.564343]  (2)[313:psl_thd]VOTER: get_votable_info: USB_CONN_HEAT_EVENT:enable=0,value=0
+921-[   74.564359]  (2)[313:psl_thd]VOTER: get_votable_info: NORMAL_CHARGE:enable=1,value=120
+922-[   74.564376]  (2)[313:psl_thd]VOTER: get_votable_info: BAT_CYCLE_CHARGE:enable=1,value=194
+923-[   74.564393]  (2)[313:psl_thd]VOTER: get_votable_info: INTELL_CHARGE:enable=1,value=50
+924-[   74.564409]  (2)[313:psl_thd]VOTER: get_votable_info: FIXED_CHARGE:enable=0,value=0
+925-[   74.564426]  (2)[313:psl_thd]VOTER: get_votable_info: DISABLE_CHARGE:enable=0,value=0
+--
+1279-[   82.279072]  (0)[366:kworker/0:2]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+1280-[   82.279093]  (0)[366:kworker/0:2]CMS: battery_R: meter get capacity error
+1281:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+1282-[   82.370029]  (7)[8726:ghostlock_v5.73]Mem abort info:
+1283-[   82.370032]  (7)[8726:ghostlock_v5.73]  Exception class = DABT (current EL), IL = 32 bits
+1284-[   82.370034]  (7)[8726:ghostlock_v5.73]  SET = 0, FnV = 0
+1285-[   82.370037]  (7)[8726:ghostlock_v5.73]  EA = 0, S1PTW = 0
+1286-[   82.370039]  (7)[8726:ghostlock_v5.73]Data abort info:
+1287-[   82.370041]  (7)[8726:ghostlock_v5.73]  ISV = 0, ISS = 0x00000006
+1288-[   82.370044]  (7)[8726:ghostlock_v5.73]  CM = 0, WnR = 0
+1289-[   82.370047]  (7)[8726:ghostlock_v5.73]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000a5ac6d09
+1290-[   82.370050]  (7)[8726:ghostlock_v5.73][0000000009d83e00] *pgd=00000002d58e3003, *pud=00000002d58e3003, *pmd=0000000000000000
+1291:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1292-[   82.370060] -(7)[8726:ghostlock_v5.73]disable aee kernel api
+1293-[   82.370061] -(7)[8726:ghostlock_v5.73]Kernel Offset: 0x1000800000 from 0xffffff8008000000
+1294-[   82.370065] -(7)[8726:ghostlock_v5.73]PHYS_OFFSET: 0xffffffeec0000000
+1295-[   82.370068] -(7)[8726:ghostlock_v5.73]Modules linked in: wlan_drv_gen4m ffffff90032c5000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff90032b7000           (null) 32768 0 (O) gps_drv ffffff900328f000           (null) 126976 0 (O) fmradio_drv ffffff9003234000           (null) 299008 0 (O) bt_drv ffffff900321f000           (null) 49152 0 (O) wmt_drv ffffff9003088000           (null) 1380352 0 (O) fpsgo ffffff9002fbc000           (null) 815104 0 (PO) kheaders ffffff9002c6a000           (null) 3334144 0 
+1296-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1297-[   82.370089] -(7)[8726:ghostlock_v5.73]Hardware name: MT6833V/ZA (DT)
+1298-[   82.370091] -(7)[8726:ghostlock_v5.73]task: 00000000f3f9e9f2 task.stack: 00000000d7704646
+1299:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1300-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1301-[   82.370107] -(7)[8726:ghostlock_v5.73]sp : ffffff801c03bd40 pstate : 20400145
+1302-[   82.370110] -(7)[8726:ghostlock_v5.73]x29: ffffff801c03bd40 x28: ffffffd31c9abe00 
+1303-[   82.370113] -(7)[8726:ghostlock_v5.73]x27: ffffff900a3a5000 x26: 0000000000000043 
+1304-[   82.370117] -(7)[8726:ghostlock_v5.73]x25: 00000000000001b3 x24: 0000000000000015 
+1305-[   82.370120] -(7)[8726:ghostlock_v5.73]x23: ffffff9008990000 x22: ffffffd31c9abe00 
+1306-[   82.370123] -(7)[8726:ghostlock_v5.73]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+1307-[   82.370126] -(7)[8726:ghostlock_v5.73]x19: 0000000009d83e00 x18: 0000000000000000 
+1308-[   82.370130] -(7)[8726:ghostlock_v5.73]x17: 0000000000440ac0 x16: ffffff9009d6e080 
+1309-[   82.370133] -(7)[8726:ghostlock_v5.73]x15: 000015c684ec5458 x14: 0010366404c13960 
+1310-[   82.370137] -(7)[8726:ghostlock_v5.73]x13: 000000006b2c80f0 x12: 0000000000000000 
+1311-[   82.370140] -(7)[8726:ghostlock_v5.73]x11: 0000015203ee03ee x10: 0000015303ee03ee 
+1312-[   82.370143] -(7)[8726:ghostlock_v5.73]x9 : ffffff9002c6a000 x8 : 0000001c00000099 
+1313-[   82.370147] -(7)[8726:ghostlock_v5.73]x7 : 0000000000000000 x6 : 0000000000000000 
+1314-[   82.370150] -(7)[8726:ghostlock_v5.73]x5 : 0000000000000000 x4 : 0000000000000008 
+1315-[   82.370153] -(7)[8726:ghostlock_v5.73]x3 : ffffff801c03be80 x2 : 0000000000000008 
+1316-[   82.370156] -(7)[8726:ghostlock_v5.73]x1 : 0000000009d83e00 x0 : 0000000000000008 
+1317-[   82.370160] -(7)[8726:ghostlock_v5.73]
+1318-[   82.370160] PC: 0xffffff9008bb6164:
+1319-[   82.370163] -(7)[8726:ghostlock_v5.73]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+1320-[   82.370171] -(7)[8726:ghostlock_v5.73]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+1321-[   82.370179] -(7)[8726:ghostlock_v5.73]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+1322-[   82.370187] -(7)[8726:ghostlock_v5.73]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+1323-[   82.370195] -(7)[8726:ghostlock_v5.73]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+1324-[   82.370203] -(7)[8726:ghostlock_v5.73]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+1325-[   82.370211] -(7)[8726:ghostlock_v5.73]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+1326-[   82.370219] -(7)[8726:ghostlock_v5.73]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+1327-[   82.370227] -(7)[8726:ghostlock_v5.73]
+1328-[   82.370227] LR: 0xffffff90089ed1ac:
+1329-[   82.370230] -(7)[8726:ghostlock_v5.73]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+1330-[   82.370241] -(7)[8726:ghostlock_v5.73]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+1331-[   82.370258] -(7)[8726:ghostlock_v5.73]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+1332-[   82.370281] -(7)[8726:ghostlock_v5.73]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+1333-[   82.370305] -(7)[8726:ghostlock_v5.73]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+1334-[   82.370329] -(7)[8726:ghostlock_v5.73]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+1335-[   82.370353] -(7)[8726:ghostlock_v5.73]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+1336-[   82.370376] -(7)[8726:ghostlock_v5.73]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+1337-[   82.370400] -(7)[8726:ghostlock_v5.73]
+1338-[   82.370400] SP: 0xffffff801c03bcc0:
+1339-[   82.370407] -(7)[8726:ghostlock_v5.73]bcc0  00000015 00000000 000001b3 00000000 00000043 00000000 0a3a5000 ffffff90
+--
+1440-[   82.372329] -(7)[8726:ghostlock_v5.73] do_mem_abort+0x70/0x13c
+1441-[   82.372336] -(7)[8726:ghostlock_v5.73] el1_da+0x20/0x38
+1442:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+1443-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+1444-[   82.372362] -(7)[8726:ghostlock_v5.73] __vfs_read+0x178/0x1a0
+1445-[   82.372371] -(7)[8726:ghostlock_v5.73] vfs_read+0xb8/0x150
+1446-[   82.372379] -(7)[8726:ghostlock_v5.73] SyS_pread64+0x78/0xb8
+1447-[   82.372387] -(7)[8726:ghostlock_v5.73] el0_irq_naked+0x318/0x3ac
+1448-[   82.372650] -(7)[8726:ghostlock_v5.73]mrdump: cpu[7] tsk:00000000f3f9e9f2 ti:00000000d7704646
+1449-[   82.372953] -(7)[8726:ghostlock_v5.73][msdc]====== Null msdc0, dump skipped ======
+1450-[   82.372959] -(7)[8726:ghostlock_v5.73][msdc]====== msdc1 dump ======
+1451-[   82.372966] -(7)[8726:ghostlock_v5.73]mrdump: add MSDC:0xffffff900ba0b024 sz:0x0 failed
+1452-[   82.374366] -(7)[8726:ghostlock_v5.73]ufshcd bootdevice: cmd history on
+1453-[   82.376182] -(7)[8726:ghostlock_v5.73]mrdump: add CCCI:0xffffffd4713d8000 sz:0x0 failed
+1454-[   82.376186] -(7)[8726:ghostlock_v5.73]mrdump: add MD:0xffffffd470c80000 sz:0x0 failed
+1455-[   82.376188] -(7)[8726:ghostlock_v5.73]mrdump: add ADSP:0xffffffd470c80000 sz:0x0 failed
+1456-[   82.376338] -(7)[8726:ghostlock_v5.73]exception reboot
+1457-[   82.376396] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: mode=0x3
+1458-[   82.377937] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: compatible node found: toprgu
+1459-[   82.378005] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: wdt_mode=0x7d
+1460-[   82.378062] -(7)[8726:ghostlock_v5.73]****************dump wdt reg start*************
+1461-[   82.378118] -(7)[8726:ghostlock_v5.73]MTK_WDT_MODE:0x7d
+1462-[   82.378174] -(7)[8726:ghostlock_v5.73]MTK_WDT_LENGTH:0xffe0
+1463-[   82.378233] -(7)[8726:ghostlock_v5.73]MTK_WDT_RESTART:0x0
+1464-[   82.378289] -(7)[8726:ghostlock_v5.73]MTK_WDT_STATUS:0x0
+1465-[   82.378342] -(7)[8726:ghostlock_v5.73]MTK_WDT_INTERVAL:0xfff
+1466-[   82.378401] -(7)[8726:ghostlock_v5.73]MTK_WDT_SWRST:0x0
+1467-[   82.378456] -(7)[8726:ghostlock_v5.73]MTK_WDT_NONRST_REG:0x0
+1468:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+1469-[   82.392470] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout start time: 82382458657
+1470-[   82.392481] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout cur time: 82392458965
+1471-[   82.392487] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout elapse time: 10000308
+1472-[   82.392495] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout set timeout: 10000000
+1473-[   82.392502] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] FSM Timeout
+1474-[   82.392512] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump SWINF Info
+1475-[   82.392519] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_ACC=0x1708
+1476-[   82.392526] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_WDATA_31_0=0x1
+1477-[   82.392533] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_RDATA_31_0=0x0
+1478-[   82.392540] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_STA=0x28b99
+1479-[   82.392546] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump Monitor Info
+1480-[   82.392555] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_CTRL=0x5
+1481-[   82.392562] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_TARGET_WRITE=0x1
+1482-[7959390389.041129]     § ë    ∆ (7)[1:swapper/0]STM32: stm32l011_of
+1483-[5567396025.895904] attery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3645 mAh, 405] õè‘ç    à w    ∆ (0)[1:swapper/0]CMS: cms_Battery_Health__dtsi_parse: capacity_cycle_table(41): [capacity_mah, cycle] = [3605 mAh, 450] 
+1484-[11470386775.939497] 
+1485-[121424.688144] p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready   ñ%ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16018000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16018000.vdec_gcon  º≤%ö    p ^    f (4)[277:kworker/4:1][MTK_V4L2][ERROR] mtk_vcodec_dec_probe:272: [VCU] vcu device in not ready  ®Ì(ö    ò P 6  f (4)[277:kworker/4:1]mtk-vcodec-dec 16010000.vdec_gcon: [VCU] can't get vcu nodeSUBSYSTEM=platform DEVICE=+platform:16010000.vdec_gcon  4
+1486-[8029390792.864112] t¸≠»    p _    Ñ (6)[437:ueventd]synth uevent: /devices/platform/charge/power_supply/usb: failed to send uevent ÷
+1487-[33776997.205347] 
+1488-[8227004728.189599]  qæ€   x e    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=99,volt=3490,res=489   ¨—€   x f    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t1:dod=100,volt=3400,res=396  Ôˆ€   t c    Ê (0)[366:kworker/0:2]METER: meter_parse_table_data: vivo_battery2_profile_t2:dod=0,volt=4402,res=93 *
+1489-[   74.564090]  (2)[313:psl_thd]VOTER: vote: CHG_SUSPEND: KEEP_CHG_SOC_VOTER,5 Ignoring similar vote off of val=0
+1490-[   74.564109]  (2)[313:psl_thd]CHARGE: charge_keep_chg_soc: 0.0,keep_chg_soc=100,soc=100
+1491-[   74.564127]  (2)[313:psl_thd]PSYL: power_supply_lite_change: [110]
+1492-[   74.564145]  (2)[313:psl_thd]CHARGE: charge_full_or_rechg: plugout or not need chg hiz
+1493-[   74.564166]  (2)[313:psl_thd]VOTER: get_votable_info: ===== votable name:USER_IBAT, effective_result:(12,50) =====
+1494-[   74.564192]  (2)[313:psl_thd]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+1495-[   74.564209]  (2)[313:psl_thd]VOTER: get_votable_info: WEIXIN_CALLING_EVENT:enable=0,value=0
+1496-[   74.564226]  (2)[313:psl_thd]VOTER: get_votable_info: CARLIFE_EVENT:enable=0,value=0
+1497-[   74.564243]  (2)[313:psl_thd]VOTER: get_votable_info: SWITCH_EVENT:enable=0,value=0
+1498-[   74.564259]  (2)[313:psl_thd]VOTER: get_votable_info: FBON_EVENT:enable=0,value=0
+1499-[   74.564276]  (2)[313:psl_thd]VOTER: get_votable_info: ABNORMAL_EVENT:enable=0,value=0
+1500-[   74.564293]  (2)[313:psl_thd]VOTER: get_votable_info: DCHG_NTC_EVENT:enable=0,value=0
+1501-[   74.564309]  (2)[313:psl_thd]VOTER: get_votable_info: DEBUGFS_EVENT:enable=0,value=0
+1502-[   74.564326]  (2)[313:psl_thd]VOTER: get_votable_info: USBID_WATER_EVENT:enable=0,value=0
+1503-[   74.564343]  (2)[313:psl_thd]VOTER: get_votable_info: USB_CONN_HEAT_EVENT:enable=0,value=0
+1504-[   74.564359]  (2)[313:psl_thd]VOTER: get_votable_info: NORMAL_CHARGE:enable=1,value=120
+1505-[   74.564376]  (2)[313:psl_thd]VOTER: get_votable_info: BAT_CYCLE_CHARGE:enable=1,value=194
+1506-[   74.564393]  (2)[313:psl_thd]VOTER: get_votable_info: INTELL_CHARGE:enable=1,value=50
+1507-[   74.564409]  (2)[313:psl_thd]VOTER: get_votable_info: FIXED_CHARGE:enable=0,value=0
+1508-[   74.564426]  (2)[313:psl_thd]VOTER: get_votable_info: DISABLE_CHARGE:enable=0,value=0
+--
+1862-[   82.279072]  (0)[366:kworker/0:2]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+1863-[   82.279093]  (0)[366:kworker/0:2]CMS: battery_R: meter get capacity error
+1864:[   82.370020]  (7)[8726:ghostlock_v5.73]Unable to handle kernel paging request at virtual address 09d83e00
+1865-[   82.370029]  (7)[8726:ghostlock_v5.73]Mem abort info:
+1866-[   82.370032]  (7)[8726:ghostlock_v5.73]  Exception class = DABT (current EL), IL = 32 bits
+1867-[   82.370034]  (7)[8726:ghostlock_v5.73]  SET = 0, FnV = 0
+1868-[   82.370037]  (7)[8726:ghostlock_v5.73]  EA = 0, S1PTW = 0
+1869-[   82.370039]  (7)[8726:ghostlock_v5.73]Data abort info:
+1870-[   82.370041]  (7)[8726:ghostlock_v5.73]  ISV = 0, ISS = 0x00000006
+1871-[   82.370044]  (7)[8726:ghostlock_v5.73]  CM = 0, WnR = 0
+1872-[   82.370047]  (7)[8726:ghostlock_v5.73]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000a5ac6d09
+1873-[   82.370050]  (7)[8726:ghostlock_v5.73][0000000009d83e00] *pgd=00000002d58e3003, *pud=00000002d58e3003, *pmd=0000000000000000
+1874:[   82.370056] -(7)[8726:ghostlock_v5.73]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1875-[   82.370060] -(7)[8726:ghostlock_v5.73]disable aee kernel api
+1876-[   82.370061] -(7)[8726:ghostlock_v5.73]Kernel Offset: 0x1000800000 from 0xffffff8008000000
+1877-[   82.370065] -(7)[8726:ghostlock_v5.73]PHYS_OFFSET: 0xffffffeec0000000
+1878-[   82.370068] -(7)[8726:ghostlock_v5.73]Modules linked in: wlan_drv_gen4m ffffff90032c5000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff90032b7000           (null) 32768 0 (O) gps_drv ffffff900328f000           (null) 126976 0 (O) fmradio_drv ffffff9003234000           (null) 299008 0 (O) bt_drv ffffff900321f000           (null) 49152 0 (O) wmt_drv ffffff9003088000           (null) 1380352 0 (O) fpsgo ffffff9002fbc000           (null) 815104 0 (PO) kheaders ffffff9002c6a000           (null) 3334144 0 
+1879-[   82.370086] -(7)[8726:ghostlock_v5.73]CPU: 7 PID: 8726 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+1880-[   82.370089] -(7)[8726:ghostlock_v5.73]Hardware name: MT6833V/ZA (DT)
+1881-[   82.370091] -(7)[8726:ghostlock_v5.73]task: 00000000f3f9e9f2 task.stack: 00000000d7704646
+1882:[   82.370100] -(7)[8726:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+1883-[   82.370105] -(7)[8726:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1884-[   82.370107] -(7)[8726:ghostlock_v5.73]sp : ffffff801c03bd40 pstate : 20400145
+1885-[   82.370110] -(7)[8726:ghostlock_v5.73]x29: ffffff801c03bd40 x28: ffffffd31c9abe00 
+1886-[   82.370113] -(7)[8726:ghostlock_v5.73]x27: ffffff900a3a5000 x26: 0000000000000043 
+1887-[   82.370117] -(7)[8726:ghostlock_v5.73]x25: 00000000000001b3 x24: 0000000000000015 
+1888-[   82.370120] -(7)[8726:ghostlock_v5.73]x23: ffffff9008990000 x22: ffffffd31c9abe00 
+1889-[   82.370123] -(7)[8726:ghostlock_v5.73]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+1890-[   82.370126] -(7)[8726:ghostlock_v5.73]x19: 0000000009d83e00 x18: 0000000000000000 
+1891-[   82.370130] -(7)[8726:ghostlock_v5.73]x17: 0000000000440ac0 x16: ffffff9009d6e080 
+1892-[   82.370133] -(7)[8726:ghostlock_v5.73]x15: 000015c684ec5458 x14: 0010366404c13960 
+1893-[   82.370137] -(7)[8726:ghostlock_v5.73]x13: 000000006b2c80f0 x12: 0000000000000000 
+1894-[   82.370140] -(7)[8726:ghostlock_v5.73]x11: 0000015203ee03ee x10: 0000015303ee03ee 
+1895-[   82.370143] -(7)[8726:ghostlock_v5.73]x9 : ffffff9002c6a000 x8 : 0000001c00000099 
+1896-[   82.370147] -(7)[8726:ghostlock_v5.73]x7 : 0000000000000000 x6 : 0000000000000000 
+1897-[   82.370150] -(7)[8726:ghostlock_v5.73]x5 : 0000000000000000 x4 : 0000000000000008 
+1898-[   82.370153] -(7)[8726:ghostlock_v5.73]x3 : ffffff801c03be80 x2 : 0000000000000008 
+1899-[   82.370156] -(7)[8726:ghostlock_v5.73]x1 : 0000000009d83e00 x0 : 0000000000000008 
+1900-[   82.370160] -(7)[8726:ghostlock_v5.73]
+1901-[   82.370160] PC: 0xffffff9008bb6164:
+1902-[   82.370163] -(7)[8726:ghostlock_v5.73]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+1903-[   82.370171] -(7)[8726:ghostlock_v5.73]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+1904-[   82.370179] -(7)[8726:ghostlock_v5.73]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+1905-[   82.370187] -(7)[8726:ghostlock_v5.73]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+1906-[   82.370195] -(7)[8726:ghostlock_v5.73]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+1907-[   82.370203] -(7)[8726:ghostlock_v5.73]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+1908-[   82.370211] -(7)[8726:ghostlock_v5.73]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+1909-[   82.370219] -(7)[8726:ghostlock_v5.73]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+1910-[   82.370227] -(7)[8726:ghostlock_v5.73]
+1911-[   82.370227] LR: 0xffffff90089ed1ac:
+1912-[   82.370230] -(7)[8726:ghostlock_v5.73]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+1913-[   82.370241] -(7)[8726:ghostlock_v5.73]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+1914-[   82.370258] -(7)[8726:ghostlock_v5.73]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+1915-[   82.370281] -(7)[8726:ghostlock_v5.73]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+1916-[   82.370305] -(7)[8726:ghostlock_v5.73]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+1917-[   82.370329] -(7)[8726:ghostlock_v5.73]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+1918-[   82.370353] -(7)[8726:ghostlock_v5.73]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+1919-[   82.370376] -(7)[8726:ghostlock_v5.73]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+1920-[   82.370400] -(7)[8726:ghostlock_v5.73]
+1921-[   82.370400] SP: 0xffffff801c03bcc0:
+1922-[   82.370407] -(7)[8726:ghostlock_v5.73]bcc0  00000015 00000000 000001b3 00000000 00000043 00000000 0a3a5000 ffffff90
+--
+2023-[   82.372329] -(7)[8726:ghostlock_v5.73] do_mem_abort+0x70/0x13c
+2024-[   82.372336] -(7)[8726:ghostlock_v5.73] el1_da+0x20/0x38
+2025:[   82.372344] -(7)[8726:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+2026-[   82.372352] -(7)[8726:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764
+2027-[   82.372362] -(7)[8726:ghostlock_v5.73] __vfs_read+0x178/0x1a0
+2028-[   82.372371] -(7)[8726:ghostlock_v5.73] vfs_read+0xb8/0x150
+2029-[   82.372379] -(7)[8726:ghostlock_v5.73] SyS_pread64+0x78/0xb8
+2030-[   82.372387] -(7)[8726:ghostlock_v5.73] el0_irq_naked+0x318/0x3ac
+2031-[   82.372650] -(7)[8726:ghostlock_v5.73]mrdump: cpu[7] tsk:00000000f3f9e9f2 ti:00000000d7704646
+2032-[   82.372953] -(7)[8726:ghostlock_v5.73][msdc]====== Null msdc0, dump skipped ======
+2033-[   82.372959] -(7)[8726:ghostlock_v5.73][msdc]====== msdc1 dump ======
+2034-[   82.372966] -(7)[8726:ghostlock_v5.73]mrdump: add MSDC:0xffffff900ba0b024 sz:0x0 failed
+2035-[   82.374366] -(7)[8726:ghostlock_v5.73]ufshcd bootdevice: cmd history on
+2036-[   82.376182] -(7)[8726:ghostlock_v5.73]mrdump: add CCCI:0xffffffd4713d8000 sz:0x0 failed
+2037-[   82.376186] -(7)[8726:ghostlock_v5.73]mrdump: add MD:0xffffffd470c80000 sz:0x0 failed
+2038-[   82.376188] -(7)[8726:ghostlock_v5.73]mrdump: add ADSP:0xffffffd470c80000 sz:0x0 failed
+2039-[   82.376338] -(7)[8726:ghostlock_v5.73]exception reboot
+2040-[   82.376396] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: mode=0x3
+2041-[   82.377937] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: compatible node found: toprgu
+2042-[   82.378005] -(7)[8726:ghostlock_v5.73]wdt_arch_reset: wdt_mode=0x7d
+2043-[   82.378062] -(7)[8726:ghostlock_v5.73]****************dump wdt reg start*************
+2044-[   82.378118] -(7)[8726:ghostlock_v5.73]MTK_WDT_MODE:0x7d
+2045-[   82.378174] -(7)[8726:ghostlock_v5.73]MTK_WDT_LENGTH:0xffe0
+2046-[   82.378233] -(7)[8726:ghostlock_v5.73]MTK_WDT_RESTART:0x0
+2047-[   82.378289] -(7)[8726:ghostlock_v5.73]MTK_WDT_STATUS:0x0
+2048-[   82.378342] -(7)[8726:ghostlock_v5.73]MTK_WDT_INTERVAL:0xfff
+2049-[   82.378401] -(7)[8726:ghostlock_v5.73]MTK_WDT_SWRST:0x0
+2050-[   82.378456] -(7)[8726:ghostlock_v5.73]MTK_WDT_NONRST_REG:0x0
+2051:[   82.385401]  (1)[8880:VCodeIOThreadPo]Unable to handle kernel paging request at virtual address ffffffffffffffea
+2052-[   82.392470] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout start time: 82382458657
+2053-[   82.392481] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout cur time: 82392458965
+2054-[   82.392487] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout elapse time: 10000308
+2055-[   82.392495] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] Timeout set timeout: 10000000
+2056-[   82.392502] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: [PWRAP] FSM Timeout
+2057-[   82.392512] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump SWINF Info
+2058-[   82.392519] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_ACC=0x1708
+2059-[   82.392526] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_WDATA_31_0=0x1
+2060-[   82.392533] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_RDATA_31_0=0x0
+2061-[   82.392540] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: SWINF_2_STA=0x28b99
+2062-[   82.392546] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: Dump Monitor Info
+2063-[   82.392555] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_CTRL=0x5
+2064-[   82.392562] -(4)[187:pbm]mt-pmic-pwrap 10026000.pwrap: MONITOR_TARGET_WRITE=0x1

@@ -1,0 +1,19 @@
+================ APATCH-STATS (ab_v5_logsync0_all0) ================
+try1: ROOT-FAIL(no-result)
+== failure try1 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0xb47800000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:00:20 CST 2026,1,4385773
+try2: OK
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x11cdc00000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:05:34 CST 2026,1,4385192
+try4: OK
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1134800000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:10:49 CST 2026,1,4390801
+trials=5 total=5 ok=2 root_fail=3 apatch_fail=0
+overall_success_rate=2/5
+apatch_side_success_given_root=2/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v5_logsync0_all0/verdicts.txt

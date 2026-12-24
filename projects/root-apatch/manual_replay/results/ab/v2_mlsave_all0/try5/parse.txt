@@ -1,0 +1,53 @@
+== failure try5 class=ROOT-FAIL(no-result)
+slide(host)=0x18b0e00000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff8028d6bc70, g_W=0xffffff8028d6bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+STAGE0 uhid_slot=0xffffff98bb410c88 R=0xffffff8028d6bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff98bb410c88 fo=0 r=-1
+FINM UNLINKF head.next=0xffffff8028d6bc98 head.prev=0xffffffcb30f96618
+FINM UNLINKF fakechk name=0xffffff98ba6e4c74 fops=0xffffff98baaa34d0 isFake=0
+FINM UNLINKF SKIP (not fake, keep node)
+FINM UNLINKF no-stack-F (prev not stack)
+FINM ION-PTR r=8 p=0xffffffcb30f96600
+FINM ION-PTR minor=127 r=8 namep=0xffffff98ba6e4c74(r=8) fops=0xffffff98baaa34d0(r=8) node=0xffffffcb30f96618
+FINM ION-ADD node=0xffffffcb30f96618
+FINM WALKORIG ion=0xffffffcb30f96600
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 09:35:05 CST 2026,1,4350616
+-- pstore crash grep --
+963:[   82.297424]  (7)[8746:ghostlock_v5.73]Unable to handle kernel paging request at virtual address ba383e00
+973:[   82.297460] -(7)[8746:ghostlock_v5.73]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+978-[   82.297490] -(7)[8746:ghostlock_v5.73]CPU: 7 PID: 8746 Comm: ghostlock_v5.73 Tainted: P S      W  O    4.14.186+ #1
+981:[   82.297504] -(7)[8746:ghostlock_v5.73]pc : __cfi_check_fail+0x8/0x38
+982-[   82.297509] -(7)[8746:ghostlock_v5.73]lr : __cfi_check+0x5d22c/0x68764
+1124:[   82.298358] -(7)[8746:ghostlock_v5.73] __cfi_check_fail+0x8/0x38
+1125-[   82.298361] -(7)[8746:ghostlock_v5.73] __cfi_check+0x5d22c/0x68764

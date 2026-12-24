@@ -1,0 +1,17 @@
+try1: OK
+try2: ROOT-FAIL(no-result)
+== failure try2 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x53f600000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:33:21 CST 2026,1,4358498
+  last-FINM: FINM WALKORIG dup minor=200 'tun'
+try3: OK
+try4: ROOT-FAIL(no-result)
+== failure try4 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x171ee00000 slide(selc)=0x171ee00000
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 10:38:30 CST 2026,1,4446506
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try5: ROOT-FAIL(no-result)
+== failure try5 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1867000000 slide(selc)=0x1867000000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:40:59 CST 2026,1,4391196
+  last-FINM: FINM WALKORIG dup minor=95 'mtp_usb'

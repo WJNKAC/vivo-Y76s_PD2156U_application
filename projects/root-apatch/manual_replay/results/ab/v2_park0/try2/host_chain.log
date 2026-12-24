@@ -1,0 +1,3 @@
+== CHAIN START Thu Dec 24 08:00:18 CST 2026 log=/data/local/tmp/replay/selc_080018.log mnt=/data/local/tmp/replay/mnt_080018 boot_id=ddbf3e09-16b1-4827-bb1f-d22ed47cdb45 uptime=63s
+[chain] slide=0x8db800000
+[chain] env: base+override

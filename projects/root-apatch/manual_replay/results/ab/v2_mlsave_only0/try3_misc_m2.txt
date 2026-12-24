@@ -1,0 +1,9 @@
+MISC-MODE=m2 date=Thu Dec 24 08:37:55 CST 2026 enforce=Enforcing
+MISC-LIST=OK(count=41,proc==sysfs==golden)
+PROBE=OK /dev/ashmem
+PROBE=OK /dev/ion
+PROBE=OK /dev/uhid
+PROBE=OK /dev/alarm
+PROBES= ashmem=ok ion=ok uhid=ok alarm=ok
+SOAK=OK seconds=20 uptime=108->145
+MISC-CHECK=OK mode=m2

@@ -1,0 +1,9 @@
+================ APATCH-STATS (ab_v6_heal2) ================
+try1: ROOT-FAIL(no-result)
+== failure try1 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x1000800000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:18:49 CST 2026,1,4383447
+  last-FINM: FINM heal-walk h=7 cur=0xffffffd47017a248 pv=0xffffffd47017a248
+trials=1 total=1 ok=0 root_fail=1 apatch_fail=0
+overall_success_rate=0/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v6_heal2/verdicts.txt

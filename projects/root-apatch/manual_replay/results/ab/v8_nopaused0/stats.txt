@@ -1,0 +1,19 @@
+================ APATCH-STATS (ab_v8_nopaused0) ================
+try1: ROOT-FAIL(no-result)
+== failure try1 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0xc9f800000 slide(selc)=0xc9f800000
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 10:54:23 CST 2026,1,4795622
+  last-FINM: FINM perm-enter
+try2: ROOT-FAIL(no-result)
+== failure try2 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0xd49600000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 10:56:51 CST 2026,1,4441655
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try3: ROOT-FAIL(no-result)
+== failure try3 class=ROOT-FAIL(no-result)
+  rebooted=yes slide(host)=0x7a600000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:59:21 CST 2026,1,4364242
+  last-FINM: FINM perm va=0xffffff8084302af8 pa_i=0xffffffdd7fffa810 pte_i=0x60000041d02f93 g1=0xffffffe5c0000000
+trials=3 total=3 ok=0 root_fail=3 apatch_fail=0
+overall_success_rate=0/3
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v8_nopaused0/verdicts.txt

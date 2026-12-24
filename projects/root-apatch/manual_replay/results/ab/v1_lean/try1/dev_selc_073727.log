@@ -1,0 +1,30 @@
+PREFORK child=8839
+EARLYMEM fd=600 errno=0
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8836 want_tid=8840 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8836 count=5461
+SCRATCH_MIN tid=8840 base=0xffffff802a3e8000 win=0xffffff802a3ebcb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8845
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8836 want_tid=8845 total=4118 kern=4118 n_tids=1
+PERFDBG   tid=8836 count=4118
+PERFDBG pid=8836 want_tid=8845 total=0 kern=0 n_tids=0
+PERF stack_base=0xffffff8024870000  W=0xffffff8024873ce0
+KSP ok=1 (stack-probe handshake)
+PERF top1=0x171b800000/78  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff9721a92c2c minip_slide=0x1719a00000 (2MB-aligned=1) kn=512
+PERF SLIDE-DISAGREE (match=0x171b800000 minip=0x1719a00000) -> use match, wrapper must verify
+SLIDE-OVERRIDE=0x171b800000 (perf gave 0x171b800000)
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff9725d7a558 n=8
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff9725d7a560 n=8
+FINM mlsave next=0(r=-1) prev=0(r=-1)

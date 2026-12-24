@@ -1,0 +1,10 @@
+================ APATCH-STATS (ab_v2_mlsave0) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+try5: OK
+trials=5 total=5 ok=5 root_fail=0 apatch_fail=0
+overall_success_rate=5/5
+apatch_side_success_given_root=5/5
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v2_mlsave0/verdicts.txt

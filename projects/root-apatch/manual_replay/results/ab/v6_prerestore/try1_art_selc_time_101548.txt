@@ -1,0 +1,42 @@
+68 sprayed=0 (old spray disabled, using reference reclaim)
+69 KSP ok=1 (stack-probe handshake)
+70 KSP ok=1 (stack-probe handshake)
+70 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+71 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+71 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+72 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+73 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+73 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+74 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+74 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+75 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+75 SLIDE-OVERRIDE=0x15b9200000 (perf gave 0x15b9200000)
+76 kread: stamp fail addr=0xffffff95c3810c88 n=8
+77 kread: stamp fail addr=0xffffff95c3810c88 n=8
+77 kread: stamp fail addr=0xffffff95c3810c88 n=8
+78 kread: stamp fail addr=0xffffff95c3810c88 n=8
+78 kread: stamp fail addr=0xffffff95c3810c88 n=8
+79 kread: stamp fail addr=0xffffff95c3810c88 n=8
+80 kread: stamp fail addr=0xffffff95c3810c88 n=8
+80 kread: stamp fail addr=0xffffff95c3810c88 n=8
+81 kread: stamp fail addr=0xffffff95c3810c88 n=8
+82 kread: stamp fail addr=0xffffff95c3810c88 n=8
+82 SLIDE-READY 0x15b9200000 (waited 0ms)
+83 PERFDBG   tid=8710 count=4832
+83 PERFDBG   tid=8710 count=602
+84 PERFDBG   tid=8710 count=566
+84 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+85 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+86 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+86 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+87 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+87 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+88 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+89 GEO gate: W=0xffffff8025583ce0 uhid=0xffffff95c3810c88 sel=0xffffff95c377a558 ok=1
+89 WAITER_WCHAN=0
+90 FINM install: holding (sleep) 
+90 FINM install: holding (sleep) 
+91 FINM install: holding (sleep) 
+91 FINM install: holding (sleep) 
+92 FINM install: holding (sleep) 
+93 FINM install: holding (sleep) 

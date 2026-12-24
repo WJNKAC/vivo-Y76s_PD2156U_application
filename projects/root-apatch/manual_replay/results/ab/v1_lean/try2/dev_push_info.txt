@@ -1,0 +1,7 @@
+ts=2026-12-24 07:40:08
+ko_md5=ca332fc1e00d4818244eb2cb4419b28f
+ko_sha256=0429287f57446ae23812c8e7d4571d6da2aa4d8acd6ad4a23294e1b3d74b5684
+ko_size=2276624
+apd_sha256=0dda7b5297cdfdaf99c633fb1968845370b09302d2145bd5bc075e57ea676a63
+busybox_sha256=4d60ab3f5a59ebb2ca863f2f514e6924401b581e9b64f602665c008177626651
+apk=/data/app/~~2KjIO21iFedYzLPa6fEvyQ==/me.bmax.apatch--TqWEdPWHbiVGzlAqhZ36Q==/base.apk
