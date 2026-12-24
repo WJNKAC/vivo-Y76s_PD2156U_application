@@ -1,0 +1,3 @@
+/data/local/tmp/replay/pack/misc_check.sh[69]: can't create temporary file /data/local/shswyoxa.tmp: Permission denied
+MISC-MODE=m2 date=Thu Dec 24 16:38:49 CST 2026 enforce=Enforcing
+MISC-CHECK=FAIL(proc-count=0)

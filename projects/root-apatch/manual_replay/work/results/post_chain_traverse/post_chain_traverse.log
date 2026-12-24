@@ -1,0 +1,12 @@
+=== /proc/misc
+41
+ab8746dcfdc9ded2e73b08617345b536  -
+=== misc_check_m2
+MISC-MODE=m2 date=Thu Dec 24 16:39:18 CST 2026 enforce=Enforcing
+MISC-LIST=OK(count=41,proc==sysfs==golden)
+PROBE=OK /dev/ashmem
+PROBE=OK /dev/ion
+PROBE=OK /dev/uhid
+PROBE=OK /dev/alarm
+PROBES= ashmem=ok ion=ok uhid=ok alarm=ok
+MISC-CHECK=OK mode=m2

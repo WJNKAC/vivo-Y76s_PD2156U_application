@@ -14,3 +14,8 @@
 - 此前 21/21 仅覆盖 20s/60s soak，未覆盖 30min 空闲，因此不能视为长稳通过。
 
 完整证据和分析：[work/results/reboot_1613/RESULT.md](../work/results/reboot_1613/RESULT.md)
+
+
+补充：链完成后立即手动触发 `misc` 列表遍历（`/proc/misc` + `misc_check --mode m2`，官方 `su`）
+已测试通过（41 项、四个 misc 设备 open OK），未复现 Oops；见
+`work/results/post_chain_traverse/RESULT.md`。30min 空闲后的遍历/对照仍待做。
