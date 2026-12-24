@@ -1,0 +1,15 @@
+  bash arg: -p
+  bash arg: com.coolapk.market
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.coolapk.market, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.coolapk.market"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.coolapk.market"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=82ms (0ms mobile, 0ms wifi, 82ms not connected)

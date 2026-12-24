@@ -28,12 +28,14 @@
 ## 当前判断
 - 直接近因：`untrusted_app` open `/dev/ashmem` 被 SELinux 拒绝（AVC），`ashmem_create_region` EACCES(-13)；
   这是 stock policy 就存在的行为，不是 APatch 注入规则删掉的。
-- 触发对照：
+- 触发对照（修正）：
   - clean boot + Enforcing：酷安正常；
-  - **root-only（ghostlock，无 APatch LKM）+ setenforce 1**：酷安正常；
-  - 完整链（含 APatch LKM/late-load）：酷安/图库/输入法崩溃，AVC 出现。
-  - 因此与 **APatch LKM/late 的运行时行为**相关，但当前 **policy --print-rules 差异没有 app 规则变更**；
-    需要继续查 LKM 的 AVC hook/`avc_policy`、app 的 ashmem/memfd 路径或未在 `--print-rules` 体现的 in-memory 状态。
+  - **root-only（ghostlock，无 APatch LKM）+ setenforce 1 + force-stop/重启酷安**：也崩溃，
+    出现 `avc: denied open /dev/ashmem app=com.coolapk.market`（见 `ROOTONLY_FRESH.md`）；
+  - 完整链（含 APatch LKM）：酷安/图库/输入法崩溃，AVC 出现。
+  - 因此触发根在 **root/ghostlock 状态**，APatch LKM 不是必要条件；policy 规则也没有 app 变化。
+    之前 root-only “正常”是旧进程未重启，已作废。下一步需查 root/ghostlock 是否改变 app 的 ashmem 路径选择
+    （`/dev/ashmem` vs `/dev/ashmem<uuid>`/`ashmem_libcutils_device`）或节点/环境状态。
 - 临时绕过：`setenforce 0`，或追加 app ashmem allow 只能验证；不是根因修复。
 - 验收建议：链后增加 **app smoke test**（酷安 + 图库/输入法）并检查 ashmem AVC 为 0。
 

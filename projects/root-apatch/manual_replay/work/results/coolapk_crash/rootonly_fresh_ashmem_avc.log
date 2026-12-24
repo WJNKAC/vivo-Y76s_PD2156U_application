@@ -1,0 +1,109 @@
+12-24 17:52:13.236  9136  9136 I auditd  : type=1400 audit(0.0:23363): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.236  9136  9136 W DefaultDispatch: type=1400 audit(0.0:23363): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.240  9136  9136 W DefaultDispatch: type=1400 audit(0.0:23365): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.240  9136  9136 I auditd  : type=1400 audit(0.0:23365): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.259  9136  9191 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:13.256  9136  9136 I auditd  : type=1400 audit(0.0:23366): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.256  9136  9136 W DefaultDispatch: type=1400 audit(0.0:23366): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.376  9136  9136 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:13.372  9136  9136 I auditd  : type=1400 audit(0.0:23367): avc: denied { open } for comm=".coolapk.market" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.372  9136  9136 W .coolapk.market: type=1400 audit(0.0:23367): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:13.376  9136  9136 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.netease.nis.wrapper.MyApplication: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 17:52:13.376  9136  9136 E AndroidRuntime: Caused by: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 17:52:13.376  9136  9136 E AndroidRuntime: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:13.376  9136  9136 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:13.376  9136  9136 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:13.380  1254  2616 I am_crash: [9136,0,com.coolapk.market,687357508,android.database.CursorWindowAllocationException,Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.,CursorWindow.java,-2]
+12-24 17:52:16.444  9268  9268 I auditd  : type=1400 audit(0.0:23388): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.444  9268  9268 W DefaultDispatch: type=1400 audit(0.0:23388): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.444  9268  9268 W DefaultDispatch: type=1400 audit(0.0:23390): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.461  9268  9316 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.460  9268  9268 W DefaultDispatch: type=1400 audit(0.0:23391): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.460  9268  9268 I auditd  : type=1400 audit(0.0:23391): avc: denied { open } for comm="DefaultDispatch" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.564  9268  9268 I auditd  : type=1400 audit(0.0:23392): avc: denied { open } for comm="Binder:9268_3" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.564  9268  9268 W Binder:9268_3: type=1400 audit(0.0:23392): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.567  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.568  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.568  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.568  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.568  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.572  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.573  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.573  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.573  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.573  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.568  9268  9268 I auditd  : type=1400 audit(0.0:23393): avc: denied { open } for comm="Binder:9268_3" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.568  9268  9268 W Binder:9268_3: type=1400 audit(0.0:23393): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.584  9268  9268 I auditd  : type=1400 audit(0.0:23394): avc: denied { open } for comm="Binder:9268_1" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.584  9268  9268 W Binder:9268_1: type=1400 audit(0.0:23394): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.587  9268  9284 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.587  9268  9284 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.587  9268  9284 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.587  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.587  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.588  9268  9268 I auditd  : type=1400 audit(0.0:23395): avc: denied { open } for comm="Binder:9268_3" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.588  9268  9268 W Binder:9268_3: type=1400 audit(0.0:23395): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.590  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.591  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.591  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.591  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.591  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.592  9268  9268 W Binder:9268_3: type=1400 audit(0.0:23396): avc: denied { open } for path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.595  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.595  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.595  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.595  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.595  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.603  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.603  9268  9284 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.604  9268  9284 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.604  9268  9284 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.604  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.604  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.604  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.604  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.604  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.604  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.616  9268  9284 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.616  9268  9284 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.616  9268  9284 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.616  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.616  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.626  9268  9284 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.626  9268  9284 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.626  9268  9284 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.626  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.626  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.627  9268  9284 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.627  9268  9284 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.627  9268  9284 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.627  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.627  9268  9284 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.632  9268  9354 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.632  9268  9354 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.632  9268  9354 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.632  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.632  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.660  9268  9286 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.661  9268  9286 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.661  9268  9286 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.661  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.661  9268  9286 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.669  9268  9354 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.670  9268  9354 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.670  9268  9354 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.670  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.670  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.681  9268  9354 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.681  9268  9354 E JavaBinder: android.database.CursorWindowAllocationException: Could not allocate CursorWindow 'com.tencent.tpns.baseapi.base.SettingsContentProvider' of size 2097152 due to error -13.
+12-24 17:52:16.681  9268  9354 E JavaBinder: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.681  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.681  9268  9354 E JavaBinder: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.790  9268  9268 E CursorWindow: CursorWindow: ashmem_create_region() failed: errno=13.
+12-24 17:52:16.790  9268  9268 E AndroidRuntime: java.lang.RuntimeException: Unable to create application com.netease.nis.wrapper.MyApplication: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 17:52:16.790  9268  9268 E AndroidRuntime: Caused by: android.database.CursorWindowAllocationException: Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.
+12-24 17:52:16.790  9268  9268 E AndroidRuntime: 	at android.database.CursorWindow.nativeCreate(Native Method)
+12-24 17:52:16.790  9268  9268 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:139)
+12-24 17:52:16.790  9268  9268 E AndroidRuntime: 	at android.database.CursorWindow.<init>(CursorWindow.java:120)
+12-24 17:52:16.592  9268  9268 I auditd  : type=1400 audit(0.0:23396): avc: denied { open } for comm="Binder:9268_3" path="/dev/ashmem" dev="tmpfs" ino=8290 scontext=u:r:untrusted_app:s0:c239,c256,c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.coolapk.market
+12-24 17:52:16.795  1254  4817 I am_crash: [9268,0,com.coolapk.market,685260356,android.database.CursorWindowAllocationException,Could not allocate CursorWindow '/data/user/0/com.coolapk.market/databases/com.coolapk.market.v7.db' of size 2097152 due to error -13.,CursorWindow.java,-2]

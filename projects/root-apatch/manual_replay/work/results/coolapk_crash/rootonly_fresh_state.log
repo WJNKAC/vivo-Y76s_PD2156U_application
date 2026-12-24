@@ -1,0 +1,4 @@
+Enforcing
+no-LKM
+crw-rw-rw- 1 root root 10, 107 2026-12-24 17:51 /dev/ashmem
+crw-rw-rw- 1 root root 10, 107 2026-12-24 17:51 /dev/ashmem4d992133-06bf-4724-8936-39cc6e517b9a
