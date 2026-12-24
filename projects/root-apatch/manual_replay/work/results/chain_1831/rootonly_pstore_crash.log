@@ -1,0 +1,4 @@
+== CHAIN START Thu Dec 24 18:31:43 CST 2026 log=/data/local/tmp/replay/selc_183143.log mnt=/data/local/tmp/replay/mnt_183143 boot_id=66202340-11e1-4392-ba8b-31b72869131a uptime=37s
+[chain] slide=0xecb800000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.80 ghost_md5=c304f1594a998b3865faae9e83e83722

@@ -33,6 +33,10 @@
 > **2026-12-24 18:19**：重新 clean_push 后 KO 恢复 `ca332...`，完整链 `CHAIN-RESULT=OK`（O3 本次通过）；
 > 但酷安在完整链后仍稳定崩溃（ashmem AVC）；杀掉 manager/APD 后仍崩；进一步 rmmod LKM、删除 /system/bin/su 后仍崩，排除这些单点，剩 APatch policy 持久状态/残留。18:03 O3/STABLET 与 18:10 KO 资产不一致是独立问题。
 
+> **2026-12-24 18:31**：尝试 rmmod LKM 后从 magisk-domain root reload stock policy，
+> 触发 kernel panic（AEE `KE at 0x34ff4a90257f6`）；随后 root-only pstore 又 `misc_open` panic。
+> stock/post policy 隔离仍未完成，详见 `work/results/chain_1831/RESULT.md`。
+
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay
