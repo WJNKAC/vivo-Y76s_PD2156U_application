@@ -1,0 +1,9 @@
+-rw-rw-rw- 1 root  root  11497 2026-12-24 22:22 /data/local/tmp/replay/apatch_start.log
+-rw-rw-rw- 1 shell shell 11497 2026-12-24 22:22 /data/local/tmp/replay/apatch_start_222139.log
+-rw-rw-rw- 1 shell shell    36 2026-12-24 22:22 /data/local/tmp/replay/late_boot_222139.log
+-rw-rw-rw- 1 shell shell   396 2026-12-24 22:22 /data/local/tmp/replay/late_postfs_222139.log
+-rw-rw-rw- 1 shell shell     0 2026-12-24 22:22 /data/local/tmp/replay/late_services_222139.log
+-rw-rw-rw- 1 root  root    259 2026-12-24 22:22 /data/local/tmp/replay/lateprobe.log
+-rw-r--r-- 1 shell shell  9219 2026-12-24 22:21 /data/local/tmp/replay/selc_222139.log
+-rw-rw-rw- 1 root  root     35 2026-12-24 22:21 /data/local/tmp/replay/shx_222139.log
+drwxrwxrwx 4 shell shell 3488 2026-12-24 22:22 /data/local/tmp/replay

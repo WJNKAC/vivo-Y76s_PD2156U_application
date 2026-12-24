@@ -1,0 +1,70 @@
+===== attempt 1/1 =====
+[*] uptime=61s (settle >=60s)
+[*] clean device state (fresh-boot replay) ...
+[*] push pack -> /data/local/tmp/replay/pack
+/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/pack/: 12 files pushed, 0 skipped. 22.1 MB/s (6174372 bytes in 0.266s)
+[*] prepare APD / busybox / kernelpatch.ko / test module / sctool ...
+[*] apk=/data/app/~~2KjIO21iFedYzLPa6fEvyQ==/me.bmax.apatch--TqWEdPWHbiVGzlAqhZ36Q==/base.apk
+[*] apd_md5=93e53ab87c3242cd9d880e652b3ea6a0 apd_sha256=0dda7b5297cdfdaf99c633fb1968845370b09302d2145bd5bc075e57ea676a63
+[*] busybox sha256=4d60ab3f5a59ebb2ca863f2f514e6924401b581e9b64f602665c008177626651
+[*] ko_md5=ca332fc1e00d4818244eb2cb4419b28f ko_sha256=0429287f57446ae23812c8e7d4571d6da2aa4d8acd6ad4a23294e1b3d74b5684 ko_size=2276624
+[*] ko md5 verified on device: ca332fc1e00d4818244eb2cb4419b28f
+[*] push_info -> /data/local/tmp/replay/push_info.txt
+[*] ready
+[*] next: adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev/null"   (or sh work/run.sh)
+[late] su: u:r:magisk:s0SU-INNER-OK
+[late] supercall: HELLO 0x0000000011581158
+[late] [   89.531313] (6)[8805:apd]kernelpatch-lkm: KernelPatch LKM ready
+[late] last_kmsg saved: /data/local/tmp/replay/last_kmsg_222346.txt (262206 bytes)
+[late] apd: JAILBREAK-OK
+[late] apd: APDIR-OK
+[late] apd: apd 11307
+[late] busybox: BUSYBOX-OK
+[late] module-install:  by labs 
+[late] module-install: **************
+[late] module-install: *******************
+[late] module-install:  Powered by APatch 
+[late] module-install: *******************
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install: - Extracting module files
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install:   inflating: boot-completed.sh
+[late] module-install:   inflating: module.prop
+[late] module-install:   inflating: post-fs-data.sh
+[late] module-install:   inflating: post-mount.sh
+[late] module-install:   inflating: service.sh
+[late] module-install: - Done
+[late] module markers:
+[late]  stage=post-fs-data late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=post-mount late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=service late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=boot-completed late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late] ap: LOGDIR-OK
+[late] ap: bin
+[late] ap: jailbreak
+[late] ap: log
+[late] manager start: pid=9242 ok=1
+[late] apd procs: /data/adb/apd uid-listener ;
+[late] ps: u0_a246        9242    558 5471376 157356 0                   0 S me.bmax.apatch
+[late] manager-log: 12-24 22:24:10.245  8803  8803 I APatchD : apd::cli: command: LateLoad { module: Some("/data/local/tmp/replay/pack/late/kernelpatch.ko"), kmi: None, magica: None, post_magica: false, package_name: Some("apd-no-manager") }
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: __stack_chk_guard
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: prepare_kernel_cred
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: commit_creds
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: memstart_addr
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: kmalloc_caches
+[late] manager-log: 12-24 22:24:10.380  8805  8805 W APatchD : apd::insmod: cannot find kernel symbol: kimage_voffset
+[late] manager-log: 12-24 22:24:12.554  8805  8805 I APatchD : apd::late_load: SELinux set to enforcing
+[late] manager-log: 12-24 22:24:12.554  8805  8805 I APatchD : apd::late_load: restarting manager apd-no-manager...
+[late] apd log tails: /data/local/tmp/replay/apd_logs_222346.txt (66136 bytes)
+[late] LATE-LOAD=OK
+[late] SU=OK
+[late] MODULE=OK
+[late] APD=OK
+[chain] trace=/data/local/tmp/replay/trace_222346.txt
+[chain] end uptime=104s (start boot_id=a3f16fd3-c307-45eb-9613-57ce5209ccdd uptime=64s; boot_id may change after ghostlock on this device)
+[late] LATE-LOAD=OK
+[late] SU=OK
+[late] MODULE=OK
+[late] APD=OK
+CHAIN-RESULT=OK daemon=8719 shx=8743 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_222346.log
+LATE-LOAD-RESULT=OK attempt=1 log=/tmp/root_apatch_late_attempt1.log

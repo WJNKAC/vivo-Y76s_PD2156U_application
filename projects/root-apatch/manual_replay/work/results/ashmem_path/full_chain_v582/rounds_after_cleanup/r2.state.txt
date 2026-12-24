@@ -1,0 +1,4 @@
+09d60a63-e3ab-4525-900d-e0953b12a9b1
+Enforcing
+LKM
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
