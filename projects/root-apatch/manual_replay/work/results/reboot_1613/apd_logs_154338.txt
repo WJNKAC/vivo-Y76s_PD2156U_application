@@ -1,0 +1,602 @@
+== apd logs 154338 Thu Dec 24 15:44:17 CST 2026
+total 9954
+drwx------ 2 root root    3488 2026-12-24 15:44 .
+drwxrwxrwx 4 root root    3488 2026-12-24 15:44 ..
+-rw-rw-rw- 1 root root 2088054 2026-12-24 15:44 dmesg.log
+-rw-r----- 1 root root 8088363 2026-12-24 15:44 logcat.log
+12-24 15:44:11.758   668   668 I CompositionEngine: FPS: 31
+12-24 15:44:11.758  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.759  1251  1283 D _V_WindowManager: DEBUG_TRANSFER_STARTING_WINDOW = false, ViewRootImpl is : android.view.ViewRootImpl@1a1b778, ActivityRecord is : ActivityRecord{68f4434 u0 me.bmax.apatch/.ui.MainActivity t186 d0}
+12-24 15:44:11.759  1251  1283 D _V_WindowManager: MainWindow is : Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity}, splash starting is Window{me.bmax.apatch:78fe893 u0 Splash Screen me.bmax.apatch}
+12-24 15:44:11.759  1251  1283 I _V_TouchMotionHandler: handler onDetached
+12-24 15:44:11.760  1251  1298 D ArtManagerInternalImpl: /data/misc/iorapd/me.bmax.apatch/11307/me.bmax.apatch.ui.MainActivity/compiled_traces/compiled_trace.pb doesn't exist
+12-24 15:44:11.760  2830  3055 E _V_NRMS-AppStartState: !!NEW CASE!!!, is not last finish and last finish is not a starter!
+12-24 15:44:11.760  2830  3107 D _V_QuickFreezerApp: =====onActivityStart, pkgName=me.bmax.apatch procName=me.bmax.apatch callingPid=10726 callingUid=2000 end
+12-24 15:44:11.761  2830  3107 D _V_QuickFreezerApp: Frozen time 478ms
+12-24 15:44:11.764  1251  1298 I ActivityTaskManager: Displayed me.bmax.apatch/.ui.MainActivity: +510ms
+12-24 15:44:11.766   657   657 I mtkpower_client: perf_lock_rel, hdl:30, tid:657
+12-24 15:44:11.767   595   658 I libPowerHal: [perfLockRel] hdl:30, idx:3
+12-24 15:44:11.767   595   658 I libPowerHal: [PD] scn:3 hdl:30 hint:1150 comm:vperf@1.0-servi pid:657
+12-24 15:44:11.768  1251  1283 I InputTransport: Destroy ARC handle: 0xb40000755ea19b40
+12-24 15:44:11.771  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [23] info name: com.android.systemui.ImageWallpaper#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [15] info name: com.termux/com.termux.app.TermuxActivity#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [22] info name: FakeStatusBar#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [21] info name: FakeGestureBar#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [17] info name: InputMethod#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [26] info name: Splash Screen me.bmax.apatch#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:11.775   574   574 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:11.778 10737 10772 E mali_winsys: MALI-DBG: winsysp_buffer_cache_get_buffer() cannot find the machting native buffer, so the returned new_color_buffer is NULL in get_window_target_buffer()
+12-24 15:44:11.779   595   658 I mtkpower@impl: [powerd_req] TIMER_MSG_PERF_LOCK_TIMEOUT hdl:32
+12-24 15:44:11.779   595   658 I libPowerHal: [perfLockRel] hdl:32, idx:5
+12-24 15:44:11.779   595   658 I libPowerHal: [PD] scn:5 hdl:32 hint:1160 comm:vperf@1.0-servi pid:657
+12-24 15:44:11.784   555   826 E libnetd_resolv: QUERY_RESOLV_NETID command.uid:10246, nid:0
+12-24 15:44:11.785 10737 10789 D _V_NetdClient: queryResolvNetidForUid nid:0, uid:10246, command.cmdId:15
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [23] info name: com.android.systemui.ImageWallpaper#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [15] info name: com.termux/com.termux.app.TermuxActivity#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [22] info name: FakeStatusBar#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [21] info name: FakeGestureBar#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [17] info name: InputMethod#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [26] info name: Splash Screen me.bmax.apatch#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:11.790   574   574 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:11.792 10737 10772 E mali_winsys: MALI-DBG: winsysp_buffer_cache_get_buffer() cannot find the machting native buffer, so the returned new_color_buffer is NULL in get_window_target_buffer()
+12-24 15:44:11.804 10737 10737 D ViewRootImpl[MainActivity]: msg2 update new insets InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2408), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_GESTURES, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_TAPPABLE_ELEMENT, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_DISPLAY_CUTOUT, mFrame=[0,0][-2147483648,2408], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_DISPLAY_CUTOUT, mFrame=[0,0][1080,66], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_DISPLAY_CUTOUT, mFrame=[2147483647,0][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_BOTTOM_DISPLAY_CUTOUT, mFrame=[0,2147483647][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,0][0,0], mVisible=false} }
+12-24 15:44:11.804   657 10733 I mtkpower_client: perf_lock_rel, hdl:32, tid:10733
+12-24 15:44:11.805 10737 10737 D _V_InsetsController: me.bmax.apatch/me.bmax.apatch.ui.MainActivity onControlsChanged {0=android.view.InsetsSourceControl@2a530e7}
+12-24 15:44:11.805   657 10733 I VperfRequest: RequestTimerCallback  aync release handle =  32
+12-24 15:44:11.806   595   658 I libPowerHal: [perfLockRel] hdl:32, idx:-1
+12-24 15:44:11.807   574   574 I hwcomposer: [HWCDisplay] [23] info name: com.android.systemui.ImageWallpaper#0   
+12-24 15:44:11.807   574   574 I hwcomposer: [HWCDisplay] [15] info name: com.termux/com.termux.app.TermuxActivity#0   
+12-24 15:44:11.808   574   574 I hwcomposer: [HWCDisplay] [22] info name: FakeStatusBar#0   
+12-24 15:44:11.808   574   574 I hwcomposer: [HWCDisplay] [21] info name: FakeGestureBar#0   
+12-24 15:44:11.808   574   574 I hwcomposer: [HWCDisplay] [17] info name: InputMethod#0   
+12-24 15:44:11.776  1251  1283 I chatty  : uid=1000(system) android.anim identical 1 line
+12-24 15:44:11.807  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.808  1251  2985 D _V_VivoDnsAnalyser: recordDnsEvent eventType = 1 returnCode = 0 hostname = api.github.com uid = 10246 netid = 100
+12-24 15:44:11.808  1251  5690 D l11l11/100: handleMessage: E msg.what=17
+12-24 15:44:11.808  1251  5690 D l11l11/100: processMsg: com.android.server.connectivity.l111l1
+12-24 15:44:11.808  1251  2989 D _V_InputMethodManagerService: startInputOrWindowGainedFocusInternalLocked client=com.android.internal.view.IInputMethodClient$Stub$Proxy@4682eaf ,windowToken=android.os.BinderProxy@f28d6c7 ,isPassword=false ,mIsSecImms=false
+12-24 15:44:11.808  1251  5690 D l11l11/100: isDataStall: result=false, tcp packets received=11, latest tcp fail rate=-1
+12-24 15:44:11.808  1251  2989 V InputMethodManagerService: startInputOrWindowGainedFocusInternalLocked: reason=WINDOW_FOCUS_GAIN client=android.os.BinderProxy@ec6ac48 inputContext=null missingMethods= attribute=android.view.inputmethod.EditorInfo@8ef62bc startInputFlags=VIEW_HAS_FOCUS|INITIAL_CONNECTION softInputMode=STATE_UNSPECIFIED|ADJUST_RESIZE|IS_FORWARD_NAVIGATION windowFlags=#81810100 unverifiedTargetSdkVersion=36
+12-24 15:44:11.808  1251  5690 D l11l11/100: handleMessage: X
+12-24 15:44:11.808  1251  2989 V InputMethodManagerService: IME PreRendering MASTER flag: false, LowRam: false
+12-24 15:44:11.808  1251  2989 D _V_SecInputMethodManagerService: mCurFocusedWindow = android.os.BinderProxy@f28d6c7
+12-24 15:44:11.808  1251  2989 V _V_InputMethodManagerService: Current client changed, hide current input.
+12-24 15:44:11.808  1251  2989 V InputMethodManagerService: Calling com.android.internal.view.IInputMethod$Stub$Proxy@2f272e1.hideSoftInput(0, android.os.Binder@76a8245, null) for reason: HIDE_SOFT_INPUT
+12-24 15:44:11.809  1251  2989 I _V_SettingsProvider: insert settings success:true, table:SETTINGS_SYSTEM name:input_method_state value:0 pkg:android userId:0
+12-24 15:44:11.809  1251  2989 V ActivityManager: Disconnecting binding IntentBindRecord{268ad9a CR com.iflytek.inputmethod/.FlyIME:act=android.view.InputMethod}: shouldUnbind=true ,updateOomAdj=true
+12-24 15:44:11.811  1251  2989 V InputMethodManagerService: Unspecified window will hide input
+12-24 15:44:11.811  1251  2989 V InputMethodManagerService: Calling com.android.internal.view.IInputMethod$Stub$Proxy@2f272e1.hideSoftInput(0, android.os.Binder@a9306cb, null) for reason: HIDE_UNSPECIFIED_WINDOW
+12-24 15:44:11.811  1251  2989 I _V_SettingsProvider: insert settings success:true, table:SETTINGS_SYSTEM name:input_method_state value:0 pkg:android userId:0
+12-24 15:44:11.812  1251  2989 V InputMethodManagerService: unbindCurrentInputLocked: client=android.os.BinderProxy@ca6191c
+12-24 15:44:11.812  1251  2989 D _V_SecInputMethodManagerService: setClientToNullLocked-- set mCurClient to null
+12-24 15:44:11.812  1251  2989 V InputMethodManagerService: Hide switching menu
+12-24 15:44:11.812  1251  2989 D InputMethodManagerService: IME window vis: 3 active: 1 inv: 0 displayId: 0
+12-24 15:44:11.812  1251  2989 V InputMethodManagerService: switching to client: client=android.os.BinderProxy@ec6ac48 keyguard=false
+12-24 15:44:11.812  1251  2989 D _V_InputMethodManagerService: setCurClientLocked-- set mCurClient to ClientState{8adeea8 uid=10246 pid=10737 displayId=0}
+12-24 15:44:11.812  1251  2989 D _V_SecInputMethodManagerService: mImmsB setCurClientLocked-- set mCurClient to ClientState{eb5fdc1 uid=10246 pid=10737 displayId=0}
+12-24 15:44:11.812  1251  2989 W _V_InputMethodManagerService: setLastInputTypeInCaseBindFail mPasswordInputType=false
+12-24 15:44:11.812  1251  2989 E _V_InputMethodManagerService: mCurId=com.iflytek.inputmethod/.FlyIME ,mCurMethodId=com.iflytek.inputmethod/.FlyIME
+12-24 15:44:11.812  1251  2989 V InputMethodManagerService: Creating new session for client ClientState{8adeea8 uid=10246 pid=10737 displayId=0}
+12-24 15:44:11.813  1251  1251 V SettingsProvider: Notifying for 0: content://settings/system/input_method_state
+12-24 15:44:11.814   609   609 D _V_touchscreen: 26 bytes have been write to app name
+12-24 15:44:11.814   609   609 D _V_touchscreen: 26 bytes have been write to app name
+12-24 15:44:11.815 10737 10816 D Linux   : [Posix_connect Debug]Process me.bmax.apatch :443 
+12-24 15:44:11.819 10737 10816 D _V_NetdClient: querySockNetidForNetCoexist command.cmdId:16, uid:10246, dstIp:20.205.243.168|349041576, bindNetid:0
+12-24 15:44:11.813  1251  1251 V SettingsProvider: Notifying for 0: content://settings/system/input_method_state
+12-24 15:44:11.819  1251  1587 D _V_VivoNetworkFuseTracker: handleMessage:4001
+12-24 15:44:11.819 10737 10816 D _V_NetdClient: netdClientConnect netId:0, uid:10246, nid:0, addr:::ffff:20.205.243.168, lan:0, localhost:0, sa_family:10, sockfd:88, thread:.github.com/..., threadsocketid:0, netcoexist:0
+12-24 15:44:11.825  7018  7018 D _V_InsetsController: com.termux/com.termux.app.TermuxActivity hide typesReady: 8
+12-24 15:44:11.825  7018  7018 D _V_InsetsController: fl=0x8d810100 sysUiVis=0x700
+12-24 15:44:11.825  1251  2989 D InputMethodManagerService: IME window vis: 0 active: 0 inv: 0 displayId: 0
+12-24 15:44:11.827  7018  7018 D _V_InsetsAnimationCtrlImpl: create animtion, insetsState = InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2408), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_GESTURES, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_TAPPABLE_ELEMENT, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_DISPLAY_CUTOUT, mFrame=[0,0][-2147483648,2408], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_DISPLAY_CUTOUT, mFrame=[0,0][1080,66], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_DISPLAY_CUTOUT, mFrame=[2147483647,0][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_BOTTOM_DISPLAY_CUTOUT, mFrame=[0,2147483647][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,1144][1080,2408], mVisible=true} } mHiddenInsets = Insets{left=0, top=0, right=0, bottom=0} mShownInsets = Insets{left=0, top=0, right=0, bottom=1264} frame = Rect(0, 0 - 1080, 2408) types = 8
+12-24 15:44:11.827  7018  7250 D InsetsController: default animation onReady types: 8 mShow=false mHasAnimationCallbacks=false mRequestedTypes=8
+12-24 15:44:11.829  7018  7018 D _V_InsetsController: com.termux/com.termux.app.TermuxActivity updateRequestedState InsetsState: {mDisplayFrame=Rect(0, 0 - 0, 0), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,1144][1080,2408], mVisible=false} }
+12-24 15:44:11.830  1896  1896 I _V_UpSlideProxyService: notifyUpSlideImeState >>> imeShown = false
+12-24 15:44:11.831  1251  2989 D _V_InsetsSourceProvider: setClientVisible  win:Window{com.iflytek.inputmethod:20f922c u0 InputMethod} Source type=13 visible:false
+12-24 15:44:11.831  1251  2989 D _V_InsetsSourceProvider: Window{com.iflytek.inputmethod:20f922c u0 InputMethod} updateVisibility false
+12-24 15:44:11.831  1251  2989 D _V_InsetsStateController: onInsetsModified newState = InsetsState: {mDisplayFrame=Rect(0, 0 - 0, 0), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,1144][1080,2408], mVisible=false} } from Window{289ab08 u0 com.termux/com.termux.app.TermuxActivity}
+12-24 15:44:11.833  1251  2989 D _V_WindowManager: updateSystemUiVisibilityLw win=Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity} visibility=0x8108 appearance=0x0 fullscreenAppearance=0 dockedAppearance=0 isFullscreen=false isImmersive=false isDockVisible=false isFreeFormVisible=false isResizing=false forceShowSystemBars=false mNavBarOpacityMode=0 mTopFullscreenOpaqueWindowState=Window{me.bmax.apatch:78fe893 u0 Splash Screen me.bmax.apatch EXITING: animatingContainer=Window{me.bmax.apatch:78fe893 u0 Splash Screen me.bmax.apatch}}
+12-24 15:44:11.833  1896  1896 I _V_OverviewProxyService: notifyLauncherImeState >>> imeShown = false
+12-24 15:44:11.838  1251  1282 D _V_InsetsStateController: onPostLayout newState = InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2408), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_GESTURES, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_TAPPABLE_ELEMENT, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_DISPLAY_CUTOUT, mFrame=[0,0][-2147483648,2408], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_DISPLAY_CUTOUT, mFrame=[0,0][1080,66], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_DISPLAY_CUTOUT, mFrame=[2147483647,0][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_BOTTOM_DISPLAY_CUTOUT, mFrame=[0,2147483647][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,1144][1080,2408], mVisible=false} }
+12-24 15:44:11.839   896   935 E _V_HfLooper: als_data lux_r_g_b_c:11.000000 59.000000 0.000000 0.000000 41.000000 id:17.000000 angle:-0.010000 -0.700000 0.000000 motion:0
+12-24 15:44:11.842  2696  2696 I _V_SideSlideHelper: UpSlide|ImeVisibilityChangedEvent: imeShowing=false
+12-24 15:44:11.842  2696  2696 D _V_SideSlideGestureBarController: UpSlide|applyGestureBarEnvironment: GestureBarEnvironment{enableBottomBar=true, keyguardShowing=false, KeyguardLocked=false, statusBarExpand=false, upslideExpand=false, imeShowing=false, usingNavigationBar=false, usingSideSlideGesture=true, enterGestureGuideActivity=false, enterVivoLauncher=false, recentsVisible=false, launcherState=0, enterForbidSideSlideActivity=false, usingControlCenterOnBottomBar=false, controlCenterOnKeyguard=false, supportSideCardOrMusic=true, controlCenterExpand=false, useSpecialSwipeAngle=false, leftGestureDisabled=false, rightGestureDisabled=false, currentInGame=false, spsOn=false, isGestureBackDisable=false}
+12-24 15:44:11.844  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.844  1251  1645 I WindowManager: Relayout Window{com.android.systemui:c3ee84a u0 com.android.systemui.ImageWallpaper}: oldVis=0, newVis=0, requestedWidth=1080, requestedHeight=2408
+12-24 15:44:11.847  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.848  1251  1282 D SuperResolutionWindowController: : SuperResolutionWindowController  windowsChanged  size = 0
+12-24 15:44:11.851  1896  2515 W _V_WallpaperService: updateSurface fixedSize:true, mCurWidth:1080, mCurHeight:2408, mWinFrame:Rect(0, 0 - 1080, 2408), redrawNeeded:false
+12-24 15:44:11.861  1251  4850 D InputMethodManagerService: IME window vis: 0 active: 0 inv: 0 displayId: 0
+12-24 15:44:11.867  5878  5878 I InputTransport: Create ARC handle: 0xb40000766e3df400
+12-24 15:44:11.868  1251  4850 D _V_InputMethodManagerService: onSessionCreated  method=com.android.internal.view.IInputMethod$Stub$Proxy@2f272e1 ,session=com.android.internal.view.IInputMethodSession$Stub$Proxy@93ba3f9 ,channel=ClientState{8adeea8 uid=10246 pid=10737 displayId=0} (server) ,mIsSecImms=false
+12-24 15:44:11.868  1251  4850 D _V_InputMethodManagerService: sessionState=SessionState{uid 10246 pid 10737 method 2f272e1 session 93ba3f9 channel ClientState{8adeea8 uid=10246 pid=10737 displayId=0} (server)} ,mCurClient=ClientState{8adeea8 uid=10246 pid=10737 displayId=0}
+12-24 15:44:11.869  1251  4850 V InputMethodManagerService: Disabling: SessionState{uid 10353 pid 7018 method 2f272e1 session 6ca964f channel ClientState{4bafd29 uid=10353 pid=7018 displayId=0} (server)}
+12-24 15:44:11.869  1251  4850 V InputMethodManagerService: Enabling: SessionState{uid 10246 pid 10737 method 2f272e1 session 93ba3f9 channel ClientState{8adeea8 uid=10246 pid=10737 displayId=0} (server)}
+12-24 15:44:11.871   668   668 I BufferQueueProducer: [FramebufferSurface](this:0xb400007e42541ed0,id:-1,api:1,p:668,c:668) queueBuffer: fps=26.61 dur=1014.71 max=592.83 min=11.27
+12-24 15:44:11.872  1896  1910 I ndroid.systemu: NativeAlloc concurrent copying GC freed 150682(7004KB) AllocSpace objects, 24(1932KB) LOS objects, 50% free, 17MB/34MB, paused 127us total 410.355ms
+12-24 15:44:11.874  1251  4850 I WindowManager: Relayout Window{com.iflytek.inputmethod:20f922c u0 InputMethod}: oldVis=0, newVis=0, requestedWidth=1080, requestedHeight=2329
+12-24 15:44:11.879  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.879  5878  5878 D _V_InsetsController: InputMethod onControlsChanged {}
+12-24 15:44:11.886  1251  2985 D _V_InsetsStateController: onPostLayout newState = InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2408), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_GESTURES, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_TAPPABLE_ELEMENT, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_DISPLAY_CUTOUT, mFrame=[0,0][-2147483648,2408], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_DISPLAY_CUTOUT, mFrame=[0,0][1080,66], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_DISPLAY_CUTOUT, mFrame=[2147483647,0][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_BOTTOM_DISPLAY_CUTOUT, mFrame=[0,2147483647][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,1536][1080,2408], mVisible=false} }
+12-24 15:44:11.889  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.897   595   658 I mtkpower@impl: [powerd_req] TIMER_MSG_PERF_LOCK_TIMEOUT hdl:33
+12-24 15:44:11.897   595   658 I libPowerHal: [perfLockRel] hdl:33, idx:6
+12-24 15:44:11.897   595   658 I libPowerHal: [PD] scn:6 hdl:33 hint:1159 comm:vperf@1.0-servi pid:657
+12-24 15:44:11.900   595   658 I mtkpower@impl: [powerd_req] TIMER_MSG_PERF_LOCK_TIMEOUT hdl:34
+12-24 15:44:11.900   595   658 I libPowerHal: [perfLockRel] hdl:34, idx:7
+12-24 15:44:11.900   595   658 I libPowerHal: [PD] scn:7 hdl:34 hint:1159 comm:vperf@1.0-servi pid:657
+12-24 15:44:11.900  1251  1283 I _V_VivoTaskImpl: resetGlobalShadowSettingsForFreeform
+12-24 15:44:11.900  1251  1283 I _V_VivoTaskImpl: freeformShadow: dismissed
+12-24 15:44:11.901  1251  1283 W WindowManager: Moving IM target from Window{289ab08 u0 com.termux/com.termux.app.TermuxActivity} to Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity}
+12-24 15:44:11.901  1251  1283 D _V_ActivityTaskManager: Animation done in ActivityRecord{e50354a u0 com.termux/.app.TermuxActivity t185 d0}: reportedVisible=true okToDisplay=true okToAnimate=true startingDisplayed=false
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: resetGlobalShadowSettingsForFreeform
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: freeformShadow: dismissed
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: resetGlobalShadowSettingsForFreeform
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: freeformShadow: dismissed
+12-24 15:44:11.902  1251  1283 W WindowManager: Moving IM target from Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity} to Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity}
+12-24 15:44:11.902  1251  1283 D _V_ActivityTaskManager: Animation done in ActivityRecord{68f4434 u0 me.bmax.apatch/.ui.MainActivity t186 d0}: reportedVisible=false okToDisplay=true okToAnimate=true startingDisplayed=false
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: resetGlobalShadowSettingsForFreeform
+12-24 15:44:11.902  1251  1283 I _V_VivoTaskImpl: freeformShadow: dismissed
+12-24 15:44:11.903  1251  1283 D _V_VivoWmsImpl: clearWallpaperClientForcedVisibility, reason:wallpaper going to invisible
+12-24 15:44:11.903  1251  1283 V _V_VivoWmsImpl: updateWallpaperClientVisibility mForceWpInVisibleTokens size = 0
+12-24 15:44:11.903  1251  1283 V _V_VivoDisplayContentImpl: updateWallpaperClientVisibility true lastForceVis = true
+12-24 15:44:11.908  1251  1283 D _V_SnapshotWindow: onWallpaperVisibilityChanged=false, hideByFace=false
+12-24 15:44:11.909   668   713 I SurfaceFlinger: markPendingRemoval: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0
+12-24 15:44:11.909   668   713 I SurfaceFlinger: markPendingRemoval: Splash Screen me.bmax.apatch#0
+12-24 15:44:11.909   668   713 I SurfaceFlinger: markPendingRemoval: StatusBar#0
+12-24 15:44:11.909   668   713 I SurfaceFlinger: markPendingRemoval: SideSlideGestureBar-Bottom#0
+12-24 15:44:11.909   668   713 I SurfaceFlinger: markPendingRemoval: InputMethod#0
+12-24 15:44:11.909  1251  1283 D _V_BarAnimController: appTransitionFinished
+12-24 15:44:11.909  1251  1283 W WindowManager: Moving IM target from Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity} to Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity}
+12-24 15:44:11.912   668   713 I BufferQueueProducer: [InputMethod#0](this:0xb400007e52f0e658,id:21,api:1,p:5878,c:668) queueBuffer: fps=0.01 dur=291661.47 max=291635.04 min=8.43
+12-24 15:44:11.913  1251  2989 D ConnectivityService: requestNetwork for uid/pid:10241/5878 NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ]
+12-24 15:44:11.913  1251  1614 D ConnectivityService: NetReassign [98 : null -> 100]
+12-24 15:44:11.913  1251  1724 D Ethernet: got request NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ] with score 60 and providerId 5
+12-24 15:44:11.913  1251  1591 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ] with score 60 and providerId 5
+12-24 15:44:11.914  1251  1608 D EXTWIFI : got request NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ] with score 60 and providerId 5
+12-24 15:44:11.914  1251  1614 D _V_VivoConnectivityService: isWifiPoorLink:false, nai.everValidated:true, networkType:1, networkDetailedState:CONNECTED, nai.isLingering():false
+12-24 15:44:11.914  1251  1591 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ] with score 60 and providerId 5
+12-24 15:44:11.915  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.916  2781  2781 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=98, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10241 AdministratorUids: [] RequestorUid: 10241 RequestorPackageName: com.iflytek.inputmethod] ] with score 60 and providerId 5
+12-24 15:44:11.917   657 10763 I mtkpower_client: perf_lock_rel, hdl:33, tid:10763
+12-24 15:44:11.917   657 10763 I VperfRequest: RequestTimerCallback  aync release handle =  33
+12-24 15:44:11.918   595   658 I libPowerHal: [perfLockRel] hdl:33, idx:-1
+12-24 15:44:11.919  1251  1282 I ActivityTaskManager: perfNotifyAppState STOP ActivityRecord{e50354a u0 com.termux/.app.TermuxActivity t185 d0}
+12-24 15:44:11.920  1251  2989 D _V_WindowManager: finishDrawingWindow: Window{com.iflytek.inputmethod:20f922c u0 InputMethod} mDrawState=HAS_DRAWN
+12-24 15:44:11.921   657 10764 I mtkpower_client: perf_lock_rel, hdl:34, tid:10764
+12-24 15:44:11.921   657 10764 I VperfRequest: RequestTimerCallback  aync release handle =  34
+12-24 15:44:11.922  1251  1282 D SuperResolutionWindowController: : SuperResolutionWindowController  windowsChanged  size = 0
+12-24 15:44:11.922   595   658 I libPowerHal: [perfLockRel] hdl:34, idx:-1
+12-24 15:44:11.928  1251  2989 D _V_InsetsSourceProvider: Window{com.iflytek.inputmethod:20f922c u0 InputMethod} updateControlForTarget Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity}
+12-24 15:44:11.933   668   713 I SurfaceFlinger: Reparent: Splash Screen me.bmax.apatch#0, mNumLayers=93 mOffscreen=2
+12-24 15:44:11.933   668   713 I SurfaceFlinger: markPendingRemoval: Splash Screen me.bmax.apatch#0
+12-24 15:44:11.936  1251  1283 D _V_VivoDisplayPolicyImpl: DEBUG_SYSTEMUI:finishPostLayoutPolicyLw  ; mTopFullWin = Window{abe44f4 u0 me.bmax.apatch/me.bmax.apatch.ui.MainActivity} ; mRestrictedFrame = Rect(0, 0 - 0, 0) ; mTmpRect = Rect(0, 0 - 1080, 2408)
+12-24 15:44:11.942  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.942  1251  1282 D SuperResolutionWindowController: : SuperResolutionWindowController  windowsChanged  size = 0
+12-24 15:44:11.942   668  2606 I SurfaceFlinger: markPendingRemoval: Splash Screen me.bmax.apatch#0
+12-24 15:44:11.948 10737 10737 D _V_InsetsController: me.bmax.apatch/me.bmax.apatch.ui.MainActivity onControlsChanged {0=android.view.InsetsSourceControl@fbf3453, 13=android.view.InsetsSourceControl@18cc190}
+12-24 15:44:11.949   668   668 I BufferQueue: [Splash Screen me.bmax.apatch#0](this:0xb400007e52f06858,id:25,api:2,p:-1,c:-1) onDestructor()
+12-24 15:44:11.949   668   668 D Layer   : removeLayer: Splash Screen me.bmax.apatch#0
+12-24 15:44:11.950  1251  2985 D InputMethodManagerService: --- calledFromForegroundUserOrSystemProcess ? calling uid = 10246 system uid = 1000 calling userId = 0, foreground user id = 0, calling pid = 0com.android.server.inputmethod.InputMethodManagerService.reportPerceptible(InputMethodManagerService.java:3497)
+12-24 15:44:11.950  1251  2985 D InputMethodManagerService: IME window vis: 0 active: 0 inv: 0 displayId: 0
+12-24 15:44:11.954  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.977  1251  2985 I WindowManager: Relayout Window{com.iflytek.inputmethod:20f922c u0 InputMethod}: oldVis=0, newVis=8, requestedWidth=1080, requestedHeight=2329
+12-24 15:44:11.979   668  2606 I SurfaceFlinger: Reparent: InputMethod#0, mNumLayers=90 mOffscreen=3
+12-24 15:44:11.979   668  2606 I SurfaceFlinger: markPendingRemoval: InputMethod#0
+12-24 15:44:11.984  1251  2985 D _V_InsetsStateController: onPostLayout newState = InsetsState: {mDisplayFrame=Rect(0, 0 - 1080, 2408), mSources= { InsetsSource: {mType=ITYPE_STATUS_BAR, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_GESTURES, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_GESTURES, mFrame=[0,0][0,0], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_TAPPABLE_ELEMENT, mFrame=[0,0][1080,79], mVisible=true}, InsetsSource: {mType=ITYPE_LEFT_DISPLAY_CUTOUT, mFrame=[0,0][-2147483648,2408], mVisible=true}, InsetsSource: {mType=ITYPE_TOP_DISPLAY_CUTOUT, mFrame=[0,0][1080,66], mVisible=true}, InsetsSource: {mType=ITYPE_RIGHT_DISPLAY_CUTOUT, mFrame=[2147483647,0][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_BOTTOM_DISPLAY_CUTOUT, mFrame=[0,2147483647][1080,2408], mVisible=true}, InsetsSource: {mType=ITYPE_IME, mFrame=[0,0][0,0], mVisible=false} }
+12-24 15:44:11.985  2830  2877 I om.vivo.sps:rm: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 15:44:11.986  1251 10828 D libMEOW : applied 0 plugin for [system_server].
+12-24 15:44:11.988   668  2606 I SurfaceFlinger: markPendingRemoval: InputMethod#0
+12-24 15:44:11.988  5878  5878 D _V_InsetsController: InputMethod onControlsChanged {}
+12-24 15:44:11.992  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:11.996   668   668 I BufferQueue: [InputMethod#0](this:0xb400007e52f0e658,id:21,api:1,p:-1,c:-1) onDestructor()
+12-24 15:44:11.996   668   668 D Layer   : removeLayer: InputMethod#0
+12-24 15:44:11.999   896   935 E _V_HfLooper: als_data lux_r_g_b_c:11.000000 59.000000 0.000000 0.000000 42.000000 id:17.000000 angle:-0.010000 -0.690000 0.000000 motion:0
+12-24 15:44:12.014   574   655 W ratelimit: Single process limit 250/s drop 70 lines.
+12-24 15:44:12.014   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.014   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.014   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.014   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.030   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.030   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.030   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.030   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.033  1251  1645 D InputMethodManagerService: --- calledFromForegroundUserOrSystemProcess ? calling uid = 10353 system uid = 1000 calling userId = 0, foreground user id = 0, calling pid = 0com.android.server.inputmethod.InputMethodManagerService.reportPerceptible(InputMethodManagerService.java:3497)
+12-24 15:44:12.035  1251  2989 D InputMethodManagerService: --- calledFromForegroundUserOrSystemProcess ? calling uid = 10353 system uid = 1000 calling userId = 0, foreground user id = 0, calling pid = 0com.android.server.inputmethod.InputMethodManagerService.reportPerceptible(InputMethodManagerService.java:3497)
+12-24 15:44:12.044  5878 10827 W BitmapFactory: mtk platform doDecode start...
+12-24 15:44:12.045  7018  7018 V PlayerBase: baseRelease() piid=63 state=1
+12-24 15:44:12.045  1251  2989 I _V_AS.AudioService: releasePlayer piid 63
+12-24 15:44:12.045  1251  2989 V AudioService.PlaybackActivityMonitor: releasePlayer() for piid=63
+12-24 15:44:12.045  1251  2989 V AudioService.PlaybackActivityMonitor: DuckingManager: removedReleased() player piid: 63 uid:10353
+12-24 15:44:12.045  1251  2989 V AudioService.PlaybackActivityMonitor: dispatchPlaybackChange to 1 clients
+12-24 15:44:12.045  1251  1251 D AudioManager: dispatching onPlaybackConfigChanged()
+12-24 15:44:12.046   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.046   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.046   595   618 I mtkpower@impl: [setMode] type:5, enabled:0
+12-24 15:44:12.046   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.046   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.047   595   658 I libPowerHal: [perfLockRel] hdl:31, idx:4
+12-24 15:44:12.047   595   658 I libPowerHal: [PD] scn:4 hdl:31 hint:11 comm:mtkpower@1.0-se pid:595
+12-24 15:44:12.048  1251  2989 D _V_FeatureService: SmartRingModeEnabled:false isSmartRingEnable:false isChildMode:false
+12-24 15:44:12.048  7018  7018 W _V_PlayerBase: baseStop state not match:0
+12-24 15:44:12.048  7018  7018 D SoundPool: native_release called
+12-24 15:44:12.048  7018  7018 D SoundPool::SoundDecoder: quit()
+12-24 15:44:12.048  7018  7018 D SoundPool::SoundDecoder: quit()
+12-24 15:44:12.048  7018  7018 D SoundPool: native_release end
+12-24 15:44:12.051  7018  7250 D InsetsAnimationCtrlImpl: notify control request finished for types: 8
+12-24 15:44:12.052  7018  7250 D InsetsController: onAnimationFinish showOnFinish: false mRequestedTypes=8
+12-24 15:44:12.060  5878 10827 W BitmapFactory: mtk platform doDecode start...
+12-24 15:44:12.062   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.063   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.063   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.063   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.072  7018  7018 D _V_InsetsController: com.termux/com.termux.app.TermuxActivity onControlsChanged {}
+12-24 15:44:12.080   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.080   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.080   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.080   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.084  1251  2989 I _V_SettingsProvider: insert settings success:false, table:SETTINGS_SYSTEM name:pem_vlog_1500_exist value:1 pkg:com.vivo.pem userId:0
+12-24 15:44:12.101  1251  2989 I WindowManager: Relayout Window{289ab08 u0 com.termux/com.termux.app.TermuxActivity}: oldVis=0, newVis=8, requestedWidth=1080, requestedHeight=2408
+12-24 15:44:12.106  1251  1283 D _V_BarAnimController: updateRecentsAnimInputConsumer show=false
+12-24 15:44:12.107  7018  7018 D _V_InsetsController: com.termux/com.termux.app.TermuxActivity onControlsChanged {}
+12-24 15:44:12.111   668   711 I SurfaceFlinger: Reparent: com.termux/com.termux.app.TermuxActivity#0, mNumLayers=88 mOffscreen=3
+12-24 15:44:12.111   668   711 I SurfaceFlinger: markPendingRemoval: com.termux/com.termux.app.TermuxActivity#0
+12-24 15:44:12.116   668   711 I SurfaceFlinger: markPendingRemoval: com.termux/com.termux.app.TermuxActivity#0
+12-24 15:44:12.118  4309  4349 I _V_vConn_VivoProcessObserver: onForegroundActivitiesChanged pid=7018,uid=10353,foregroundActivities=false,packageName=com.termux,processName=com.termux,cpn=ComponentInfo{me.bmax.apatch/me.bmax.apatch.ui.MainActivity}
+12-24 15:44:12.118  4443  6148 E _V_VivoUnion.GameRecorderManager: [AA]-0 onForegroundActivitiesChanged:com.termux is not game!
+12-24 15:44:12.119  1896  2709 I _V_VivoForegroundComponentsObserver: onForegroundActivitiesChanged uid 10353 pid 7018 fg false
+12-24 15:44:12.119  1251  1280 D _V_gamevibrator: onForegroundActivitiesChanged pid:7018, uid:10353, hasFore:false
+12-24 15:44:12.119  2963  4642 I _V_GameCube-VivoProcessObserverManager: onForegroundActivitiesChanged pkgName = ; hasForegroundActivities = false
+12-24 15:44:12.119  4540  4890 D _V_DataUsageService: onForegroundActivitiesChanged pid = 7018, uid = 10353 foreground = false package = com.termux
+12-24 15:44:12.119  4540  4890 D _V_DataUsageService:  pid = 7018, uid = 10353 foreground = false package = com.termux not forbidden
+12-24 15:44:12.120  2830  3062 D _V_NRMS-PM: Can not fetch RecentApp from foreground list?
+12-24 15:44:12.120  2541  2580 I _V_SLService2: HAHA2 pid = 7018, uid = 10353, foregroundActivities = false, mSoftwareLockOnFlag = false
+12-24 15:44:12.120  2541  2580 I _V_SLService2: currentUserId is 0 processUserId is 0
+12-24 15:44:12.120  2541  2580 D _V_SLService2:  applock  AppLockProcessMonitor onForegroundActivitiesChanged start, foreground:false  pid:7018
+12-24 15:44:12.120  2541  2580 D _V_SLService2:   applock  getAppForegroundLockProcessRecord pid:7018 size:2
+12-24 15:44:12.120  2541  2580 D _V_SLService2:   applock  handle exit foreground start, record:AppLockProcessRecord{pid=7018, topActivityName='com.termux.app.TermuxActivity', packageName='com.termux'}
+12-24 15:44:12.120  2541  2580 D _V_SLService2:   applock  handle exit foreground end
+12-24 15:44:12.120  2541  2580 D _V_SLService2:  applock  AppLockProcessMonitor onForegroundActivitiesChanged stop, foreground:false
+12-24 15:44:12.120  2541  2580 I _V_SLService2:  defectTheRecordTopPackage  mIsNavigationGestureOpen = true uid =10353 forground = false
+12-24 15:44:12.120  4309 10760 I _V_vConn_BleDeviceScanner: pkgName:com.termux isForeground:false
+12-24 15:44:12.121  1251  1280 D _V_CapacityKeyService: pakage name is com.termux:10353 with :10353
+12-24 15:44:12.121  1251  1280 D _V_CapacityKeyService: foregroundActivities detected uid=10353 appName=com.termux:10353 state=false
+12-24 15:44:12.121  1251  1280 D _V_CapacityKeyService: pakage name is com.termux:10353 with :10353
+12-24 15:44:12.121  1251  1280 D _V_CapacityKeyService: background: com.termux:10353
+12-24 15:44:12.121  2963  4642 D _V_IotDaemon: GamepadServiceImpl: onForegroundActivitiesChanged, pid = 7018, uid = 10353, foreground = false, pkgName = 
+12-24 15:44:12.121  2963  4693 D _V_IotDaemon: GamepadServiceImpl:  #=> background : com.termux:10353, mLastBackgroundApp = 
+12-24 15:44:12.121  1251  1280 D _V_VivoUiModeMgrServiceImpl: onForegroundActivitiesChanged: pid=7018, uid=10353, foregroundActivities=false
+12-24 15:44:12.121  2541  2580 I _V_ProxCoverNoticeService: isHomeLauncher = false
+12-24 15:44:12.121  2541  2580 I _V_ProxCoverNoticeService: top activity name = me.bmax.apatch
+12-24 15:44:12.122  2541  2580 E _V_ProxCoverNoticeService: monitor view is null, no need to update minimum
+12-24 15:44:12.122  2541  2580 I _V_ProxCoverNoticeService: onForegroundActivitiesChanged, pid = 7018, uid = 10353, pkg = com.termux, foregroundActivities = false
+12-24 15:44:12.122  1251  1280 D _V_FeatureService: onForegroundActivitiesChanged: pid=7018, uid=10353, foregroundActivities=false
+12-24 15:44:12.122  1251  1280 D _V_FeatureService: handleForgrouneAppChanged pid:7018, uid:10353 foreground:false mPkgName com.termux:10353
+12-24 15:44:12.122  1251  1280 D _V_VivoConnectivityService: onForegroundActivitiesChanged: pid=7018, uid=10353, foregroundActivities=false
+12-24 15:44:12.123  1251  1673 D _V_FeatureService: FeatureEventHandler->handleMessage submit msg: 146
+12-24 15:44:12.123  1251  1673 D _V_FeatureService: notifyForgroundAppChange pid:7018, uid:10353 foreground:false mPkgName com.termux:10353
+12-24 15:44:12.123  2963  2963 W _V_GameCube-GameDaemonService: onProcessChange processName is null
+12-24 15:44:12.123   662   950 V APM_AudioPolicyManager: getDevicesForStream() device {type:0x2,@:}, activeDevices AUDIO_DEVICE_NONE
+12-24 15:44:12.123  1251  1673 D _V_FeatureService: FeatureEventHandler->handleMessage end msg: 146
+12-24 15:44:12.124  2541  2580 I _V_ProxCoverNoticeService: isKeyguardLocked = false, isDeviceLocked = false, isKeyguardSecure = false, isDeviceSecure = false, inKeyguardRestrictedInputMode = false
+12-24 15:44:12.124  1803  6864 I _V_UsageAppPidManager: dealAppInfoList.getPid()=7018,dealAppInfoList.getUid()=10353,dealAppInfoList.getPkgName()=com.termux
+12-24 15:44:12.124  1803  6864 I _V_UsageAppPidManager: dealAppInfoList_mForgroundInfo_pid=10737,mForgroundInfo_pkgName=me.bmax.apatch,mForgroundInfo_uid=10246,mBackgroundInfo_pid=7018,mBackgroundInfo_pkgName=com.termux,mBackgroundInfo_uid=10353
+12-24 15:44:12.124  1803  6864 I _V_UserHandleDelegate: mGetUserId : 10353 userid =0
+12-24 15:44:12.126  1803  6870 I _V_UsageAppManager: dealAppInfoList.getPid()=7018,dealAppInfoList.getUid()=10353,dealAppInfoList.getPkgName()=com.termux
+12-24 15:44:12.126  1803  6870 I _V_UsageAppManager: dealAppInfoList_mForgroundInfo_pid=10737,mForgroundInfo_pkgName=me.bmax.apatch,mForgroundInfo_uid=10246,mBackgroundInfo_pid=7018,mBackgroundInfo_pkgName=com.termux,mBackgroundInfo_uid=10353
+12-24 15:44:12.126  1803  6870 I _V_UserHandleDelegate: mGetUserId : 10353 userid =0
+12-24 15:44:12.126  1803  1844 I _V_VCodeI/ConfigManager: A76 check config  spilt time:1798098252126; retry time:180000;lastRefreshTime:1797932752212; configInterval:173820000; spTime:165499914; versioncode:5190001; modulever:5190001 return false
+12-24 15:44:12.127   668   668 I BufferQueue: [com.termux/com.termux.app.TermuxActivity#0](this:0xb400007e33ff1c58,id:19,api:1,p:-1,c:-1) onDestructor()
+12-24 15:44:12.127   668   668 D Layer   : removeLayer: com.termux/com.termux.app.TermuxActivity#0
+12-24 15:44:12.128  1803  2299 I _V_SecurityKey: com.vivo.abe: new vcode thread
+12-24 15:44:12.129   574   655 I hwcomposer: [HWCDisplay] [27] info name: me.bmax.apatch/me.bmax.apatch.ui.MainActivity#0   
+12-24 15:44:12.129   574   655 I hwcomposer: [HWCDisplay] [25] info name: StatusBar#0   
+12-24 15:44:12.129   574   655 I hwcomposer: [HWCDisplay] [24] info name: SideSlideGestureBar-Bottom#0   
+12-24 15:44:12.129   574   655 I hwcomposer: [HWCDisplay] CT info name: FramebufferSurface  
+12-24 15:44:12.131  1803 10840 I _V_VCodeI/SingleManager: reportSingleDataFromDB moduleId: A76
+12-24 15:44:12.137  1251  4850 W _V_ActivityManager: Failed to find provider:com.bbk.iqoo.logsystemes for user 0
+12-24 15:44:12.137  1803 10842 E _V_VCode/EventTransfer: vcodenot found, maybe crash or upgrading
+12-24 15:44:12.137  1803  2299 E ActivityThread: Failed to find provider info for com.bbk.iqoo.logsystemes
+[  662.431871] (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  662.467911] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[  662.467951] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[  662.496138] (3)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1080 us]
+[  662.496334] (2)[1748:main_thread][wlan][1748]statsParseARPInfo:(RX INFO) <RX> Arp Req From IP: 192.**.1.1
+[  662.499865] (5)[0:swapper/5][ccci0/dpmaif][dpmaif_traffic_monitor_func] g_dp_uid_mask_count = 0
+[  662.499937] (0)[151:kworker/0:1][mtk_nanohub]sync ap boottime=662492266731
+[  662.502689] (0)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  662.503886] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  662.520581] (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  662.756078] (0)[151:kworker/0:1]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[  662.757629] (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[  662.835781] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  662.837117] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  662.916745] -(0)[151:kworker/0:1]mt635x_auxadc_read_raw: 2 callbacks suppressed
+[  662.916770] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f8, adc_result=2803
+[  662.918152] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6e2, adc_result=1935
+[  662.918439] (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=176,res=[142263,142263],ntc_volt=[1935,1935],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+[  662.920386] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x592c, adc_result=4388
+[  662.920751] (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798098255: [2026/12/24-7:44:15]
+[  662.920777] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4389, delta_vol=1, cur_old=14, delta_cur=11, cur_change_time=0, R_ISC_shortterm=9
+[  662.920796] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =9, ISC_shortterm_count=0
+[  662.920816] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=1, delta_cur=11, R_ISC_shortterm=9, ISC_shortterm_count=0
+[  662.920835] (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=4533, V_sum=249100, t_sum=642
+[  662.920852] (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[  662.920910] (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4388, CellParameter_Current=3, CellParameter_Temperature=176, CellParameter_run_time=642, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=4533, V_sum=249100, t_sum=642, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[  662.921120] (0)[151:kworker/0:1]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[  662.921141] (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[  663.159044] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  663.160472] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  663.331773] (0)[151:kworker/0:1]STM32: stm32l011_chg_monitor_work: usb_present=1
+[  663.333061] (0)[151:kworker/0:1]STM32: stm32l011_AP_MCU_main_sm: Start: AP side sm=12, MCU side sm=12
+[  663.333070] (0)[151:kworker/0:1]STM32: stm32l011_AP_MCU_main_sm: End: AP side sm=12.
+[  663.369115] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x592d, adc_result=4389
+[  663.369145] (0)[151:kworker/0:1]STM32: stm32l011_check_usb_present: usbin_mv=4962,vbat_mv=4389 ibat_ma=-3
+[  663.380625] (0)[151:kworker/0:1]STM32: stm32l011_chg_monitor_work: mcu expception monitor=0,0,0,0,0,0,0,0,0x0,0,VIVO | fw=0xc6, burn_result=1, bl=1, adapter_power=(0x00, 0x00, 0), VFC=0,
+[  663.380654] (0)[151:kworker/0:1]VOTER: get_votable_info: ===== votable name:DCHG_DISABLE, effective_result:(0,0) =====
+[  663.380674] (0)[151:kworker/0:1]VOTER: get_votable_info: MCU_FOLLOW_VOTER:enable=0,value=0
+[  663.380692] (0)[151:kworker/0:1]VOTER: get_votable_info: DCHG_RESTART_EVENT:enable=0,value=0
+[  663.380709] (0)[151:kworker/0:1]VOTER: get_votable_info: BSP_CTRL_CHG_VOTER:enable=0,value=0
+[  663.380727] (0)[151:kworker/0:1]VOTER: get_votable_info: USER_CTRL_CHG_VOTER:enable=0,value=0
+[  663.380743] (0)[151:kworker/0:1]VOTER: get_votable_info: FFC_VOTER:enable=0,value=0
+[  663.380760] (0)[151:kworker/0:1]VOTER: get_votable_info: CAMERA_EVENT_VOTER:enable=0,value=0
+[  663.380777] (0)[151:kworker/0:1]VOTER: get_votable_info: CALLING_EVENT:enable=0,value=0
+[  663.380795] (0)[151:kworker/0:1]VOTER: get_votable_info: ===== votable name:DCHG_FCC, effective_result:(0,8000) =====
+[  663.380813] (0)[151:kworker/0:1]VOTER: get_votable_info: TOTAL_DCHG_FCC_LIMIT_MAX:enable=1,value=8000
+[  663.380830] (0)[151:kworker/0:1]VOTER: get_votable_info: USER_FCC_VOTER:enable=0,value=0
+[  663.380847] (0)[151:kworker/0:1]VOTER: get_votable_info: MASTER_FCC_VOTER:enable=0,value=0
+[  663.380864] (0)[151:kworker/0:1]VOTER: get_votable_info: STANDALONE_FCC_VOTER:enable=0,value=0
+[  663.380880] (0)[151:kworker/0:1]VOTER: get_votable_info: FACTORY_FCC_VOTER:enable=0,value=0
+[  663.380898] (0)[151:kworker/0:1]VOTER: get_votable_info: CABLE_R_FCC_VOTER:enable=0,value=0
+[  663.380915] (0)[151:kworker/0:1]VOTER: get_votable_info: CHG_EXCETION_FCC_VOTER:enable=0,value=0
+[  663.380932] (0)[151:kworker/0:1]VOTER: get_votable_info: CABLE_ID_FCC_VOTER:enable=0,value=0
+[  663.380951] (0)[151:kworker/0:1]STM32: stm32l011_chg_monitor_work: factory_mode_state=0,enable_slave_charger=0
+[  663.380968] (0)[151:kworker/0:1]STM32: stm32l011_check_cout_status: dchg not enable!
+[  663.381872] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f8, adc_result=2803
+[  663.383291] (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=176,res=[142859,142859],ntc_volt=[1937,1937],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+[  663.383314] (0)[151:kworker/0:1]STM32: stm32l011_ffc_update_param: nothing to do.
+[  663.384462] (0)[151:kworker/0:1]STM32: stm32l011_adjust_dchg_ffc_cv_threshold: MCU_BTB_CV=4450,MCU_FG_VBAT_CV=4430
+[  663.384505] (0)[151:kworker/0:1]STM32: stm32l011_adjust_dchg_ffc_cv_threshold: bat_temp=176,chg_enable=0,slave_chg_enable=0,req_ibus=0,index=0,ffc_cc_to_cv_ibat_threshold=4900mA,default[4450,4430],single[4510,4500],dual[4510,4500]
+[  663.384539] (0)[151:kworker/0:1]STM32: stm32l011_check_dchg_restart: dchg not exit
+[  663.427982] (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 464(0.000mbps) [0:0:60:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1313:2759:119] lv:0 th:3 fg:0x9
+[  663.428024] (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:4782,1709,1644,0,1638,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[  663.428058] (0)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[2][0][0][0] RCPI[137][0][0][0]
+[  663.428120] (0)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:780, total:1313, retry:78, fail:99, RTS fail:7, ACK fail:92), Rx(rate:867, total:2759, dup:0, error:39139), PER(0), Congestion(idle slot:1321125, diff:119, AwakeDur:304)
+[  663.428205] (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=164, OID=0
+[  663.428231] (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=165, OID=0
+[  663.428253] (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=166, OID=0
+[  663.431496] (3)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3209 us]
+[  663.431535] -(7)[10210:ghostlock_v5.80]mtk_axi_interrupt: 11 callbacks suppressed
+[  663.431537] -(7)[10210:ghostlock_v5.80][wlan] In HIF ISR.
+[  663.431648] (3)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[7976 0] T[2226 2226 2223 / 2125 2071 2071 2125] R[1715 / 4513] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[  663.455642] (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  663.491795] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[  663.491833] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[  663.492411] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  663.493652] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  663.615975] (7)[10864:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/ps (su_path=/system/bin/su)
+[  663.618101] (3)[10865:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.619370] (3)[10866:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.619967] (6)[10867:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/head (su_path=/system/bin/su)
+[  663.779956] (0)[151:kworker/0:1]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[  663.781239] (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[  663.802315] (0)[10869:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/sed (su_path=/system/bin/su)
+[  663.825459] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  663.826561] (1)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  663.828160] (1)[10870:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/logcat (su_path=/system/bin/su)
+[  663.828964] (2)[10871:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.830300] (1)[10872:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/tail (su_path=/system/bin/su)
+[  663.858368] (1)[460:logd.reader]logd: logdr: UID=2000 GID=2000 PID=10870 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+[  663.858758] (3)[10873:logd.reader.per]logd: Add, log_reader_count: 2 
+[  663.893708] (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x81, SEQ=167, OID=1
+[  663.897064] (0)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3207 us]
+[  663.898766] (1)[1748:main_thread][wlan][1748]nicUpdateLinkQuality:(RLM INFO) [wlan0] Rssi=-39, NewRssi=-39
+[  663.898792] (1)[1748:main_thread][wlan][1748]wlanGetRxRate:(SW4 ERROR) prStaRecOfAP is null
+[  663.899117] (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=168, OID=1
+[  663.900829] (4)[892:wificond][wlan][892]mtk_cfg80211_get_station:(REQ INFO) [wlan0] link speed= 780/  10, rssi=-39, SSID:[CMCC-5961], BSSID:[04:**:**:**:4c:c7], TxFail=0, TxTimeOut=0, TxOK=2125, RxOK=1709
+[  663.902953] (0)[1753:wpa_supplicant][wlan][1753]priv_support_driver_cmd:(REQ INFO) priv_support_driver_cmd: driver cmd "MAX_LINKSPEED" on wlan0
+[  663.902978] (0)[1753:wpa_supplicant][wlan][1753]isCustomCmds:(REQ INFO) driver cmd=[MAX_LINKSPEED], fgIsCustomCmds=[1]
+[  663.903117] (0)[1753:wpa_supplicant][wlan][1753]priv_driver_get_maxlinkspeed:(REQ INFO) command result=[963] 100kbps on BssIndex:0
+[  663.920732] (4)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  663.941487] -(0)[151:kworker/0:1]mt635x_auxadc_read_raw: 1 callbacks suppressed
+[  663.941505] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+[  663.942811] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6e3, adc_result=1936
+[  663.943118] (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=176,res=[142560,142560],ntc_volt=[1936,1936],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+[  663.945169] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x592b, adc_result=4388
+[  663.945522] (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798098256: [2026/12/24-7:44:16]
+[  663.945539] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4388, delta_vol=0, cur_old=3, delta_cur=15, cur_change_time=0, R_ISC_shortterm=0
+[  663.945550] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =0, ISC_shortterm_count=0
+[  663.945563] (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=0, delta_cur=15, R_ISC_shortterm=0, ISC_shortterm_count=0
+[  663.945574] (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=4551, V_sum=249488, t_sum=643
+[  663.945585] (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[  663.945620] (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4388, CellParameter_Current=18, CellParameter_Temperature=176, CellParameter_run_time=643, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=4551, V_sum=249488, t_sum=643, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[  663.945805] (0)[151:kworker/0:1]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[  663.945817] (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[  663.962281] (5)[1243:kworker/u17:3][eas_ctrl]update_schedplus_down_throttle_ns 1 0 0 -1
+[  663.962293] (5)[1243:kworker/u17:3][eas_ctrl]update_schedplus_up_throttle_ns 1 0 0 -1
+[  663.962310] (5)[1243:kworker/u17:3][eas_ctrl]update_schedplus_sync_flag 1 0 0 -1
+[  663.962348] (5)[1243:kworker/u17:3][cpu_ctrl_cfp]start_cfp
+[  663.962367] (5)[1243:kworker/u17:3][LT]reg_loading_tracking_sp start_cfp success
+[  663.962400] (5)[1243:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(14)(2)(2) 
+[  664.015674] -(6)[10870:logcat]CPU6: update max cpu_capacity 688
+[  664.018007] (4)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1039 us]
+[  664.018146] (2)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Decreasse the BW to (0)
+[  664.018158] (2)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Modify ChannelWidth (0) and Extend (0)
+[  664.020528] (4)[1243:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(4)(6)(6) (15)(14)(2)(2) 
+[  664.028580] (2)[1748:main_thread][wlan][1748]statsParseARPInfo:(RX INFO) <RX> Arp Req From IP: 192.**.1.1
+[  664.028792] (2)[1750:rx_thread][wlan][1750]statsParseARPInfo:(TX INFO) ARP RSP SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[94:**:**:**:28:20]/[192.**.1.1], SeqNo: 170
+[  664.031626] (2)[1748:main_thread][wlan][1748]wlanGetSpeIdx:(INIT INFO) SpeIdx:0,D:0,G=0,B=1,Bss=0
+[  664.033564] (4)[208:kworker/4:1][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[  664.033797] (7)[1748:main_thread][wlan][1748]wlanPktTxDone:(TX INFO) TX DONE, Type[ARP] Tag[0x6bffec00] WIDX:PID[9:42] Status[0], SeqNo: 170
+[  664.037992] (0)[10825:kworker/u17:2][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(14)(2)(2) 
+[  664.044685] (0)[151:kworker/0:1][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[  664.112653] -(6)[10870:logcat]CPU6: update max cpu_capacity 1024
+[  664.158748] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  664.159945] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  664.230861] (4)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  664.279768] -(6)[39:migration/6]CPU6: update max cpu_capacity 688
+[  664.370974] (2)[10873:logd.reader.per]logd: Del, log_reader_count: 1 
+[  664.389110] (0)[151:kworker/0:1]STM32: stm32l011_AP_MCU_main_sm: Start: AP side sm=12, MCU side sm=12
+[  664.389135] (0)[151:kworker/0:1]STM32: stm32l011_AP_MCU_main_sm: End: AP side sm=12.
+[  664.423381] (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x592b, adc_result=4388
+[  664.423400] (0)[151:kworker/0:1]STM32: stm32l011_check_usb_present: usbin_mv=4968,vbat_mv=4388 ibat_ma=3
+[  664.423413] (0)[151:kworker/0:1]STM32: stm32l011_chg_monitor_work: factory_mode_state=0,enable_slave_charger=0
+[  664.434964] (3)[463:logd.auditd]type=1400 audit(1798098257.284:25760): avc: denied { search } for comm="busybox" name="rd-upper" dev="dm-10" ino=2167083 scontext=u:r:shell:s0 tcontext=u:object_r:unlabeled:s0 tclass=dir permissive=0
+[  664.435515] (1)[10875:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/su)
+[  664.451774] (1)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 792(0.000mbps) [42:1:60:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1313:2760:117] lv:0 th:3 fg:0x9
+[  664.451809] (1)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:4792,1710,1645,0,1639,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[  664.451827] (1)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[2][0][0][0] RCPI[136][0][0][0]
+[  664.451873] (1)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:780, total:1313, retry:78, fail:99, RTS fail:7, ACK fail:92), Rx(rate:10, total:2760, dup:0, error:39139), PER(0), Congestion(idle slot:1321242, diff:117, AwakeDur:9)
+[  664.451911] (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=169, OID=0
+[  664.451918] (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=170, OID=0
+[  664.451925] (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=171, OID=0
+[  664.455032] (4)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3070 us]
+[  664.455158] (4)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[7989 0] T[2231 2231 2228 / 2126 2072 2072 2126] R[1716 / 4523] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[  664.475866] (4)[208:kworker/4:1][cpu_ctrl_cfp]stop_cfp
+[  664.475886] (4)[208:kworker/4:1][LT]unreg_loading_tracking_sp stop_cfp success
+[  664.475917] (4)[208:kworker/4:1][Power/PPM] Shrink 17 PPM logs from last 513 ms!
+[  664.475922] (4)[208:kworker/4:1][Power/PPM] (0x0)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[  664.479266] (4)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[  664.482171] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  664.483264] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+[  664.485898] -(7)[10871:grep]CPU7: update max cpu_capacity 1024
+[  664.491370] (2)[10877:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/sed (su_path=/system/bin/su)
+[  664.513364] (2)[10878:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/date (su_path=/system/bin/su)
+[  664.515864] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[  664.515898] (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[  664.515959] (5)[361:wdtk-5][wdk-c] cpu=5,lbit=0x20,cbit=0xff,7,1,2647752313,0,0,[664515943199,15000000]
+[  664.516004] (5)[361:wdtk-5][thread:361][RT:664515986891] 2026-12-24 07:44:17.368616 UTC;android time 2026-12-24 15:44:17.368616
+[  664.538461] (3)[10879:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.538494] (3)[10879:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.538545] (3)[10879:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.538692] (3)[10879:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.543902] (4)[360:wdtk-4][wdk-c] cpu=4,lbit=0x30,cbit=0xff,7,1,2647752313,0,0,[664543885968,14972058]
+[  664.566826] (0)[10879:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.579851] (2)[358:wdtk-2][wdk-c] cpu=2,lbit=0x34,cbit=0xff,7,1,2647752313,0,0,[664579838199,14936105]
+[  664.587685] (6)[362:wdtk-6][wdk-c] cpu=6,lbit=0x74,cbit=0xff,7,1,2647752313,0,0,[664587681583,14928262]
+[  664.587701] (7)[363:wdtk-7][wdk-c] cpu=7,lbit=0xf4,cbit=0xff,7,1,2647752313,0,0,[664587698891,14928244]
+[  664.587764] (3)[359:wdtk-3][wdk-c] cpu=3,lbit=0xfc,cbit=0xff,7,1,2647752313,0,0,[664587753660,14928190]
+[  664.587779] (1)[357:wdtk-1][wdk-c] cpu=1,lbit=0xfe,cbit=0xff,7,1,2647752313,0,0,[664587768122,14928175]
+[  664.587837] (0)[356:wdtk-0][wdk-k] cpu=0,lbit=0xff,cbit=0xff,7,1,2647752313,0,0,[664587824968,14928119]
+[  664.591117] (1)[10880:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/ls (su_path=/system/bin/su)
+[  664.633430] (3)[10881:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.633463] (3)[10881:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.633523] (3)[10881:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.633588] (3)[10881:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.657740] (1)[1285:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+[  664.657772] (1)[1285:watchdog][Hang_Detect] hang_detect enabled 10
+[  664.666192] (0)[10881:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.696557] (2)[10882:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.740242] (1)[10883:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.740279] (1)[10883:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.740339] (1)[10883:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.740406] (1)[10883:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.773080] (0)[10883:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.804062] (0)[151:kworker/0:1]CHARGE: charge_get_status: charge status=4,full_suspend=0,val=4
+[  664.805573] (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[  664.805873] (0)[10884:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.815442] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: IRQ triggered
+[  664.816575] (2)[314:irq/44-stm32l01]STM32: stm32l011_chg_stat_handler: handler count = 0
+== dmesg kernelpatch/module
+[  659.599579] (4)[10861:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/sleep (su_path=/system/bin/su)
+[  660.383088] (3)[10862:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/su)
+[  662.397911] (3)[10863:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/su)
+[  663.615975] (7)[10864:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/ps (su_path=/system/bin/su)
+[  663.618101] (3)[10865:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.619370] (3)[10866:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.619967] (6)[10867:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/head (su_path=/system/bin/su)
+[  663.802315] (0)[10869:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/sed (su_path=/system/bin/su)
+[  663.828160] (1)[10870:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/logcat (su_path=/system/bin/su)
+[  663.828964] (2)[10871:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/grep (su_path=/system/bin/su)
+[  663.830300] (1)[10872:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.435515] (1)[10875:busybox]kernelpatch-lkm: execve uid=0 path=/system/bin/sleep (su_path=/system/bin/su)
+[  664.491370] (2)[10877:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/sed (su_path=/system/bin/su)
+[  664.513364] (2)[10878:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/date (su_path=/system/bin/su)
+[  664.538461] (3)[10879:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.538494] (3)[10879:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.538545] (3)[10879:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.538692] (3)[10879:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.566826] (0)[10879:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.591117] (1)[10880:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/ls (su_path=/system/bin/su)
+[  664.633430] (3)[10881:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.633463] (3)[10881:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.633523] (3)[10881:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.633588] (3)[10881:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.666192] (0)[10881:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.696557] (2)[10882:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.740242] (1)[10883:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.740279] (1)[10883:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.740339] (1)[10883:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.740406] (1)[10883:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.773080] (0)[10883:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.805873] (0)[10884:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.836087] (7)[10885:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/su (su_path=/system/bin/su)
+[  664.836097] (7)[10885:sh]kernelpatch-lkm: execve /system/bin/su by uid 2000: granting root (sctx=u:r:magisk:s0)
+[  664.836113] (7)[10885:sh]kernelpatch-lkm: seccomp mode disabled; filter retained until task exit
+[  664.836127] (7)[10885:sh]kernelpatch-lkm: redirect to /data/adb/apd
+[  664.837075] (3)[10886:sh]kernelpatch-lkm: execve uid=2000 path=/system/bin/tail (su_path=/system/bin/su)
+[  664.866874] (1)[10885:apd]kernelpatch-lkm: execve uid=0 path=/system/bin/sh (su_path=/system/bin/su)
+[  664.900544] (0)[10887:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/dmesg (su_path=/system/bin/su)
+[  664.901439] (2)[10888:sh]kernelpatch-lkm: execve uid=0 path=/system/bin/grep (su_path=/system/bin/su)
+== logcat APatchD
+--------- beginning of system
+--------- beginning of main
+12-24 15:44:00.303 10311 10311 I APatchD : apd::cli: command: LateLoad { module: Some("/data/local/tmp/replay/pack/late/kernelpatch.ko"), kmi: None, magica: None, post_magica: false, package_name: Some("apd-no-manager") }
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: memstart_addr
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: commit_creds
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: kimage_voffset
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: prepare_kernel_cred
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: __stack_chk_guard
+12-24 15:44:00.544 10313 10313 W APatchD : apd::insmod: cannot find kernel symbol: kmalloc_caches
+12-24 15:44:02.882 10313 10313 I APatchD : apd::late_load: SELinux set to enforcing
+12-24 15:44:02.882 10313 10313 I APatchD : apd::late_load: restarting manager apd-no-manager...
+12-24 15:44:06.521 10426 10426 I APatchD : apd::cli: command: Module { command: Install { zip: "/data/local/tmp/replay/pack/late/apatchprobe.zip" } }
+12-24 15:44:06.521 10426 10426 I APatchD : apd::module: module prop: {"version": "1.0", "description": "APD late-load su/module/APD probe", "name": "APatch Probe", "id": "apatchprobe", "author": "labs", "versionCode": "1"}
+12-24 15:44:06.522 10426 10426 I APatchD : apd::module: module dir: /data/adb/modules/apatchprobe
+12-24 15:44:06.522 10426 10426 I APatchD : apd::metamodule: No metamodule found, using default installer
+12-24 15:44:10.468 10669 10669 I APatchD : apd::cli: command: Module { command: List }
+12-24 15:44:10.469 10669 10669 I APatchD : apd::module: path: /data/adb/modules/apatchprobe
+12-24 15:44:10.556 10672 10672 I APatchD : apd::cli: command: PostFsData
+12-24 15:44:10.569 10672 10672 W APatchD : apd::supercall: Failed to read su_path file: No such file or directory (os error 2)
+12-24 15:44:10.699 10672 10672 I APatchD : apd::event: Re-privilege apd profile after injecting sepolicy
+12-24 15:44:10.699 10672 10672 D APatchD : apd::module_config: Config directory does not exist, nothing to clear
+12-24 15:44:10.750 10672 10672 I APatchD : apd::event: Failed to delete .old files.
+12-24 15:44:10.758 10672 10672 I APatchD : apd::utils: safemode: false
+12-24 15:44:10.759 10672 10672 W APatchD : apd::utils: [is_safe_mode] No valid superkey provided, assuming safemode as false.
+12-24 15:44:10.759 10672 10672 I APatchD : apd::utils: kernel_safemode: false
+12-24 15:44:10.759 10672 10672 I APatchD : apd::module: /data/adb/post-fs-data.d not exists, skip
+12-24 15:44:10.761 10672 10672 I APatchD : apd::module: exec /data/adb/modules/apatchprobe/post-fs-data.sh
+12-24 15:44:10.774 10672 10672 I APatchD : apd::event: remove update flag
+12-24 15:44:10.774 10672 10672 I APatchD : apd::utils: safemode: false
+12-24 15:44:10.774 10672 10672 W APatchD : apd::utils: [is_safe_mode] No valid superkey provided, assuming safemode as false.
+12-24 15:44:10.774 10672 10672 I APatchD : apd::utils: kernel_safemode: false
+12-24 15:44:10.774 10672 10672 I APatchD : apd::module: /data/adb/post-mount.d not exists, skip
+12-24 15:44:10.774 10672 10672 I APatchD : apd::module: exec /data/adb/modules/apatchprobe/post-mount.sh
+12-24 15:44:10.869 10689 10689 I APatchD : apd::cli: command: Services
+12-24 15:44:10.870 10689 10689 I APatchD : apd::event: on_services triggered!
+12-24 15:44:10.870 10689 10689 I APatchD : apd::utils: safemode: false
+12-24 15:44:10.870 10689 10689 W APatchD : apd::utils: [is_safe_mode] No valid superkey provided, assuming safemode as false.
+12-24 15:44:10.870 10689 10689 I APatchD : apd::utils: kernel_safemode: false
+12-24 15:44:10.870 10689 10689 I APatchD : apd::module: /data/adb/service.d not exists, skip
+12-24 15:44:10.870 10689 10689 I APatchD : apd::module: exec /data/adb/modules/apatchprobe/service.sh
+12-24 15:44:10.907 10692 10692 I APatchD : apd::cli: command: BootCompleted
+12-24 15:44:10.907 10692 10692 I APatchD : apd::event: on_boot_completed triggered!
+12-24 15:44:10.907 10692 10692 I APatchD : apd::utils: safemode: false
+12-24 15:44:10.907 10692 10692 W APatchD : apd::utils: [is_safe_mode] No valid superkey provided, assuming safemode as false.
+12-24 15:44:10.907 10692 10692 I APatchD : apd::utils: kernel_safemode: false
+12-24 15:44:10.907 10692 10692 I APatchD : apd::module: /data/adb/boot-completed.d not exists, skip
+12-24 15:44:10.907 10692 10692 I APatchD : apd::module: exec /data/adb/modules/apatchprobe/boot-completed.sh
+12-24 15:44:10.910 10692 10692 I APatchD : apd::event: Trigger run_uid_monitor!
+12-24 15:44:10.921 10696 10696 I APatchD : apd::cli: command: UidListener
+12-24 15:44:10.922 10696 10696 I APatchD : apd::event: start_uid_listener triggered!
+12-24 15:44:10.922 10696 10696 V APatchD : mio::poll: registering event source with poller: token=Token(0), interests=READABLE
+12-24 15:44:11.692 10794 10794 I APatchD : apd::cli: command: Module { command: List }
+12-24 15:44:11.696 10794 10794 I APatchD : apd::module: path: /data/adb/modules/apatchprobe
+== package_config

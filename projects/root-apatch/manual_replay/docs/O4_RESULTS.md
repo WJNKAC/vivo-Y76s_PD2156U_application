@@ -1,5 +1,9 @@
 # O4｜forge 窗口与 harness 闸门（ghostlock v5.80 + stats/run_chain）
 
+> **后续长稳回归（2026-12-24 16:13）**：v5.80 链后约 30min 空闲发生 kernel panic
+> （`unmap_page_range`/页表损坏，AEE KE）；此前 21/21 仅覆盖 20/60s soak，不能代表长稳。
+> 见 [REBOOT_1613.md](REBOOT_1613.md) 与 `work/results/reboot_1613/`。
+
 目标：缩短/限制 forge 中间态（伪造 misc_list head/F/T 尚未恢复）窗口；若仍失败，harness 必须停止 late 并归类
 ROOT-UNSAFE，不继续 APD late-load。
 

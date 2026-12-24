@@ -1,0 +1,743 @@
+[ 2400.380059] -(7)[712:surfaceflinger]CPU7: update max cpu_capacity 1024
+[ 2400.390484] -(7)[2985:Binder:1251_1A]CPU7: update max cpu_capacity 688
+[ 2400.415892] -(6)[2633:HWC release]CPU6: update max cpu_capacity 1024
+[ 2400.419651]  (2)[13151:HeapTaskDaemon]BUG: Bad page map in process HeapTaskDaemon  pte:e700000000000000 pmd:1718e5003
+[ 2400.419791]  (2)[13151:HeapTaskDaemon]addr:00000000604b1001 vm_flags:00000075 anon_vma:          (null) mapping:0000000050e46585 index:513
+[ 2400.419850]  (2)[13151:HeapTaskDaemon]file:base.odex fault:f2fs_filemap_fault mmap:f2fs_file_mmap readpage:f2fs_read_data_page
+[ 2400.419872] -(2)[13151:HeapTaskDaemon]CPU: 2 PID: 13151 Comm: HeapTaskDaemon Tainted: P S      W  O    4.14.186+ #1
+[ 2400.419885] -(2)[13151:HeapTaskDaemon]Hardware name: MT6833V/ZA (DT)
+[ 2400.419900] -(2)[13151:HeapTaskDaemon]Call trace:
+[ 2400.419924] -(2)[13151:HeapTaskDaemon] dump_backtrace.cfi_jt+0x0/0x4
+[ 2400.419944] -(2)[13151:HeapTaskDaemon] dump_stack+0xd4/0x10c
+[ 2400.419969] -(2)[13151:HeapTaskDaemon] print_bad_pte.llvm.12389627185879979741+0x18c/0x1c0
+[ 2400.419986] -(2)[13151:HeapTaskDaemon] unmap_page_range+0x5a8/0x91c
+[ 2400.420003] -(2)[13151:HeapTaskDaemon] exit_mmap+0xe0/0x254
+[ 2400.420022] -(2)[13151:HeapTaskDaemon] mmput+0x44/0xf4
+[ 2400.420040] -(2)[13151:HeapTaskDaemon] do_exit+0x4c0/0xd14
+[ 2400.420056] -(2)[13151:HeapTaskDaemon] do_group_exit+0x8c/0xa0
+[ 2400.420075] -(2)[13151:HeapTaskDaemon] get_signal+0x808/0x9b0
+[ 2400.420095] -(2)[13151:HeapTaskDaemon] do_notify_resume+0x110/0x1860
+[ 2400.420114] -(2)[13151:HeapTaskDaemon] el0_irq_naked+0x1a0/0x3ac
+[ 2400.420132]  (2)[13151:HeapTaskDaemon]BUG: Bad page map in process HeapTaskDaemon  pte:94c74e566c445476 pmd:1718e5003
+[ 2400.420149]  (2)[13151:HeapTaskDaemon]addr:00000000ad132025 vm_flags:00000075 anon_vma:          (null) mapping:0000000050e46585 index:514
+[ 2400.420180]  (2)[13151:HeapTaskDaemon]file:base.odex fault:f2fs_filemap_fault mmap:f2fs_file_mmap readpage:f2fs_read_data_page
+[ 2400.420197] -(2)[13151:HeapTaskDaemon]CPU: 2 PID: 13151 Comm: HeapTaskDaemon Tainted: P S  B   W  O    4.14.186+ #1
+[ 2400.420210] -(2)[13151:HeapTaskDaemon]Hardware name: MT6833V/ZA (DT)
+[ 2400.420222] -(2)[13151:HeapTaskDaemon]Call trace:
+[ 2400.420241] -(2)[13151:HeapTaskDaemon] dump_backtrace.cfi_jt+0x0/0x4
+[ 2400.420256] -(2)[13151:HeapTaskDaemon] dump_stack+0xd4/0x10c
+[ 2400.420275] -(2)[13151:HeapTaskDaemon] print_bad_pte.llvm.12389627185879979741+0x18c/0x1c0
+[ 2400.420292] -(2)[13151:HeapTaskDaemon] unmap_page_range+0x5a8/0x91c
+[ 2400.420308] -(2)[13151:HeapTaskDaemon] exit_mmap+0xe0/0x254
+[ 2400.420323] -(2)[13151:HeapTaskDaemon] mmput+0x44/0xf4
+[ 2400.420339] -(2)[13151:HeapTaskDaemon] do_exit+0x4c0/0xd14
+[ 2400.420356] -(2)[13151:HeapTaskDaemon] do_group_exit+0x8c/0xa0
+[ 2400.420372] -(2)[13151:HeapTaskDaemon] get_signal+0x808/0x9b0
+[ 2400.420389] -(2)[13151:HeapTaskDaemon] do_notify_resume+0x110/0x1860
+[ 2400.420405] -(2)[13151:HeapTaskDaemon] el0_irq_naked+0x1a0/0x3ac
+[ 2400.426835] -(6)[713:Binder:668_2]CPU6: update max cpu_capacity 688
+[ 2400.427809] -(7)[713:Binder:668_2]CPU7: update max cpu_capacity 1024
+[ 2400.441861] -(7)[2144:m.bbk.launcher2]CPU7: update max cpu_capacity 688
+[ 2400.457948]  (2)[11847:kworker/2:3]binder: undelivered TRANSACTION_COMPLETE
+[ 2400.457986]  (2)[11847:kworker/2:3]binder: undelivered transaction 648172, process died.
+[ 2400.458063]  (2)[11847:kworker/2:3]binder: undelivered TRANSACTION_COMPLETE
+[ 2400.458075]  (2)[11847:kworker/2:3]binder: undelivered transaction 648173, process died.
+[ 2400.461295]  (2)[11847:kworker/2:3]BUG: Bad rss-counter state mm:000000003c350437 idx:0 val:2
+[ 2400.476962]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x81, SEQ=197, OID=1
+[ 2400.477538]  (3)[1748:main_thread][wlan][1748]nicUpdateLinkQuality:(RLM INFO) [wlan0] Rssi=-42, NewRssi=-42
+[ 2400.477564]  (3)[1748:main_thread][wlan][1748]wlanGetRxRate:(SW4 ERROR) prStaRecOfAP is null
+[ 2400.477757]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=198, OID=1
+[ 2400.478383]  (3)[892:wificond][wlan][892]mtk_cfg80211_get_station:(REQ INFO) [wlan0] link speed= 865/ 578, rssi=-42, SSID:[CMCC-5961], BSSID:[04:**:**:**:4c:c7], TxFail=0, TxTimeOut=0, TxOK=3361, RxOK=2993
+[ 2400.483808]  (3)[0:swapper/3][wlan][0]statsParseARPInfo:(TX INFO) ARP REQ SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[00:**:**:**:00:00]/[192.**.1.43], SeqNo: 194
+[ 2400.483973]  (5)[1748:main_thread][wlan][1748]wlanGetSpeIdx:(INIT INFO) SpeIdx:0,D:0,G=0,B=1,Bss=0
+[ 2400.485429]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2400.485723]  (5)[1748:main_thread][wlan][1748]wlanPktTxDone:(TX INFO) TX DONE, Type[ARP] Tag[0xaf060a00] WIDX:PID[9:68] Status[0], SeqNo: 194
+[ 2400.487185]  (5)[1748:main_thread][wlan][1748]statsParseARPInfo:(RX INFO) <RX> Arp Rsp from IP: 192.**.1.43
+[ 2400.509141] -(6)[2471:RenderThread]CPU6: update max cpu_capacity 1024
+[ 2400.536095]  (5)[1748:main_thread][wlan][1748]statsParseARPInfo:(RX INFO) <RX> Arp Req From IP: 192.**.1.43
+[ 2400.536455]  (2)[1750:rx_thread][wlan][1750]statsParseARPInfo:(TX INFO) ARP RSP SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[d8:**:**:**:c9:74]/[192.**.1.43], SeqNo: 195
+[ 2400.536640]  (5)[1748:main_thread][wlan][1748]wlanGetSpeIdx:(INIT INFO) SpeIdx:0,D:0,G=0,B=1,Bss=0
+[ 2400.538626]  (5)[1748:main_thread][wlan][1748]wlanPktTxDone:(TX INFO) TX DONE, Type[ARP] Tag[0x96555e00] WIDX:PID[9:69] Status[0], SeqNo: 195
+[ 2400.540068] -(6)[2471:RenderThread]CPU6: update max cpu_capacity 688
+[ 2400.546145] -(6)[2606:Binder:668_4]CPU6: update max cpu_capacity 1024
+[ 2400.549944]  (2)[11332:kworker/u17:1][Power/PPM] Shrink 30 PPM logs from last 501 ms!
+[ 2400.549966]  (2)[11332:kworker/u17:1][Power/PPM] (0x80)(-1)(0)(0-7)(15)(7)(6)(6) (15)(14)(2)(2) 
+[ 2400.563677] -(6)[2629:mali-cmar-backe]CPU6: update max cpu_capacity 688
+[ 2400.606500]  (2)[1285:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+[ 2400.606603]  (2)[1285:watchdog][Hang_Detect] hang_detect enabled 10
+[ 2400.645147]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+[ 2400.646347]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b2, adc_result=1883
+[ 2400.646659]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=197,res=[128504,128504],ntc_volt=[1885,1883],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2400.647319]  (2)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0593 2407][0593 2407]down[1][7][7][0][519 2400639113][0][0x: 87 ff ]
+[ 2400.649153]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x584e, adc_result=4346
+[ 2400.649587]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099993: [2026/12/24-8:13:13]
+[ 2400.649618]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4324, delta_vol=22, cur_old=-216, delta_cur=39, cur_change_time=0, R_ISC_shortterm=56
+[ 2400.649638]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =56, ISC_shortterm_count=0
+[ 2400.649658]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=22, delta_cur=39, R_ISC_shortterm=56, ISC_shortterm_count=0
+[ 2400.649678]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=15807, V_sum=907104, t_sum=2339
+[ 2400.649697]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2400.649755]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4346, CellParameter_Current=-177, CellParameter_Temperature=197, CellParameter_run_time=2339, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=15807, V_sum=907104, t_sum=2339, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2400.649777]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2400.652715]  (3)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(3)(3)(6)(6) (3)(3)(2)(2) 
+[ 2400.664582] -(7)[2696:om.vivo.upslide]CPU7: update max cpu_capacity 968
+[ 2400.666417]  (1)[658:mtkPowerMsgHdl][cpu_ctrl]freq write_to_file
+[ 2400.671112]  (2)[11847:kworker/2:3][Power/PPM] (0x80)(-1)(0)(0-7)(3)(0)(6)(6) (3)(0)(2)(2) 
+[ 2400.671863] -(6)[13124:kworker/6:2]CPU6: update max cpu_capacity 1024
+[ 2400.672642]  (3)[658:mtkPowerMsgHdl][cpu_ctrl]freq write_to_file
+[ 2400.672711]  (3)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(0)(0)(6)(6) (0)(0)(2)(2) 
+[ 2400.708363]  (3)[12903:FinalizerDaemon]audit: audit_lost=19624 audit_rate_limit=5 audit_backlog_limit=64
+[ 2400.708378]  (3)[12903:FinalizerDaemon]audit: rate limit exceeded
+[ 2400.792242]  (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2400.957965]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0598 2013][0598 2013]up[0][7][7][2400950122]
+[ 2401.059814]  (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 3104(0.003mbps) [212:4:186:3][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1753:4058:917] lv:0 th:3 fg:0x9
+[ 2401.059837]  (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13711,2995,2664,0,2658,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2401.059851]  (0)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[115][0][0][0] RCPI[143][0][0][0]
+[ 2401.059862] -(0)[1748:main_thread]asicFillCmdTxdInfo: 8 callbacks suppressed
+[ 2401.059865]  (0)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x7E] SEQ[199] SET[1] LEN[344]
+[ 2401.059886]  (0)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[200] SET[0] LEN[60]
+[ 2401.059894]  (0)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x82] SEQ[201] SET[0] LEN[216]
+[ 2401.059903]  (0)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1753, retry:136, fail:163, RTS fail:7, ACK fail:156), Rx(rate:578, total:4058, dup:0, error:66118), PER(0), Congestion(idle slot:2944828, diff:917, AwakeDur:252)
+[ 2401.059940]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=199, OID=0
+[ 2401.059947]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=200, OID=0
+[ 2401.059953]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=201, OID=0
+[ 2401.063030]  (1)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3086 us]
+[ 2401.063127]  (1)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[20897 0] T[7381 7381 7378 / 3363 3309 3309 3363] R[3001 / 13129] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[ 2401.087106]  (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2401.219707]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2401.219726]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2401.242188]  (3)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1035 us]
+[ 2401.242308]  (5)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Decreasse the BW to (0)
+[ 2401.242332]  (5)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Modify ChannelWidth (0) and Extend (0)
+[ 2401.251779]  (5)[525:f2fs_gc-253:10]gc_thread_func lcw usb: 0, lcd: 0, gc_mode: 0, user: 114030, dirty: 34325,  invalid: 25718, free: 25803, reclaimable: 51521, used: 55%, undiscard: 11506
+[ 2401.302135]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0347 0977][0347 0977]down[1][9][9][0][262 2401294197][0][0x: 87 ff ]
+[ 2401.367264]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0347 0977][0347 0977]up[0][9][9][2401359442]
+[ 2401.374342]  (0)[658:mtkPowerMsgHdl]cache-ctl: Changing state from 0 to 1 ...
+[ 2401.374361]  (0)[658:mtkPowerMsgHdl]cache-ctl: [Change complete] enable with mode 1
+[ 2401.374719]  (6)[2348:pem_kernel_even]Task-Turbo: task_turbo_feats is change to 15 successfully
+[ 2401.398457]  (6)[2348:pem_kernel_even] pem_driver: pem_event_read size(19) err(0)
+[ 2401.508372]  (0)[11615:kworker/0:0]usb_state<DISCONNECTED>
+[ 2401.509351]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2401.525022]  (4)[658:mtkPowerMsgHdl]cache-ctl: Changing state from 1 to 0 ...
+[ 2401.525042]  (4)[658:mtkPowerMsgHdl]cache-ctl: [Change complete] disable with mode 0
+[ 2401.525207]  (4)[609:bbkts@1.0-servi]Task-Turbo: task_turbo_feats is change to 0 successfully
+[ 2401.543985]  (4)[609:bbkts@1.0-servi]VIVO_TS_INF[common]vts_service_cmd_store:332:buf:vts_input_method:vivo_ts:1
+[ 2401.544050]  (3)[463:logd.auditd]VIVO_TS_INF[vivo_ts]vts_suspend_resume:492:VTS_STA_INPUT_METHOD:1:1, don't need to change mode, current:VTS_ST_NORMAL, expected:VTS_ST_NORMAL
+[ 2401.633871]  (3)[463:logd.auditd]type=1400 audit(1798099994.484:29657): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2401.635299]  (3)[463:logd.auditd]type=1400 audit(1798099994.484:29658): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2401.638671]  (3)[463:logd.auditd]type=1400 audit(1798099994.484:29659): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2401.642087]  (3)[463:logd.auditd]type=1400 audit(1798099994.492:29660): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2401.672539]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9fd, adc_result=2809
+[ 2401.674215]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b3, adc_result=1884
+[ 2401.674683]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=193,res=[131094,131094],ntc_volt=[1895,1884],vol_cali=11,fg_r_value=50,fg_meter_res_value=100,
+[ 2401.676653]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x5676, adc_result=4255
+[ 2401.678469]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099994: [2026/12/24-8:13:14]
+[ 2401.678490]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4346, delta_vol=91, cur_old=-177, delta_cur=501, cur_change_time=0, R_ISC_shortterm=18
+[ 2401.678498]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =18, ISC_shortterm_count=0
+[ 2401.678504]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=91, delta_cur=501, R_ISC_shortterm=18, ISC_shortterm_count=0
+[ 2401.678511]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=15129, V_sum=907359, t_sum=2340
+[ 2401.678516]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2401.678534]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4255, CellParameter_Current=-678, CellParameter_Temperature=193, CellParameter_run_time=2340, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=15129, V_sum=907359, t_sum=2340, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2401.678545]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2401.690886]  (0)[463:logd.auditd]type=1400 audit(1798099994.540:29661): avc: denied { open } for comm="v-load-database" path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2401.711853]  (2)[13273:v-dispatcher]audit: audit_lost=19657 audit_rate_limit=5 audit_backlog_limit=64
+[ 2401.711870]  (2)[13273:v-dispatcher]audit: rate limit exceeded
+[ 2401.721494]  (3)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2401.758420]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2401.758429]  (6)[13124:kworker/6:2]binder: undelivered transaction 653744, process died.
+[ 2401.758441]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2401.758443]  (6)[13124:kworker/6:2]binder: undelivered transaction 653743, process died.
+[ 2401.758447]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2401.758449]  (6)[13124:kworker/6:2]binder: undelivered transaction 653745, process died.
+[ 2401.758452]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2401.758455]  (6)[13124:kworker/6:2]binder: undelivered transaction 653740, process died.
+[ 2401.766941]  (2)[609:bbkts@1.0-servi]VIVO_TS_INF[common]vts_service_cmd_store:332:buf:vts_input_method:vivo_ts:1
+[ 2401.766968]  (2)[609:bbkts@1.0-servi]VIVO_TS_INF[vivo_ts]__vts_state_set:528:same state value, state:30 ,val:1
+[ 2401.885663]  (1)[12051:kworker/u17:0]FPSGO:(2471, 2869038153806)(000000007ea45579)(0)[1] is (1, 0)
+[ 2401.906549]  (1)[609:bbkts@1.0-servi]VIVO_TS_INF[common]vts_service_cmd_store:332:buf:vts_gamemode_high_rate:ALL:0
+[ 2401.906581]  (1)[609:bbkts@1.0-servi]VIVO_TS_INF[vivo_ts]__vts_state_set:528:same state value, state:39 ,val:0
+[ 2402.083758]  (3)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 35816(0.034mbps) [3091:15:1494:11][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1753:4061:116] lv:0 th:3 fg:0x9
+[ 2402.083778]  (3)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13726,3006,2675,0,2669,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2402.083790]  (3)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[144][0][0][0] RCPI[133][0][0][0]
+[ 2402.083800]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x7E] SEQ[202] SET[1] LEN[344]
+[ 2402.083817]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[203] SET[0] LEN[60]
+[ 2402.083823]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x82] SEQ[204] SET[0] LEN[216]
+[ 2402.083832]  (3)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1753, retry:136, fail:163, RTS fail:7, ACK fail:156), Rx(rate:10, total:4061, dup:0, error:66122), PER(0), Congestion(idle slot:2944944, diff:116, AwakeDur:420)
+[ 2402.083860]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=202, OID=0
+[ 2402.083867]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=203, OID=0
+[ 2402.083873]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=204, OID=0
+[ 2402.083893]  (5)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[20939 0] T[7384 7381 7381 / 3378 3324 3324 3378] R[3012 / 13147] T_R[0 0 0 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[ 2402.083923] -(0)[13332:om.bbk.appstore]mtk_axi_interrupt: 62 callbacks suppressed
+[ 2402.083926] -(0)[13332:om.bbk.appstore][wlan] In HIF ISR.
+[ 2402.222473]  (0)[658:mtkPowerMsgHdl][cpu_ctrl]freq write_to_file
+[ 2402.222522]  (0)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2402.243792]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2402.243813]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2402.257915]  (0)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2402.260106]  (0)[3271:BatteryWarningT]CMS: cms_health_convert_warning: cms health convert warning=0x0,health=0x0
+[ 2402.286969]  (6)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2402.290162]  (5)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3103 us]
+[ 2402.316760]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2402.316774]  (6)[13124:kworker/6:2]binder: undelivered transaction 655515, process died.
+[ 2402.531884]  (0)[151:kworker/0:1][name:spm&][SPM] MCUSYSOFF wake up by  R12_EINT_EVENT_B R12_SYS_TIMER_EVENT_B, timer_out = 175, r13 = 0x84006e80, debug_flag = 0xfc1e1b00 0x40000002, r12 = 0x10040, r12_ext = 0x0, raw_sta = 0x0 0x0 0x0, idle_sta = 0x101b3, req_sta =  0x5c01000 0x180000 0x50000015 0x1f0000 0x0, cg_check_sta =0x0, isr = 0x0, rt_req_sta0 = 0x0 rt_req_sta1 = 0x0 rt_req_sta2 = 0xffffffff rt_req_sta3 = 0xffffffff dram_sw_con_3 = 0x0, raw_ext_sta = 0x184255, wake_misc = 0x390000, pcm_flag = 0x7400502 0x0 0x7400102 0x7400102, req = 0x1a,  clk_settle = 0x60fe, 
+[ 2402.537730]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2402.692473]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9fa, adc_result=2805
+[ 2402.693700]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b1, adc_result=1881
+[ 2402.693988]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[127996,127996],ntc_volt=[1883,1881],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2402.695853]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x584a, adc_result=4345
+[ 2402.696214]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099995: [2026/12/24-8:13:15]
+[ 2402.696243]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4255, delta_vol=90, cur_old=-678, delta_cur=522, cur_change_time=0, R_ISC_shortterm=17
+[ 2402.696263]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =17, ISC_shortterm_count=0
+[ 2402.696284]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=90, delta_cur=522, R_ISC_shortterm=17, ISC_shortterm_count=0
+[ 2402.696303]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=14973, V_sum=907704, t_sum=2341
+[ 2402.696322]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2402.696381]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4345, CellParameter_Current=-156, CellParameter_Temperature=198, CellParameter_run_time=2341, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=14973, V_sum=907704, t_sum=2341, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2402.696409]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2402.702915]  (2)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2402.788647]  (6)[10960:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+[ 2402.790743]  (6)[10960:kworker/u16:0]BAT_TEMP_PREV:1881,BAT_TEMP:1881,VBIF28:2803
+[ 2402.790760]  (6)[10960:kworker/u16:0]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b1, adc_result=1881
+[ 2402.791057]  (6)[10960:kworker/u16:0]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[127996,127996],ntc_volt=[1883,1881],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2402.791797]  (1)[11607:kworker/u16:1][HIF-SDIO][I]wmt_dev_tra_poll:**poll_during_time = 5124 > 3000, during_count = 1716 > 200, query
+[ 2402.792138]  (1)[11607:kworker/u16:1][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 2
+[ 2402.808427]  (0)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0494 1854][0494 1854]down[1][6][6][0][269 2402800477][0][0x: 87 ff ]
+[ 2402.819730]  (1)[11607:kworker/u16:1][STP-PSM] [I]_stp_psm_do_wait: +Total waits for ACT takes 27592 usec
+[ 2402.823723]  (1)[11607:kworker/u16:1][HIF-SDIO][I]wmt_dev_tm_temp_query:[Thermal] current_temp = 0x19
+[ 2402.873952]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0494 1854][0494 1854]up[0][6][6][2402865874]
+[ 2402.902597]  (4)[12225:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(9)(2)(2) 
+[ 2402.921130] -(6)[13416:om.bbk.appstore]CPU6: update max cpu_capacity 822
+[ 2402.972224]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0281 1864][0281 1864]down[1][4][4][0][312 2402964226][0][0x: 87 ff ]
+[ 2402.980671]  (0)[151:kworker/0:1][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2402.984108]  (0)[12225:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(9)(2)(2) 
+[ 2403.021016]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0281 1864][0281 1864]up[0][4][4][2403013153]
+[ 2403.028243]  (5)[11769:kworker/5:2][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2403.028799] -(7)[7018:com.termux]CPU7: update max cpu_capacity 1024
+[ 2403.033048]  (4)[12225:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(3)(6)(6) (15)(14)(2)(2) 
+[ 2403.043886] -(7)[344:rsc_noti]CPU7: update max cpu_capacity 688
+[ 2403.068248]  (0)[463:logd.auditd]type=1400 audit(1798099995.916:29748): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2403.073003]  (2)[463:logd.auditd]type=1400 audit(1798099995.916:29749): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2403.076398]  (2)[463:logd.auditd]type=1400 audit(1798099995.916:29750): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2403.080753]  (2)[463:logd.auditd]type=1400 audit(1798099995.924:29751): avc: denied { open } for comm=61707073746F72655F7461736B2023 path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2403.085401]  (1)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1088 us]
+[ 2403.085523]  (1)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[20955 0] T[7384 7384 7384 / 3382 3328 3328 3382] R[3014 / 13156] T_R[0 0 0 0]  R_R[0 0] Tok[0/1536] Rfb[2101/2102]
+[ 2403.085578]  (0)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Decreasse the BW to (0)
+[ 2403.085597]  (0)[1748:main_thread][wlan][1748]rlmReviseMaxBw:(RLM INFO) Modify ChannelWidth (0) and Extend (0)
+[ 2403.085651]  (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1001ms> Tput: 2840(0.002mbps) [236:4:120:2][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1753:4072:2438] lv:0 th:3 fg:0x9
+[ 2403.085670]  (0)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13733,3008,2677,0,2671,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2403.112055]  (3)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[144][0][0][0] RCPI[132][0][0][0]
+[ 2403.112086]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x7E] SEQ[205] SET[1] LEN[344]
+[ 2403.112113]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[206] SET[0] LEN[60]
+[ 2403.112124]  (3)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x82] SEQ[207] SET[0] LEN[216]
+[ 2403.112139]  (3)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1753, retry:137, fail:164, RTS fail:7, ACK fail:157), Rx(rate:722, total:4072, dup:0, error:66148), PER(0), Congestion(idle slot:2947382, diff:2438, AwakeDur:848)
+[ 2403.112198]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=205, OID=0
+[ 2403.112211]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=206, OID=0
+[ 2403.112221]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=207, OID=0
+[ 2403.132016]  (0)[463:logd.auditd]type=1400 audit(1798099995.980:29752): avc: denied { open } for comm="v-load-database" path="/dev/ashmem" dev="tmpfs" ino=11311 scontext=u:r:platform_app:s0:c512,c768 tcontext=u:object_r:ashmem_device:s0 tclass=chr_file permissive=0 app=com.bbk.appstore
+[ 2403.135747]  (6)[13477:AsyncQueryWorke]audit: audit_lost=19731 audit_rate_limit=5 audit_backlog_limit=64
+[ 2403.135759]  (6)[13477:AsyncQueryWorke]audit: rate limit exceeded
+[ 2403.152170]  (2)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0393 1849][0393 1849]down[1][8][8][0][242 2403144249][0][0x: 87 ff ]
+[ 2403.169563]  (1)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2403.201246]  (4)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0393 1849][0393 1849]up[0][8][8][2403193323]
+[ 2403.204148] -(7)[2989:Binder:1251_1E]CPU7: update max cpu_capacity 1024
+[ 2403.215717] -(7)[11607:kworker/u16:1]CPU7: update max cpu_capacity 688
+[ 2403.251174]  (5)[11769:kworker/5:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2403.251218]  (5)[11769:kworker/5:2]binder: undelivered transaction 657288, process died.
+[ 2403.267977]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2403.268009]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2403.292016] -(6)[1204:Binder:668_3]CPU6: update max cpu_capacity 1024
+[ 2403.299751]  (5)[0:swapper/5][ccci0/dpmaif][dpmaif_traffic_monitor_func] g_dp_uid_mask_count = 0
+[ 2403.303859]  (0)[151:kworker/0:1][mtk_nanohub]sync ap boottime=2403296183527
+[ 2403.307573] -(6)[668:surfaceflinger]CPU6: update max cpu_capacity 688
+[ 2403.311982] -(7)[13417:Jit thread pool]CPU7: update max cpu_capacity 1024
+[ 2403.324600] -(7)[7018:com.termux]CPU7: update max cpu_capacity 688
+[ 2403.328291] -(7)[7083:RenderThread]CPU7: update max cpu_capacity 1024
+[ 2403.332212] -(7)[11607:kworker/u16:1]CPU7: update max cpu_capacity 688
+[ 2403.487577]  (0)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x81] SEQ[208] SET[0] LEN[32]
+[ 2403.487650]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x81, SEQ=208, OID=1
+[ 2403.488580]  (1)[1748:main_thread][wlan][1748]nicUpdateLinkQuality:(RLM INFO) [wlan0] Rssi=-46, NewRssi=-46
+[ 2403.488630]  (1)[1748:main_thread][wlan][1748]wlanGetRxRate:(SW4 ERROR) prStaRecOfAP is null
+[ 2403.489817]  (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=209, OID=1
+[ 2403.490309]  (0)[892:wificond][wlan][892]mtk_cfg80211_get_station:(REQ INFO) [wlan0] link speed= 865/ 722, rssi=-46, SSID:[CMCC-5961], BSSID:[04:**:**:**:4c:c7], TxFail=0, TxTimeOut=0, TxOK=3390, RxOK=3017
+[ 2403.493498]  (2)[1753:wpa_supplicant][wlan][1753]priv_support_driver_cmd:(REQ INFO) priv_support_driver_cmd: driver cmd "MAX_LINKSPEED" on wlan0
+[ 2403.493531]  (2)[1753:wpa_supplicant][wlan][1753]isCustomCmds:(REQ INFO) driver cmd=[MAX_LINKSPEED], fgIsCustomCmds=[1]
+[ 2403.493666]  (2)[1753:wpa_supplicant][wlan][1753]priv_driver_get_maxlinkspeed:(REQ INFO) command result=[963] 100kbps on BssIndex:0
+[ 2403.528772]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0071 1498][0071 1498]down[1][6][6][0][295 2403520796][0][0x: 87 ff ]
+[ 2403.548771]  (3)[12225:kworker/u17:3][Power/PPM] Shrink 16 PPM logs from last 646 ms!
+[ 2403.548801]  (3)[12225:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(14)(2)(2) 
+[ 2403.553072]  (3)[11770:kworker/3:1][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2403.556415] -(6)[2344:Binder:1251_A]CPU6: update max cpu_capacity 1024
+[ 2403.556818]  (1)[12051:kworker/u17:0][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(14)(2)(2) 
+[ 2403.557190]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2403.564977] -(6)[13503:om.bbk.appstore]CPU6: update max cpu_capacity 688
+[ 2403.569516]  (5)[11769:kworker/5:2][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2403.575115]  (5)[12051:kworker/u17:0][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(14)(2)(2) 
+[ 2403.577825]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0071 1498][0071 1498]up[0][6][6][2403569917]
+[ 2403.588031] -(6)[13503:om.bbk.appstore]CPU6: update max cpu_capacity 1024
+[ 2403.593186] -(6)[13503:om.bbk.appstore]CPU6: update max cpu_capacity 688
+[ 2403.604618] -(6)[13503:om.bbk.appstore]CPU6: update max cpu_capacity 1024
+[ 2403.613820] -(6)[13503:om.bbk.appstore]CPU6: update max cpu_capacity 688
+[ 2403.698399]  (5)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2403.710728]  (0)[660:android.hardwar]vibrator_enable: dur:0, en:0, pid is 660
+[ 2403.710750] -(0)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:0, shutdown:0
+[ 2403.711985]  (3)[660:android.hardwar]vibrator_enable: dur:50, en:1, pid is 660
+[ 2403.712005] -(3)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2403.717213] -(0)[151:kworker/0:1]mt635x_auxadc_read_raw: 1 callbacks suppressed
+[ 2403.717224]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9fb, adc_result=2807
+[ 2403.718392]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b3, adc_result=1884
+[ 2403.718630]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=193,res=[131357,131357],ntc_volt=[1896,1884],vol_cali=12,fg_r_value=50,fg_meter_res_value=100,
+[ 2403.720690]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x56e2, adc_result=4276
+[ 2403.720985]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099996: [2026/12/24-8:13:16]
+[ 2403.720994]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4345, delta_vol=69, cur_old=-156, delta_cur=649, cur_change_time=0, R_ISC_shortterm=10
+[ 2403.721000]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =10, ISC_shortterm_count=0
+[ 2403.721005]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=69, delta_cur=649, R_ISC_shortterm=10, ISC_shortterm_count=0
+[ 2403.721010]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=14168, V_sum=907980, t_sum=2342
+[ 2403.721015]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2403.721031]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4276, CellParameter_Current=-805, CellParameter_Temperature=193, CellParameter_run_time=2342, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=14168, V_sum=907980, t_sum=2342, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2403.721040]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2403.725234] -(6)[2985:Binder:1251_1A]CPU6: update max cpu_capacity 1024
+[ 2403.726040]  (2)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2403.729236]  (1)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3104 us]
+[ 2403.763138]  (4)[660:android.hardwar]vibrator_enable: dur:50, en:0, pid is 660
+[ 2403.763155] -(4)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2403.794285]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2403.794295]  (6)[13124:kworker/6:2]binder: undelivered transaction 658951, process died.
+[ 2403.794757]  (4)[1748:main_thread][wlan][1748]nicEventLayer0ExtMagic:(NIC INFO) Amsdu update event ucWlanIdx[9] ucLen[0] ucMaxMpduCount[0]
+[ 2404.047861] -(5)[0:swapper/5][name:bc&]tick broadcast enter counter cpu: 259, 291, 313, 365, 428, 578, 539, 737, success counter cpu: 24, 39, 55, 46, 98, 126, 97, 135, fail counter cpu: 0, 0, 0, 0, 0, 0, 0, 0, interrupt counter cpu: 60, 60, 102, 84, 149, 204, 185, 232, o: 2-3,6-7, p: , f: 5, t:  2404044000000, 2404044000000, 2404040000000, 2404044000000, 2404044000000, 2404040000000, 2404055967604, 2404732000000,
+[ 2404.132078]  (3)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1047ms> Tput: 102352(0.099mbps) [1992:17:11404:16][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1753:4076:2146] lv:0 th:3 fg:0x9
+[ 2404.132129]  (3)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13755,3024,2693,0,2687,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2404.132166]  (3)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[144][0][0][0] RCPI[123][0][0][0]
+[ 2404.132230]  (3)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1753, retry:137, fail:164, RTS fail:7, ACK fail:157), Rx(rate:722, total:4076, dup:0, error:66171), PER(0), Congestion(idle slot:2949528, diff:2146, AwakeDur:620)
+[ 2404.132319]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=210, OID=0
+[ 2404.132345]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=211, OID=0
+[ 2404.132367]  (3)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=212, OID=0
+[ 2404.132462] -(1)[1749:hif_thread]mtk_axi_interrupt: 67 callbacks suppressed
+[ 2404.132473] -(1)[1749:hif_thread][wlan] In HIF ISR.
+[ 2404.132681]  (1)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[21008 0] T[7392 7392 7389 / 3399 3345 3345 3399] R[3030 / 13175] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[ 2404.143046]  (1)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2404.265758]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0852 2158][0852 2158]down[1][7][7][0][306 2404257776][0][0x: 87 ff ]
+[ 2404.268341]  (5)[658:mtkPowerMsgHdl][Power/PPM] Shrink 8 PPM logs from last 719 ms!
+[ 2404.268358]  (5)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(3)(0)(6)(6) (3)(0)(2)(2) 
+[ 2404.278076]  (3)[12225:kworker/u17:3][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2404.291751]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2404.291772]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2404.331024]  (3)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0852 2158][0852 2158]up[0][7][7][2404323112]
+[ 2404.345543]  (3)[12051:kworker/u17:0][Power/PPM] (0x80)(-1)(0)(0-7)(15)(0)(6)(6) (15)(11)(2)(2) 
+[ 2404.360420] -(6)[13598:om.bbk.appstore]CPU6: update max cpu_capacity 777
+[ 2404.503545]  (6)[13659:v-load-database]audit: audit_lost=19805 audit_rate_limit=5 audit_backlog_limit=64
+[ 2404.503556]  (6)[13659:v-load-database]audit: rate limit exceeded
+[ 2404.523791]  (2)[11847:kworker/2:3][cpu_ctrl_cfp]stop_cfp
+[ 2404.523808]  (2)[11847:kworker/2:3][LT]unreg_loading_tracking_sp stop_cfp success
+[ 2404.523829]  (2)[11847:kworker/2:3][Power/PPM] (0x0)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2404.529286] -(7)[1117:mobile_log_d.rd]CPU7: update max cpu_capacity 1024
+[ 2404.532008]  (5)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2404.535008]  (5)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3032 us]
+[ 2404.560519]  (3)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0082 1461][0082 1461]down[1][3][3][0][455 2404552378][0][0x: 87 ff ]
+[ 2404.563002]  (7)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(3)(0)(6)(6) (3)(0)(2)(2) 
+[ 2404.567381]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2404.567390]  (6)[13124:kworker/6:2]binder: undelivered transaction 660282, process died.
+[ 2404.567478]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2404.567610]  (6)[13124:kworker/6:2]binder: undelivered transaction 660270, process died.
+[ 2404.567628]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2404.568199]  (6)[13124:kworker/6:2]binder: undelivered transaction 660277, process died.
+[ 2404.568211]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2404.568214]  (6)[13124:kworker/6:2]binder: undelivered transaction 660284, process died.
+[ 2404.580276]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2404.593031]  (3)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0082 1461][0082 1461]up[0][3][3][2404585171]
+[ 2404.601515]  (4)[660:android.hardwar]vibrator_enable: dur:50, en:0, pid is 660
+[ 2404.601534] -(4)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2404.602134]  (4)[660:android.hardwar]vibrator_enable: dur:50, en:1, pid is 660
+[ 2404.602150] -(4)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2404.653112]  (2)[660:android.hardwar]vibrator_enable: dur:50, en:0, pid is 660
+[ 2404.653134] -(2)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2404.662726]  (0)[10960:kworker/u16:0][Power/PPM] (0x0)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2404.740585]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+[ 2404.741762]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b2, adc_result=1883
+[ 2404.742054]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=197,res=[128504,128504],ntc_volt=[1885,1883],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2404.743913]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x583e, adc_result=4343
+[ 2404.744277]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099997: [2026/12/24-8:13:17]
+[ 2404.744306]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4276, delta_vol=67, cur_old=-805, delta_cur=600, cur_change_time=0, R_ISC_shortterm=11
+[ 2404.744327]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =11, ISC_shortterm_count=0
+[ 2404.744347]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=67, delta_cur=600, R_ISC_shortterm=11, ISC_shortterm_count=0
+[ 2404.744367]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=13963, V_sum=908323, t_sum=2343
+[ 2404.744386]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2404.744445]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4343, CellParameter_Current=-205, CellParameter_Temperature=197, CellParameter_run_time=2343, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=13963, V_sum=908323, t_sum=2343, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2404.744475]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2404.746592]  (2)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2405.155879]  (7)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 1512(0.001mbps) [128:2:66:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1770:4091:25584] lv:0 th:3 fg:0x9
+[ 2405.155901]  (7)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13760,3025,2694,0,2688,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2405.155918]  (7)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[144][0][0][0] RCPI[125][0][0][0]
+[ 2405.155945]  (7)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1770, retry:138, fail:165, RTS fail:7, ACK fail:158), Rx(rate:722, total:4091, dup:0, error:66211), PER(5), Congestion(idle slot:2975112, diff:25584, AwakeDur:992)
+[ 2405.155971]  (7)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=213, OID=0
+[ 2405.155979]  (7)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=214, OID=0
+[ 2405.155986]  (7)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=215, OID=0
+[ 2405.159175]  (2)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3188 us]
+[ 2405.159282]  (2)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[21017 0] T[7395 7395 7392 / 3401 3347 3347 3401] R[3031 / 13181] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[ 2405.173463]  (0)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2405.265097]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2405.265122]  (6)[13124:kworker/6:2]binder: undelivered transaction 661439, process died.
+[ 2405.265530] -(2)[2986:Binder:1251_1B]PSYL: psl_thd_wakeup: 
+[ 2405.266135]  (5)[313:psl_thd]PSYL: power_supply_lite_change: [106]
+[ 2405.266174]  (5)[313:psl_thd]CHARGE: charge_get_detect: wake_lock mark
+[ 2405.316093]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2405.316149]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2405.373091]  (0)[313:psl_thd]CHARGE: charge_get_detect: wake_lock
+[ 2405.373575]  (0)[313:psl_thd]CHARGE: charge_get_detect: wake_unlock
+[ 2405.373617]  (0)[313:psl_thd]CHARGE: charge_check: chg_time=0s,usb_present=0,chg_type=[0,0],type_detect_done=0,chg_type_rerun=0,usb_try_enumerate=0,force_drop_hv=0,camera_running=0,sound_record_running=0,parallel_exist_real=0,charge_full=0,full_suspend=0
+[ 2405.373647]  (0)[313:psl_thd]PSYL: power_supply_lite_change: [107]
+[ 2405.373666]  (0)[313:psl_thd]PSYL: main_io_running: do nothing
+[ 2405.374411]  (0)[313:psl_thd]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f8, adc_result=2803
+[ 2405.375815]  (5)[313:psl_thd]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b1, adc_result=1881
+[ 2405.376117]  (5)[313:psl_thd]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[127996,127996],ntc_volt=[1883,1881],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2405.376364]  (5)[313:psl_thd]CHARGE: charge_get_status: charge status=2,full_suspend=0,val=2
+[ 2405.378803]  (5)[313:psl_thd]METER: read_r_by_v: [2] R(76,76), V(4360,4350)
+[ 2405.378830]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,76,12
+[ 2405.378852]  (5)[313:psl_thd]METER: read_r_by_v: [1] R(77,76), V(4378,4360)
+[ 2405.378871]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,77,12
+[ 2405.378891]  (5)[313:psl_thd]METER: read_r_by_v: [1] R(77,76), V(4378,4360)
+[ 2405.378910]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,77,12
+[ 2405.378930]  (5)[313:psl_thd]METER: read_r_by_v: [1] R(77,76), V(4378,4360)
+[ 2405.378949]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,77,12
+[ 2405.378968]  (5)[313:psl_thd]METER: read_r_by_v: [1] R(77,76), V(4378,4360)
+[ 2405.378987]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,77,12
+[ 2405.379007]  (5)[313:psl_thd]METER: read_r_by_v: [1] R(77,76), V(4378,4360)
+[ 2405.379026]  (5)[313:psl_thd]METER: compensate_battery_voltage: 4350,4362,77,12
+[ 2405.379047]  (5)[313:psl_thd]METER: read_d_by_v: [3] D(3,4), V(4350,4337)
+[ 2405.379076]  (5)[313:psl_thd]METER: meter_running: t=198,i=1422,c=[1,0,0],v=[4337,4362,4350,4337],d=[0,100,96],q=[1000,3932]
+[ 2405.379101]  (5)[313:psl_thd]PSYL: power_supply_lite_change: [108]
+[ 2405.380996]  (5)[313:psl_thd]PSYL: get_average_value: type[0]=4349 sum=25864, max=4349, min=4303
+[ 2405.383000]  (5)[313:psl_thd]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[128250,128250],ntc_volt=[1884,1883],vol_cali=1,fg_r_value=50,fg_meter_res_value=100,
+[ 2405.383012]  (5)[313:psl_thd]PSYL: get_average_value: type[1]=197 sum=1183, max=198, min=194
+[ 2405.383055]  (5)[313:psl_thd]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=259,res=95865,volt=881,vcri1=1759,res_prev=100000,res_next=79222,t_prev=25,t_next=30
+[ 2405.383091]  (5)[313:psl_thd]BATTERY_LIB: battery_lib_adc_convert_temperature: tbts=188,res=135602,volt=1036,vcri1=1759,res_prev=162651,res_next=127080,t_prev=15,t_next=20
+[ 2405.418053]  (0)[313:psl_thd]BATTERY: battery_collect: avgvbat=(4349),vbat=(4349),current=(1098),tbat=(198),tboard=(259),soc=(100),vchr=(0),ctype=(0),coulomb(1),zcv=(4337),npzcv=(4408),nppoint=(100)
+[ 2405.418104]  (0)[313:psl_thd]PSYL: power_supply_lite_change: [109]
+[ 2405.418599]  (0)[313:psl_thd]CHARGE: charge_get_status: charge status=2,full_suspend=0,val=2
+[ 2405.418631]  (0)[313:psl_thd]CMS: cms_health_convert_warning: cms health convert warning=0x0,health=0x0
+[ 2405.418656]  (0)[313:psl_thd]BATTERY: battery_npercent_track: ui_soc=100,zcv=4337,np_zcv=4408,np_point=100,p_s_count=1,reset(0)
+[ 2405.418682]  (0)[313:psl_thd]BATTERY: battery_ui_soc_sync: income ui_soc=100, soc=100, ui_soc_rise_count=1, usb_present=0, battery_full=0
+[ 2405.418716] -(0)[313:psl_thd]mt6358_misc: mtk_rtc_get_spare_register: cmd[0], get rg[0x2a, 0xff , 8] = 0x64
+[ 2405.418814] -(0)[313:psl_thd]mt6358_misc: mtk_rtc_set_spare_register: cmd[0], set rg[0x2a, 0xff , 8] = 0x64
+[ 2405.418855]  (0)[313:psl_thd][fg_set_rtc_ui_soc] rtc_ui_soc 100 spare3_reg 0x64 new_spare3_reg 0x64
+[ 2405.418883]  (0)[313:psl_thd]BATTERY: battery_update: status(2),health(1),capacity(100),vbat(4349),ibat(1098),tbat(198),tboard(259),vchg(0),ctype(0),engine(0),batfull(0),warning(0)
+[ 2405.418907]  (0)[313:psl_thd]PSYL: power_supply_lite_change: [110]
+[ 2405.418927]  (0)[313:psl_thd]CHARGE: charge_full_or_rechg: plugout or not need chg hiz
+[ 2405.419035]  (0)[313:psl_thd]PSYL: psl_thd: wait event, psy_lite_map(0x1fe), sleep(0)
+[ 2405.419127]  (1)[10960:kworker/u16:0]FUELSUMMARY: fex_running: scene:1
+[ 2405.421320]  (1)[10960:kworker/u16:0]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[127996,127996],ntc_volt=[1883,1881],vol_cali=2,fg_r_value=50,fg_meter_res_value=100,
+[ 2405.526714]  (3)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0082 1461][0082 1461]down[1][3][3][0][512 2405518511][0][0x: 87 ff ]
+[ 2405.533941]  (1)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(3)(0)(6)(6) (3)(0)(2)(2) 
+[ 2405.575362]  (0)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0082 1461][0082 1461]up[0][3][3][2405567508]
+[ 2405.585180]  (5)[660:android.hardwar]vibrator_enable: dur:50, en:0, pid is 660
+[ 2405.585199] -(5)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2405.585731]  (1)[660:android.hardwar]vibrator_enable: dur:50, en:1, pid is 660
+[ 2405.585749] -(1)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2405.589100]  (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2405.603758]  (5)[11769:kworker/5:2]BATTERY: soft_term_work: ui_soc=100,soft_term_count=1
+[ 2405.605172]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2405.608937]  (2)[1285:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+[ 2405.608954]  (2)[1285:watchdog][Hang_Detect] hang_detect enabled 10
+[ 2405.633465]  (3)[1538:kworker/u16:20][Power/PPM] (0x0)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2405.637174]  (4)[660:android.hardwar]vibrator_enable: dur:50, en:0, pid is 660
+[ 2405.637206] -(4)[660:android.hardwar][vibrator]cancel hrtimer, cust:25ms, value:50, shutdown:0
+[ 2405.764699] -(0)[151:kworker/0:1]mt635x_auxadc_read_raw: 7 callbacks suppressed
+[ 2405.764722]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9fa, adc_result=2805
+[ 2405.765894]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x6b1, adc_result=1881
+[ 2405.766215]  (0)[151:kworker/0:1]BATTERY_LIB: battery_lib_get_tbat: tbat=198,res=[128250,128250],ntc_volt=[1884,1881],vol_cali=3,fg_r_value=50,fg_meter_res_value=100,
+[ 2405.768139]  (0)[151:kworker/0:1]mt635x-auxadc mt635x-auxadc: name:BATADC, channel=0, adc_out=0x5819, adc_result=4336
+[ 2405.768487]  (0)[151:kworker/0:1]CMS: get_current_time: now_tm_sec=1798099998: [2026/12/24-8:13:18]
+[ 2405.768503]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc vol_old=4343, delta_vol=7, cur_old=-205, delta_cur=59, cur_change_time=0, R_ISC_shortterm=11
+[ 2405.768513]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc R_ISC_shortterm =11, ISC_shortterm_count=0
+[ 2405.768524]  (0)[151:kworker/0:1]CMS: short_term_isc: short_term_isc delta_vol=7, delta_cur=59, R_ISC_shortterm=11, ISC_shortterm_count=0
+[ 2405.768534]  (0)[151:kworker/0:1]CMS: Qt_sum: Qt_sum Q_sum=13699, V_sum=908659, t_sum=2344
+[ 2405.768544]  (0)[151:kworker/0:1]CMS: find_chg_state: find_chg_state chg_state=0, chg_count=0, dis_count
+[ 2405.768575]  (0)[151:kworker/0:1]CMS: isp_dump: CellParameter_Voltage=4336, CellParameter_Current=-264, CellParameter_Temperature=198, CellParameter_run_time=2344, ISC_real=0, R_ISC=0, ISC_Alert_level=0, ISC_Alert_shortterm=0, ISC_list[0][0]=0, ISC_list[0][1]=0, ISC_list[0][2]=0, ISC_list[0][3]=0, ISC_list[0][4]=0, ISC_list[0][5]=0, ISC_list[0][6]=0, ISC_list[0][7]=0, ISC_list[0][8]=0, ISC_list[0][9]=0, ISC_list[1][0]=0, ISC_list[1][1]=0, ISC_list[1][2]=0, ISC_list[1][3]=0, ISC_list[1][4]=0, ISC_list[1][5]=0, ISC_list[1][6]=0, ISC_list[1][7]=0, ISC_list[1][8]=0, ISC_list[1][9]=0, ISC_list[2][0]=0, ISC_list[2][1]=0, ISC_list[2][2]=0, ISC_list[2][3]=0, ISC_list[2][4]=0, ISC_list[2][5]=0, ISC_list[2][6]=0, ISC_list[2][7]=0, ISC_list[2][8]=0, ISC_list[2][9]=0, Q_sum=13699, V_sum=908659, t_sum=2344, chg_state=0, chg_count=0, ISC_flag=0, isp_index=0, CCP_new[0]=0, CCP_new[1]=0, CCP_new[2]=0, CCP_new[3]=0
+[ 2405.768591]  (0)[151:kworker/0:1]CMS: battery_R: meter get capacity error
+[ 2405.801934]  (5)[13815:v-dispatcher]audit: audit_lost=19881 audit_rate_limit=5 audit_backlog_limit=64
+[ 2405.801951]  (5)[13815:v-dispatcher]audit: rate limit exceeded
+[ 2405.804685]  (4)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_down:693:[0 0082 1461][0082 1461]down[1][3][3][0][186 2405796825][0][0x: 87 ff ]
+[ 2405.806193]  (1)[658:mtkPowerMsgHdl][Power/PPM] (0x80)(-1)(0)(0-7)(3)(0)(6)(6) (3)(0)(2)(2) 
+[ 2405.821643]  (2)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2405.824747]  (7)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3036 us]
+[ 2405.854214]  (6)[13124:kworker/6:2]binder: undelivered TRANSACTION_COMPLETE
+[ 2405.854223]  (6)[13124:kworker/6:2]binder: undelivered transaction 662589, process died.
+[ 2405.870038]  (1)[365:vtsthread0]VIVO_TS_INF[vivo_ts]vts_report_point_up:810:[0 0082 1461][0082 1461]up[0][3][3][2405862178]
+[ 2405.906294]  (1)[1538:kworker/u16:20][Power/PPM] (0x0)(-1)(0)(0-7)(15)(0)(6)(6) (15)(0)(2)(2) 
+[ 2405.971982]  (5)[2959:Binder:1251_14]alarm_dev: alarm 2 set 2420.520000000
+[ 2405.972030] -(5)[2959:Binder:1251_14]alarmtimer_enqueue, 2420520000000
+[ 2406.005517]  (1)[2959:Binder:1251_14]alarm_dev: alarm 2 set 2420.520000000
+[ 2406.005566] -(1)[2959:Binder:1251_14]alarmtimer_enqueue, 2420520000000
+[ 2406.180121]  (5)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) <1024ms> Tput: 70048(0.068mbps) [2208:17:6759:15][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[1770:4092:116] lv:0 th:3 fg:0x9
+[ 2406.180180]  (5)[1748:main_thread][wlan][1748]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:13778,3040,2709,0,2703,0,0,12,0,0,0,0,0,0,6,0,6,0,0,12
+[ 2406.180222]  (5)[1748:main_thread][wlan][1748]kalSetPerfReport:(SW4 INFO) Rate[144][0][0][0] RCPI[132][0][0][0]
+[ 2406.180251] -(5)[1748:main_thread]asicFillCmdTxdInfo: 7 callbacks suppressed
+[ 2406.180263]  (5)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x7E] SEQ[216] SET[1] LEN[344]
+[ 2406.180321]  (5)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[217] SET[0] LEN[60]
+[ 2406.180346]  (5)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x82] SEQ[218] SET[0] LEN[216]
+[ 2406.180378]  (5)[1748:main_thread][wlan][1748]wlanLinkQualityMonitor:(SW4 INFO) Link Quality: Tx(rate:865, total:1770, retry:138, fail:165, RTS fail:7, ACK fail:158), Rx(rate:722, total:4092, dup:0, error:66219), PER(0), Congestion(idle slot:2975228, diff:116, AwakeDur:226)
+[ 2406.180477]  (5)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000000, CMD TYPE=1, CID=0x7e, SEQ=216, OID=0
+[ 2406.180504]  (5)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=217, OID=0
+[ 2406.180526]  (5)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x82, SEQ=218, OID=0
+[ 2406.180616] -(3)[1749:hif_thread]mtk_axi_interrupt: 52 callbacks suppressed
+[ 2406.180629] -(3)[1749:hif_thread][wlan] In HIF ISR.
+[ 2406.180816]  (3)[1749:hif_thread][wlan][1749]kalDumpHifStats:(HAL INFO) I[21061 0] T[7398 7398 7395 / 3418 3364 3364 3418] R[3046 / 13198] T_R[0 0 3 0]  R_R[0 0] Tok[0/1536] Rfb[2102/2102]
+[ 2406.240795]  (1)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2406.339737]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+[ 2406.339757]  (0)[151:kworker/0:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+[ 2406.502687]  (0)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x81] SEQ[219] SET[0] LEN[32]
+[ 2406.502738]  (0)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x81, SEQ=219, OID=1
+[ 2406.505977]  (1)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3116 us]
+[ 2406.507852]  (1)[1748:main_thread][wlan][1748]nicUpdateLinkQuality:(RLM INFO) [wlan0] Rssi=-45, NewRssi=-45
+[ 2406.507886]  (1)[1748:main_thread][wlan][1748]wlanGetRxRate:(SW4 ERROR) prStaRecOfAP is null
+[ 2406.508132]  (1)[1748:main_thread][wlan][1748]asicFillCmdTxdInfo:(INIT INFO) TX CMD: ID[0x85] SEQ[220] SET[0] LEN[60]
+[ 2406.508164]  (1)[1748:main_thread][wlan][1748]wlanProcessCommandQueue:(TX INFO) Mthread status 00000103, CMD TYPE=1, CID=0x85, SEQ=220, OID=1
+[ 2406.509746]  (3)[892:wificond][wlan][892]mtk_cfg80211_get_station:(REQ INFO) [wlan0] link speed= 865/ 722, rssi=-45, SSID:[CMCC-5961], BSSID:[04:**:**:**:4c:c7], TxFail=0, TxTimeOut=0, TxOK=3418, RxOK=3040
+[ 2406.529845]  (3)[1749:hif_thread][wlan][1749]halSetFWOwn:(INIT INFO) FW OWN:1
+[ 2406.612003]  (5)[2348:pem_kernel_even] pem_driver: pem_event_read size(20) err(0)
+[ 2406.615142]  (0)[1749:hif_thread][wlan][1749]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3117 us]
+[ 2406.628526]  (0)[11615:kworker/0:0]usb_state<DISCONNECTED>
+[ 2406.628728]  (0)[151:kworker/0:1]vchg_reserved_block:: vchg_reserved_rw: Read,val=0x131 --> 0x131(305, size=2, mask=0xFFFF),index=10(battery_capacity_learning_value_update__backup_cycle_count), ret=2
+[ 2406.633052]  (7)[2959:Binder:1251_14]alarm_dev: alarm 2 set 2420.520000000
+[ 2406.633061] -(7)[2959:Binder:1251_14]alarmtimer_enqueue, 2420520000000
+[ 2406.635594]  (7)[1265:Binder:1251_1]alarm_dev: alarm 2 set 2420.520000000
+[ 2406.635604] -(7)[1265:Binder:1251_1]alarmtimer_enqueue, 2420520000000
+[ 2406.644186]  (6)[13903:netWork_sdk_SQL]Unable to handle kernel paging request at virtual address ffffffbf88000020
+[ 2406.644203]  (6)[13903:netWork_sdk_SQL]Mem abort info:
+[ 2406.644209]  (6)[13903:netWork_sdk_SQL]  Exception class = DABT (current EL), IL = 32 bits
+[ 2406.644215]  (6)[13903:netWork_sdk_SQL]  SET = 0, FnV = 0
+[ 2406.644220]  (6)[13903:netWork_sdk_SQL]  EA = 0, S1PTW = 0
+[ 2406.644224]  (6)[13903:netWork_sdk_SQL]Data abort info:
+[ 2406.644230]  (6)[13903:netWork_sdk_SQL]  ISV = 0, ISS = 0x00000006
+[ 2406.644234]  (6)[13903:netWork_sdk_SQL]  CM = 0, WnR = 0
+[ 2406.644244]  (6)[13903:netWork_sdk_SQL]swapper pgtable: 4k pages, 39-bit VAs, pgd = 00000000bd336b5b
+[ 2406.644250]  (6)[13903:netWork_sdk_SQL][ffffffbf88000020] *pgd=000000033fd10803, *pud=000000033fd10803, *pmd=0000000000000000
+[ 2406.644262] -(6)[13903:netWork_sdk_SQL]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+[ 2406.644270] -(6)[13903:netWork_sdk_SQL]disable aee kernel api
+[ 2406.644272] -(6)[13903:netWork_sdk_SQL]Kernel Offset: 0x11fc200000 from 0xffffff8008000000
+[ 2406.644280] -(6)[13903:netWork_sdk_SQL]PHYS_OFFSET: 0xffffffde00000000
+[ 2406.644286] -(6)[13903:netWork_sdk_SQL]Modules linked in: kernelpatch ffffff920418f000           (null) 122880 0 (O) wlan_drv_gen4m ffffff9203ea3000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff9203e95000           (null) 32768 0 (O) gps_drv ffffff9203e6d000           (null) 126976 0 (O) fmradio_drv ffffff9203e10000           (null) 299008 0 (O) bt_drv ffffff9203dfd000           (null) 49152 0 (O) wmt_drv ffffff9203c66000           (null) 1380352 0 (O) fpsgo ffffff9203b9a000           (null) 815104 0 (PO) kheaders ffffff9203848000           (null) 3334144 0 
+[ 2406.644323] -(6)[13903:netWork_sdk_SQL]CPU: 6 PID: 13903 Comm: netWork_sdk_SQL Tainted: P S  B   W  O    4.14.186+ #1
+[ 2406.644328] -(6)[13903:netWork_sdk_SQL]Hardware name: MT6833V/ZA (DT)
+[ 2406.644334] -(6)[13903:netWork_sdk_SQL]task: 0000000020468a04 task.stack: 00000000857f28ae
+[ 2406.644349] -(6)[13903:netWork_sdk_SQL]pc : unmap_page_range+0x2c0/0x91c
+[ 2406.644356] -(6)[13903:netWork_sdk_SQL]lr : unmap_page_range+0x1d0/0x91c
+[ 2406.644361] -(6)[13903:netWork_sdk_SQL]sp : ffffff8022f539a0 pstate : a0400145
+[ 2406.644366] -(6)[13903:netWork_sdk_SQL]x29: ffffff8022f53a20 x28: 3600000000000000 
+[ 2406.644374] -(6)[13903:netWork_sdk_SQL]x27: ffffff8022f53a08 x26: 000000767559d000 
+[ 2406.644381] -(6)[13903:netWork_sdk_SQL]x25: 0400000000000001 x24: ffffffe3718e5578 
+[ 2406.644389] -(6)[13903:netWork_sdk_SQL]x23: 00000076754af000 x22: ffffffbf88000000 
+[ 2406.644395] -(6)[13903:netWork_sdk_SQL]x21: 0000000000000000 x20: ffffff8022f53a80 
+[ 2406.644402] -(6)[13903:netWork_sdk_SQL]x19: 00000076754b0000 x18: 0000000000000001 
+[ 2406.644410] -(6)[13903:netWork_sdk_SQL]x17: 00000000ffff0000 x16: 0000000000000010 
+[ 2406.644417] -(6)[13903:netWork_sdk_SQL]x15: 0000000000000000 x14: ffffffe49d1ecd48 
+[ 2406.644424] -(6)[13903:netWork_sdk_SQL]x13: 000000000005e3c1 x12: ffffffbf00000000 
+[ 2406.644431] -(6)[13903:netWork_sdk_SQL]x11: 00000000000004b0 x10: ffffffffffffffff 
+[ 2406.644438] -(6)[13903:netWork_sdk_SQL]x9 : ffffffffffffffff x8 : 0000000000000001 
+[ 2406.644445] -(6)[13903:netWork_sdk_SQL]x7 : 0000000000000007 x6 : ffffffe4d456f71d 
+[ 2406.644452] -(6)[13903:netWork_sdk_SQL]x5 : ffffffbf902dc5e0 x4 : 0000000000000000 
+[ 2406.644459] -(6)[13903:netWork_sdk_SQL]x3 : 00000001718e5003 x2 : 0000007675496000 
+[ 2406.644467] -(6)[13903:netWork_sdk_SQL]x1 : ffffffe384cebed8 x0 : ffffffbf8dc63970 
+[ 2406.644474] -(6)[13903:netWork_sdk_SQL]
+[ 2406.644474] PC: 0xffffff92046240dc:
+[ 2406.644479] -(6)[13903:netWork_sdk_SQL]40dc  934cfd08 cb081948 8b091916 f10002df 1a9f07e8 b40001b5 b4000196 f94002a8
+[ 2406.644498] -(6)[13903:netWork_sdk_SQL]40fc  b4000128 f94012c9 d100052a f240013f 9a8a02c9 f9400529 927ef529 eb09011f
+[ 2406.644516] -(6)[13903:netWork_sdk_SQL]411c  54fffbc1 52800028 aa1f03e9 f9800311 c85f7f1c c80a7f09 35ffffca a9412a89
+[ 2406.644534] -(6)[13903:netWork_sdk_SQL]413c  914006f3 eb17013f 9a973129 eb13015f f9000a89 9a938149 f9000e89 34fff9e8
+[ 2406.644552] -(6)[13903:netWork_sdk_SQL]415c  f94012c8 d1000509 f240011f 9a8902c8 39402108 37000248 b7b800fc d2801008
+[ 2406.644570] -(6)[13903:netWork_sdk_SQL]417c  f2e00108 8a080388 d2e00109 eb09011f 540000a1 aa1603e0 9445644e 52800028
+[ 2406.644587] -(6)[13903:netWork_sdk_SQL]419c  b81dc3a8 365000dc f85d03a8 39414508 37380068 aa1603e0 97ff3362 f94012c8
+[ 2406.644605] -(6)[13903:netWork_sdk_SQL]41bc  d1000509 f240011f 9a8902c8 39402108 37000648 f94012c8 d1000509 f240011f
+[ 2406.644623] -(6)[13903:netWork_sdk_SQL]
+[ 2406.644623] LR: 0xffffff9204623fec:
+[ 2406.644628] -(6)[13903:netWork_sdk_SQL]3fec  d1000509 eb0a013f 9a8b311a b4fffea3 36082e43 f9400298 a9035bf8 14000005
+[ 2406.644646] -(6)[13903:netWork_sdk_SQL]400c  f94023e8 eb1a02ff f9001688 54fffd80 b000c6e8 f9445908 a93effbf f94002c9
+[ 2406.644664] -(6)[13903:netWork_sdk_SQL]402c  f94002ca d2dff7ec 934cfd0b f2ffffec cb0b198b d34cbd29 8b091969 d349feeb
+[ 2406.644681] -(6)[13903:netWork_sdk_SQL]404c  927d216b 9274654a aa0b014a 9100c120 cb080148 b25a6518 f81c83a0 9444e377
+[ 2406.644702] -(6)[13903:netWork_sdk_SQL]406c  b81dc3bf 1400000d b9408289 11000529 b9008289 d2c03fc9 a900251f f9401689
+[ 2406.644727] -(6)[13903:netWork_sdk_SQL]408c  f9000128 f9001688 914006f7 eb17035f 91002318 54001e40 f940031c b4ffff7c
+[ 2406.644753] -(6)[13903:netWork_sdk_SQL]40ac  ea19039f 54000a00 d34cbf89 b7c0187c d000ffe8 f9441508 eb08013f 54001b48
+[ 2406.644778] -(6)[13903:netWork_sdk_SQL]40cc  b000c6e8 f9445908 d2dff7ea f2ffffea 934cfd08 cb081948 8b091916 f10002df
+[ 2406.644803] -(6)[13903:netWork_sdk_SQL]
+[ 2406.644803] SP: 0xffffff8022f53920:
+[ 2406.644810] -(6)[13903:netWork_sdk_SQL]3920  718e5578 ffffffe3 00000001 04000000 7559d000 00000076 22f53a08 ffffff80
+[ 2406.644834] -(6)[13903:netWork_sdk_SQL]3940  00000000 36000000 22f53a20 ffffff80 0462406c ffffff92 22f539a0 ffffff80
+[ 2406.644858] -(6)[13903:netWork_sdk_SQL]3960  0462415c ffffff92 a0400145 00000000 73494000 00000076 04634d04 ffffff92
+[ 2406.644881] -(6)[13903:netWork_sdk_SQL]3980  ffffffff 0000007f 00000000 00000000 22f53a20 ffffff80 0462415c ffffff92
+[ 2406.644905] -(6)[13903:netWork_sdk_SQL]39a0  7559d000 00000076 7559cfff 00000076 7fb48ec8 ffffffe3 7559d000 00000076
+[ 2406.644928] -(6)[13903:netWork_sdk_SQL]39c0  7559cfff 00000076 2d4eae80 ffffffe5 2a075400 ffffffe5 76436d50 ffffffe3
+[ 2406.644952] -(6)[13903:netWork_sdk_SQL]39e0  22f53ab0 ffffff80 8dc63970 ffffffbf 84cebed8 ffffffe3 7cc19300 00000000
+[ 2406.644975] -(6)[13903:netWork_sdk_SQL]3a00  22f53a10 ffffff80 00000000 00000000 00000000 00000000 7cc19300 7bea8ea0
+[ 2406.645000] -(6)[13903:netWork_sdk_SQL]
+[ 2406.645000] X0: 0xffffffbf8dc638f0:
+[ 2406.645007] -(6)[13903:netWork_sdk_SQL]38f0  00000000 00000000 00000000 00000000 00000000 40000000 00000000 00000000
+[ 2406.645031] -(6)[13903:netWork_sdk_SQL]3910  00000000 00000000 ffffffff 00000001 00000100 dead0000 00000200 dead0000
+[ 2406.645055] -(6)[13903:netWork_sdk_SQL]3930  00010001 00000000 00000000 00000000 00000000 40000000 00000000 00000000
+[ 2406.645078] -(6)[13903:netWork_sdk_SQL]3950  00000000 00000000 ffffffff 00000001 00000100 dead0000 00000200 dead0000
+[ 2406.645102] -(6)[13903:netWork_sdk_SQL]3970  001a0019 00000000 00000000 00000000 00000000 40000000 00000000 00000000
+[ 2406.645126] -(6)[13903:netWork_sdk_SQL]3990  00000000 00000000 ffffffff 00000001 00000100 dead0000 00000200 dead0000
+[ 2406.645150] -(6)[13903:netWork_sdk_SQL]39b0  00330033 00000000 00000000 00000000 00000000 40000000 00000000 00000000
+[ 2406.645174] -(6)[13903:netWork_sdk_SQL]39d0  00000000 00000000 ffffffff 00000000 8ce0e560 ffffffbf 8e4e49a0 ffffffbf
+[ 2406.645198] -(6)[13903:netWork_sdk_SQL]
+[ 2406.645198] X1: 0xffffffe384cebe58:
+[ 2406.645204] -(6)[13903:netWork_sdk_SQL]be58  00000fd3 00600000 000000fb 00000000 00000001 00000000 00000000 00000000
+[ 2406.645228] -(6)[13903:netWork_sdk_SQL]be78  00000000 00000000 00000000 00000000 84cebe88 ffffffe3 84cebe88 ffffffe3
+[ 2406.645251] -(6)[13903:netWork_sdk_SQL]be98  00000000 00000000 05dd03f0 ffffff92 00000000 00000000 c42037c0 ffffffe3
+[ 2406.645275] -(6)[13903:netWork_sdk_SQL]beb8  00000000 00000000 00000000 00000000 fffffffe 00000002 00000001 00000000
+[ 2406.645299] -(6)[13903:netWork_sdk_SQL]bed8  75496000 00000076 7559d000 00000076 719f2bb8 ffffffe3 9d1ecd48 ffffffe4
+[ 2406.645323] -(6)[13903:netWork_sdk_SQL]bef8  8b0d8d69 ffffffe3 719f2bd8 ffffffe3 00000000 00000000 00000000 00000000
+[ 2406.645346] -(6)[13903:netWork_sdk_SQL]bf18  2a075400 ffffffe5 00000fd3 00600000 00200073 00000000 75599d80 00000076
+[ 2406.645370] -(6)[13903:netWork_sdk_SQL]bf38  00000000 00000000 00000000 00000000 00000000 00000000 8c14a8d0 ffffffe3
+[ 2406.645395] -(6)[13903:netWork_sdk_SQL]
+[ 2406.645395] X5: 0xffffffbf902dc560:
+[ 2406.645402] -(6)[13903:netWork_sdk_SQL]c560  8f757a20 ffffffbf 8d5df760 ffffffbf 00000000 00000000 3202f800 ffffffe5
+[ 2406.645426] -(6)[13903:netWork_sdk_SQL]c580  00080034 40000000 a384cbb1 ffffffe3 0766e64f 00000000 00000000 00000001
+[ 2406.645450] -(6)[13903:netWork_sdk_SQL]c5a0  91458660 ffffffbf 8d122620 ffffffbf 00000000 00000000 3202f800 ffffffe5
+[ 2406.645474] -(6)[13903:netWork_sdk_SQL]c5c0  00000000 40000000 00000000 00000000 00000001 00000000 ffffffff 00000000
+[ 2406.645498] -(6)[13903:netWork_sdk_SQL]c5e0  8d548e20 ffffffbf 8d0d7f60 ffffffbf 00000000 00000000 00000000 00000000
+[ 2406.645521] -(6)[13903:netWork_sdk_SQL]c600  00020014 40000000 79b25b60 ffffffe3 00000034 00000000 ffffffff 00000001
+[ 2406.645545] -(6)[13903:netWork_sdk_SQL]c620  8fe06e60 ffffffbf 8d5ecfe0 ffffffbf 00000000 00000000 3202f800 ffffffe5
+[ 2406.645569] -(6)[13903:netWork_sdk_SQL]c640  00080034 40000000 42c8cd49 ffffffe4 0756ff32 00000000 00000000 00000001
+[ 2406.645593] -(6)[13903:netWork_sdk_SQL]
+[ 2406.645593] X6: 0xffffffe4d456f69d:
+[ 2406.645600] -(6)[13903:netWork_sdk_SQL]f69c  c24747d0 221d014c a22e0202 04046856 97fe6901 1c4b1f17 24401946 affe0201
+[ 2406.645624] -(6)[13903:netWork_sdk_SQL]f6bc  71469e02 18619747 fe4ea969 88522269 ad444575 0f121a9a 2319180a 05110b34
+[ 2406.645648] -(6)[13903:netWork_sdk_SQL]f6dc  0f180810 2b280a4a 33022e13 b10175fd 2509ed20 01eaf2c0 000000d8 02010284
+[ 2406.645671] -(6)[13903:netWork_sdk_SQL]f6fc  0000364f 00c8000c 73232423 616e6769 2340236c 6c766564 72657669 67697323
+[ 2406.645695] -(6)[13903:netWork_sdk_SQL]f71c  3e00393a 21113502 06061411 33272323 35363632 14112111 13070606 07211521
+[ 2406.645719] -(6)[13903:netWork_sdk_SQL]f73c  01211521 11231133 36360737 37363637 06061715 07060607 21152113 37363617
+[ 2406.645743] -(6)[13903:netWork_sdk_SQL]f75c  07060617 21152107 2c357a01 1597010b 0f633236 0c1f1f60 310df7fe 51015339
+[ 2406.645767] -(6)[13903:netWork_sdk_SQL]f77c  0102affe feaefe52 014746ea 58a72ece 010f301e 3c416c1e 01091b61 1377fe89
+[ 2406.645790] -(6)[13903:netWork_sdk_SQL]f79c  49135124 021f5014 96fe1e01 916d4240 fd4601a0 14312e3a 191a0a48 ddfe6d02
+[ 2406.645816] -(6)[13903:netWork_sdk_SQL]
+[ 2406.645816] X12: 0xffffffbeffffff80:
+[ 2406.645823] -(6)[13903:netWork_sdk_SQL]ff80  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645853] -(6)[13903:netWork_sdk_SQL]ffa0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645880] -(6)[13903:netWork_sdk_SQL]ffc0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645907] -(6)[13903:netWork_sdk_SQL]ffe0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645935] -(6)[13903:netWork_sdk_SQL]0000  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645962] -(6)[13903:netWork_sdk_SQL]0020  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.645990] -(6)[13903:netWork_sdk_SQL]0040  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646017] -(6)[13903:netWork_sdk_SQL]0060  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646045] -(6)[13903:netWork_sdk_SQL]
+[ 2406.646045] X14: 0xffffffe49d1eccc8:
+[ 2406.646051] -(6)[13903:netWork_sdk_SQL]ccc8  00000fd3 00600000 00100073 00000000 747e66a3 00000077 00000000 00000000
+[ 2406.646076] -(6)[13903:netWork_sdk_SQL]cce8  00000000 00000000 00000000 00000000 9d1c5090 ffffffe4 9d1c5590 ffffffe4
+[ 2406.646099] -(6)[13903:netWork_sdk_SQL]cd08  9d1ea3b8 ffffffe4 00000000 00000000 077748da 00000000 00000000 00000000
+[ 2406.646123] -(6)[13903:netWork_sdk_SQL]cd28  00000000 00000000 00000000 00000000 00000000 00000000 00000001 00000000
+[ 2406.646147] -(6)[13903:netWork_sdk_SQL]cd48  75495000 00000076 75496000 00000076 84cebed8 ffffffe3 8b0d8640 ffffffe3
+[ 2406.646171] -(6)[13903:netWork_sdk_SQL]cd68  9d1ec341 ffffffe4 7c83fe30 ffffffe3 719f2980 ffffffe3 0002c000 00000000
+[ 2406.646194] -(6)[13903:netWork_sdk_SQL]cd88  2a075400 ffffffe5 00000f92 04600000 00200070 00000000 75599d80 00000076
+[ 2406.646218] -(6)[13903:netWork_sdk_SQL]cda8  00000000 00000000 00000000 00000000 00000000 00000000 f6005210 ffffffe3
+[ 2406.646243] -(6)[13903:netWork_sdk_SQL]
+[ 2406.646243] X20: 0xffffff8022f53a00:
+[ 2406.646251] -(6)[13903:netWork_sdk_SQL]3a00  22f53a10 ffffff80 00000000 00000000 00000000 00000000 7cc19300 7bea8ea0
+[ 2406.646275] -(6)[13903:netWork_sdk_SQL]3a20  22f53b10 ffffff80 0462fe10 ffffff92 a896bac8 ffffffe3 400004d8 00000000
+[ 2406.646299] -(6)[13903:netWork_sdk_SQL]3a40  00000009 00000000 00000005 00000000 00000000 00000000 0577d4f8 ffffff92
+[ 2406.646323] -(6)[13903:netWork_sdk_SQL]3a60  7559d000 00000076 75496000 00000076 84cebed8 ffffffe3 78f00320 ffffffe3
+[ 2406.646346] -(6)[13903:netWork_sdk_SQL]3a80  2a075400 ffffffe5 00000000 00000000 9e10d000 00000000 ffffffff ffffffff
+[ 2406.646370] -(6)[13903:netWork_sdk_SQL]3aa0  22f53b01 ffffff80 8c0fe000 ffffffe3 247a6000 ffffffe5 00000008 00000008
+[ 2406.646394] -(6)[13903:netWork_sdk_SQL]3ac0  93cc0e00 ffffffbf 9000a000 ffffffbf 9196e400 ffffffbf 8d17d540 ffffffbf
+[ 2406.646417] -(6)[13903:netWork_sdk_SQL]3ae0  8df42500 ffffffbf 9015ed80 ffffffbf 8fce8840 ffffffbf 8dc2c400 ffffffbf
+[ 2406.646442] -(6)[13903:netWork_sdk_SQL]
+[ 2406.646442] X22: 0xffffffbf87ffff80:
+[ 2406.646448] -(6)[13903:netWork_sdk_SQL]ff80  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646476] -(6)[13903:netWork_sdk_SQL]ffa0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646503] -(6)[13903:netWork_sdk_SQL]ffc0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646530] -(6)[13903:netWork_sdk_SQL]ffe0  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646558] -(6)[13903:netWork_sdk_SQL]0000  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646586] -(6)[13903:netWork_sdk_SQL]0020  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646613] -(6)[13903:netWork_sdk_SQL]0040  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646641] -(6)[13903:netWork_sdk_SQL]0060  ******** ******** ******** ******** ******** ******** ******** ********
+[ 2406.646669] -(6)[13903:netWork_sdk_SQL]
+[ 2406.646669] X24: 0xffffffe3718e54f8:
+[ 2406.646676] -(6)[13903:netWork_sdk_SQL]54f8  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646699] -(6)[13903:netWork_sdk_SQL]5518  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646723] -(6)[13903:netWork_sdk_SQL]5538  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646746] -(6)[13903:netWork_sdk_SQL]5558  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646770] -(6)[13903:netWork_sdk_SQL]5578  00000000 00000000 796cbe2e 9bb2417e bcb02ace 00c41c6a 00000000 00000000
+[ 2406.646794] -(6)[13903:netWork_sdk_SQL]5598  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646817] -(6)[13903:netWork_sdk_SQL]55b8  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646840] -(6)[13903:netWork_sdk_SQL]55d8  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[ 2406.646865] -(6)[13903:netWork_sdk_SQL]
+[ 2406.646865] X27: 0xffffff8022f53988:
+[ 2406.646871] -(6)[13903:netWork_sdk_SQL]3988  00000000 00000000 22f53a20 ffffff80 0462415c ffffff92 7559d000 00000076
+[ 2406.646895] -(6)[13903:netWork_sdk_SQL]39a8  7559cfff 00000076 7fb48ec8 ffffffe3 7559d000 00000076 7559cfff 00000076
+[ 2406.646919] -(6)[13903:netWork_sdk_SQL]39c8  2d4eae80 ffffffe5 2a075400 ffffffe5 76436d50 ffffffe3 22f53ab0 ffffff80
+[ 2406.646942] -(6)[13903:netWork_sdk_SQL]39e8  8dc63970 ffffffbf 84cebed8 ffffffe3 7cc19300 00000000 22f53a10 ffffff80
+[ 2406.646966] -(6)[13903:netWork_sdk_SQL]3a08  00000000 00000000 00000000 00000000 7cc19300 7bea8ea0 22f53b10 ffffff80
+[ 2406.646990] -(6)[13903:netWork_sdk_SQL]3a28  0462fe10 ffffff92 a896bac8 ffffffe3 400004d8 00000000 00000009 00000000
+[ 2406.647014] -(6)[13903:netWork_sdk_SQL]3a48  00000005 00000000 00000000 00000000 0577d4f8 ffffff92 7559d000 00000076
+[ 2406.647037] -(6)[13903:netWork_sdk_SQL]3a68  75496000 00000076 84cebed8 ffffffe3 78f00320 ffffffe3 2a075400 ffffffe5
+[ 2406.647061] -(6)[13903:netWork_sdk_SQL]
+[ 2406.647061] X29: 0xffffff8022f539a0:
+[ 2406.647067] -(6)[13903:netWork_sdk_SQL]39a0  7559d000 00000076 7559cfff 00000076 7fb48ec8 ffffffe3 7559d000 00000076
+[ 2406.647091] -(6)[13903:netWork_sdk_SQL]39c0  7559cfff 00000076 2d4eae80 ffffffe5 2a075400 ffffffe5 76436d50 ffffffe3
+[ 2406.647115] -(6)[13903:netWork_sdk_SQL]39e0  22f53ab0 ffffff80 8dc63970 ffffffbf 84cebed8 ffffffe3 7cc19300 00000000
+[ 2406.647138] -(6)[13903:netWork_sdk_SQL]3a00  22f53a10 ffffff80 00000000 00000000 00000000 00000000 7cc19300 7bea8ea0
+[ 2406.647162] -(6)[13903:netWork_sdk_SQL]3a20  22f53b10 ffffff80 0462fe10 ffffff92 a896bac8 ffffffe3 400004d8 00000000
+[ 2406.647185] -(6)[13903:netWork_sdk_SQL]3a40  00000009 00000000 00000005 00000000 00000000 00000000 0577d4f8 ffffff92
+[ 2406.647209] -(6)[13903:netWork_sdk_SQL]3a60  7559d000 00000076 75496000 00000076 84cebed8 ffffffe3 78f00320 ffffffe3
+[ 2406.647233] -(6)[13903:netWork_sdk_SQL]3a80  2a075400 ffffffe5 00000000 00000000 9e10d000 00000000 ffffffff ffffffff
+[ 2406.647256] -(6)[13903:netWork_sdk_SQL]
+[ 2406.647264] -(6)[13903:netWork_sdk_SQL]CPU: 6 PID: 13903 Comm: netWork_sdk_SQL Tainted: P S  B   W  O    4.14.186+ #1
+[ 2406.647270] -(6)[13903:netWork_sdk_SQL]Hardware name: MT6833V/ZA (DT)
+[ 2406.647277] -(6)[13903:netWork_sdk_SQL]Call trace:
+[ 2406.647290] -(6)[13903:netWork_sdk_SQL] dump_backtrace.cfi_jt+0x0/0x4
+[ 2406.647300] -(6)[13903:netWork_sdk_SQL] dump_stack+0xd4/0x10c
+[ 2406.647311] -(6)[13903:netWork_sdk_SQL] mrdump_common_die+0x1d4/0x278
+[ 2406.647320] -(6)[13903:netWork_sdk_SQL] ipanic_die+0x20/0x2c
+[ 2406.647330] -(6)[13903:netWork_sdk_SQL] notify_die+0x88/0x104
+[ 2406.647340] -(6)[13903:netWork_sdk_SQL] die+0x12c/0x2e0
+[ 2406.647351] -(6)[13903:netWork_sdk_SQL] __do_kernel_fault+0x234/0x244
+[ 2406.647361] -(6)[13903:netWork_sdk_SQL] do_translation_fault+0x64/0x98
+[ 2406.647370] -(6)[13903:netWork_sdk_SQL] do_mem_abort+0x70/0x13c
+[ 2406.647377] -(6)[13903:netWork_sdk_SQL] el1_da+0x20/0x38
+[ 2406.647386] -(6)[13903:netWork_sdk_SQL] unmap_page_range+0x2c0/0x91c
+[ 2406.647394] -(6)[13903:netWork_sdk_SQL] exit_mmap+0xe0/0x254
+[ 2406.647402] -(6)[13903:netWork_sdk_SQL] mmput+0x44/0xf4
+[ 2406.647411] -(6)[13903:netWork_sdk_SQL] do_exit+0x4c0/0xd14
+[ 2406.647419] -(6)[13903:netWork_sdk_SQL] do_group_exit+0x8c/0xa0
+[ 2406.647428] -(6)[13903:netWork_sdk_SQL] get_signal+0x808/0x9b0
+[ 2406.647437] -(6)[13903:netWork_sdk_SQL] do_notify_resume+0x110/0x1860
+[ 2406.647444] -(6)[13903:netWork_sdk_SQL] el0_irq_naked+0x1a0/0x3ac
+[ 2406.647713] -(6)[13903:netWork_sdk_SQL]mrdump: cpu[6] tsk:0000000020468a04 ti:00000000857f28ae
+[ 2406.649155] -(6)[13903:netWork_sdk_SQL][msdc]====== Null msdc0, dump skipped ======
+[ 2406.649161] -(6)[13903:netWork_sdk_SQL][msdc]====== msdc1 dump ======
+[ 2406.649169] -(6)[13903:netWork_sdk_SQL]mrdump: add MSDC:0xffffff920740b024 sz:0x0 failed
+[ 2406.650603] -(6)[13903:netWork_sdk_SQL]ufshcd bootdevice: cmd history on
+[ 2406.652154] -(6)[13903:netWork_sdk_SQL]mrdump: add CCCI:0xffffffe5313d0000 sz:0x0 failed
+[ 2406.652162] -(6)[13903:netWork_sdk_SQL]mrdump: add MD:0xffffffe530c00000 sz:0x0 failed
+[ 2406.652169] -(6)[13903:netWork_sdk_SQL]mrdump: add ADSP:0xffffffe530c00000 sz:0x0 failed
+[ 2406.652604] -(6)[13903:netWork_sdk_SQL]exception reboot
+[ 2406.652741] -(6)[13903:netWork_sdk_SQL]wdt_arch_reset: mode=0x3
+[ 2406.656102] -(6)[13903:netWork_sdk_SQL]wdt_arch_reset: compatible node found: toprgu
+[ 2406.656233] -(6)[13903:netWork_sdk_SQL]wdt_arch_reset: wdt_mode=0x7d
+[ 2406.656341] -(6)[13903:netWork_sdk_SQL]****************dump wdt reg start*************
+[ 2406.656450] -(6)[13903:netWork_sdk_SQL]MTK_WDT_MODE:0x7d
+[ 2406.656557] -(6)[13903:netWork_sdk_SQL]MTK_WDT_LENGTH:0xffe0
+[ 2406.656661] -(6)[13903:netWork_sdk_SQL]MTK_WDT_RESTART:0x0
+[ 2406.656762] -(6)[13903:netWork_sdk_SQL]MTK_WDT_STATUS:0x0
+[ 2406.656864] -(6)[13903:netWork_sdk_SQL]MTK_WDT_INTERVAL:0xfff
+[ 2406.656967] -(6)[13903:netWork_sdk_SQL]MTK_WDT_SWRST:0x0
+[ 2406.657071] -(6)[13903:netWork_sdk_SQL]MTK_WDT_NONRST_REG:0x0
+[ 2406.657175] -(6)[13903:netWork_sdk_SQL]MTK_WDT_NONRST_REG2:0x6c002000
+[ 2406.657280] -(6)[13903:netWork_sdk_SQL]MTK_WDT_REQ_MODE:0x3f00f2
+[ 2406.657382] -(6)[13903:netWork_sdk_SQL]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+[ 2406.657484] -(6)[13903:netWork_sdk_SQL]MTK_WDT_EXT_REQ_CON:0x0
+[ 2406.657587] -(6)[13903:netWork_sdk_SQL]MTK_WDT_DEBUG_CTL:0x0
+[ 2406.657687] -(6)[13903:netWork_sdk_SQL]MTK_WDT_LATCH_CTL:0x21e71
+[ 2406.657786] -(6)[13903:netWork_sdk_SQL]MTK_WDT_DEBUG_CTL2:0x0
+[ 2406.657883] -(6)[13903:netWork_sdk_SQL]MTK_WDT_COUNTER:0xfffcb
+[ 2406.657977] -(6)[13903:netWork_sdk_SQL]MTK_WDT_LAST_KICKED
+[ 2406.658190] -(6)[13903:netWork_sdk_SQL]<4>[2379283908749] kwdt_thread+0x388/0x5b4
+[ 2406.658396] -(6)[13903:netWork_sdk_SQL]<5>[2394295205707] kwdt_thread+0x388/0x5b4
+[ 2406.658599] -(6)[13903:netWork_sdk_SQL]<2>[2258612184538] kwdt_thread+0x388/0x5b4
+[ 2406.658806] -(6)[13903:netWork_sdk_SQL]<2>[2273711923574] kwdt_thread+0x388/0x5b4
+[ 2406.659014] -(6)[13903:netWork_sdk_SQL]<5>[2288793313840] kwdt_thread+0x388/0x5b4
+[ 2406.659222] -(6)[13903:netWork_sdk_SQL]<5>[2303800157492] kwdt_thread+0x388/0x5b4
+[ 2406.659428] -(6)[13903:netWork_sdk_SQL]<7>[2318883883066] kwdt_thread+0x388/0x5b4
+[ 2406.659635] -(6)[13903:netWork_sdk_SQL]<3>[2333983823487] kwdt_thread+0x388/0x5b4
+[ 2406.659839] -(6)[13903:netWork_sdk_SQL]<1>[2349083727215] kwdt_thread+0x388/0x5b4
+[ 2406.660037] -(6)[13903:netWork_sdk_SQL]<4>[2364183924713] kwdt_thread+0x388/0x5b4
+[ 2406.660128] -(6)[13903:netWork_sdk_SQL]****************dump wdt reg end*************
+[ 2406.660232] -(6)[13903:netWork_sdk_SQL]wdt_status before wdt_arch_reset 0
+[ 2406.660325] -(6)[13903:netWork_sdk_SQL]Normal boot disable koro
+[ 2406.660631] -(6)[13903:netWork_sdk_SQL]wdt_arch_reset: sw reset happen! rst_mode 0

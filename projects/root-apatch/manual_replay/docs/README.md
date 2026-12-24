@@ -11,6 +11,10 @@
 > `work/results/termux_app_domain/`。不要把包复制到 Termux 或 SD 卡后直接运行。
 
 
+> **2026-12-24 16:13 长稳回归**：v5.80 链后约 30min 空闲发生 kernel panic（`unmap_page_range`/页表损坏），
+> 见 [REBOOT_1613.md](REBOOT_1613.md) 与 `work/results/reboot_1613/`。此前 21/21 只覆盖 20/60s soak，
+> **当前实验版本不能视为长稳通过**；长稳需另做 30–60min idle soak。
+
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay

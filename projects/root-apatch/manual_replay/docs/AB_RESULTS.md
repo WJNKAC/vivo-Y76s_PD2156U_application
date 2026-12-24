@@ -1,5 +1,7 @@
 # A/B：ghostlock 稳定性 / misc 残留 / CFI（2026-12-24）
 
+> **补充（2026-12-24 16:13）**：v5.80 链后约 30min 空闲发生 kernel panic（`unmap_page_range`/页表损坏）；
+> 21/21 仅覆盖 20/60s soak。长稳未通过，见 [REBOOT_1613.md](REBOOT_1613.md) 与 `work/results/reboot_1613/`。
 > 注：本文 §1-§5 是 flag A/B 阶段结论；后续按批准计划完成 O1-O4 源码改造，**最终候选为 ghostlock v5.80
 > （fasthead + stableT + fastopen），O2+O3+O4 共 21/21 全新 boot（0 CFI/0 misc/0 unsafe，含 3 次 soak60/复现）**，见 §6 与
 > O1_RESULTS/O2_RESULTS/O3_RESULTS/O4_RESULTS.md。A/B 的旧结论保留作历史。
