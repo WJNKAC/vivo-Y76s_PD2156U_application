@@ -41,3 +41,15 @@ projects/root-debug/work/
 # ---- 旧源码备份 ----
 *.bak_*
 *.v[0-9]*bak
+
+# ---- O1-O4 实验源码与最终候选（2026-12-24；最终候选 v5.80，其余源码保留）----
+!final/ghostlock_y76s_v5.74.c
+!final/ghostlock_y76s_v5.75.c
+!final/ghostlock_y76s_v5.76.c
+!final/ghostlock_y76s_v5.77.c
+!final/ghostlock_y76s_v5.78.c
+!final/ghostlock_y76s_v5.79.c
+!final/ghostlock_y76s_v5.80.c
+!final/ghostlock_v5.80
+# 最终候选运行包（clean_push 从 pack 推送）
+!projects/root-apatch/manual_replay/pack/ghostlock_v5.80

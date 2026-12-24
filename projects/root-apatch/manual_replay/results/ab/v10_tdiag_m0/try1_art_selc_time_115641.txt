@@ -1,0 +1,29 @@
+68 sprayed=0 (old spray disabled, using reference reclaim)
+69 KSP ok=1 (stack-probe handshake)
+69 KSP ok=1 (stack-probe handshake)
+70 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+70 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+71 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+72 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+72 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+73 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+73 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+74 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+74 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+75 TDIAG t=70016547 type=10 a=1 b=0xffffff8190010c88 c=0x8
+76 CREDSTAMP stamp-sp=0xffffff8025393bd0 expect(W-0x30)=0xffffff8025393bd0
+76 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+77 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+77 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+78 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+79 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+79 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+80 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+80 TDIAG t=76614000 type=10 a=2 b=0xffffff8190010cd0 c=0x4
+81 TDIAG t=81381869 type=13 a=1 b=0xffffffffffffffff c=0x1d
+82 TDIAG t=82126547 type=12 a=1 b=0x8 c=0
+82 TDIAG t=82703651 type=2 a=1 b=0 c=0
+83 TDIAG t=82903655 type=13 a=1 b=0x8 c=0x16
+83 TDIAG t=82903655 type=13 a=1 b=0x8 c=0x16
+84 TDIAG t=82903655 type=13 a=1 b=0x8 c=0x16
+85 TDIAG t=82903655 type=13 a=1 b=0x8 c=0x16

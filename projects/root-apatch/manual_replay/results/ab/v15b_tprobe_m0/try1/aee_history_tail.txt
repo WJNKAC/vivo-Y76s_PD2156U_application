@@ -1,0 +1,40 @@
+androidboot.bootreason=reboot @ 2026-12-24 10:39:21.817711
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:40:59 CST 2026,1,4391196
+androidboot.bootreason=reboot @ 2026-12-24 10:42:46.873717
+androidboot.bootreason=reboot @ 2026-12-24 10:46:04.778297
+androidboot.bootreason=reboot @ 2026-12-24 10:49:23.855094
+androidboot.bootreason=reboot @ 2026-12-24 10:52:43.814572
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 10:54:23 CST 2026,1,4795622
+androidboot.bootreason=reboot @ 2026-12-24 10:55:14.893204
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 10:56:51 CST 2026,1,4441655
+androidboot.bootreason=reboot @ 2026-12-24 10:57:43.811780
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 10:59:21 CST 2026,1,4364242
+androidboot.bootreason=reboot @ 2026-12-24 11:00:54.791446
+androidboot.bootreason=reboot @ 2026-12-24 11:03:39.725391
+androidboot.bootreason=reboot @ 2026-12-24 11:06:24.734504
+androidboot.bootreason=reboot @ 2026-12-24 11:09:09.867380
+androidboot.bootreason=reboot @ 2026-12-24 11:11:51.784957
+androidboot.bootreason=reboot @ 2026-12-24 11:52:46.876815
+androidboot.bootreason=reboot @ 2026-12-24 11:55:47.860412
+androidboot.bootreason=reboot @ 2026-12-24 11:58:46.778012
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:00:31 CST 2026,1,4383863
+androidboot.bootreason=reboot @ 2026-12-24 12:01:20.842511
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at misc_open+0x48/0x190,Thu Dec 24 12:03:05 CST 2026,1,4412770
+androidboot.bootreason=reboot @ 2026-12-24 12:05:23.842791
+androidboot.bootreason=reboot @ 2026-12-24 12:07:59.773275
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:09:37 CST 2026,1,4373055
+androidboot.bootreason=reboot @ 2026-12-24 12:11:02.795756
+androidboot.bootreason=reboot @ 2026-12-24 12:13:46.806842
+androidboot.bootreason=reboot @ 2026-12-24 12:16:45.831252
+androidboot.bootreason=reboot @ 2026-12-24 12:19:45.791475
+androidboot.bootreason=reboot @ 2026-12-24 12:22:28.880874
+androidboot.bootreason=reboot @ 2026-12-24 12:25:14.768095
+androidboot.bootreason=reboot @ 2026-12-24 12:27:56.731150
+androidboot.bootreason=reboot @ 2026-12-24 12:31:02.824163
+androidboot.bootreason=reboot @ 2026-12-24 12:34:48.770753
+androidboot.bootreason=reboot @ 2026-12-24 12:37:33.692336
+androidboot.bootreason=reboot @ 2026-12-24 12:40:43.785366
+androidboot.bootreason=reboot @ 2026-12-24 12:44:05.871271
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:45:44 CST 2026,1,4396397
+androidboot.bootreason=reboot @ 2026-12-24 12:46:47.814288
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,,Thu Dec 24 12:48:59 CST 2026,1,4389421

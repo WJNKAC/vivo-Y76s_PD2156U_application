@@ -1,0 +1,7 @@
+== CHAIN START Thu Dec 24 12:41:37 CST 2026 log=/data/local/tmp/replay/selc_124137.log mnt=/data/local/tmp/replay/mnt_124137 boot_id=b5a09213-1e01-45da-8939-bbf8b8a73078 uptime=63s
+[chain] slide=0x1c0d600000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.78 ghost_md5=0767bca4067fa744f8c5990ea806dc6c
+[chain] daemon spawn pid=8872
+[chain] shx ready=0 pid=none (wait 60s)
+CHAIN-RESULT=FAIL(no-shx) daemon=8872

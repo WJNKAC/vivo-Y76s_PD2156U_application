@@ -1,0 +1,14 @@
+===== try 1/1 =====
+  override: # O1: T.read readback via boot_id before every bridge read (no KS_HEAL, no RB probe);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_TDIAG_RB;GHOST_BIN=ghostlock_v5.78;KS_TDIAG=1;KS_TPROBE=1;AB_MISC_M1=1;AB_TRA
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v15b_tprobe_m0/try1
+try1: ROOT-UNSAFE(no-result; ghostlock crash/reboot)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v15b_tprobe_m0/try1_chain.log
+================ APATCH-STATS (ab_v15b_tprobe_m0) ================
+== failure try1 class=ROOT-UNSAFE
+  rebooted=yes slide(host)=0x180fe00000 slide(selc)=0x180fe00000
+/data/vendor/aee_exp/db.fatal.03.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,,Thu Dec 24 12:48:59 CST 2026,1,4389421
+  last-FINM: FINM WALKORIG dup minor=103 'smartpa'
+try1: ROOT-UNSAFE(no-result)
+trials=1 total=1 ok=0 root_fail=0 root_unsafe=1 apatch_fail=0
+overall_success_rate=0/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v15b_tprobe_m0/verdicts.txt

@@ -1,0 +1,1 @@
+AB-SUMMARY runs=2 late_ok=0 fail=2 m1_ok=0 m2_ok=0 soak_ok=0 cfi=1 miscopen=0 other=0 newaee=1 unsafe=1 tread_anom=0 window_max_us=na

@@ -1,0 +1,33 @@
+69 sprayed=0 (old spray disabled, using reference reclaim)
+70 TDIAG t=69617657 type=30 a=0 b=0xffffff8021d6bce0 c=0xffffff8021d6bc70
+70 TDIAG t=69617657 type=30 a=0 b=0xffffff8021d6bce0 c=0xffffff8021d6bc70
+71 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+71 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+72 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+73 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+73 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+74 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+74 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+75 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+76 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+76 TDIAG t=70918294 type=10 a=1 b=0xffffff8021d6bca0 c=0xb8
+77 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+77 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+78 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+79 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+79 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+80 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+80 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+81 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+82 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+82 TDIAG t=76918697 type=10 a=2 b=0xffffff9393810c88 c=0x8
+83 SC2 0 tid=8940 base=0xffffff8028760000 win=0xffffff8028763cb0
+83 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+84 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+85 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+85 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+86 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+86 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+87 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+87 TDIAG t=83530902 type=10 a=3 b=0xffffff9393810cd0 c=0x4
+88 WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms

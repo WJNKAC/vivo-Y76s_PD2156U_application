@@ -26,7 +26,7 @@ OVERRIDE_FILE=${OVERRIDE:-}
 MISC_CHECK=${MISC_CHECK:-0}
 SOAK=${SOAK:-60}
 DST=/data/local/tmp/replay
-ok=0; rootfail=0; apatchfail=0
+ok=0; rootfail=0; apatchfail=0; unsafe=0
 i=1
 TRY_BID=""; TRY_UP=""; TRY_AEE_LINES=0
 
@@ -53,8 +53,29 @@ uptime_s() { dev 'cut -d. -f1 /proc/uptime' | tr -d '\r\n'; }
 bootreason() { dev 'getprop ro.boot.bootreason' | tr -d '\r\n'; }
 aee_lines() { dev 'wc -l < /data/vendor/aee_exp/db_history' | tr -d '\r\n'; }
 
+tdiag_from_files() {
+	TREAD=0; WINDOW=na; _found=0
+	for _f in "$@"; do
+		[ -f "$_f" ] || continue
+		_found=1
+		_n=$(grep -acE 'TREAD-ANOM|TREAD_ANOM' "$_f" 2>/dev/null); case "${_n:-}" in ''|*[!0-9]*) _n=0;; esac
+		TREAD=$((TREAD + _n))
+		_w=$(grep -aoE 'WINDOW_US=[0-9]+' "$_f" 2>/dev/null | tail -1 | cut -d= -f2 | tr -d '\r')
+		[ -n "$_w" ] && WINDOW="$_w"
+	done
+	[ "$_found" = "1" ] || TREAD=na
+}
+detect_unsafe_dir() {
+	_d="$1"
+	[ -f "$_d/dev_pstore_crash.txt" ] && grep -aqE 'cfi_check_fail|misc_open|stack-protector|Kernel stack is corrupted|__cfi_check_fail' "$_d/dev_pstore_crash.txt" 2>/dev/null && return 0
+	[ -f "$_d/aee_history_new.txt" ] && grep -aqE 'cfi_check_fail|misc_open|stack-protector|Kernel stack is corrupted' "$_d/aee_history_new.txt" 2>/dev/null && return 0
+	[ -f "$_d/dev_pstore_console_ramoops" ] && grep -aqE 'cfi_check_fail|misc_open|stack-protector|Kernel stack is corrupted' "$_d/dev_pstore_console_ramoops" 2>/dev/null && return 0
+	[ -f "$_d/class.txt" ] && grep -q 'ROOT-UNSAFE' "$_d/class.txt" && return 0
+	return 1
+}
+
 collect_failure() {
-	CLASS="$1"; OUT="$2"; TDIR="$RESDIR/try$i"
+	CLASS="$1"; OUT="$2"; TDIR="$RESDIR/try$i"; FAIL_CLASS="$CLASS"
 	mkdir -p "$TDIR"
 	cp "$OUT" "$TDIR/host_chain.log" 2>/dev/null
 	echo "$CLASS" > "$TDIR/class.txt"
@@ -152,6 +173,16 @@ collect_failure() {
 				fi
 			done
 		fi
+		# --- ROOT-UNSAFE reclassification for root-stage failures ---
+		case "$CLASS" in
+			ROOT-FAIL|ROOT-FAIL\(no-result\))
+				if detect_unsafe_dir "$TDIR"; then
+					CLASS="ROOT-UNSAFE"; FAIL_CLASS="ROOT-UNSAFE"
+					echo "ROOT-UNSAFE" > "$TDIR/class.txt"
+					sed -i.bak 's/^class=.*/class=ROOT-UNSAFE/' "$TDIR/failure.txt" 2>/dev/null || true
+					rm -f "$TDIR/failure.txt.bak"
+				fi;;
+		esac
 		# --- parse ghostlock failure state ---
 		SLIDE_HOST=$(grep -a '\[chain\] slide=' "$OUT" 2>/dev/null | tail -1 | sed 's/.*slide=//' | tr -d '\r')
 		SELC=$(ls -t "$TDIR"/dev_selc_*.log 2>/dev/null | head -1)
@@ -221,13 +252,27 @@ aee_flags() {
 
 verdict_fail() {
 	M1=$(grep -a '\[ab\] M1=' "$OUT" | tail -1 | sed 's/.*\[ab\] M1=//'); [ -z "$M1" ] && M1=na
-	CFI=0; MISC=0; NEWAEE=0; OTHER=0
+	CFI=0; MISC=0; NEWAEE=0; OTHER=0; STACK=0
 	TD="$RESDIR/try$i"
 	if [ -s "$TD/aee_history_new.txt" ]; then NEWAEE=1; aee_flags "$TD/aee_history_new.txt"; fi
 	[ -f "$TD/dev_pstore_crash.txt" ] && grep -aq 'cfi_check_fail' "$TD/dev_pstore_crash.txt" && CFI=1
 	[ -f "$TD/dev_pstore_crash.txt" ] && grep -aq 'misc_open' "$TD/dev_pstore_crash.txt" && MISC=1
-	if [ "$NEWAEE" = "1" ] && [ "$CFI" = "0" ] && [ "$MISC" = "0" ]; then OTHER=1; fi
-	echo "try$i: FAIL class=$1 m1=$M1 cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER" >> "$VERDICTS"
+	[ -f "$TD/dev_pstore_crash.txt" ] && grep -aqE 'stack-protector|Kernel stack is corrupted' "$TD/dev_pstore_crash.txt" && STACK=1
+	FAIL_CLASS="$1"
+	UNSAFE=0; ROOTF=FAIL
+	case "$1" in
+		ROOT-UNSAFE*) UNSAFE=1; ROOTF=UNSAFE;;
+		ROOT-FAIL*) ROOTF=FAIL;;
+		APATCH-FAIL*|LATE*) ROOTF=OK;;
+	esac
+	if [ "$UNSAFE" = "0" ] && case "$1" in ROOT-FAIL*) true;; *) false;; esac; then
+		if detect_unsafe_dir "$TD"; then CLASS2="ROOT-UNSAFE"; UNSAFE=1; ROOTF=UNSAFE; else CLASS2="$1"; fi
+	fi
+	[ -n "${CLASS2:-}" ] || CLASS2="$1"
+	[ -n "${FAIL_CLASS:-}" ] || FAIL_CLASS="$CLASS2"
+	tdiag_from_files "$TD"/dev_selc_*.log "$TD"/dev_tdiag_*.log "$TD"/host_chain.log
+	if [ "$NEWAEE" = "1" ] && [ "$CFI" = "0" ] && [ "$MISC" = "0" ] && [ "$STACK" = "0" ]; then OTHER=1; fi
+	echo "try$i: FAIL class=$CLASS2 m1=$M1 cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER stack=$STACK root=$ROOTF unsafe=$UNSAFE tread=$TREAD window=$WINDOW" >> "$VERDICTS"
 }
 
 # ---------- selftest ----------
@@ -265,6 +310,14 @@ while [ "$i" -le "$TRIES" ]; do
 	push_override
 	TRY_BID=$(bootid); TRY_UP=$(uptime_s); TRY_AEE_LINES=$(aee_lines)
 	OUT="$RESDIR/try${i}_chain.log"
+	# version / md5 metadata (A/B): host-side, no device ops
+	GBIN_T=""; [ -n "${OVERRIDE_FILE:-}" ] && [ -f "$OVERRIDE_FILE" ] && GBIN_T=$(sed -n 's/^GHOST_BIN=//p' "$OVERRIDE_FILE" | tail -1 | tr -d '\r')
+	[ -z "$GBIN_T" ] && GBIN_T=$(sed -n 's/^GHOST_BIN=//p' "$HERE/pack/ghost_env.base.sh" 2>/dev/null | tail -1)
+	[ -z "$GBIN_T" ] && GBIN_T=ghostlock_v5.73
+	GMD5_T=$(md5sum "$HERE/pack/$GBIN_T" 2>/dev/null | cut -d' ' -f1)
+	KMD5_T=$(sed -n 's/.*ko_md5=//p' "$RESDIR/try${i}_prep.log" 2>/dev/null | tail -1 | cut -d' ' -f1 | tr -d '\r')
+	AMMD5_T=$(sed -n 's/.*apd_md5=//p' "$RESDIR/try${i}_prep.log" 2>/dev/null | tail -1 | cut -d' ' -f1 | tr -d '\r')
+	echo "try$i: META ghost_bin=$GBIN_T ghost_md5=$GMD5_T ko_md5=$KMD5_T apd_md5=$AMMD5_T" >> "$VERDICTS"
 	"$ADB" -s "$SERIAL" shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev/null" > "$OUT" 2>&1
 	RES=$(grep -a 'CHAIN-RESULT=' "$OUT" | tail -1)
 	if echo "$RES" | grep -q 'CHAIN-RESULT=OK'; then
@@ -292,7 +345,8 @@ while [ "$i" -le "$TRIES" ]; do
 		pull_replay_ok
 		OTHER=0
 		if [ "$NEWAEE" = "1" ] && [ "$CFI" = "0" ] && [ "$MISC" = "0" ]; then OTHER=1; fi
-		echo "try$i: OK late=ok m1=$M1 m2=$M2 soak=$SOAKRES cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER reboot=$REB" >> "$VERDICTS"
+		tdiag_from_files "$RESDIR"/try${i}_art_selc_*.log "$RESDIR"/try${i}_art_tdiag_*.log
+		echo "try$i: OK late=ok m1=$M1 m2=$M2 soak=$SOAKRES cfi=$CFI miscopen=$MISC newaee=$NEWAEE other=$OTHER reboot=$REB root=OK unsafe=0 tread=$TREAD window=$WINDOW" >> "$VERDICTS"
 		GATE_FAIL=0
 		case "$M1" in OK) :;; *) [ "$MISC_CHECK" = "1" ] && GATE_FAIL=1;; esac
 		case "$M2" in OK) :;; *) [ "$MISC_CHECK" = "1" ] && GATE_FAIL=1;; esac
@@ -305,15 +359,24 @@ while [ "$i" -le "$TRIES" ]; do
 			echo "try$i: GATE-FAIL (m1=$M1 m2=$M2 soak=$SOAKRES cfi=$CFI miscopen=$MISC newaee=$NEWAEE reboot=$REB)"
 			collect_failure "LATE-OK-GATE-FAIL" "$OUT"
 		fi
+	elif echo "$RES" | grep -q 'CHAIN-RESULT=FAIL(root-unsafe'; then
+		echo "try$i: ROOT-UNSAFE ($RES)"; echo "try$i: ROOT-UNSAFE $RES" >> "$SUMMARY"; unsafe=$((unsafe + 1))
+		collect_failure "ROOT-UNSAFE" "$OUT"
+		verdict_fail "ROOT-UNSAFE"
 	elif echo "$RES" | grep -q 'CHAIN-RESULT=FAIL('; then
 		if echo "$RES" | grep -q 'CHAIN-RESULT=FAIL(late-'; then
 			echo "try$i: APATCH-FAIL ($RES)"; echo "try$i: APATCH-FAIL $RES" >> "$SUMMARY"; apatchfail=$((apatchfail + 1))
 			collect_failure "APATCH-FAIL" "$OUT"
 			verdict_fail "APATCH-FAIL"
 		else
-			echo "try$i: ROOT-FAIL ($RES)"; echo "try$i: ROOT-FAIL $RES" >> "$SUMMARY"; rootfail=$((rootfail + 1))
 			collect_failure "ROOT-FAIL" "$OUT"
-			verdict_fail "ROOT-FAIL"
+			if [ "${FAIL_CLASS:-}" = "ROOT-UNSAFE" ]; then
+				echo "try$i: ROOT-UNSAFE ($RES)"; echo "try$i: ROOT-UNSAFE $RES" >> "$SUMMARY"; unsafe=$((unsafe + 1))
+				verdict_fail "ROOT-UNSAFE"
+			else
+				echo "try$i: ROOT-FAIL ($RES)"; echo "try$i: ROOT-FAIL $RES" >> "$SUMMARY"; rootfail=$((rootfail + 1))
+				verdict_fail "ROOT-FAIL"
+			fi
 		fi
 	elif grep -aq '\[chain\] su_ns id: uid=0(root)' "$OUT" && grep -aq '\[late\]' "$OUT"; then
 		echo "try$i: APATCH-FAIL(no-result; device lost/reboot during APatch phase)"
@@ -321,22 +384,27 @@ while [ "$i" -le "$TRIES" ]; do
 		collect_failure "APATCH-FAIL(no-result)" "$OUT"
 		verdict_fail "APATCH-FAIL(no-result)"
 	else
-		echo "try$i: ROOT-FAIL(no-result; ghostlock crash/reboot)"
-		echo "try$i: ROOT-FAIL(no-result)" >> "$SUMMARY"; rootfail=$((rootfail + 1))
 		collect_failure "ROOT-FAIL(no-result)" "$OUT"
-		verdict_fail "ROOT-FAIL(no-result)"
+		if [ "${FAIL_CLASS:-}" = "ROOT-UNSAFE" ]; then
+			echo "try$i: ROOT-UNSAFE(no-result; ghostlock crash/reboot)"; echo "try$i: ROOT-UNSAFE(no-result)" >> "$SUMMARY"; unsafe=$((unsafe + 1))
+			verdict_fail "ROOT-UNSAFE(no-result)"
+		else
+			echo "try$i: ROOT-FAIL(no-result; ghostlock crash/reboot)"
+			echo "try$i: ROOT-FAIL(no-result)" >> "$SUMMARY"; rootfail=$((rootfail + 1))
+			verdict_fail "ROOT-FAIL(no-result)"
+		fi
 	fi
 	echo "  detail log: $OUT"
 	sleep 3
 	i=$((i + 1))
 done
 
-total=$((ok + rootfail + apatchfail))
+total=$((ok + rootfail + apatchfail + unsafe))
 rootok=$((ok + apatchfail))
 {
 	echo "================ APATCH-STATS ($TAG) ================"
 	cat "$SUMMARY"
-	echo "trials=$TRIES total=$total ok=$ok root_fail=$rootfail apatch_fail=$apatchfail"
+	echo "trials=$TRIES total=$total ok=$ok root_fail=$rootfail root_unsafe=$unsafe apatch_fail=$apatchfail"
 	[ "$total" -gt 0 ] && echo "overall_success_rate=$ok/$total"
 	[ "$rootok" -gt 0 ] && echo "apatch_side_success_given_root=$ok/$rootok"
 	echo "verdicts=$VERDICTS"

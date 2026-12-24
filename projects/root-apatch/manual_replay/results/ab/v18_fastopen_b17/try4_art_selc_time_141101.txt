@@ -1,0 +1,27 @@
+68 sprayed=0 (old spray disabled, using reference reclaim)
+68 KSP ok=1 (stack-probe handshake)
+69 KSP ok=1 (stack-probe handshake)
+70 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+70 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+71 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+71 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+72 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+73 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+73 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+74 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+74 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+75 SLIDE-OVERRIDE=0x4bc000000 (perf gave 0x4bc000000)
+76 CREDSTAMP stamp-sp=0xffffff80264b3bd0 expect(W-0x30)=0xffffff80264b3bd0
+76 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+77 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+77 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+78 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+78 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+79 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+80 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+80 GEO gate: W=0xffffff8026303ce0 uhid=0xffffff84c6610c88 sel=0xffffff84c657a558 ok=1
+81 WAITER_WCHAN=0
+81 FINM install: holding (sleep) 
+82 FINM install: holding (sleep) 
+83 FINM install: holding (sleep) 
+83 FINM install: holding (sleep) 

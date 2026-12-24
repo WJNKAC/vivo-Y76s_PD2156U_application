@@ -1,0 +1,10 @@
+===== try 1/1 =====
+  override: # O4: skip 50ms pre-open sleep + pre-open probes; also disable pre-open SNAP/FDS diagnostics (optional);unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS;GHOST_BIN=ghostlock_v5.80;KS_FASTHEAD=1;KS_STA
+try1: OK   (CHAIN-RESULT=OK daemon=8841 shx=8893 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_135953.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v18_fastopen/try1_chain.log
+================ APATCH-STATS (ab_v18_fastopen) ================
+try1: OK
+trials=1 total=1 ok=1 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=1/1
+apatch_side_success_given_root=1/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v18_fastopen/verdicts.txt

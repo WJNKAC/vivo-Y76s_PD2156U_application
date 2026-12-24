@@ -1,0 +1,11 @@
+try1: OK
+try2: OK
+== failure try3 class=ROOT-UNSAFE
+  rebooted=yes slide(host)=0x122ee00000 slide(selc)=0x122ee00000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 13:47:02 CST 2026,1,4445712
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try3: ROOT-UNSAFE(no-result)
+try4: OK
+try5: OK
+try6: OK
+try7: OK

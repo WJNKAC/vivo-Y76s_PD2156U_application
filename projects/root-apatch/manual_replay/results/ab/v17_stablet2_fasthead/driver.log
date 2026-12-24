@@ -1,0 +1,90 @@
+===== try 1/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8880 shx=8920 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_125402.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try1_chain.log
+===== try 2/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=8873 shx=8913 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_125644.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try2_chain.log
+===== try 3/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try3: OK   (CHAIN-RESULT=OK daemon=8862 shx=8906 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_125931.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try3_chain.log
+===== try 4/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try4: OK   (CHAIN-RESULT=OK daemon=8956 shx=8999 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_130217.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try4_chain.log
+===== try 5/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try5: OK   (CHAIN-RESULT=OK daemon=8499 shx=8537 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_130503.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try5_chain.log
+===== try 6/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try6: OK   (CHAIN-RESULT=OK daemon=8955 shx=8997 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_130749.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try6_chain.log
+===== try 7/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try7: OK   (CHAIN-RESULT=OK daemon=8890 shx=8933 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_131031.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try7_chain.log
+===== try 8/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try8: OK   (CHAIN-RESULT=OK daemon=8927 shx=8968 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_131317.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try8_chain.log
+===== try 9/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try9: OK   (CHAIN-RESULT=OK daemon=8910 shx=8951 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_131558.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try9_chain.log
+===== try 10/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try10: OK   (CHAIN-RESULT=OK daemon=8837 shx=8880 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_131844.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try10_chain.log
+===== try 11/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try11: OK   (CHAIN-RESULT=OK daemon=8957 shx=9000 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_132131.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try11_chain.log
+===== try 12/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try12: OK   (CHAIN-RESULT=OK daemon=8919 shx=8960 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_132416.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try12_chain.log
+===== try 13/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try13: OK   (CHAIN-RESULT=OK daemon=8488 shx=8532 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_132702.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try13_chain.log
+===== try 14/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try14: OK   (CHAIN-RESULT=OK daemon=8938 shx=8983 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_132948.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try14_chain.log
+===== try 15/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try15: OK   (CHAIN-RESULT=OK daemon=8855 shx=8896 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_133231.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try15_chain.log
+===== try 16/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try16: OK   (CHAIN-RESULT=OK daemon=8969 shx=9011 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_133520.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try16_chain.log
+===== try 17/17 =====
+  override: # O2+O3 final candidate: fasthead + relocate T to stable buffer; safe restore;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.79;KS_FASTHEAD=1;KS_STABLE_T=1;AB_MISC_M1=1;AB_TRACE=1;
+try17: OK   (CHAIN-RESULT=OK daemon=8879 shx=8921 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_133802.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/try17_chain.log
+================ APATCH-STATS (ab_v17_stablet2_fasthead) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+try5: OK
+try6: OK
+try7: OK
+try8: OK
+try9: OK
+try10: OK
+try11: OK
+try12: OK
+try13: OK
+try14: OK
+try15: OK
+try16: OK
+try17: OK
+trials=17 total=17 ok=17 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=17/17
+apatch_side_success_given_root=17/17
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v17_stablet2_fasthead/verdicts.txt

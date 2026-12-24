@@ -36,6 +36,11 @@ if [ -f "$RUNDIR/ghost_env.override" ]; then . "$RUNDIR/ghost_env.override"; OVR
 KS_SLIDE="$S"; KS_LOG="$LOG"; KS_MNTDIR="$MNT"; RD_DIR="$BASE"
 set +a
 echo "[chain] env: base$OVR"
+GHOST_BIN=${GHOST_BIN:-ghostlock_v5.73}
+case "$GHOST_BIN" in */*) echo "CHAIN-RESULT=FAIL(bad-ghost-bin)"; exit 1;; esac
+[ -x "$BASE/$GHOST_BIN" ] || { echo "CHAIN-RESULT=FAIL(no-ghost-bin:$GHOST_BIN)"; exit 1; }
+GHOST_MD5=$(md5sum "$BASE/$GHOST_BIN" 2>/dev/null | cut -d' ' -f1)
+echo "[chain] ghost_bin=$GHOST_BIN ghost_md5=${GHOST_MD5:-?}"
 
 TRACEPID=""
 if [ "${AB_TRACE:-0}" = "1" ]; then
@@ -52,13 +57,13 @@ fi
 GOREDIR=/dev/null
 [ "${AB_GHOST_OUT:-0}" = "1" ] && GOREDIR="$RUNDIR/ghost_out_$TS.log"
 (
-  "$BASE/ghostlock_v5.73" 0xFFFFFFE000000000 0xFFFFFFF000000000
+  "$BASE/$GHOST_BIN" 0xFFFFFFE000000000 0xFFFFFFF000000000
 ) > "$GOREDIR" 2>&1 &
 
 i=0
 while [ "$i" -lt 90 ]; do
   grep -aq 'daemon spawn' "$LOG" 2>/dev/null && break
-  if [ "$i" -ge 20 ] && ! pidof ghostlock_v5.73 >/dev/null 2>&1; then
+  if [ "$i" -ge 20 ] && ! pidof "$GHOST_BIN" >/dev/null 2>&1; then
     echo "[chain] ghostlock exited without daemon"; break
   fi
   i=$((i+1)); sleep 1
@@ -117,6 +122,17 @@ if [ "${AB_MISC_M1:-0}" = "1" ] && [ -f "$BASE/misc_check.sh" ]; then
   echo "MISC-CHECK=${M1RES:-FAIL(no-output)}" > "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
   chmod 644 "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
   echo "[ab] M1=${M1RES:-FAIL(no-output)}"
+  if [ "${M1RES:-FAIL(no-output)}" != "OK" ]; then
+    echo "CHAIN-RESULT=FAIL(root-unsafe) m1=${M1RES:-FAIL(no-output)} daemon=$DPID shx=$SHXP log=$LOG"
+    exit 1
+  fi
+else
+  if [ "${AB_MISC_M1:-0}" = "1" ]; then
+    echo "MISC-CHECK=FAIL(no-script)" > "$RUNDIR/ab_m1_$TS.txt" 2>/dev/null
+    echo "[ab] M1=FAIL(no-script)"
+    echo "CHAIN-RESULT=FAIL(root-unsafe) m1=FAIL(no-script) daemon=$DPID shx=$SHXP log=$LOG"
+    exit 1
+  fi
 fi
 
 # ---- official APD late-load: single entry apatch_start.sh (clean /data/adb) ----

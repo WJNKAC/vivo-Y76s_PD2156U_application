@@ -17,7 +17,7 @@ for v in "$@"; do
 	SERIAL="$SERIAL" TRIES="$TRIES" SOAK="$SOAK" OVERRIDE="$VAR" MISC_CHECK=1 RESDIR="$RD" TAG="ab_$v" sh "$HERE/stats.sh" > "$RD/driver.log" 2>&1
 	tail -4 "$RD/driver.log"
 	awk '
-	/^try[0-9]+: / {
+	/^try[0-9]+: (OK|FAIL)/ {
 		runs++
 		if ($0 ~ /: OK/) late++
 		if ($0 ~ /m1=OK/) m1++
@@ -28,7 +28,11 @@ for v in "$@"; do
 		if ($0 ~ /other=1/) oth++
 		if ($0 ~ /newaee=1/) na++
 		if ($0 ~ /: FAIL/) fail++
+		if ($0 ~ /unsafe=1/) unsafe++
+		if ($0 ~ /root=UNSAFE/) unsafe_root++
+		if (match($0, /tread=[0-9]+/)) { s=substr($0,RSTART+6,RLENGTH-6); tread+=s; tread_seen++ }
+		if (match($0, /window=[0-9]+/)) { s=substr($0,RSTART+7,RLENGTH-7); if (s+0>wmax) wmax=s+0; wseen++ }
 	}
-	END { printf("AB-SUMMARY runs=%d late_ok=%d fail=%d m1_ok=%d m2_ok=%d soak_ok=%d cfi=%d miscopen=%d other=%d newaee=%d\n", runs+0, late+0, fail+0, m1+0, m2+0, soak+0, cfi+0, mo+0, oth+0, na+0) }
+	END { printf("AB-SUMMARY runs=%d late_ok=%d fail=%d m1_ok=%d m2_ok=%d soak_ok=%d cfi=%d miscopen=%d other=%d newaee=%d unsafe=%d tread_anom=%d window_max_us=%s\n", runs+0, late+0, fail+0, m1+0, m2+0, soak+0, cfi+0, mo+0, oth+0, na+0, unsafe+0, tread+0, (wseen?wmax:"na")) }
 	' "$RD/verdicts.txt" 2>/dev/null | tee "$RD/ab_summary.txt"
 done

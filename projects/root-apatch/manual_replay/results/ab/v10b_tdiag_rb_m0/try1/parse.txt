@@ -1,0 +1,53 @@
+== failure try1 class=ROOT-UNSAFE
+slide(host)=0x46d000000 slide(selc)=0x46d000000 rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+FINM REBUILD2 nodes=41 ok=40 lastw=8/8
+FINM REBUILD2 rb head.next=0xffffff8477610c90 head.prev=0xffffff8470947aa8
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a243c70, g_W=0xffffff802a243ce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+FINM WALKORIG dup minor=122 'sspm'
+FINM WALKORIG dup minor=121 'mcupm'
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+FINM WALKORIG dup minor=117 'aed0'
+FINM WALKORIG dup minor=116 'aed1'
+FINM WALKORIG dup minor=115 'RT_Monitor'
+FINM WALKORIG dup minor=114 'mdp_sync'
+FINM WALKORIG dup minor=113 'cpu_loading'
+FINM WALKORIG dup minor=112 'gbe'
+FINM WALKORIG dup minor=111 'handshake_access'
+FINM WALKORIG dup minor=110 'filedelete'
+FINM WALKORIG dup minor=200 'tun'
+FINM WALKORIG dup minor=223 'uinput'
+FINM WALKORIG dup minor=236 'device-mapper'
+FINM WALKORIG dup minor=108 'misc-sd'
+FINM WALKORIG dup minor=239 'uhid'
+FINM WALKORIG skip node=0xffffff8477611718 minor=0
+FINM WALKORIG dup minor=106 'alarm'
+FINM WALKORIG dup minor=103 'smartpa'
+FINM WALKORIG dup minor=102 'usip'
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+FINM WALKORIG dup minor=95 'mtp_usb'
+FINM WALKORIG added=11 nn=41
+FINM REBUILD2 nodes=41 ok=40 lastw=8/8
+FINM REBUILD2 rb head.next=0xffffff8477610c90 head.prev=0xffffff8470947aa8
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:00:31 CST 2026,1,4383863
+-- pstore crash grep --
+1754:[   88.199298]  (0)[8742:ghostlock_v5.74]Unable to handle kernel paging request at virtual address 76583e00
+1764:[   88.199385] -(0)[8742:ghostlock_v5.74]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1769-[   88.199447] -(0)[8742:ghostlock_v5.74]CPU: 0 PID: 8742 Comm: ghostlock_v5.74 Tainted: P S      W  O    4.14.186+ #1
+1772:[   88.199472] -(0)[8742:ghostlock_v5.74]pc : __cfi_check_fail+0x8/0x38
+1773-[   88.199481] -(0)[8742:ghostlock_v5.74]lr : __cfi_check+0x5d22c/0x68764
+1915:[   88.201153] -(0)[8742:ghostlock_v5.74] __cfi_check_fail+0x8/0x38
+1916-[   88.201172] -(0)[8742:ghostlock_v5.74] __cfi_check+0x5d22c/0x68764

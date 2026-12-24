@@ -1,0 +1,449 @@
+154-[   83.427406]  (5)[1520:kworker/u16:12]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+155-[   83.428883]  (5)[1520:kworker/u16:12]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[123306,123306],ntc_volt=[1864,1864],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+156:[   83.496659]  (0)[8724:ghostlock_v5.78]Unable to handle kernel paging request at virtual address 19383e00
+157-[   83.496690]  (0)[8724:ghostlock_v5.78]Mem abort info:
+158-[   83.496708]  (0)[8724:ghostlock_v5.78]  Exception class = DABT (current EL), IL = 32 bits
+159-[   83.496724]  (0)[8724:ghostlock_v5.78]  SET = 0, FnV = 0
+160-[   83.496739]  (0)[8724:ghostlock_v5.78]  EA = 0, S1PTW = 0
+161-[   83.496752]  (0)[8724:ghostlock_v5.78]Data abort info:
+162-[   83.496767]  (0)[8724:ghostlock_v5.78]  ISV = 0, ISS = 0x00000006
+163-[   83.496782]  (0)[8724:ghostlock_v5.78]  CM = 0, WnR = 0
+164-[   83.496801]  (0)[8724:ghostlock_v5.78]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000cdbce7c6
+165-[   83.496817]  (0)[8724:ghostlock_v5.78][0000000019383e00] *pgd=000000025679c003, *pud=000000025679c003, *pmd=0000000000000000
+166:[   83.496849] -(0)[8724:ghostlock_v5.78]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+167-[   83.496867] -(0)[8724:ghostlock_v5.78]disable aee kernel api
+168-[   83.496873] -(0)[8724:ghostlock_v5.78]Kernel Offset: 0x180fe00000 from 0xffffff8008000000
+169-[   83.496898] -(0)[8724:ghostlock_v5.78]PHYS_OFFSET: 0xffffffee00000000
+170-[   83.496913] -(0)[8724:ghostlock_v5.78]Modules linked in: wlan_drv_gen4m ffffff981678a000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff981677c000           (null) 32768 0 (O) gps_drv ffffff9816754000           (null) 126976 0 (O) fmradio_drv ffffff98166f9000           (null) 299008 0 (O) bt_drv ffffff98166e4000           (null) 49152 0 (O) wmt_drv ffffff981654d000           (null) 1380352 0 (O) fpsgo ffffff9816481000           (null) 815104 0 (PO) kheaders ffffff981612f000           (null) 3334144 0 
+171-[   83.497010] -(0)[8724:ghostlock_v5.78]CPU: 0 PID: 8724 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+172-[   83.497025] -(0)[8724:ghostlock_v5.78]Hardware name: MT6833V/ZA (DT)
+173-[   83.497043] -(0)[8724:ghostlock_v5.78]task: 00000000918fb273 task.stack: 00000000e6894095
+174:[   83.497070] -(0)[8724:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+175-[   83.497092] -(0)[8724:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+176-[   83.497108] -(0)[8724:ghostlock_v5.78]sp : ffffff80250a3d40 pstate : 20400145
+177-[   83.497124] -(0)[8724:ghostlock_v5.78]x29: ffffff80250a3d40 x28: ffffffd3a6198f80 
+178-[   83.497148] -(0)[8724:ghostlock_v5.78]x27: ffffff98199a5000 x26: 0000000000000043 
+179-[   83.497171] -(0)[8724:ghostlock_v5.78]x25: 00000000000001b3 x24: 0000000000000015 
+180-[   83.497194] -(0)[8724:ghostlock_v5.78]x23: ffffff9817f90000 x22: ffffffd3a6198f80 
+181-[   83.497217] -(0)[8724:ghostlock_v5.78]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+182-[   83.497240] -(0)[8724:ghostlock_v5.78]x19: 0000000019383e00 x18: 0000000000000000 
+183-[   83.497262] -(0)[8724:ghostlock_v5.78]x17: 000000000000000f x16: ffffff981936e080 
+184-[   83.497285] -(0)[8724:ghostlock_v5.78]x15: 0000000000000000 x14: 0000000000000000 
+185-[   83.497308] -(0)[8724:ghostlock_v5.78]x13: 0000007feabc6e62 x12: 0000000000000000 
+186-[   83.497330] -(0)[8724:ghostlock_v5.78]x11: 0000015103e903e9 x10: 0000015203e903e9 
+187-[   83.497353] -(0)[8724:ghostlock_v5.78]x9 : ffffff981612f000 x8 : 0000001a00000099 
+188-[   83.497375] -(0)[8724:ghostlock_v5.78]x7 : 0000000000000000 x6 : 0000000000000000 
+189-[   83.497398] -(0)[8724:ghostlock_v5.78]x5 : 0000000000000000 x4 : 0000000000000008 
+190-[   83.497420] -(0)[8724:ghostlock_v5.78]x3 : ffffff80250a3e80 x2 : 0000000000000008 
+191-[   83.497441] -(0)[8724:ghostlock_v5.78]x1 : 0000000019383e00 x0 : 0000000000000008 
+192-[   83.497458] -(0)[8724:ghostlock_v5.78]
+193-[   83.497458] PC: 0xffffff98181b6164:
+194-[   83.497469] -(0)[8724:ghostlock_v5.78]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+195-[   83.497490] -(0)[8724:ghostlock_v5.78]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+196-[   83.497505] -(0)[8724:ghostlock_v5.78]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+197-[   83.497518] -(0)[8724:ghostlock_v5.78]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+198-[   83.497531] -(0)[8724:ghostlock_v5.78]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+199-[   83.497543] -(0)[8724:ghostlock_v5.78]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+200-[   83.497556] -(0)[8724:ghostlock_v5.78]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+201-[   83.497568] -(0)[8724:ghostlock_v5.78]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+202-[   83.497581] -(0)[8724:ghostlock_v5.78]
+203-[   83.497581] LR: 0xffffff9817fed1ac:
+204-[   83.497586] -(0)[8724:ghostlock_v5.78]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+205-[   83.497598] -(0)[8724:ghostlock_v5.78]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+206-[   83.497611] -(0)[8724:ghostlock_v5.78]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+207-[   83.497623] -(0)[8724:ghostlock_v5.78]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+208-[   83.497635] -(0)[8724:ghostlock_v5.78]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+209-[   83.497648] -(0)[8724:ghostlock_v5.78]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+210-[   83.497660] -(0)[8724:ghostlock_v5.78]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+211-[   83.497672] -(0)[8724:ghostlock_v5.78]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+212-[   83.497685] -(0)[8724:ghostlock_v5.78]
+213-[   83.497685] SP: 0xffffff80250a3cc0:
+214-[   83.497690] -(0)[8724:ghostlock_v5.78]3cc0  00000015 00000000 000001b3 00000000 00000043 00000000 199a5000 ffffff98
+--
+315-[   83.498707] -(0)[8724:ghostlock_v5.78] do_mem_abort+0x70/0x13c
+316-[   83.498713] -(0)[8724:ghostlock_v5.78] el1_da+0x20/0x38
+317:[   83.498718] -(0)[8724:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+318-[   83.498723] -(0)[8724:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+319-[   83.498730] -(0)[8724:ghostlock_v5.78] __vfs_read+0x178/0x1a0
+320-[   83.498735] -(0)[8724:ghostlock_v5.78] vfs_read+0xb8/0x150
+321-[   83.498741] -(0)[8724:ghostlock_v5.78] SyS_pread64+0x78/0xb8
+322-[   83.498746] -(0)[8724:ghostlock_v5.78] el0_irq_naked+0x318/0x3ac
+323-[   83.498817] -(0)[8724:ghostlock_v5.78]mrdump: cpu[0] tsk:00000000918fb273 ti:00000000e6894095
+324-[   83.498932] -(0)[8724:ghostlock_v5.78][msdc]====== Null msdc0, dump skipped ======
+325-[   83.498937] -(0)[8724:ghostlock_v5.78][msdc]====== msdc1 dump ======
+326-[   83.498942] -(0)[8724:ghostlock_v5.78]mrdump: add MSDC:0xffffff981b00b024 sz:0x0 failed
+327-[   83.500248] -(0)[8724:ghostlock_v5.78]ufshcd bootdevice: cmd history on
+328-[   83.503170] -(0)[8724:ghostlock_v5.78]mrdump: add CCCI:0xffffffd5313b8000 sz:0x0 failed
+329-[   83.503177] -(0)[8724:ghostlock_v5.78]mrdump: add MD:0xffffffd530c00000 sz:0x0 failed
+330-[   83.503182] -(0)[8724:ghostlock_v5.78]mrdump: add ADSP:0xffffffd530c00000 sz:0x0 failed
+331-[   83.503394] -(0)[8724:ghostlock_v5.78]exception reboot
+332-[   83.503533] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: mode=0x3
+333-[   83.507958] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: compatible node found: toprgu
+334-[   83.508109] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: wdt_mode=0x7d
+335-[   83.508239] -(0)[8724:ghostlock_v5.78]****************dump wdt reg start*************
+336-[   83.508369] -(0)[8724:ghostlock_v5.78]MTK_WDT_MODE:0x7d
+337-[   83.508495] -(0)[8724:ghostlock_v5.78]MTK_WDT_LENGTH:0xffe0
+338-[   83.508621] -(0)[8724:ghostlock_v5.78]MTK_WDT_RESTART:0x0
+339-[   83.508746] -(0)[8724:ghostlock_v5.78]MTK_WDT_STATUS:0x0
+340-[   83.508871] -(0)[8724:ghostlock_v5.78]MTK_WDT_INTERVAL:0xfff
+341-[   83.508995] -(0)[8724:ghostlock_v5.78]MTK_WDT_SWRST:0x0
+342-[   83.509119] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG:0x0
+343-[   83.509246] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG2:0x6c002000
+344-[   83.509373] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_MODE:0x3f00f2
+345-[   83.509512] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+346-[   83.509664] -(0)[8724:ghostlock_v5.78]MTK_WDT_EXT_REQ_CON:0x0
+347-[   83.509816] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL:0x0
+348-[   83.509968] -(0)[8724:ghostlock_v5.78]MTK_WDT_LATCH_CTL:0x21e71
+349-[   83.510120] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL2:0x0
+350-[   83.510271] -(0)[8724:ghostlock_v5.78]MTK_WDT_COUNTER:0xfffbb
+351-[   83.510416] -(0)[8724:ghostlock_v5.78]MTK_WDT_LAST_KICKED
+352-[   83.510643] -(0)[8724:ghostlock_v5.78]<6>[304204077] mtk_wdt_probe+0x3a0/0x740
+353-[   83.510908] -(0)[8724:ghostlock_v5.78]<7>[2610159467] wdk_work_callback+0x274/0x3d8
+354-[   83.511168] -(0)[8724:ghostlock_v5.78]<7>[2621359390] kwdt_thread+0x388/0x5b4
+355-[   83.511425] -(0)[8724:ghostlock_v5.78]<0>[17709374811] kwdt_thread+0x388/0x5b4
+356-[   83.511647] -(0)[8724:ghostlock_v5.78]<7>[32809380462] kwdt_thread+0x388/0x5b4
+357-[   83.511865] -(0)[8724:ghostlock_v5.78]<3>[47909472113] kwdt_thread+0x388/0x5b4
+--
+388-[   88.469798] -(3)[4868:UpTunnelWorkThr] do_mem_abort+0x70/0x13c
+389-[   88.469802] -(3)[4868:UpTunnelWorkThr] el1_da+0x20/0x38
+390:[   88.469809] -(3)[4868:UpTunnelWorkThr] misc_open+0x48/0x190
+391-[   88.469815] -(3)[4868:UpTunnelWorkThr] chrdev_open+0x1d0/0x294
+392-[   88.469821] -(3)[4868:UpTunnelWorkThr] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+393-[   88.469826] -(3)[4868:UpTunnelWorkThr] path_openat+0xbd0/0x17f4
+394-[   88.469830] -(3)[4868:UpTunnelWorkThr] do_filp_open+0x74/0x11c
+395-[   88.469834] -(3)[4868:UpTunnelWorkThr] do_sys_open+0x138/0x284
+396-[   88.469838] -(3)[4868:UpTunnelWorkThr] SyS_openat+0x10/0x18
+397-[   88.469842] -(3)[4868:UpTunnelWorkThr] el0_irq_naked+0x370/0x3ac
+398-[   88.481328]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+399-[   88.481335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+400-[   88.546165] -(4)[1521:kworker/u16:13]mt635x_auxadc_read_raw: 1 callbacks suppressed
+401-[   88.546177]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f3, adc_result=2798
+402-[   88.547410]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x69f, adc_result=1862
+403-[   88.547719]  (4)[1521:kworker/u16:13]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[122825,122825],ntc_volt=[1862,1862],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+404-[   89.057466]  (5)[0:swapper/5][wlan][0]statsParsePktInfo:(TX INFO) <TX><IPv6> ICMPV6 packet
+405-[   89.057630]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <3972ms> Tput: 1472(0.001mbps) [665:3:66:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:1/256 [0:1:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+406-[   89.057637]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1225,1014,1006,0,957,46,1,10,0,0,0,0,0,0,8,0,2,0,0,10
+407-[   89.060695]  (5)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3079 us]
+408-[   89.060730] -(4)[8909:cut]mtk_axi_interrupt: 9 callbacks suppressed
+409-[   89.060734] -(5)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2417 0] T[184 184 184 / 1163 944 943 1162] R[1016 / 889] T_R[1 0 0 0]  R_R[0 0] Tok[1/1536] Rfb[2102/2102]
+410-[   89.060736] -(4)[8909:cut][wlan] In HIF ISR.
+411-[   89.112528]  (5)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+412-[   89.313322]  (3)[4868:UpTunnelWorkThr][ccci0/dpmaif][dpmaif_traffic_monitor_func] g_dp_uid_mask_count = 0
+413-[   89.488104]  (5)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x638, adc_result=699
+414-[   89.489638]  (4)[1530:AlarmManager]alarm_dev: alarm 2 set 91.947000000
+415-[   89.489644] -(4)[1530:AlarmManager]alarmtimer_enqueue, 91947000000
+416-[   89.505355]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+417-[   89.505362]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+418-[   89.649343]  (1)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[991 us]
+419-[   89.649532]  (2)[1729:main_thread][wlan][1729]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 00000000b7c5c3a6 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+420-[   89.795426]  (1)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+421-[   89.856697]  (4)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3055 us]
+422-[   89.908519]  (4)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+423-[   90.081428]  (4)[1085:kworker/u16:11][Thermal/TC/TA][wakeup_ta_algo] status: 0x1000
+424-[   90.529335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+425-[   90.529342]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+426-[   90.570864]  (2)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1028 us]
+427-[   90.570971]  (2)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2428 0] T[184 184 184 / 1166 946 946 1166] R[1032 / 895] T_R[0 0 0 0]  R_R[0 0] Tok[0/1536] Rfb[2090/2102]
+428-[   90.571068]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <1513ms> Tput: 2864(0.002mbps) [186:3:356:5][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+429-[   90.571075]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1244,1019,1022,0,968,49,1,12,0,0,0,0,0,0,8,0,4,0,0,12
+430-[   90.593349]  (5)[0:swapper/5][wlan][0]statsParseARPInfo:(TX INFO) ARP REQ SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[00:**:**:**:00:00]/[192.**.1.35], SeqNo: 41
+--
+947-[   83.427406]  (5)[1520:kworker/u16:12]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+948-[   83.428883]  (5)[1520:kworker/u16:12]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[123306,123306],ntc_volt=[1864,1864],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+949:[   83.496659]  (0)[8724:ghostlock_v5.78]Unable to handle kernel paging request at virtual address 19383e00
+950-[   83.496690]  (0)[8724:ghostlock_v5.78]Mem abort info:
+951-[   83.496708]  (0)[8724:ghostlock_v5.78]  Exception class = DABT (current EL), IL = 32 bits
+952-[   83.496724]  (0)[8724:ghostlock_v5.78]  SET = 0, FnV = 0
+953-[   83.496739]  (0)[8724:ghostlock_v5.78]  EA = 0, S1PTW = 0
+954-[   83.496752]  (0)[8724:ghostlock_v5.78]Data abort info:
+955-[   83.496767]  (0)[8724:ghostlock_v5.78]  ISV = 0, ISS = 0x00000006
+956-[   83.496782]  (0)[8724:ghostlock_v5.78]  CM = 0, WnR = 0
+957-[   83.496801]  (0)[8724:ghostlock_v5.78]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000cdbce7c6
+958-[   83.496817]  (0)[8724:ghostlock_v5.78][0000000019383e00] *pgd=000000025679c003, *pud=000000025679c003, *pmd=0000000000000000
+959:[   83.496849] -(0)[8724:ghostlock_v5.78]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+960-[   83.496867] -(0)[8724:ghostlock_v5.78]disable aee kernel api
+961-[   83.496873] -(0)[8724:ghostlock_v5.78]Kernel Offset: 0x180fe00000 from 0xffffff8008000000
+962-[   83.496898] -(0)[8724:ghostlock_v5.78]PHYS_OFFSET: 0xffffffee00000000
+963-[   83.496913] -(0)[8724:ghostlock_v5.78]Modules linked in: wlan_drv_gen4m ffffff981678a000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff981677c000           (null) 32768 0 (O) gps_drv ffffff9816754000           (null) 126976 0 (O) fmradio_drv ffffff98166f9000           (null) 299008 0 (O) bt_drv ffffff98166e4000           (null) 49152 0 (O) wmt_drv ffffff981654d000           (null) 1380352 0 (O) fpsgo ffffff9816481000           (null) 815104 0 (PO) kheaders ffffff981612f000           (null) 3334144 0 
+964-[   83.497010] -(0)[8724:ghostlock_v5.78]CPU: 0 PID: 8724 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+965-[   83.497025] -(0)[8724:ghostlock_v5.78]Hardware name: MT6833V/ZA (DT)
+966-[   83.497043] -(0)[8724:ghostlock_v5.78]task: 00000000918fb273 task.stack: 00000000e6894095
+967:[   83.497070] -(0)[8724:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+968-[   83.497092] -(0)[8724:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+969-[   83.497108] -(0)[8724:ghostlock_v5.78]sp : ffffff80250a3d40 pstate : 20400145
+970-[   83.497124] -(0)[8724:ghostlock_v5.78]x29: ffffff80250a3d40 x28: ffffffd3a6198f80 
+971-[   83.497148] -(0)[8724:ghostlock_v5.78]x27: ffffff98199a5000 x26: 0000000000000043 
+972-[   83.497171] -(0)[8724:ghostlock_v5.78]x25: 00000000000001b3 x24: 0000000000000015 
+973-[   83.497194] -(0)[8724:ghostlock_v5.78]x23: ffffff9817f90000 x22: ffffffd3a6198f80 
+974-[   83.497217] -(0)[8724:ghostlock_v5.78]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+975-[   83.497240] -(0)[8724:ghostlock_v5.78]x19: 0000000019383e00 x18: 0000000000000000 
+976-[   83.497262] -(0)[8724:ghostlock_v5.78]x17: 000000000000000f x16: ffffff981936e080 
+977-[   83.497285] -(0)[8724:ghostlock_v5.78]x15: 0000000000000000 x14: 0000000000000000 
+978-[   83.497308] -(0)[8724:ghostlock_v5.78]x13: 0000007feabc6e62 x12: 0000000000000000 
+979-[   83.497330] -(0)[8724:ghostlock_v5.78]x11: 0000015103e903e9 x10: 0000015203e903e9 
+980-[   83.497353] -(0)[8724:ghostlock_v5.78]x9 : ffffff981612f000 x8 : 0000001a00000099 
+981-[   83.497375] -(0)[8724:ghostlock_v5.78]x7 : 0000000000000000 x6 : 0000000000000000 
+982-[   83.497398] -(0)[8724:ghostlock_v5.78]x5 : 0000000000000000 x4 : 0000000000000008 
+983-[   83.497420] -(0)[8724:ghostlock_v5.78]x3 : ffffff80250a3e80 x2 : 0000000000000008 
+984-[   83.497441] -(0)[8724:ghostlock_v5.78]x1 : 0000000019383e00 x0 : 0000000000000008 
+985-[   83.497458] -(0)[8724:ghostlock_v5.78]
+986-[   83.497458] PC: 0xffffff98181b6164:
+987-[   83.497469] -(0)[8724:ghostlock_v5.78]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+988-[   83.497490] -(0)[8724:ghostlock_v5.78]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+989-[   83.497505] -(0)[8724:ghostlock_v5.78]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+990-[   83.497518] -(0)[8724:ghostlock_v5.78]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+991-[   83.497531] -(0)[8724:ghostlock_v5.78]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+992-[   83.497543] -(0)[8724:ghostlock_v5.78]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+993-[   83.497556] -(0)[8724:ghostlock_v5.78]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+994-[   83.497568] -(0)[8724:ghostlock_v5.78]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+995-[   83.497581] -(0)[8724:ghostlock_v5.78]
+996-[   83.497581] LR: 0xffffff9817fed1ac:
+997-[   83.497586] -(0)[8724:ghostlock_v5.78]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+998-[   83.497598] -(0)[8724:ghostlock_v5.78]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+999-[   83.497611] -(0)[8724:ghostlock_v5.78]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+1000-[   83.497623] -(0)[8724:ghostlock_v5.78]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+1001-[   83.497635] -(0)[8724:ghostlock_v5.78]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+1002-[   83.497648] -(0)[8724:ghostlock_v5.78]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+1003-[   83.497660] -(0)[8724:ghostlock_v5.78]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+1004-[   83.497672] -(0)[8724:ghostlock_v5.78]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+1005-[   83.497685] -(0)[8724:ghostlock_v5.78]
+1006-[   83.497685] SP: 0xffffff80250a3cc0:
+1007-[   83.497690] -(0)[8724:ghostlock_v5.78]3cc0  00000015 00000000 000001b3 00000000 00000043 00000000 199a5000 ffffff98
+--
+1108-[   83.498707] -(0)[8724:ghostlock_v5.78] do_mem_abort+0x70/0x13c
+1109-[   83.498713] -(0)[8724:ghostlock_v5.78] el1_da+0x20/0x38
+1110:[   83.498718] -(0)[8724:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+1111-[   83.498723] -(0)[8724:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+1112-[   83.498730] -(0)[8724:ghostlock_v5.78] __vfs_read+0x178/0x1a0
+1113-[   83.498735] -(0)[8724:ghostlock_v5.78] vfs_read+0xb8/0x150
+1114-[   83.498741] -(0)[8724:ghostlock_v5.78] SyS_pread64+0x78/0xb8
+1115-[   83.498746] -(0)[8724:ghostlock_v5.78] el0_irq_naked+0x318/0x3ac
+1116-[   83.498817] -(0)[8724:ghostlock_v5.78]mrdump: cpu[0] tsk:00000000918fb273 ti:00000000e6894095
+1117-[   83.498932] -(0)[8724:ghostlock_v5.78][msdc]====== Null msdc0, dump skipped ======
+1118-[   83.498937] -(0)[8724:ghostlock_v5.78][msdc]====== msdc1 dump ======
+1119-[   83.498942] -(0)[8724:ghostlock_v5.78]mrdump: add MSDC:0xffffff981b00b024 sz:0x0 failed
+1120-[   83.500248] -(0)[8724:ghostlock_v5.78]ufshcd bootdevice: cmd history on
+1121-[   83.503170] -(0)[8724:ghostlock_v5.78]mrdump: add CCCI:0xffffffd5313b8000 sz:0x0 failed
+1122-[   83.503177] -(0)[8724:ghostlock_v5.78]mrdump: add MD:0xffffffd530c00000 sz:0x0 failed
+1123-[   83.503182] -(0)[8724:ghostlock_v5.78]mrdump: add ADSP:0xffffffd530c00000 sz:0x0 failed
+1124-[   83.503394] -(0)[8724:ghostlock_v5.78]exception reboot
+1125-[   83.503533] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: mode=0x3
+1126-[   83.507958] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: compatible node found: toprgu
+1127-[   83.508109] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: wdt_mode=0x7d
+1128-[   83.508239] -(0)[8724:ghostlock_v5.78]****************dump wdt reg start*************
+1129-[   83.508369] -(0)[8724:ghostlock_v5.78]MTK_WDT_MODE:0x7d
+1130-[   83.508495] -(0)[8724:ghostlock_v5.78]MTK_WDT_LENGTH:0xffe0
+1131-[   83.508621] -(0)[8724:ghostlock_v5.78]MTK_WDT_RESTART:0x0
+1132-[   83.508746] -(0)[8724:ghostlock_v5.78]MTK_WDT_STATUS:0x0
+1133-[   83.508871] -(0)[8724:ghostlock_v5.78]MTK_WDT_INTERVAL:0xfff
+1134-[   83.508995] -(0)[8724:ghostlock_v5.78]MTK_WDT_SWRST:0x0
+1135-[   83.509119] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG:0x0
+1136-[   83.509246] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG2:0x6c002000
+1137-[   83.509373] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_MODE:0x3f00f2
+1138-[   83.509512] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+1139-[   83.509664] -(0)[8724:ghostlock_v5.78]MTK_WDT_EXT_REQ_CON:0x0
+1140-[   83.509816] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL:0x0
+1141-[   83.509968] -(0)[8724:ghostlock_v5.78]MTK_WDT_LATCH_CTL:0x21e71
+1142-[   83.510120] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL2:0x0
+1143-[   83.510271] -(0)[8724:ghostlock_v5.78]MTK_WDT_COUNTER:0xfffbb
+1144-[   83.510416] -(0)[8724:ghostlock_v5.78]MTK_WDT_LAST_KICKED
+1145-[   83.510643] -(0)[8724:ghostlock_v5.78]<6>[304204077] mtk_wdt_probe+0x3a0/0x740
+1146-[   83.510908] -(0)[8724:ghostlock_v5.78]<7>[2610159467] wdk_work_callback+0x274/0x3d8
+1147-[   83.511168] -(0)[8724:ghostlock_v5.78]<7>[2621359390] kwdt_thread+0x388/0x5b4
+1148-[   83.511425] -(0)[8724:ghostlock_v5.78]<0>[17709374811] kwdt_thread+0x388/0x5b4
+1149-[   83.511647] -(0)[8724:ghostlock_v5.78]<7>[32809380462] kwdt_thread+0x388/0x5b4
+1150-[   83.511865] -(0)[8724:ghostlock_v5.78]<3>[47909472113] kwdt_thread+0x388/0x5b4
+--
+1181-[   88.469798] -(3)[4868:UpTunnelWorkThr] do_mem_abort+0x70/0x13c
+1182-[   88.469802] -(3)[4868:UpTunnelWorkThr] el1_da+0x20/0x38
+1183:[   88.469809] -(3)[4868:UpTunnelWorkThr] misc_open+0x48/0x190
+1184-[   88.469815] -(3)[4868:UpTunnelWorkThr] chrdev_open+0x1d0/0x294
+1185-[   88.469821] -(3)[4868:UpTunnelWorkThr] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+1186-[   88.469826] -(3)[4868:UpTunnelWorkThr] path_openat+0xbd0/0x17f4
+1187-[   88.469830] -(3)[4868:UpTunnelWorkThr] do_filp_open+0x74/0x11c
+1188-[   88.469834] -(3)[4868:UpTunnelWorkThr] do_sys_open+0x138/0x284
+1189-[   88.469838] -(3)[4868:UpTunnelWorkThr] SyS_openat+0x10/0x18
+1190-[   88.469842] -(3)[4868:UpTunnelWorkThr] el0_irq_naked+0x370/0x3ac
+1191-[   88.481328]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+1192-[   88.481335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+1193-[   88.546165] -(4)[1521:kworker/u16:13]mt635x_auxadc_read_raw: 1 callbacks suppressed
+1194-[   88.546177]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f3, adc_result=2798
+1195-[   88.547410]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x69f, adc_result=1862
+1196-[   88.547719]  (4)[1521:kworker/u16:13]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[122825,122825],ntc_volt=[1862,1862],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+1197-[   89.057466]  (5)[0:swapper/5][wlan][0]statsParsePktInfo:(TX INFO) <TX><IPv6> ICMPV6 packet
+1198-[   89.057630]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <3972ms> Tput: 1472(0.001mbps) [665:3:66:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:1/256 [0:1:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+1199-[   89.057637]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1225,1014,1006,0,957,46,1,10,0,0,0,0,0,0,8,0,2,0,0,10
+1200-[   89.060695]  (5)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3079 us]
+1201-[   89.060730] -(4)[8909:cut]mtk_axi_interrupt: 9 callbacks suppressed
+1202-[   89.060734] -(5)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2417 0] T[184 184 184 / 1163 944 943 1162] R[1016 / 889] T_R[1 0 0 0]  R_R[0 0] Tok[1/1536] Rfb[2102/2102]
+1203-[   89.060736] -(4)[8909:cut][wlan] In HIF ISR.
+1204-[   89.112528]  (5)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+1205-[   89.313322]  (3)[4868:UpTunnelWorkThr][ccci0/dpmaif][dpmaif_traffic_monitor_func] g_dp_uid_mask_count = 0
+1206-[   89.488104]  (5)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x638, adc_result=699
+1207-[   89.489638]  (4)[1530:AlarmManager]alarm_dev: alarm 2 set 91.947000000
+1208-[   89.489644] -(4)[1530:AlarmManager]alarmtimer_enqueue, 91947000000
+1209-[   89.505355]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+1210-[   89.505362]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+1211-[   89.649343]  (1)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[991 us]
+1212-[   89.649532]  (2)[1729:main_thread][wlan][1729]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 00000000b7c5c3a6 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+1213-[   89.795426]  (1)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+1214-[   89.856697]  (4)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3055 us]
+1215-[   89.908519]  (4)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+1216-[   90.081428]  (4)[1085:kworker/u16:11][Thermal/TC/TA][wakeup_ta_algo] status: 0x1000
+1217-[   90.529335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+1218-[   90.529342]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+1219-[   90.570864]  (2)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1028 us]
+1220-[   90.570971]  (2)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2428 0] T[184 184 184 / 1166 946 946 1166] R[1032 / 895] T_R[0 0 0 0]  R_R[0 0] Tok[0/1536] Rfb[2090/2102]
+1221-[   90.571068]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <1513ms> Tput: 2864(0.002mbps) [186:3:356:5][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+1222-[   90.571075]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1244,1019,1022,0,968,49,1,12,0,0,0,0,0,0,8,0,4,0,0,12
+1223-[   90.593349]  (5)[0:swapper/5][wlan][0]statsParseARPInfo:(TX INFO) ARP REQ SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[00:**:**:**:00:00]/[192.**.1.35], SeqNo: 41
+--
+1740-[   83.427406]  (5)[1520:kworker/u16:12]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f9, adc_result=2804
+1741-[   83.428883]  (5)[1520:kworker/u16:12]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[123306,123306],ntc_volt=[1864,1864],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+1742:[   83.496659]  (0)[8724:ghostlock_v5.78]Unable to handle kernel paging request at virtual address 19383e00
+1743-[   83.496690]  (0)[8724:ghostlock_v5.78]Mem abort info:
+1744-[   83.496708]  (0)[8724:ghostlock_v5.78]  Exception class = DABT (current EL), IL = 32 bits
+1745-[   83.496724]  (0)[8724:ghostlock_v5.78]  SET = 0, FnV = 0
+1746-[   83.496739]  (0)[8724:ghostlock_v5.78]  EA = 0, S1PTW = 0
+1747-[   83.496752]  (0)[8724:ghostlock_v5.78]Data abort info:
+1748-[   83.496767]  (0)[8724:ghostlock_v5.78]  ISV = 0, ISS = 0x00000006
+1749-[   83.496782]  (0)[8724:ghostlock_v5.78]  CM = 0, WnR = 0
+1750-[   83.496801]  (0)[8724:ghostlock_v5.78]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000cdbce7c6
+1751-[   83.496817]  (0)[8724:ghostlock_v5.78][0000000019383e00] *pgd=000000025679c003, *pud=000000025679c003, *pmd=0000000000000000
+1752:[   83.496849] -(0)[8724:ghostlock_v5.78]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+1753-[   83.496867] -(0)[8724:ghostlock_v5.78]disable aee kernel api
+1754-[   83.496873] -(0)[8724:ghostlock_v5.78]Kernel Offset: 0x180fe00000 from 0xffffff8008000000
+1755-[   83.496898] -(0)[8724:ghostlock_v5.78]PHYS_OFFSET: 0xffffffee00000000
+1756-[   83.496913] -(0)[8724:ghostlock_v5.78]Modules linked in: wlan_drv_gen4m ffffff981678a000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff981677c000           (null) 32768 0 (O) gps_drv ffffff9816754000           (null) 126976 0 (O) fmradio_drv ffffff98166f9000           (null) 299008 0 (O) bt_drv ffffff98166e4000           (null) 49152 0 (O) wmt_drv ffffff981654d000           (null) 1380352 0 (O) fpsgo ffffff9816481000           (null) 815104 0 (PO) kheaders ffffff981612f000           (null) 3334144 0 
+1757-[   83.497010] -(0)[8724:ghostlock_v5.78]CPU: 0 PID: 8724 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+1758-[   83.497025] -(0)[8724:ghostlock_v5.78]Hardware name: MT6833V/ZA (DT)
+1759-[   83.497043] -(0)[8724:ghostlock_v5.78]task: 00000000918fb273 task.stack: 00000000e6894095
+1760:[   83.497070] -(0)[8724:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+1761-[   83.497092] -(0)[8724:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+1762-[   83.497108] -(0)[8724:ghostlock_v5.78]sp : ffffff80250a3d40 pstate : 20400145
+1763-[   83.497124] -(0)[8724:ghostlock_v5.78]x29: ffffff80250a3d40 x28: ffffffd3a6198f80 
+1764-[   83.497148] -(0)[8724:ghostlock_v5.78]x27: ffffff98199a5000 x26: 0000000000000043 
+1765-[   83.497171] -(0)[8724:ghostlock_v5.78]x25: 00000000000001b3 x24: 0000000000000015 
+1766-[   83.497194] -(0)[8724:ghostlock_v5.78]x23: ffffff9817f90000 x22: ffffffd3a6198f80 
+1767-[   83.497217] -(0)[8724:ghostlock_v5.78]x21: 07ff5a213d37b1a6 x20: 0000000000000008 
+1768-[   83.497240] -(0)[8724:ghostlock_v5.78]x19: 0000000019383e00 x18: 0000000000000000 
+1769-[   83.497262] -(0)[8724:ghostlock_v5.78]x17: 000000000000000f x16: ffffff981936e080 
+1770-[   83.497285] -(0)[8724:ghostlock_v5.78]x15: 0000000000000000 x14: 0000000000000000 
+1771-[   83.497308] -(0)[8724:ghostlock_v5.78]x13: 0000007feabc6e62 x12: 0000000000000000 
+1772-[   83.497330] -(0)[8724:ghostlock_v5.78]x11: 0000015103e903e9 x10: 0000015203e903e9 
+1773-[   83.497353] -(0)[8724:ghostlock_v5.78]x9 : ffffff981612f000 x8 : 0000001a00000099 
+1774-[   83.497375] -(0)[8724:ghostlock_v5.78]x7 : 0000000000000000 x6 : 0000000000000000 
+1775-[   83.497398] -(0)[8724:ghostlock_v5.78]x5 : 0000000000000000 x4 : 0000000000000008 
+1776-[   83.497420] -(0)[8724:ghostlock_v5.78]x3 : ffffff80250a3e80 x2 : 0000000000000008 
+1777-[   83.497441] -(0)[8724:ghostlock_v5.78]x1 : 0000000019383e00 x0 : 0000000000000008 
+1778-[   83.497458] -(0)[8724:ghostlock_v5.78]
+1779-[   83.497458] PC: 0xffffff98181b6164:
+1780-[   83.497469] -(0)[8724:ghostlock_v5.78]6164  94466df5 aa1603e0 b5fffb80 d0ffeed7 910002f7 aa1503e0 aa1303e1 aa1403e2
+1781-[   83.497490] -(0)[8724:ghostlock_v5.78]6184  d63f02e0 a9434ff4 a94257f6 f9400bf7 a8c47bfd d65f03c0 d4210000 14000000
+1782-[   83.497505] -(0)[8724:ghostlock_v5.78]61a4  a9bf7bfd 910003fd b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508
+1783-[   83.497518] -(0)[8724:ghostlock_v5.78]61c4  8b080028 8b090101 912cbc00 97fc5600 d4210000 14000000 a9bf7bfd 910003fd
+1784-[   83.497531] -(0)[8724:ghostlock_v5.78]61e4  b9400028 b2648fe9 b000b9c0 aa0103e2 531e7508 927e6508 8b080028 8b090101
+1785-[   83.497543] -(0)[8724:ghostlock_v5.78]6204  912cbc00 97fc55f2 d4210000 14000000 a9be7bfd f9000bf3 910003fd aa0003e8
+1786-[   83.497556] -(0)[8724:ghostlock_v5.78]6224  34000501 90010373 b9471669 128002a0 340004c9 7101913f 54000480 aa0803e0
+1787-[   83.497568] -(0)[8724:ghostlock_v5.78]6244  94470ff7 35000420 90010368 b9871108 5299400a b987166b 5289ba69 72a7734a
+1788-[   83.497581] -(0)[8724:ghostlock_v5.78]
+1789-[   83.497581] LR: 0xffffff9817fed1ac:
+1790-[   83.497586] -(0)[8724:ghostlock_v5.78]d1ac  910f0108 14002d69 b0009c28 91092108 14002d66 d0009be8 91159108 14002d35
+1791-[   83.497598] -(0)[8724:ghostlock_v5.78]d1cc  d0009bc8 9115c108 14002d32 b0009be8 910a8108 14002d5d d0009be8 91139108
+1792-[   83.497611] -(0)[8724:ghostlock_v5.78]d1ec  14002d5a f0009bc8 91142108 14002d57 90009c08 91367108 14002d54 90009c48
+1793-[   83.497623] -(0)[8724:ghostlock_v5.78]d20c  910e7108 cb080028 93c80908 f100891f 5405aa03 f81f0ffe aa0203e0 940723ed
+1794-[   83.497635] -(0)[8724:ghostlock_v5.78]d22c  f84107fe d65f03c0 90009be8 91321108 14002d46 b0009bc8 911a6108 14002d43
+1795-[   83.497648] -(0)[8724:ghostlock_v5.78]d24c  d0009bc8 911e7108 14002d40 f0009bc8 912d1108 14002d3d f0009bc8 91139108
+1796-[   83.497660] -(0)[8724:ghostlock_v5.78]d26c  14002d3a d0009bc8 912f7108 14002d37 f0009be8 912dd108 14002d34 d0009be8
+1797-[   83.497672] -(0)[8724:ghostlock_v5.78]d28c  9122e108 14002d31 90009c08 910fc108 14002d00 90009be8 91175108 14002cfd
+1798-[   83.497685] -(0)[8724:ghostlock_v5.78]
+1799-[   83.497685] SP: 0xffffff80250a3cc0:
+1800-[   83.497690] -(0)[8724:ghostlock_v5.78]3cc0  00000015 00000000 000001b3 00000000 00000043 00000000 199a5000 ffffff98
+--
+1901-[   83.498707] -(0)[8724:ghostlock_v5.78] do_mem_abort+0x70/0x13c
+1902-[   83.498713] -(0)[8724:ghostlock_v5.78] el1_da+0x20/0x38
+1903:[   83.498718] -(0)[8724:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+1904-[   83.498723] -(0)[8724:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+1905-[   83.498730] -(0)[8724:ghostlock_v5.78] __vfs_read+0x178/0x1a0
+1906-[   83.498735] -(0)[8724:ghostlock_v5.78] vfs_read+0xb8/0x150
+1907-[   83.498741] -(0)[8724:ghostlock_v5.78] SyS_pread64+0x78/0xb8
+1908-[   83.498746] -(0)[8724:ghostlock_v5.78] el0_irq_naked+0x318/0x3ac
+1909-[   83.498817] -(0)[8724:ghostlock_v5.78]mrdump: cpu[0] tsk:00000000918fb273 ti:00000000e6894095
+1910-[   83.498932] -(0)[8724:ghostlock_v5.78][msdc]====== Null msdc0, dump skipped ======
+1911-[   83.498937] -(0)[8724:ghostlock_v5.78][msdc]====== msdc1 dump ======
+1912-[   83.498942] -(0)[8724:ghostlock_v5.78]mrdump: add MSDC:0xffffff981b00b024 sz:0x0 failed
+1913-[   83.500248] -(0)[8724:ghostlock_v5.78]ufshcd bootdevice: cmd history on
+1914-[   83.503170] -(0)[8724:ghostlock_v5.78]mrdump: add CCCI:0xffffffd5313b8000 sz:0x0 failed
+1915-[   83.503177] -(0)[8724:ghostlock_v5.78]mrdump: add MD:0xffffffd530c00000 sz:0x0 failed
+1916-[   83.503182] -(0)[8724:ghostlock_v5.78]mrdump: add ADSP:0xffffffd530c00000 sz:0x0 failed
+1917-[   83.503394] -(0)[8724:ghostlock_v5.78]exception reboot
+1918-[   83.503533] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: mode=0x3
+1919-[   83.507958] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: compatible node found: toprgu
+1920-[   83.508109] -(0)[8724:ghostlock_v5.78]wdt_arch_reset: wdt_mode=0x7d
+1921-[   83.508239] -(0)[8724:ghostlock_v5.78]****************dump wdt reg start*************
+1922-[   83.508369] -(0)[8724:ghostlock_v5.78]MTK_WDT_MODE:0x7d
+1923-[   83.508495] -(0)[8724:ghostlock_v5.78]MTK_WDT_LENGTH:0xffe0
+1924-[   83.508621] -(0)[8724:ghostlock_v5.78]MTK_WDT_RESTART:0x0
+1925-[   83.508746] -(0)[8724:ghostlock_v5.78]MTK_WDT_STATUS:0x0
+1926-[   83.508871] -(0)[8724:ghostlock_v5.78]MTK_WDT_INTERVAL:0xfff
+1927-[   83.508995] -(0)[8724:ghostlock_v5.78]MTK_WDT_SWRST:0x0
+1928-[   83.509119] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG:0x0
+1929-[   83.509246] -(0)[8724:ghostlock_v5.78]MTK_WDT_NONRST_REG2:0x6c002000
+1930-[   83.509373] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_MODE:0x3f00f2
+1931-[   83.509512] -(0)[8724:ghostlock_v5.78]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+1932-[   83.509664] -(0)[8724:ghostlock_v5.78]MTK_WDT_EXT_REQ_CON:0x0
+1933-[   83.509816] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL:0x0
+1934-[   83.509968] -(0)[8724:ghostlock_v5.78]MTK_WDT_LATCH_CTL:0x21e71
+1935-[   83.510120] -(0)[8724:ghostlock_v5.78]MTK_WDT_DEBUG_CTL2:0x0
+1936-[   83.510271] -(0)[8724:ghostlock_v5.78]MTK_WDT_COUNTER:0xfffbb
+1937-[   83.510416] -(0)[8724:ghostlock_v5.78]MTK_WDT_LAST_KICKED
+1938-[   83.510643] -(0)[8724:ghostlock_v5.78]<6>[304204077] mtk_wdt_probe+0x3a0/0x740
+1939-[   83.510908] -(0)[8724:ghostlock_v5.78]<7>[2610159467] wdk_work_callback+0x274/0x3d8
+1940-[   83.511168] -(0)[8724:ghostlock_v5.78]<7>[2621359390] kwdt_thread+0x388/0x5b4
+1941-[   83.511425] -(0)[8724:ghostlock_v5.78]<0>[17709374811] kwdt_thread+0x388/0x5b4
+1942-[   83.511647] -(0)[8724:ghostlock_v5.78]<7>[32809380462] kwdt_thread+0x388/0x5b4
+1943-[   83.511865] -(0)[8724:ghostlock_v5.78]<3>[47909472113] kwdt_thread+0x388/0x5b4
+--
+1974-[   88.469798] -(3)[4868:UpTunnelWorkThr] do_mem_abort+0x70/0x13c
+1975-[   88.469802] -(3)[4868:UpTunnelWorkThr] el1_da+0x20/0x38
+1976:[   88.469809] -(3)[4868:UpTunnelWorkThr] misc_open+0x48/0x190
+1977-[   88.469815] -(3)[4868:UpTunnelWorkThr] chrdev_open+0x1d0/0x294
+1978-[   88.469821] -(3)[4868:UpTunnelWorkThr] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+1979-[   88.469826] -(3)[4868:UpTunnelWorkThr] path_openat+0xbd0/0x17f4
+1980-[   88.469830] -(3)[4868:UpTunnelWorkThr] do_filp_open+0x74/0x11c
+1981-[   88.469834] -(3)[4868:UpTunnelWorkThr] do_sys_open+0x138/0x284
+1982-[   88.469838] -(3)[4868:UpTunnelWorkThr] SyS_openat+0x10/0x18
+1983-[   88.469842] -(3)[4868:UpTunnelWorkThr] el0_irq_naked+0x370/0x3ac
+1984-[   88.481328]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+1985-[   88.481335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+1986-[   88.546165] -(4)[1521:kworker/u16:13]mt635x_auxadc_read_raw: 1 callbacks suppressed
+1987-[   88.546177]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:VBIF, channel=11, adc_out=0x9f3, adc_result=2798
+1988-[   88.547410]  (4)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:BAT_TEMP, channel=3, adc_out=0x69f, adc_result=1862
+1989-[   88.547719]  (4)[1521:kworker/u16:13]BATTERY_LIB: battery_lib_get_tbat: tbat=206,res=[122825,122825],ntc_volt=[1862,1862],vol_cali=0,fg_r_value=50,fg_meter_res_value=100,
+1990-[   89.057466]  (5)[0:swapper/5][wlan][0]statsParsePktInfo:(TX INFO) <TX><IPv6> ICMPV6 packet
+1991-[   89.057630]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <3972ms> Tput: 1472(0.001mbps) [665:3:66:1][0:0:0:0][0:0:0:0][0:0:0:0] Pending:1/256 [0:1:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+1992-[   89.057637]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1225,1014,1006,0,957,46,1,10,0,0,0,0,0,0,8,0,2,0,0,10
+1993-[   89.060695]  (5)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3079 us]
+1994-[   89.060730] -(4)[8909:cut]mtk_axi_interrupt: 9 callbacks suppressed
+1995-[   89.060734] -(5)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2417 0] T[184 184 184 / 1163 944 943 1162] R[1016 / 889] T_R[1 0 0 0]  R_R[0 0] Tok[1/1536] Rfb[2102/2102]
+1996-[   89.060736] -(4)[8909:cut][wlan] In HIF ISR.
+1997-[   89.112528]  (5)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+1998-[   89.313322]  (3)[4868:UpTunnelWorkThr][ccci0/dpmaif][dpmaif_traffic_monitor_func] g_dp_uid_mask_count = 0
+1999-[   89.488104]  (5)[1521:kworker/u16:13]mt635x-auxadc mt635x-auxadc: name:CHIP_TEMP, channel=4, adc_out=0x638, adc_result=699
+2000-[   89.489638]  (4)[1530:AlarmManager]alarm_dev: alarm 2 set 91.947000000
+2001-[   89.489644] -(4)[1530:AlarmManager]alarmtimer_enqueue, 91947000000
+2002-[   89.505355]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+2003-[   89.505362]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+2004-[   89.649343]  (1)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[991 us]
+2005-[   89.649532]  (2)[1729:main_thread][wlan][1729]cnmTimerStartTimer:(CNM INFO) [WLAN-LP] Start timer 00000000b7c5c3a6 200 ms -handler(qmHandleReorderBubbleTimeout.cfi_jt [wlan_drv_gen4m])
+2006-[   89.795426]  (1)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+2007-[   89.856697]  (4)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[3055 us]
+2008-[   89.908519]  (4)[1730:hif_thread][wlan][1730]halSetFWOwn:(INIT INFO) FW OWN:1
+2009-[   90.081428]  (4)[1085:kworker/u16:11][Thermal/TC/TA][wakeup_ta_algo] status: 0x1000
+2010-[   90.529335]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 1 0 0 0 >
+2011-[   90.529342]  (2)[275:kworker/2:1]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 1 0 0 0 0 >
+2012-[   90.570864]  (2)[1730:hif_thread][wlan][1730]halSetDriverOwn:(INIT INFO) DRIVER OWN Done[1028 us]
+2013-[   90.570971]  (2)[1730:hif_thread][wlan][1730]kalDumpHifStats:(HAL INFO) I[2428 0] T[184 184 184 / 1166 946 946 1166] R[1032 / 895] T_R[0 0 0 0]  R_R[0 0] Tok[0/1536] Rfb[2090/2102]
+2014-[   90.571068]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) <1513ms> Tput: 2864(0.002mbps) [186:3:356:5][0:0:0:0][0:0:0:0][0:0:0:0] Pending:0/256 [0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[360:1367:3433] lv:0 th:3 fg:0x7
+2015-[   90.571075]  (5)[1729:main_thread][wlan][1729]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1244,1019,1022,0,968,49,1,12,0,0,0,0,0,0,8,0,4,0,0,12
+2016-[   90.593349]  (5)[0:swapper/5][wlan][0]statsParseARPInfo:(TX INFO) ARP REQ SRC MAC/IP[2e:**:**:**:97:e8]/[192.**.1.5], TAR MAC/IP[00:**:**:**:00:00]/[192.**.1.35], SeqNo: 41

@@ -1,0 +1,970 @@
+SNAP open fail errno=13
+PREFORK child=8727
+TDIAG logger on (ring=8192)
+EARLYMEM fd=600 errno=22
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8724 want_tid=8729 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8724 count=5461
+SCRATCH_MIN tid=8729 base=0xffffff8025f30000 win=0xffffff8025f33cb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8734
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8724 want_tid=8734 total=920 kern=920 n_tids=1
+PERFDBG   tid=8724 count=920
+PERFDBG pid=8724 want_tid=8734 total=26 kern=26 n_tids=1
+PERFDBG   tid=8724 count=26
+TDIAG TINFO g_W=0xffffff802597bce0 C=0xffffff802597bc70 T=0xffffff802597bca0 Tread=0xffffff802597bcb0
+CALIB K=0xfffffffffffffe40 masked=0xffffff8025978000 raw=0xffffff802597be70
+TDIAG t=69951515 type=30 a=0 b=0xffffff802597bce0 c=0xffffff802597bc70
+PERF stack_base=0xffffff8025978000  W=0xffffff802597bce0
+KSP ok=1 (stack-probe handshake)
+PERF top1=0x180fe00000/50  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff9817e81f58 minip_slide=0x180fe00000 (2MB-aligned=1) kn=512
+PERF slide=0x180fe00000 hits=50/512 CONFIDENT(minip-agree)
+SLIDE-OVERRIDE=0x180fe00000 (perf gave 0x180fe00000)
+TDIAG t=71497921 type=12 a=0 b=0xffffff981a410c88 c=0x8
+TDIAG t=71498711 type=10 a=1 b=0xffffff981a410c88 c=0x8
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff981a410c88 n=8
+UHID slot=0xffffff981a410c88
+MINEXP misc_list=0xffffff981a37a558 R=0xffffff8025f33cb0
+PERF misc_list=0xffffff981a37a558 minor=255
+TID 8724 state=[R ] wchan=0
+TID 8728 state=[S ] wchan=0
+TID 8729 state=[S ] wchan=do_select
+TID 8734 state=[S ] wchan=hrtimer_nanosleep
+TID 8735 state=[S ] wchan=rt_mutex_wait_proxy_lock
+SLIDE-READY 0x180fe00000 (waited 0ms)
+CSIP-TID tid=8806 total=2508 base=0xffffff8011fc0000 : 0xffffff981936bcac/4 0xffffff981910d3e4/2 0xffffff9818488858/2 0xffffff981849f700/2 0xffffff981849f878/2 0xffffff981849f968/2 0xffffff9818492d68/2 0xffffff9818492ebc/3
+CREDSTAMP-READBACK target=0xffffff8011fc3c00
+CREDSTAMP tid=8806 base=0xffffff8011fc0000 raw_sp=0 doipv6_sp=0xffffff8011fc3bd0 win=0xffffff8011fc3c00 (W=base+0x3C00; SP+0x30 should match)
+CSIP nips=512 : 0xffffff9819368df4/4 0xffffff9818126200/4 0xffffff98181239c0/6 0xffffff9818126f00/8 0xffffff9818222210/4 0xffffff9818222290/114
+  CSIP[0] ip=0xffffff9819368df4 sp? n=4
+  CSIP[1] ip=0xffffff9818126200 sp? n=4
+  CSIP[2] ip=0xffffff98181239c0 sp? n=6
+  CSIP[3] ip=0xffffff9818126f00 sp? n=8
+  CSIP[4] ip=0xffffff9818222210 sp? n=4
+  CSIP[5] ip=0xffffff9818222290 sp? n=114
+  CSIP[6] ip=0xffffff9818128540 sp? n=4
+  CSIP[7] ip=0xffffff98181272a8 sp? n=4
+  CSIP[8] ip=0xffffff9818127018 sp? n=4
+  CSIP[9] ip=0xffffff9817e84508 sp? n=6
+  CSIP[10] ip=0xffffff98181228fc sp? n=4
+  CSIP[11] ip=0xffffff98181260d0 sp? n=8
+  CSIP[12] ip=0xffffff98181271fc sp? n=4
+  CSIP[13] ip=0xffffff9817e84794 sp? n=70
+  CSIP[14] ip=0xffffff9818127224 sp? n=6
+  CSIP[15] ip=0xffffff9818128400 sp? n=8
+CREDSTAMP stamped win=0xffffff8011fc3c00 rc=-1 errno=99
+CSIP-TID tid=8806 total=126 base=0xffffff8011fc0000 : 0xffffff981935cfc0/12 0xffffff981935b4c8/3 0xffffff981935d008/8 0xffffff981935b558/7 0xffffff9817e844fc/5 0xffffff9817e89314/22 0xffffff9819351a20/10 0xffffff981807286c/2
+CREDSTAMP stamp-sp=0xffffff8011fc3bd0 expect(W-0x30)=0xffffff8011fc3bd0
+PERFDBG pid=8724 want_tid=8810 total=5463 kern=5463 n_tids=1
+PERFDBG   tid=8724 count=5463
+SC2 0 tid=8810 base=0xffffff8026088000 win=0xffffff802608bcb0
+PERFDBG pid=8724 want_tid=8811 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8724 count=5461
+SC2 1 tid=8811 base=0xffffff8026090000 win=0xffffff8026093cb0
+SC2 B=0xffffff802608bcb0 C=0xffffff8026093cb0
+M: go t=77854543
+REQUEUE-PRE waiter_waiting=1 waited=0ms
+W: gogot t=77855292
+M: req t=78105195
+M: futexpre fw=0 ft=0x221f fc=0x8000221e
+REQUEUE try=1 ret=-1 errno=35  -> EDEADLK (hit) t=78107404
+M: futexpost fw=0 ft=0x8000221f fc=0x8000221e hit=1 r=-1 eno=35
+WAKE waiter ret=-1 errno=22
+GEO gate: W=0xffffff802597bce0 uhid=0xffffff981a410c88 sel=0xffffff981a37a558 ok=1
+TDIAG t=78108695 type=10 a=2 b=0xffffff981a410cd0 c=0x4
+W: WAIT_REQUEUE_PI ret=-1 errno=110
+W: requeue_complete=1 spins=0 waiter_wait_ok=1
+WAITER UNLOCK chain ret=0 errno=110
+OWNER chain done ret=0 errno=0 chain_done=1
+WAITER wait owner_chain_done=1 (spins 0)
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802597bc70, g_W=0xffffff802597bce0 off=0x70)
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff981a2dbcb8
+STAGE0 uhid_slot=0xffffff981a410c88 R=0xffffff802597bcc0 KS_W13=- KS_W14=-
+EARLY-BR open fd=500 errno=35 stamp=0 ok (window healed) gap=4756390 us [open=77 cmd=4755157 paused=3]
+kread: pread fail r=-1 errno=29 fd=500
+EARLYFOPS2 uhid_slot=0xffffff981a410c88 fo=0 r=-1
+TDIAG t=82864619 type=2 a=0 b=0x1 c=0
+TDIAG t=82865325 type=1 a=1 b=0x2 c=0xffffff9819383be0
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+TDIAG t=82865574 type=2 a=3 b=0 c=0
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+TDIAG t=82866114 type=2 a=3 b=0x1 c=0x8
+CVERIFY C=0xffffff802597bc50 minor=0(r=-1) fops=0(r=-1) expect minor=239 fops=C+0x20=0xffffff802597bc70
+ARMED-WAIT-DONE w=0 armed=1
+TDIAG t=82867031 type=2 a=1 b=0 c=0
+TDIAG t=82867658 type=2 a=1 b=0x1 c=0
+forged=1 armed=1
+TDIAG t=82867927 type=2 a=2 b=0 c=0
+TDIAG t=82868430 type=2 a=2 b=0x1 c=0xffffffffffffffff
+WAITER_WCHAN=0
+TDIAG t=82868640 type=11 a=2 b=0 c=0
+TDIAG t=82869109 type=31 a=0 b=0xffffff802597bca0 c=0xffffff802597bce0
+TDIAG t=82869615 type=12 a=0 b=0xffffff981a410c88 c=0x8
+TDIAG t=82870116 type=10 a=3 b=0xffffff981a410c88 c=0x8
+TDIAG t=82870366 type=2 a=0 b=0x59 c=0
+TDIAG t=82870583 type=1 a=1 b=0x3 c=0xffffff9819383e00
+TDIAG t=82870800 type=2 a=1 b=0 c=0
+TDIAG t=82871018 type=2 a=1 b=0x1 c=0
+TDIAG t=82871244 type=2 a=2 b=0 c=0
+TDIAG t=82871442 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=82871639 type=11 a=3 b=0 c=0
+TDIAG t=82871836 type=25 a=1280 b=0 c=0
+TDIAG t=82872080 type=12 a=1 b=0xffffffffffffffff c=0x1d
+TDIAG t=82872555 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=82873131 type=10 a=4 b=0xffffff981a37a328 c=0x8
+TDIAG t=82873692 type=2 a=0 b=0x88 c=0
+TDIAG t=82875299 type=1 a=1 b=0x4 c=0xffffff9819383be0
+TDIAG t=82875499 type=2 a=1 b=0 c=0
+TDIAG t=82875696 type=2 a=1 b=0x1 c=0
+TDIAG t=82875893 type=2 a=2 b=0 c=0
+TDIAG t=82876115 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=82876664 type=11 a=4 b=0 c=0
+TDIAG t=82877210 type=13 a=1 b=0xffffffffffffffff c=0x1d
+TDIAG t=82877456 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=82877686 type=10 a=5 b=0xffffff981a37a328 c=0x8
+TDIAG t=82877916 type=2 a=0 b=0x188 c=0
+TDIAG t=82878165 type=1 a=1 b=0x5 c=0xffffff9819383be0
+TDIAG t=82878386 type=2 a=1 b=0 c=0
+TDIAG t=82878584 type=2 a=1 b=0x1 c=0
+TDIAG t=82878781 type=2 a=2 b=0 c=0
+TDIAG t=82878978 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=82879332 type=11 a=5 b=0 c=0
+TDIAG t=82879902 type=13 a=1 b=0xffffffffffffffff c=0x1d
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+PRE-TRIGGER-HEAL st=0 ok
+TDIAG t=83370967 type=10 a=6 b=0xffffff981a410cd0 c=0x4
+TRIGGER stage=0 armed=1
+TDIAG t=83373326 type=2 a=0 b=0x5efb3 c=0
+sched_setattr[NORMAL n0] ret=0 errno=0
+TDIAG t=83373961 type=1 a=1 b=0x6 c=0xffffff9819383be0
+TDIAG t=83374503 type=2 a=1 b=0 c=0
+TDIAG t=83374740 type=2 a=1 b=0x1 c=0
+TDIAG t=83374965 type=2 a=2 b=0 c=0
+TDIAG t=83375297 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83375914 type=11 a=6 b=0 c=0
+TDIAG t=83377458 type=10 a=7 b=0xffffff981a410cd0 c=0x4
+TDIAG t=83377738 type=2 a=0 b=0x60051 c=0
+TDIAG t=83377979 type=1 a=1 b=0x7 c=0xffffff9819383be0
+TDIAG t=83378216 type=2 a=1 b=0 c=0
+TDIAG t=83378451 type=2 a=1 b=0x1 c=0
+TDIAG t=83378688 type=2 a=2 b=0 c=0
+TDIAG t=83378910 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83379153 type=11 a=7 b=0 c=0
+BRIDGE0 open /dev/uhid fd=11 errno=0
+TDIAG t=83425189 type=10 a=8 b=0xffffff981a410cd0 c=0x4
+TDIAG t=83426414 type=2 a=0 b=0x71fcf c=0
+BRIDGE0 earlyheal w=8 h1=0xffffff981a410ca0
+TDIAG t=83426620 type=1 a=1 b=0x8 c=0xffffff9819383be0
+TDIAG t=83427032 type=2 a=1 b=0 c=0
+FINM uhid_fops orig=0xffffff9819aa1c10
+TDIAG t=83427196 type=2 a=1 b=0x1 c=0
+TDIAG t=83427750 type=2 a=2 b=0 c=0
+TDIAG t=83427970 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83428717 type=11 a=8 b=0 c=0
+FINM preload ko=0x4273520 size=86352
+FINM after-preloadTDIAG t=83429217 type=10 a=9 b=0xffffff981a410cd0 c=0x4
+TDIAG t=83430024 type=2 a=0 b=0x72015 c=0
+
+TDIAG t=83430285 type=1 a=1 b=0x9 c=0xffffff9819383be0
+TDIAG t=83430769 type=2 a=1 b=0 c=0
+FINM heal1-enter
+TDIAG t=83431002 type=2 a=1 b=0x1 c=0
+TDIAG t=83431787 type=2 a=2 b=0 c=0
+FINM heal1 skipped (KS_NOHEAL1)
+TDIAG t=83432087 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83432811 type=11 a=9 b=0 c=0
+FINM heal1-done
+FINM perm-enter
+TDIAG t=83434165 type=20 a=256 b=0xffffff802597bca0 c=0
+TDIAG t=83435420 type=10 a=10 b=0xffffff802597bca0 c=0xb8
+G1STAMP rc=0
+TDIAG t=83435561 type=2 a=0 b=0x72908 c=0
+TDIAG t=83435939 type=1 a=1 b=0xa c=0xffffff9819383e00
+PERM-HEAL ok
+TDIAG t=83436099 type=2 a=1 b=0 c=0
+TDIAG t=83439793 type=2 a=1 b=0x1 c=0
+FINM perm va=0xffffff9819b02af8 pa_i=0xffffffd53fffa810 pte_i=0x60000041d02f93 g1=0xffffffee00000000
+TDIAG t=83440068 type=2 a=2 b=0 c=0
+TDIAG t=83440549 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM perm linva=0xffffffd241d02000 pa_l=0xffffffd53fff4810 pte_l=0x60000041d02f93
+TDIAG t=83440751 type=11 a=10 b=0 c=0
+TDIAG t=83441163 type=20 a=256 b=0xffffff802597bca0 c=0xb8
+FINM perm pte un-ro w1=8 w2=8
+FINM perm write enforcing(byte+1)=0 via lin -> 1
+TDIAG t=83441291 type=22 a=256 b=0xffffff9819383e00 c=0xffffff9819380cc8
+TDIAG t=83442336 type=23 a=256 b=0 c=0
+FINM perm state bytes=0x1010101000000 r=8 (init byte3=1)
+TDIAG t=83442601 type=13 a=0 b=0xffffff802597bc98 c=0x8
+TDIAG t=83443124 type=10 a=11 b=0xffffff802597bc98 c=0x8
+FINM perm enforce now='0'
+TDIAG t=83443371 type=2 a=0 b=0x72947 c=0
+TDIAG t=83443779 type=1 a=1 b=0xb c=0xffffff9819383be0
+FINM panic_on_oops=0
+TDIAG t=83443925 type=2 a=1 b=0 c=0
+TDIAG t=83445231 type=2 a=1 b=0x1 c=0
+FINM perm ok, continuing
+TDIAG t=83445485 type=2 a=2 b=0 c=0
+TDIAG t=83446387 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM node0=0xffffffd3cd307188
+FINM rq-pco cpu=0 base=0x3d261b9000
+TDIAG t=83446547 type=11 a=11 b=0 c=0
+TDIAG t=83447069 type=13 a=1 b=0x8 c=0
+FINM rq-cur cpu=0 rq=0xffffffd53fe61c40 cur=0xffffff981a2cd900
+TDIAG t=83448056 type=20 a=257 b=0xffffff802597bca0 c=0
+TDIAG t=83448975 type=10 a=12 b=0xffffff802597bca0 c=0xb8
+FINM rq-cur cpu=0 comm='swapper/' (no match)
+FINM rq-pco cpu=1 base=0x3d261d0000
+TDIAG t=83449114 type=2 a=0 b=0x72c2e c=0
+FINM rq-cur cpu=1 rq=0xffffffd53fe78c40 cur=0xffffffd5321a4d80
+TDIAG t=83450241 type=1 a=1 b=0xc c=0xffffff9819383e00
+TDIAG t=83450702 type=2 a=1 b=0 c=0
+FINM rq-cur cpu=1 comm='swapper/' (no match)
+TDIAG t=83450839 type=2 a=1 b=0x1 c=0
+TDIAG t=83451213 type=2 a=2 b=0 c=0
+FINM rq-pco cpu=2 base=0x3d261e7000
+TDIAG t=83451351 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM rq-cur cpu=2 rq=0xffffffd53fe8fc40 cur=0xffffffd5321a5d00
+TDIAG t=83451778 type=11 a=12 b=0 c=0
+TDIAG t=83452595 type=20 a=257 b=0xffffff802597bca0 c=0xb8
+FINM rq-cur cpu=2 comm='swapper/' (no match)
+TDIAG t=83453203 type=22 a=257 b=0xffffff9819383e00 c=0xffffff9819380cc8
+TDIAG t=83453659 type=23 a=257 b=0 c=0
+FINM rq-pco cpu=3 base=0x3d261fe000
+TDIAG t=83453796 type=12 a=0 b=0xffffff981a410c88 c=0x8
+TDIAG t=83454174 type=10 a=13 b=0xffffff981a410c88 c=0x8
+FINM rq-cur cpu=3 rq=0xffffffd53fea6c40 cur=0xffffffd5321a3e00
+TDIAG t=83454308 type=2 a=0 b=0x72c3a c=0
+TDIAG t=83454670 type=1 a=1 b=0xd c=0xffffff9819383e00
+FINM rq-cur cpu=3 comm='swapper/' (no match)
+TDIAG t=83454805 type=2 a=1 b=0 c=0
+TDIAG t=83455161 type=2 a=1 b=0x1 c=0
+FINM rq-pco cpu=4 base=0x3d26215000
+TDIAG t=83455304 type=2 a=2 b=0 c=0
+TDIAG t=83455644 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM rq-cur cpu=4 rq=0xffffffd53febdc40 cur=0xffffffd5321a6c80
+TDIAG t=83455784 type=11 a=13 b=0 c=0
+TDIAG t=83456214 type=24 a=1280 b=0xffffff9819383e00 c=0
+FINM rq-cur cpu=4 comm='swapper/' (no match)
+TDIAG t=83456361 type=12 a=1 b=0x8 c=0
+FINM rq-pco cpu=5 base=0x3d2622c000
+FINM rq-cur cpu=5 rq=0xffffffd53fed4c40 cur=0xffffffd5321a0000
+FINM rq-cur cpu=5 comm='swapper/' (no match)
+FINM rq-pco cpu=6 base=0x3d26243000
+TDIAG t=83458167 type=10 a=14 b=0xffffff981a410cd0 c=0x4
+TDIAG t=83458377 type=2 a=0 b=0x75ab2 c=0
+FINM rq-cur cpu=6 rq=0xffffffd53feebc40 cur=0xffffffd3cd302e80
+TDIAG t=83458952 type=1 a=1 b=0xe c=0xffffff9819383be0
+TDIAG t=83460293 type=2 a=1 b=0 c=0
+FINM rq-cur MATCH cpu=6 task=0xffffffd3cd302e80 comm='ghostloc'
+FINM walk done steps=0 self=0xffffffd3cd302e80
+TDIAG t=83460547 type=2 a=1 b=0x1 c=0
+FINM cred=0xffffffd52af7eb40 real_cred=0xffffffd52af7eb40
+TDIAG t=83461330 type=2 a=2 b=0 c=0
+FINM EUIDONLY w=8/8 getuid=2000 geteuid=0
+TDIAG t=83461754 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83462100 type=11 a=14 b=0 c=0
+FINM w1(uid)=8 getuid=2000 euid=0
+TDIAG t=83462546 type=10 a=15 b=0xffffff981a410cd0 c=0x4
+TDIAG t=83463429 type=2 a=0 b=0x75d65 c=0
+FINM w2: about to write caps cred=0xffffffd52af7eb40
+TDIAG t=83463687 type=1 a=1 b=0xf c=0xffffff9819383be0
+TDIAG t=83464224 type=2 a=1 b=0 c=0
+FINM w2(caps)=40
+TDIAG t=83464455 type=2 a=1 b=0x1 c=0
+FINM mlsave3 r=8/8 next=0xffffff802597bc98 prev=0xffffffd530f0e418
+TDIAG t=83464930 type=2 a=2 b=0 c=0
+FINM UNLINKF head.next=0xffffff802597bc98 head.prev=0xffffffd530f0e418
+TDIAG t=83465796 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83466334 type=11 a=15 b=0 c=0
+FINM UNLINKF fakechk name=0xffffff98196e4c74 fops=0xffffff9819aa34d0 isFake=0
+FINM UNLINKF SKIP (not fake, keep node)TDIAG t=83466594 type=12 a=0 b=0xffffff9819b018b0 c=0x8
+TDIAG t=83467356 type=10 a=16 b=0xffffff9819b018b0 c=0x8
+
+FINM UNLINKF no-stack-F (prev not stack)TDIAG t=83467587 type=2 a=0 b=0x764b8 c=0
+TDIAG t=83468568 type=1 a=1 b=0x10 c=0xffffff9819383e00
+
+TDIAG t=83469071 type=2 a=1 b=0 c=0
+FINM ION-PTR r=8 p=0xffffffd530f0e400
+TDIAG t=83470140 type=2 a=1 b=0x1 c=0
+FINM ION-PTR minor=127 r=8 namep=0xffffff98196e4c74(r=8) fops=0xffffff9819aa34d0(r=8) node=0xffffffd530f0e418
+FINM ION-ADD node=0xffffffd530f0e418
+TDIAG t=83470581 type=2 a=2 b=0 c=0
+FINM LINKCHK nodes=30 dup=0
+TDIAG t=83471207 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83471691 type=11 a=16 b=0 c=0
+FINM WALKORIG ion=0xffffffd530f0e400
+TDIAG t=83471914 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83472424 type=12 a=1 b=0x8 c=0
+FINM WALKORIG dup minor=229 'fuse'
+TDIAG t=83472687 type=12 a=0 b=0xffffff9819b89300 c=0x8
+FINM WALKORIG dup minor=183 'hw_random'
+TDIAG t=83473213 type=10 a=17 b=0xffffff9819b89300 c=0x8
+FINM WALKORIG dup minor=237 'loop-control'
+TDIAG t=83473620 type=2 a=0 b=0x764c5 c=0
+TDIAG t=83474016 type=1 a=1 b=0x11 c=0xffffff9819383e00
+TDIAG t=83474378 type=2 a=1 b=0 c=0
+TDIAG t=83474847 type=2 a=1 b=0x1 c=0
+TDIAG t=83475248 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=125 'gz_kree'
+TDIAG t=83475504 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM WALKORIG dup minor=124 'atf_log'
+TDIAG t=83476038 type=11 a=17 b=0 c=0
+TDIAG t=83476524 type=24 a=1280 b=0xffffff9819383e00 c=0
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+TDIAG t=83476756 type=12 a=1 b=0x8 c=0
+FINM WALKORIG dup minor=122 'sspm'
+TDIAG t=83477234 type=12 a=0 b=0xffffffd53fffd668 c=0x8
+FINM WALKORIG dup minor=121 'mcupm'
+TDIAG t=83477644 type=10 a=18 b=0xffffffd53fffd668 c=0x8
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+TDIAG t=83478040 type=2 a=0 b=0x764e9 c=0
+TDIAG t=83478983 type=1 a=1 b=0x12 c=0xffffff9819383e00
+TDIAG t=83479353 type=2 a=1 b=0 c=0
+FINM WALKORIG dup minor=118 'scp'
+TDIAG t=83479604 type=2 a=1 b=0x1 c=0
+FINM WALKORIG dup minor=117 'aed0'
+TDIAG t=83480158 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=116 'aed1'
+TDIAG t=83480580 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83480965 type=11 a=18 b=0 c=0
+FINM WALKORIG dup minor=115 'RT_Monitor'
+TDIAG t=83481325 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83482309 type=12 a=1 b=0x8 c=0
+FINM WALKORIG dup minor=114 'mdp_sync'
+TDIAG t=83482560 type=12 a=0 b=0xffffffd53fffa810 c=0x8
+TDIAG t=83483095 type=10 a=19 b=0xffffffd53fffa810 c=0x8
+FINM WALKORIG dup minor=113 'cpu_loading'
+TDIAG t=83483337 type=2 a=0 b=0x764f6 c=0
+FINM WALKORIG dup minor=112 'gbe'
+TDIAG t=83483861 type=1 a=1 b=0x13 c=0xffffff9819383e00
+FINM WALKORIG dup minor=111 'handshake_access'
+TDIAG t=83484442 type=2 a=1 b=0 c=0
+TDIAG t=83485058 type=2 a=1 b=0x1 c=0
+FINM WALKORIG dup minor=110 'filedelete'
+TDIAG t=83485353 type=2 a=2 b=0 c=0
+TDIAG t=83485893 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM WALKORIG dup minor=200 'tun'
+TDIAG t=83486159 type=11 a=19 b=0 c=0
+TDIAG t=83486651 type=24 a=1280 b=0xffffff9819383e00 c=0
+FINM WALKORIG dup minor=223 'uinput'
+TDIAG t=83486884 type=12 a=1 b=0x8 c=0
+FINM WALKORIG dup minor=236 'device-mapper'
+TDIAG t=83487729 type=12 a=0 b=0xffffff9819b89a48 c=0x8
+TDIAG t=83488360 type=10 a=20 b=0xffffff9819b89a48 c=0x8
+FINM WALKORIG dup minor=108 'misc-sd'
+TDIAG t=83488627 type=2 a=0 b=0x765d8 c=0
+FINM WALKORIG dup minor=239 'uhid'
+TDIAG t=83489161 type=1 a=1 b=0x14 c=0xffffff9819383e00
+TDIAG t=83489508 type=2 a=1 b=0 c=0
+FINM WALKORIG dup minor=107 'ashmem'
+TDIAG t=83489642 type=2 a=1 b=0x1 c=0
+TDIAG t=83490035 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=106 'alarm'
+TDIAG t=83490172 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83490555 type=11 a=20 b=0 c=0
+TDIAG t=83490688 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83490822 type=12 a=1 b=0x8 c=0
+FINM WALKORIG dup minor=103 'smartpa'
+TDIAG t=83490948 type=12 a=0 b=0xffffffd53fff6070 c=0x8
+TDIAG t=83491415 type=10 a=21 b=0xffffffd53fff6070 c=0x8
+TDIAG t=83491553 type=2 a=0 b=0x765e2 c=0
+TDIAG t=83491692 type=1 a=1 b=0x15 c=0xffffff9819383e00
+TDIAG t=83491829 type=2 a=1 b=0 c=0
+TDIAG t=83491967 type=2 a=1 b=0x1 c=0
+TDIAG t=83492102 type=2 a=2 b=0 c=0
+TDIAG t=83492235 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83492365 type=11 a=21 b=0 c=0
+TDIAG t=83492495 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83492625 type=12 a=1 b=0x8 c=0
+TDIAG t=83492755 type=12 a=0 b=0xffffffd53fff4810 c=0x8
+TDIAG t=83492886 type=10 a=22 b=0xffffffd53fff4810 c=0x8
+TDIAG t=83493015 type=2 a=0 b=0x765ea c=0
+TDIAG t=83493145 type=1 a=1 b=0x16 c=0xffffff9819383e00
+TDIAG t=83493274 type=2 a=1 b=0 c=0
+TDIAG t=83493403 type=2 a=1 b=0x1 c=0
+TDIAG t=83493534 type=2 a=2 b=0 c=0
+TDIAG t=83493664 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83495020 type=11 a=22 b=0 c=0
+TDIAG t=83495151 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83495280 type=12 a=1 b=0x8 c=0
+TDIAG t=83495410 type=13 a=0 b=0xffffffd53fffa810 c=0x8
+TDIAG t=83495549 type=10 a=23 b=0xffffffd53fffa810 c=0x8
+TDIAG t=83495683 type=2 a=0 b=0x76903 c=0
+TDIAG t=83495814 type=1 a=1 b=0x17 c=0xffffff9819383be0
+TDIAG t=83495948 type=2 a=1 b=0 c=0
+TDIAG t=83496088 type=2 a=1 b=0x1 c=0
+TDIAG t=83496223 type=2 a=2 b=0 c=0
+TDIAG t=83496353 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83496482 type=11 a=23 b=0 c=0
+TDIAG t=83496612 type=13 a=1 b=0x8 c=0
+TDIAG t=83496741 type=13 a=0 b=0xffffffd53fff4810 c=0x8
+TDIAG t=83496869 type=10 a=24 b=0xffffffd53fff4810 c=0x8
+TDIAG t=83496999 type=2 a=0 b=0x7691b c=0
+TDIAG t=83497128 type=1 a=1 b=0x18 c=0xffffff9819383be0
+TDIAG t=83497257 type=2 a=1 b=0 c=0
+TDIAG t=83497386 type=2 a=1 b=0x1 c=0
+TDIAG t=83497515 type=2 a=2 b=0 c=0
+TDIAG t=83497644 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83497774 type=11 a=24 b=0 c=0
+TDIAG t=83497908 type=13 a=1 b=0x8 c=0
+TDIAG t=83498127 type=13 a=0 b=0xffffffd241d02af9 c=0x1
+TDIAG t=83498278 type=10 a=25 b=0xffffffd241d02af9 c=0x1
+TDIAG t=83498408 type=2 a=0 b=0x76bf4 c=0
+TDIAG t=83498539 type=1 a=1 b=0x19 c=0xffffff9819383be0
+TDIAG t=83498668 type=2 a=1 b=0 c=0
+TDIAG t=83498797 type=2 a=1 b=0x1 c=0
+TDIAG t=83498927 type=2 a=2 b=0 c=0
+TDIAG t=83499056 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83499186 type=11 a=25 b=0 c=0
+TDIAG t=83499316 type=13 a=1 b=0x1 c=0
+TDIAG t=83499445 type=12 a=0 b=0xffffffd241d02af8 c=0x8
+TDIAG t=83499574 type=10 a=26 b=0xffffffd241d02af8 c=0x8
+TDIAG t=83499703 type=2 a=0 b=0x76c9a c=0
+TDIAG t=83499837 type=1 a=1 b=0x1a c=0xffffff9819383e00
+TDIAG t=83499967 type=2 a=1 b=0 c=0
+TDIAG t=83500103 type=2 a=1 b=0x1 c=0
+TDIAG t=83500237 type=2 a=2 b=0 c=0
+TDIAG t=83500367 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83500495 type=11 a=26 b=0 c=0
+TDIAG t=83500659 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83500790 type=12 a=1 b=0x8 c=0
+TDIAG t=83500919 type=13 a=0 b=0xffffff981a2d3fe0 c=0x4
+TDIAG t=83501051 type=10 a=27 b=0xffffff981a2d3fe0 c=0x4
+TDIAG t=83501179 type=2 a=0 b=0x776dc c=0
+TDIAG t=83501309 type=1 a=1 b=0x1b c=0xffffff9819383be0
+TDIAG t=83501438 type=2 a=1 b=0 c=0
+TDIAG t=83501572 type=2 a=1 b=0x1 c=0
+TDIAG t=83501701 type=2 a=2 b=0 c=0
+TDIAG t=83501830 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83501959 type=11 a=27 b=0 c=0
+TDIAG t=83502089 type=13 a=1 b=0x4 c=0
+TDIAG t=83502217 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83502347 type=10 a=28 b=0xffffff981a37a328 c=0x8
+TDIAG t=83502476 type=2 a=0 b=0x77b68 c=0
+TDIAG t=83502605 type=1 a=1 b=0x1c c=0xffffff9819383be0
+TDIAG t=83502735 type=2 a=1 b=0 c=0
+TDIAG t=83502864 type=2 a=1 b=0x1 c=0
+TDIAG t=83502993 type=2 a=2 b=0 c=0
+TDIAG t=83503123 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83503252 type=11 a=28 b=0 c=0
+TDIAG t=83503381 type=13 a=1 b=0x8 c=0
+TDIAG t=83503510 type=12 a=0 b=0xffffff981a2227c8 c=0x8
+TDIAG t=83503640 type=10 a=29 b=0xffffff981a2227c8 c=0x8
+TDIAG t=83503768 type=2 a=0 b=0x77d90 c=0
+TDIAG t=83503898 type=1 a=1 b=0x1d c=0xffffff9819383e00
+TDIAG t=83504034 type=2 a=1 b=0 c=0
+TDIAG t=83504426 type=2 a=1 b=0x1 c=0
+TDIAG t=83505047 type=2 a=2 b=0 c=0
+TDIAG t=83505630 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83506195 type=11 a=29 b=0 c=0
+TDIAG t=83506441 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83506677 type=12 a=1 b=0x8 c=0
+TDIAG t=83506932 type=12 a=0 b=0xffffffd53fe627b0 c=0x8
+TDIAG t=83507185 type=10 a=30 b=0xffffffd53fe627b0 c=0x8
+TDIAG t=83507409 type=2 a=0 b=0x77e3f c=0
+TDIAG t=83507636 type=1 a=1 b=0x1e c=0xffffff9819383e00
+TDIAG t=83507856 type=2 a=1 b=0 c=0
+TDIAG t=83508065 type=2 a=1 b=0x1 c=0
+TDIAG t=83508479 type=2 a=2 b=0 c=0
+TDIAG t=83508674 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83508840 type=11 a=30 b=0 c=0
+TDIAG t=83508989 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83509148 type=12 a=1 b=0x8 c=0
+TDIAG t=83509286 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83509518 type=10 a=31 b=0xffffff981a37a328 c=0x8
+TDIAG t=83509740 type=2 a=0 b=0x78516 c=0
+TDIAG t=83509968 type=1 a=1 b=0x1f c=0xffffff9819383be0
+TDIAG t=83510195 type=2 a=1 b=0 c=0
+TDIAG t=83510406 type=2 a=1 b=0x1 c=0
+TDIAG t=83510624 type=2 a=2 b=0 c=0
+TDIAG t=83510845 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83511056 type=11 a=31 b=0 c=0
+TDIAG t=83511261 type=13 a=1 b=0x8 c=0
+TDIAG t=83511489 type=12 a=0 b=0xffffff981a2227d0 c=0x8
+TDIAG t=83511723 type=10 a=32 b=0xffffff981a2227d0 c=0x8
+TDIAG t=83511938 type=2 a=0 b=0x78914 c=0
+TDIAG t=83512181 type=1 a=1 b=0x20 c=0xffffff9819383e00
+TDIAG t=83512411 type=2 a=1 b=0 c=0
+TDIAG t=83512625 type=2 a=1 b=0x1 c=0
+TDIAG t=83512844 type=2 a=2 b=0 c=0
+TDIAG t=83513076 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83513291 type=11 a=32 b=0 c=0
+TDIAG t=83513504 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83513726 type=12 a=1 b=0x8 c=0
+TDIAG t=83513946 type=12 a=0 b=0xffffffd53fe797b0 c=0x8
+TDIAG t=83514166 type=10 a=33 b=0xffffffd53fe797b0 c=0x8
+TDIAG t=83514389 type=2 a=0 b=0x789c0 c=0
+TDIAG t=83514616 type=1 a=1 b=0x21 c=0xffffff9819383e00
+TDIAG t=83514835 type=2 a=1 b=0 c=0
+TDIAG t=83515042 type=2 a=1 b=0x1 c=0
+TDIAG t=83515223 type=2 a=2 b=0 c=0
+TDIAG t=83515370 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83515504 type=11 a=33 b=0 c=0
+TDIAG t=83515637 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83515777 type=12 a=1 b=0x8 c=0
+TDIAG t=83516051 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83516273 type=10 a=34 b=0xffffff981a37a328 c=0x8
+TDIAG t=83516416 type=2 a=0 b=0x78eb7 c=0
+TDIAG t=83516556 type=1 a=1 b=0x22 c=0xffffff9819383be0
+TDIAG t=83516690 type=2 a=1 b=0 c=0
+TDIAG t=83516822 type=2 a=1 b=0x1 c=0
+TDIAG t=83516961 type=2 a=2 b=0 c=0
+TDIAG t=83517094 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83517225 type=11 a=34 b=0 c=0
+TDIAG t=83517362 type=13 a=1 b=0x8 c=0
+TDIAG t=83517499 type=12 a=0 b=0xffffff981a2227d8 c=0x8
+TDIAG t=83517632 type=10 a=35 b=0xffffff981a2227d8 c=0x8
+TDIAG t=83517762 type=2 a=0 b=0x7911c c=0
+TDIAG t=83517932 type=1 a=1 b=0x23 c=0xffffff9819383e00
+TDIAG t=83518066 type=2 a=1 b=0 c=0
+TDIAG t=83518192 type=2 a=1 b=0x1 c=0
+TDIAG t=83518320 type=2 a=2 b=0 c=0
+TDIAG t=83518442 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83518568 type=11 a=35 b=0 c=0
+TDIAG t=83518688 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83518816 type=12 a=1 b=0x8 c=0
+TDIAG t=83518940 type=12 a=0 b=0xffffffd53fe907b0 c=0x8
+TDIAG t=83519060 type=10 a=36 b=0xffffffd53fe907b0 c=0x8
+TDIAG t=83519188 type=2 a=0 b=0x7935e c=0
+TDIAG t=83519312 type=1 a=1 b=0x24 c=0xffffff9819383e00
+TDIAG t=83519432 type=2 a=1 b=0 c=0
+TDIAG t=83519560 type=2 a=1 b=0x1 c=0
+TDIAG t=83519681 type=2 a=2 b=0 c=0
+TDIAG t=83519801 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83519928 type=11 a=36 b=0 c=0
+TDIAG t=83520052 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83520181 type=12 a=1 b=0x8 c=0
+TDIAG t=83520303 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83520431 type=10 a=37 b=0xffffff981a37a328 c=0x8
+TDIAG t=83520555 type=2 a=0 b=0x79622 c=0
+TDIAG t=83520676 type=1 a=1 b=0x25 c=0xffffff9819383be0
+TDIAG t=83520804 type=2 a=1 b=0 c=0
+TDIAG t=83520928 type=2 a=1 b=0x1 c=0
+TDIAG t=83521059 type=2 a=2 b=0 c=0
+TDIAG t=83521186 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83521306 type=11 a=37 b=0 c=0
+TDIAG t=83521433 type=13 a=1 b=0x8 c=0
+TDIAG t=83521556 type=12 a=0 b=0xffffff981a2227e0 c=0x8
+TDIAG t=83521677 type=10 a=38 b=0xffffff981a2227e0 c=0x8
+TDIAG t=83521806 type=2 a=0 b=0x79df5 c=0
+TDIAG t=83521933 type=1 a=1 b=0x26 c=0xffffff9819383e00
+TDIAG t=83522052 type=2 a=1 b=0 c=0
+TDIAG t=83522180 type=2 a=1 b=0x1 c=0
+TDIAG t=83522303 type=2 a=2 b=0 c=0
+TDIAG t=83522423 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83522550 type=11 a=38 b=0 c=0
+TDIAG t=83522672 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83522791 type=12 a=1 b=0x8 c=0
+TDIAG t=83522918 type=12 a=0 b=0xffffffd53fea77b0 c=0x8
+TDIAG t=83523039 type=10 a=39 b=0xffffffd53fea77b0 c=0x8
+TDIAG t=83523158 type=2 a=0 b=0x7a04c c=0
+TDIAG t=83523285 type=1 a=1 b=0x27 c=0xffffff9819383e00
+TDIAG t=83523408 type=2 a=1 b=0 c=0
+TDIAG t=83523527 type=2 a=1 b=0x1 c=0
+TDIAG t=83523655 type=2 a=2 b=0 c=0
+TDIAG t=83523776 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83523896 type=11 a=39 b=0 c=0
+TDIAG t=83524060 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83524314 type=12 a=1 b=0x8 c=0
+TDIAG t=83524539 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83524780 type=10 a=40 b=0xffffff981a37a328 c=0x8
+TDIAG t=83525002 type=2 a=0 b=0x7a303 c=0
+TDIAG t=83525224 type=1 a=1 b=0x28 c=0xffffff9819383be0
+TDIAG t=83525441 type=2 a=1 b=0 c=0
+TDIAG t=83525674 type=2 a=1 b=0x1 c=0
+TDIAG t=83525892 type=2 a=2 b=0 c=0
+TDIAG t=83526111 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83526343 type=11 a=40 b=0 c=0
+TDIAG t=83526560 type=13 a=1 b=0x8 c=0
+TDIAG t=83526782 type=12 a=0 b=0xffffff981a2227e8 c=0x8
+TDIAG t=83526997 type=10 a=41 b=0xffffff981a2227e8 c=0x8
+TDIAG t=83527205 type=2 a=0 b=0x7a592 c=0
+TDIAG t=83527421 type=1 a=1 b=0x29 c=0xffffff9819383e00
+TDIAG t=83527636 type=2 a=1 b=0 c=0
+TDIAG t=83527857 type=2 a=1 b=0x1 c=0
+TDIAG t=83528104 type=2 a=2 b=0 c=0
+TDIAG t=83528321 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83528487 type=11 a=41 b=0 c=0
+TDIAG t=83528624 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83528749 type=12 a=1 b=0x8 c=0
+TDIAG t=83528871 type=12 a=0 b=0xffffffd53febe7b0 c=0x8
+TDIAG t=83529001 type=10 a=42 b=0xffffffd53febe7b0 c=0x8
+TDIAG t=83529125 type=2 a=0 b=0x7a817 c=0
+TDIAG t=83529246 type=1 a=1 b=0x2a c=0xffffff9819383e00
+TDIAG t=83529374 type=2 a=1 b=0 c=0
+TDIAG t=83529497 type=2 a=1 b=0x1 c=0
+TDIAG t=83529616 type=2 a=2 b=0 c=0
+TDIAG t=83529744 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83529866 type=11 a=42 b=0 c=0
+TDIAG t=83529992 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83530112 type=12 a=1 b=0x8 c=0
+TDIAG t=83530238 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83530359 type=10 a=43 b=0xffffff981a37a328 c=0x8
+TDIAG t=83530480 type=2 a=0 b=0x7aaac c=0
+TDIAG t=83530607 type=1 a=1 b=0x2b c=0xffffff9819383be0
+TDIAG t=83530733 type=2 a=1 b=0 c=0
+TDIAG t=83530855 type=2 a=1 b=0x1 c=0
+TDIAG t=83531007 type=2 a=2 b=0 c=0
+TDIAG t=83531136 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83531259 type=11 a=43 b=0 c=0
+TDIAG t=83531378 type=13 a=1 b=0x8 c=0
+TDIAG t=83531506 type=12 a=0 b=0xffffff981a2227f0 c=0x8
+TDIAG t=83531629 type=10 a=44 b=0xffffff981a2227f0 c=0x8
+TDIAG t=83531748 type=2 a=0 b=0x7afd0 c=0
+TDIAG t=83531875 type=1 a=1 b=0x2c c=0xffffff9819383e00
+TDIAG t=83531994 type=2 a=1 b=0 c=0
+TDIAG t=83532164 type=2 a=1 b=0x1 c=0
+TDIAG t=83532290 type=2 a=2 b=0 c=0
+TDIAG t=83532412 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83532541 type=11 a=44 b=0 c=0
+TDIAG t=83532669 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83532792 type=12 a=1 b=0x8 c=0
+TDIAG t=83532912 type=12 a=0 b=0xffffffd53fed57b0 c=0x8
+TDIAG t=83533039 type=10 a=45 b=0xffffffd53fed57b0 c=0x8
+TDIAG t=83533165 type=2 a=0 b=0x7b216 c=0
+TDIAG t=83533285 type=1 a=1 b=0x2d c=0xffffff9819383e00
+TDIAG t=83533407 type=2 a=1 b=0 c=0
+TDIAG t=83533534 type=2 a=1 b=0x1 c=0
+TDIAG t=83533657 type=2 a=2 b=0 c=0
+TDIAG t=83533777 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83533904 type=11 a=45 b=0 c=0
+TDIAG t=83534026 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83534146 type=12 a=1 b=0x8 c=0
+TDIAG t=83534275 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83534398 type=10 a=46 b=0xffffff981a37a328 c=0x8
+TDIAG t=83534519 type=2 a=0 b=0x7b36b c=0
+TDIAG t=83534645 type=1 a=1 b=0x2e c=0xffffff9819383be0
+TDIAG t=83534768 type=2 a=1 b=0 c=0
+TDIAG t=83534887 type=2 a=1 b=0x1 c=0
+TDIAG t=83535016 type=2 a=2 b=0 c=0
+TDIAG t=83535139 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83535257 type=11 a=46 b=0 c=0
+TDIAG t=83535384 type=13 a=1 b=0x8 c=0
+TDIAG t=83535509 type=12 a=0 b=0xffffff981a2227f8 c=0x8
+TDIAG t=83535630 type=10 a=47 b=0xffffff981a2227f8 c=0x8
+TDIAG t=83535749 type=2 a=0 b=0x7b4b0 c=0
+TDIAG t=83535875 type=1 a=1 b=0x2f c=0xffffff9819383e00
+TDIAG t=83535996 type=2 a=1 b=0 c=0
+TDIAG t=83536136 type=2 a=1 b=0x1 c=0
+TDIAG t=83536266 type=2 a=2 b=0 c=0
+TDIAG t=83536388 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83536508 type=11 a=47 b=0 c=0
+TDIAG t=83536635 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83536758 type=12 a=1 b=0x8 c=0
+TDIAG t=83536885 type=12 a=0 b=0xffffffd53feec7b0 c=0x8
+TDIAG t=83537005 type=10 a=48 b=0xffffffd53feec7b0 c=0x8
+TDIAG t=83537132 type=2 a=0 b=0x7b5f1 c=0
+TDIAG t=83537253 type=1 a=1 b=0x30 c=0xffffff9819383e00
+TDIAG t=83537377 type=2 a=1 b=0 c=0
+TDIAG t=83537496 type=2 a=1 b=0x1 c=0
+TDIAG t=83537624 type=2 a=2 b=0 c=0
+TDIAG t=83537746 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83537865 type=11 a=48 b=0 c=0
+TDIAG t=83537993 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83538117 type=12 a=1 b=0x8 c=0
+TDIAG t=83539297 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83539432 type=10 a=49 b=0xffffff981a37a328 c=0x8
+TDIAG t=83539556 type=2 a=0 b=0x7be6e c=0
+TDIAG t=83539674 type=1 a=1 b=0x31 c=0xffffff9819383be0
+TDIAG t=83539803 type=2 a=1 b=0 c=0
+TDIAG t=83539928 type=2 a=1 b=0x1 c=0
+TDIAG t=83540060 type=2 a=2 b=0 c=0
+TDIAG t=83540193 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83540315 type=11 a=49 b=0 c=0
+TDIAG t=83540434 type=13 a=1 b=0x8 c=0
+TDIAG t=83540561 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83540688 type=10 a=50 b=0xffffff981a37a328 c=0x8
+TDIAG t=83540811 type=2 a=0 b=0x7c640 c=0
+TDIAG t=83540939 type=1 a=1 b=0x32 c=0xffffff9819383be0
+TDIAG t=83541062 type=2 a=1 b=0 c=0
+TDIAG t=83541182 type=2 a=1 b=0x1 c=0
+TDIAG t=83541303 type=2 a=2 b=0 c=0
+TDIAG t=83541431 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83541552 type=11 a=50 b=0 c=0
+TDIAG t=83541714 type=13 a=1 b=0x8 c=0
+TDIAG t=83541964 type=13 a=0 b=0xffffff981a37a328 c=0x8
+TDIAG t=83542181 type=10 a=51 b=0xffffff981a37a328 c=0x8
+TDIAG t=83542406 type=2 a=0 b=0x7c66b c=0
+TDIAG t=83542619 type=1 a=1 b=0x33 c=0xffffff9819383be0
+TDIAG t=83542823 type=2 a=1 b=0 c=0
+TDIAG t=83543040 type=2 a=1 b=0x1 c=0
+TDIAG t=83543256 type=2 a=2 b=0 c=0
+TDIAG t=83543463 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83543678 type=11 a=51 b=0 c=0
+TDIAG t=83543885 type=13 a=1 b=0x8 c=0
+TDIAG t=83544132 type=13 a=0 b=0xffffffd52af7eb54 c=0x8
+TDIAG t=83544352 type=10 a=52 b=0xffffffd52af7eb54 c=0x8
+TDIAG t=83544623 type=2 a=0 b=0x7c88d c=0
+TDIAG t=83544843 type=1 a=1 b=0x34 c=0xffffff9819383be0
+TDIAG t=83545063 type=2 a=1 b=0 c=0
+TDIAG t=83545278 type=2 a=1 b=0x1 c=0
+TDIAG t=83545496 type=2 a=2 b=0 c=0
+TDIAG t=83545709 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83545923 type=11 a=52 b=0 c=0
+TDIAG t=83546140 type=13 a=1 b=0x8 c=0
+TDIAG t=83546353 type=13 a=0 b=0xffffffd52af7eb5c c=0x8
+TDIAG t=83546567 type=10 a=53 b=0xffffffd52af7eb5c c=0x8
+TDIAG t=83546785 type=2 a=0 b=0x7c896 c=0
+TDIAG t=83547000 type=1 a=1 b=0x35 c=0xffffff9819383be0
+TDIAG t=83547219 type=2 a=1 b=0 c=0
+TDIAG t=83547436 type=2 a=1 b=0x1 c=0
+TDIAG t=83547652 type=2 a=2 b=0 c=0
+TDIAG t=83547870 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83548121 type=11 a=53 b=0 c=0
+TDIAG t=83548340 type=13 a=1 b=0x8 c=0
+TDIAG t=83548557 type=13 a=0 b=0xffffffd52af7eb68 c=0x28
+TDIAG t=83548776 type=10 a=54 b=0xffffffd52af7eb68 c=0x28
+TDIAG t=83548999 type=2 a=0 b=0x7d5da c=0
+TDIAG t=83549221 type=1 a=1 b=0x36 c=0xffffff9819383be0
+TDIAG t=83549442 type=2 a=1 b=0 c=0
+TDIAG t=83549655 type=2 a=1 b=0x1 c=0
+TDIAG t=83549874 type=2 a=2 b=0 c=0
+TDIAG t=83550088 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83550303 type=11 a=54 b=0 c=0
+TDIAG t=83550521 type=13 a=1 b=0x28 c=0
+TDIAG t=83550733 type=12 a=0 b=0xffffff981a37a558 c=0x8
+TDIAG t=83550946 type=10 a=55 b=0xffffff981a37a558 c=0x8
+TDIAG t=83551165 type=2 a=0 b=0x7d9ce c=0
+TDIAG t=83551379 type=1 a=1 b=0x37 c=0xffffff9819383e00
+TDIAG t=83551591 type=2 a=1 b=0 c=0
+TDIAG t=83551814 type=2 a=1 b=0x1 c=0
+TDIAG t=83552060 type=2 a=2 b=0 c=0
+TDIAG t=83552289 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83552506 type=11 a=55 b=0 c=0
+TDIAG t=83552723 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83552941 type=12 a=1 b=0x8 c=0
+TDIAG t=83553156 type=12 a=0 b=0xffffff981a37a560 c=0x8
+TDIAG t=83553371 type=10 a=56 b=0xffffff981a37a560 c=0x8
+TDIAG t=83553585 type=2 a=0 b=0x7d9e7 c=0
+TDIAG t=83553803 type=1 a=1 b=0x38 c=0xffffff9819383e00
+TDIAG t=83554020 type=2 a=1 b=0 c=0
+TDIAG t=83554246 type=2 a=1 b=0x1 c=0
+TDIAG t=83554463 type=2 a=2 b=0 c=0
+TDIAG t=83554688 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83554907 type=11 a=56 b=0 c=0
+TDIAG t=83555122 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83555339 type=12 a=1 b=0x8 c=0
+TDIAG t=83555557 type=12 a=0 b=0xffffff981a37a558 c=0x8
+TDIAG t=83555786 type=10 a=57 b=0xffffff981a37a558 c=0x8
+TDIAG t=83556048 type=2 a=0 b=0x7dcde c=0
+TDIAG t=83556270 type=1 a=1 b=0x39 c=0xffffff9819383e00
+TDIAG t=83556487 type=2 a=1 b=0 c=0
+TDIAG t=83556705 type=2 a=1 b=0x1 c=0
+TDIAG t=83556922 type=2 a=2 b=0 c=0
+TDIAG t=83557139 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83557356 type=11 a=57 b=0 c=0
+TDIAG t=83557573 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83557789 type=12 a=1 b=0x8 c=0
+TDIAG t=83558005 type=12 a=0 b=0xffffff981a37a560 c=0x8
+TDIAG t=83558221 type=10 a=58 b=0xffffff981a37a560 c=0x8
+TDIAG t=83558438 type=2 a=0 b=0x7dd2b c=0
+TDIAG t=83558655 type=1 a=1 b=0x3a c=0xffffff9819383e00
+TDIAG t=83558871 type=2 a=1 b=0 c=0
+TDIAG t=83559087 type=2 a=1 b=0x1 c=0
+TDIAG t=83559304 type=2 a=2 b=0 c=0
+TDIAG t=83559520 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83559736 type=11 a=58 b=0 c=0
+TDIAG t=83559961 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83560422 type=12 a=1 b=0x8 c=0
+TDIAG t=83560975 type=12 a=0 b=0xffffffd530f0e408 c=0x8
+TDIAG t=83561542 type=10 a=59 b=0xffffffd530f0e408 c=0x8
+TDIAG t=83562093 type=2 a=0 b=0x7e077 c=0
+TDIAG t=83562378 type=1 a=1 b=0x3b c=0xffffff9819383e00
+TDIAG t=83562608 type=2 a=1 b=0 c=0
+TDIAG t=83562838 type=2 a=1 b=0x1 c=0
+TDIAG t=83563069 type=2 a=2 b=0 c=0
+TDIAG t=83563288 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83563505 type=11 a=59 b=0 c=0
+TDIAG t=83563722 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83563939 type=12 a=1 b=0x8 c=0
+TDIAG t=83564272 type=12 a=0 b=0xffffffd530f0e410 c=0x8
+TDIAG t=83564814 type=10 a=60 b=0xffffffd530f0e410 c=0x8
+TDIAG t=83565370 type=2 a=0 b=0x7e081 c=0
+TDIAG t=83565909 type=1 a=1 b=0x3c c=0xffffff9819383e00
+TDIAG t=83566292 type=2 a=1 b=0 c=0
+TDIAG t=83566521 type=2 a=1 b=0x1 c=0
+TDIAG t=83566809 type=2 a=2 b=0 c=0
+TDIAG t=83567039 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83567264 type=11 a=60 b=0 c=0
+TDIAG t=83567482 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83567696 type=12 a=1 b=0x8 c=0
+TDIAG t=83567910 type=12 a=0 b=0xffffff981b058428 c=0x8
+TDIAG t=83568164 type=10 a=61 b=0xffffff981b058428 c=0x8
+TDIAG t=83568409 type=2 a=0 b=0x7f54c c=0
+TDIAG t=83568647 type=1 a=1 b=0x3d c=0xffffff9819383e00
+TDIAG t=83568885 type=2 a=1 b=0 c=0
+TDIAG t=83569123 type=2 a=1 b=0x1 c=0
+TDIAG t=83569352 type=2 a=2 b=0 c=0
+TDIAG t=83569568 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83569785 type=11 a=61 b=0 c=0
+TDIAG t=83570001 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83570219 type=12 a=1 b=0x8 c=0
+TDIAG t=83570440 type=12 a=0 b=0xffffffd530f0e400 c=0x8
+TDIAG t=83570655 type=10 a=62 b=0xffffffd530f0e400 c=0x8
+TDIAG t=83570869 type=2 a=0 b=0x7f900 c=0
+TDIAG t=83571083 type=1 a=1 b=0x3e c=0xffffff9819383e00
+TDIAG t=83571570 type=2 a=1 b=0 c=0
+TDIAG t=83572165 type=2 a=1 b=0x1 c=0
+TDIAG t=83572422 type=2 a=2 b=0 c=0
+TDIAG t=83572672 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83572916 type=11 a=62 b=0 c=0
+TDIAG t=83573169 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83573394 type=12 a=1 b=0x8 c=0
+TDIAG t=83573615 type=12 a=0 b=0xffffffd530f0e408 c=0x8
+TDIAG t=83573837 type=10 a=63 b=0xffffffd530f0e408 c=0x8
+TDIAG t=83574059 type=2 a=0 b=0x7f95a c=0
+TDIAG t=83574280 type=1 a=1 b=0x3f c=0xffffff9819383e00
+TDIAG t=83574503 type=2 a=1 b=0 c=0
+TDIAG t=83574728 type=2 a=1 b=0x1 c=0
+TDIAG t=83574947 type=2 a=2 b=0 c=0
+TDIAG t=83575171 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83575408 type=11 a=63 b=0 c=0
+TDIAG t=83575649 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83575885 type=12 a=1 b=0x8 c=0
+TDIAG t=83576158 type=12 a=0 b=0xffffffd530f0e410 c=0x8
+TDIAG t=83576403 type=10 a=64 b=0xffffffd530f0e410 c=0x8
+TDIAG t=83576652 type=2 a=0 b=0x7f964 c=0
+TDIAG t=83576897 type=1 a=1 b=0x40 c=0xffffff9819383e00
+TDIAG t=83577143 type=2 a=1 b=0 c=0
+TDIAG t=83577378 type=2 a=1 b=0x1 c=0
+TDIAG t=83577597 type=2 a=2 b=0 c=0
+TDIAG t=83577818 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83578038 type=11 a=64 b=0 c=0
+TDIAG t=83578280 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83578523 type=12 a=1 b=0x8 c=0
+TDIAG t=83578767 type=12 a=0 b=0xffffff981b058428 c=0x8
+TDIAG t=83579016 type=10 a=65 b=0xffffff981b058428 c=0x8
+TDIAG t=83579266 type=2 a=0 b=0x7fea5 c=0
+TDIAG t=83579486 type=1 a=1 b=0x41 c=0xffffff9819383e00
+TDIAG t=83579705 type=2 a=1 b=0 c=0
+TDIAG t=83579926 type=2 a=1 b=0x1 c=0
+TDIAG t=83580264 type=2 a=2 b=0 c=0
+TDIAG t=83580832 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83581278 type=11 a=65 b=0 c=0
+TDIAG t=83581522 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83581765 type=12 a=1 b=0x8 c=0
+TDIAG t=83582009 type=20 a=512 b=0xffffff802597bca0 c=0
+TDIAG t=83582259 type=10 a=66 b=0xffffff802597bca0 c=0xb8
+TDIAG t=83582502 type=2 a=0 b=0x80296 c=0
+TDIAG t=83582746 type=1 a=1 b=0x42 c=0xffffff9819383e00
+TDIAG t=83582989 type=2 a=1 b=0 c=0
+TDIAG t=83583234 type=2 a=1 b=0x1 c=0
+TDIAG t=83583456 type=2 a=2 b=0 c=0
+TDIAG t=83583678 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83583900 type=11 a=66 b=0 c=0
+TDIAG t=83584202 type=20 a=768 b=0xffffff802597bca0 c=0xb8
+TDIAG t=83584771 type=22 a=512 b=0xffffff9819383e00 c=0xffffff9819380cc8
+TDIAG t=83585353 type=23 a=512 b=0 c=0
+TDIAG t=83585919 type=12 a=0 b=0xffffffd530f0e418 c=0x8
+TDIAG t=83586307 type=10 a=67 b=0xffffffd530f0e418 c=0x8
+TDIAG t=83586551 type=2 a=0 b=0x802a5 c=0
+TDIAG t=83586794 type=1 a=1 b=0x43 c=0xffffff9819383e00
+TDIAG t=83587037 type=2 a=1 b=0 c=0
+TDIAG t=83587283 type=2 a=1 b=0x1 c=0
+TDIAG t=83587506 type=2 a=2 b=0 c=0
+TDIAG t=83587728 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83587951 type=11 a=67 b=0 c=0
+TDIAG t=83588266 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83588796 type=12 a=1 b=0x8 c=0
+TDIAG t=83589367 type=12 a=0 b=0xffffffd530f0e420 c=0x8
+TDIAG t=83589932 type=10 a=68 b=0xffffffd530f0e420 c=0x8
+TDIAG t=83590310 type=2 a=0 b=0x802bc c=0
+TDIAG t=83590555 type=1 a=1 b=0x44 c=0xffffff9819383e00
+TDIAG t=83590851 type=2 a=1 b=0 c=0
+TDIAG t=83591096 type=2 a=1 b=0x1 c=0
+TDIAG t=83591330 type=2 a=2 b=0 c=0
+TDIAG t=83591550 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83591771 type=11 a=68 b=0 c=0
+TDIAG t=83591991 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83592262 type=12 a=1 b=0x8 c=0
+TDIAG t=83592521 type=12 a=0 b=0xffffff981a357b20 c=0x8
+TDIAG t=83592780 type=10 a=69 b=0xffffff981a357b20 c=0x8
+TDIAG t=83593040 type=2 a=0 b=0x802ce c=0
+TDIAG t=83593288 type=1 a=1 b=0x45 c=0xffffff9819383e00
+TDIAG t=83593539 type=2 a=1 b=0 c=0
+TDIAG t=83593784 type=2 a=1 b=0x1 c=0
+TDIAG t=83594029 type=2 a=2 b=0 c=0
+TDIAG t=83594278 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83594497 type=11 a=69 b=0 c=0
+TDIAG t=83594720 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83594943 type=12 a=1 b=0x8 c=0
+TDIAG t=83595166 type=12 a=0 b=0xffffff981a357b28 c=0x8
+TDIAG t=83595389 type=10 a=70 b=0xffffff981a357b28 c=0x8
+TDIAG t=83595616 type=2 a=0 b=0x8033b c=0
+TDIAG t=83595836 type=1 a=1 b=0x46 c=0xffffff9819383e00
+TDIAG t=83596070 type=2 a=1 b=0 c=0
+TDIAG t=83596562 type=2 a=1 b=0x1 c=0
+TDIAG t=83597143 type=2 a=2 b=0 c=0
+TDIAG t=83597403 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83597647 type=11 a=70 b=0 c=0
+TDIAG t=83597891 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83598135 type=12 a=1 b=0x8 c=0
+TDIAG t=83598371 type=12 a=0 b=0xffffff981970ae22 c=0x8
+TDIAG t=83598605 type=10 a=71 b=0xffffff981970ae22 c=0x8
+TDIAG t=83598829 type=2 a=0 b=0x8034f c=0
+TDIAG t=83599052 type=1 a=1 b=0x47 c=0xffffff9819383e00
+TDIAG t=83599273 type=2 a=1 b=0 c=0
+TDIAG t=83599495 type=2 a=1 b=0x1 c=0
+TDIAG t=83599718 type=2 a=2 b=0 c=0
+TDIAG t=83599936 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83600181 type=11 a=71 b=0 c=0
+TDIAG t=83600452 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83600722 type=12 a=1 b=0x8 c=0
+TDIAG t=83600999 type=12 a=0 b=0xffffff981970ae2a c=0x8
+TDIAG t=83601256 type=10 a=72 b=0xffffff981970ae2a c=0x8
+TDIAG t=83601500 type=2 a=0 b=0x80361 c=0
+TDIAG t=83601745 type=1 a=1 b=0x48 c=0xffffff9819383e00
+TDIAG t=83601995 type=2 a=1 b=0 c=0
+TDIAG t=83602236 type=2 a=1 b=0x1 c=0
+TDIAG t=83602457 type=2 a=2 b=0 c=0
+TDIAG t=83602676 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83602897 type=11 a=72 b=0 c=0
+TDIAG t=83603120 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83603392 type=12 a=1 b=0x8 c=0
+TDIAG t=83603662 type=12 a=0 b=0xffffff981a357b40 c=0x8
+TDIAG t=83603932 type=10 a=73 b=0xffffff981a357b40 c=0x8
+TDIAG t=83604209 type=2 a=0 b=0x806bb c=0
+TDIAG t=83604454 type=1 a=1 b=0x49 c=0xffffff9819383e00
+TDIAG t=83604699 type=2 a=1 b=0 c=0
+TDIAG t=83604934 type=2 a=1 b=0x1 c=0
+TDIAG t=83605196 type=2 a=2 b=0 c=0
+TDIAG t=83605416 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83605635 type=11 a=73 b=0 c=0
+TDIAG t=83605855 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83606080 type=12 a=1 b=0x8 c=0
+TDIAG t=83606342 type=12 a=0 b=0xffffff981a37a568 c=0x8
+TDIAG t=83606612 type=10 a=74 b=0xffffff981a37a568 c=0x8
+TDIAG t=83606882 type=2 a=0 b=0x806e5 c=0
+TDIAG t=83607157 type=1 a=1 b=0x4a c=0xffffff9819383e00
+TDIAG t=83607428 type=2 a=1 b=0 c=0
+TDIAG t=83607698 type=2 a=1 b=0x1 c=0
+TDIAG t=83607968 type=2 a=2 b=0 c=0
+TDIAG t=83608255 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83608500 type=11 a=74 b=0 c=0
+TDIAG t=83608745 type=24 a=1280 b=0xffffff9819383e00 c=0
+TDIAG t=83608990 type=12 a=1 b=0x8 c=0
+TDIAG t=83609239 type=12 a=0 b=0xffffff981a37a570 c=0x8
+TDIAG t=83609459 type=10 a=75 b=0xffffff981a37a570 c=0x8
+TDIAG t=83609678 type=2 a=0 b=0x806f2 c=0
+TDIAG t=83609898 type=1 a=1 b=0x4b c=0xffffff9819383e00
+TDIAG t=83610120 type=2 a=1 b=0 c=0
+TDIAG t=83610684 type=2 a=1 b=0x1 c=0
+TDIAG t=83611196 type=2 a=2 b=0 c=0
+TDIAG t=83611447 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=83611689 type=11 a=75 b=0 c=0

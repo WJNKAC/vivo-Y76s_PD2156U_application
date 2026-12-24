@@ -1,0 +1,14 @@
+===== try 1/1 =====
+  override: # O2 verify-only: fast head restore, then keep WALKORIG/REBUILD2 to verify first/tail/count;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.75;KS_FASTHEAD=1;KS_FASTHEAD_VERIFY=1;AB_MISC_M1=1
+  diag dir: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v11_fasthead_verify/try1
+try1: ROOT-UNSAFE(no-result; ghostlock crash/reboot)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v11_fasthead_verify/try1_chain.log
+================ APATCH-STATS (ab_v11_fasthead_verify) ================
+== failure try1 class=ROOT-UNSAFE
+  rebooted=yes slide(host)=0x1adb400000 slide(selc)=0x1adb400000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:09:37 CST 2026,1,4373055
+  last-FINM: FINM WALKORIG dup minor=229 'fuse'
+try1: ROOT-UNSAFE(no-result)
+trials=1 total=1 ok=0 root_fail=0 root_unsafe=1 apatch_fail=0
+overall_success_rate=0/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v11_fasthead_verify/verdicts.txt

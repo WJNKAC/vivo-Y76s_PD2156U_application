@@ -1,0 +1,213 @@
+565-[   88.867766]  (6)[372:kworker/6:2]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+566-[   88.867776]  (6)[372:kworker/6:2]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+567:[   88.912546]  (3)[5008:UpTunnelWorkThr]Unable to handle kernel paging request at virtual address ffffffffffffffe8
+568-[   88.912578]  (3)[5008:UpTunnelWorkThr]Mem abort info:
+569-[   88.912585]  (3)[5008:UpTunnelWorkThr]  Exception class = DABT (current EL), IL = 32 bits
+570-[   88.912590]  (3)[5008:UpTunnelWorkThr]  SET = 0, FnV = 0
+571-[   88.912594]  (3)[5008:UpTunnelWorkThr]  EA = 0, S1PTW = 0
+572-[   88.912598]  (3)[5008:UpTunnelWorkThr]Data abort info:
+573-[   88.912603]  (3)[5008:UpTunnelWorkThr]  ISV = 0, ISS = 0x00000005
+574-[   88.912607]  (3)[5008:UpTunnelWorkThr]  CM = 0, WnR = 0
+575-[   88.912617]  (3)[5008:UpTunnelWorkThr]swapper pgtable: 4k pages, 39-bit VAs, pgd = 0000000049f0b89c
+576-[   88.912622]  (3)[5008:UpTunnelWorkThr][ffffffffffffffe8] *pgd=0000000000000000, *pud=0000000000000000
+577:[   88.912635] -(3)[5008:UpTunnelWorkThr]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+578-[   88.912643] -(3)[5008:UpTunnelWorkThr]disable aee kernel api
+579-[   88.912646] -(3)[5008:UpTunnelWorkThr]Kernel Offset: 0x1389200000 from 0xffffff8008000000
+580-[   88.912654] -(3)[5008:UpTunnelWorkThr]PHYS_OFFSET: 0xfffffff340000000
+581-[   88.912659] -(3)[5008:UpTunnelWorkThr]Modules linked in: wlan_drv_gen4m ffffff938e875000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff938e867000           (null) 32768 0 (O) gps_drv ffffff938e83f000           (null) 126976 0 (O) fmradio_drv ffffff938e7e4000           (null) 299008 0 (O) bt_drv ffffff938e7cf000           (null) 49152 0 (O) wmt_drv ffffff938e638000           (null) 1380352 0 (O) fpsgo ffffff938e56c000           (null) 815104 0 (PO) kheaders ffffff938e21a000           (null) 3334144 0 
+582-[   88.912701] -(3)[5008:UpTunnelWorkThr]CPU: 3 PID: 5008 Comm: UpTunnelWorkThr Tainted: P S      W  O    4.14.186+ #1
+583-[   88.912706] -(3)[5008:UpTunnelWorkThr]Hardware name: MT6833V/ZA (DT)
+584-[   88.912712] -(3)[5008:UpTunnelWorkThr]task: 000000001c934a1d task.stack: 000000002292ae48
+585:[   88.912731] -(3)[5008:UpTunnelWorkThr]pc : misc_open+0x48/0x190
+586:[   88.912737] -(3)[5008:UpTunnelWorkThr]lr : misc_open+0x30/0x190
+587-[   88.912742] -(3)[5008:UpTunnelWorkThr]sp : ffffff8022693ab0 pstate : 00400145
+588-[   88.912747] -(3)[5008:UpTunnelWorkThr]x29: ffffff8022693ab0 x28: ffffff9392f023b0 
+589-[   88.912754] -(3)[5008:UpTunnelWorkThr]x27: ffffff9392f023b0 x26: ffffffcf309fa7a8 
+590-[   88.912761] -(3)[5008:UpTunnelWorkThr]x25: 0000000000000000 x24: 0000000000000000 
+591-[   88.912767] -(3)[5008:UpTunnelWorkThr]x23: ffffff939377a558 x22: 0000000000000000 
+592-[   88.912774] -(3)[5008:UpTunnelWorkThr]x21: 000000000000006b x20: ffffffcfe86769e8 
+593-[   88.912780] -(3)[5008:UpTunnelWorkThr]x19: ffffffcf309fa780 x18: a28f8ad3b0000000 
+594-[   88.912786] -(3)[5008:UpTunnelWorkThr]x17: 0000000000000002 x16: 0000000000000150 
+595-[   88.912793] -(3)[5008:UpTunnelWorkThr]x15: ffffffffffffffff x14: 000000000000002a 
+596-[   88.912800] -(3)[5008:UpTunnelWorkThr]x13: 000000000000009b x12: 0000000000000000 
+597-[   88.912806] -(3)[5008:UpTunnelWorkThr]x11: 0000000000000000 x10: 0000000000000000 
+598-[   88.912813] -(3)[5008:UpTunnelWorkThr]x9 : 0000000000000000 x8 : 0000000092ea1c10 
+599-[   88.912818] -(3)[5008:UpTunnelWorkThr]x7 : 0000000000000000 x6 : 0000000000040006 
+600-[   88.912825] -(3)[5008:UpTunnelWorkThr]x5 : 0000000000000000 x4 : 0000000000000000 
+601-[   88.912832] -(3)[5008:UpTunnelWorkThr]x3 : 0000000000000001 x2 : ffffffcf309fa790 
+602-[   88.912838] -(3)[5008:UpTunnelWorkThr]x1 : ffffffcf309fa780 x0 : ffffff939377a528 
+603-[   88.912846] -(3)[5008:UpTunnelWorkThr]
+604-[   88.912846] PC: 0xffffff93919e4d9c:
+605-[   88.912852] -(3)[5008:UpTunnelWorkThr]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+606-[   88.912867] -(3)[5008:UpTunnelWorkThr]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+607-[   88.912880] -(3)[5008:UpTunnelWorkThr]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+608-[   88.912893] -(3)[5008:UpTunnelWorkThr]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+609-[   88.912905] -(3)[5008:UpTunnelWorkThr]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+610-[   88.912918] -(3)[5008:UpTunnelWorkThr]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+611-[   88.912931] -(3)[5008:UpTunnelWorkThr]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+612-[   88.912944] -(3)[5008:UpTunnelWorkThr]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+613-[   88.912957] -(3)[5008:UpTunnelWorkThr]
+614-[   88.912957] LR: 0xffffff93919e4d84:
+615-[   88.912962] -(3)[5008:UpTunnelWorkThr]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+616-[   88.912975] -(3)[5008:UpTunnelWorkThr]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+617-[   88.912988] -(3)[5008:UpTunnelWorkThr]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+618-[   88.913001] -(3)[5008:UpTunnelWorkThr]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+619-[   88.913014] -(3)[5008:UpTunnelWorkThr]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+620-[   88.913027] -(3)[5008:UpTunnelWorkThr]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+621-[   88.913039] -(3)[5008:UpTunnelWorkThr]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+622-[   88.913052] -(3)[5008:UpTunnelWorkThr]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+623-[   88.913066] -(3)[5008:UpTunnelWorkThr]
+624-[   88.913066] SP: 0xffffff8022693a30:
+625-[   88.913071] -(3)[5008:UpTunnelWorkThr]3a30  00000000 00000000 00000000 00000000 309fa7a8 ffffffcf 92f023b0 ffffff93
+626-[   88.913084] -(3)[5008:UpTunnelWorkThr]3a50  92f023b0 ffffff93 22693ab0 ffffff80 919e4e04 ffffff93 22693ab0 ffffff80
+--
+745-[   88.914358] -(3)[5008:UpTunnelWorkThr] do_mem_abort+0x70/0x13c
+746-[   88.914365] -(3)[5008:UpTunnelWorkThr] el1_da+0x20/0x38
+747:[   88.914370] -(3)[5008:UpTunnelWorkThr] misc_open+0x48/0x190
+748-[   88.914381] -(3)[5008:UpTunnelWorkThr] chrdev_open+0x1d0/0x294
+749-[   88.914391] -(3)[5008:UpTunnelWorkThr] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+750-[   88.914399] -(3)[5008:UpTunnelWorkThr] path_openat+0xbd0/0x17f4
+751-[   88.914405] -(3)[5008:UpTunnelWorkThr] do_filp_open+0x74/0x11c
+752-[   88.914411] -(3)[5008:UpTunnelWorkThr] do_sys_open+0x138/0x284
+753-[   88.914417] -(3)[5008:UpTunnelWorkThr] SyS_openat+0x10/0x18
+754-[   88.914423] -(3)[5008:UpTunnelWorkThr] el0_irq_naked+0x370/0x3ac
+755-[   88.914506] -(3)[5008:UpTunnelWorkThr]mrdump: cpu[3] tsk:000000001c934a1d ti:000000002292ae48
+756-[   88.914769] -(3)[5008:UpTunnelWorkThr][msdc]====== Null msdc0, dump skipped ======
+757-[   88.914776] -(3)[5008:UpTunnelWorkThr][msdc]====== msdc1 dump ======
+758-[   88.914782] -(3)[5008:UpTunnelWorkThr]mrdump: add MSDC:0xffffff939440b024 sz:0x0 failed
+759-[   88.916771] -(3)[5008:UpTunnelWorkThr]ufshcd bootdevice: cmd history on
+760-[   88.922398] -(3)[5008:UpTunnelWorkThr]mrdump: add CCCI:0xffffffcff13f0000 sz:0x0 failed
+761-[   88.922407] -(3)[5008:UpTunnelWorkThr]mrdump: add MD:0xffffffcff0c80000 sz:0x0 failed
+762-[   88.922413] -(3)[5008:UpTunnelWorkThr]mrdump: add ADSP:0xffffffcff0c80000 sz:0x0 failed
+763-[   88.922665] -(3)[5008:UpTunnelWorkThr]exception reboot
+764-[   88.922805] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: mode=0x3
+765-[   88.927316] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: compatible node found: toprgu
+766-[   88.927466] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: wdt_mode=0x7d
+767-[   88.927594] -(3)[5008:UpTunnelWorkThr]****************dump wdt reg start*************
+768-[   88.927721] -(3)[5008:UpTunnelWorkThr]MTK_WDT_MODE:0x7d
+769-[   88.927853] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LENGTH:0xffe0
+770-[   88.928003] -(3)[5008:UpTunnelWorkThr]MTK_WDT_RESTART:0x0
+771-[   88.928152] -(3)[5008:UpTunnelWorkThr]MTK_WDT_STATUS:0x0
+772-[   88.928303] -(3)[5008:UpTunnelWorkThr]MTK_WDT_INTERVAL:0xfff
+773-[   88.928453] -(3)[5008:UpTunnelWorkThr]MTK_WDT_SWRST:0x0
+774-[   88.928603] -(3)[5008:UpTunnelWorkThr]MTK_WDT_NONRST_REG:0x0
+775-[   88.928755] -(3)[5008:UpTunnelWorkThr]MTK_WDT_NONRST_REG2:0x6c002000
+776-[   88.928908] -(3)[5008:UpTunnelWorkThr]MTK_WDT_REQ_MODE:0x3f00f2
+777-[   88.929060] -(3)[5008:UpTunnelWorkThr]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+778-[   88.929212] -(3)[5008:UpTunnelWorkThr]MTK_WDT_EXT_REQ_CON:0x0
+779-[   88.929364] -(3)[5008:UpTunnelWorkThr]MTK_WDT_DEBUG_CTL:0x0
+780-[   88.929516] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LATCH_CTL:0x21e71
+781-[   88.929666] -(3)[5008:UpTunnelWorkThr]MTK_WDT_DEBUG_CTL2:0x0
+782-[   88.929817] -(3)[5008:UpTunnelWorkThr]MTK_WDT_COUNTER:0xfffb5
+783-[   88.929961] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LAST_KICKED
+784-[   88.930191] -(3)[5008:UpTunnelWorkThr]<6>[283567615] mtk_wdt_probe+0x3a0/0x740
+785-[   88.930455] -(3)[5008:UpTunnelWorkThr]<0>[2657947929] wdk_work_callback+0x274/0x3d8
+786-[   88.930714] -(3)[5008:UpTunnelWorkThr]<7>[2659786083] kwdt_thread+0x388/0x5b4
+787-[   88.930949] -(3)[5008:UpTunnelWorkThr]<0>[17757672580] kwdt_thread+0x388/0x5b4
+--
+1856-[   88.867766]  (6)[372:kworker/6:2]MTP, <do_monitor_work(), 1817> IN <1 0 0 0 1 0 0 0 0 >
+1857-[   88.867776]  (6)[372:kworker/6:2]MTP, <do_monitor_work(), 1824> OUT <0 0 0 0 0 0 0 0 0 >
+1858:[   88.912546]  (3)[5008:UpTunnelWorkThr]Unable to handle kernel paging request at virtual address ffffffffffffffe8
+1859-[   88.912578]  (3)[5008:UpTunnelWorkThr]Mem abort info:
+1860-[   88.912585]  (3)[5008:UpTunnelWorkThr]  Exception class = DABT (current EL), IL = 32 bits
+1861-[   88.912590]  (3)[5008:UpTunnelWorkThr]  SET = 0, FnV = 0
+1862-[   88.912594]  (3)[5008:UpTunnelWorkThr]  EA = 0, S1PTW = 0
+1863-[   88.912598]  (3)[5008:UpTunnelWorkThr]Data abort info:
+1864-[   88.912603]  (3)[5008:UpTunnelWorkThr]  ISV = 0, ISS = 0x00000005
+1865-[   88.912607]  (3)[5008:UpTunnelWorkThr]  CM = 0, WnR = 0
+1866-[   88.912617]  (3)[5008:UpTunnelWorkThr]swapper pgtable: 4k pages, 39-bit VAs, pgd = 0000000049f0b89c
+1867-[   88.912622]  (3)[5008:UpTunnelWorkThr][ffffffffffffffe8] *pgd=0000000000000000, *pud=0000000000000000
+1868:[   88.912635] -(3)[5008:UpTunnelWorkThr]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1869-[   88.912643] -(3)[5008:UpTunnelWorkThr]disable aee kernel api
+1870-[   88.912646] -(3)[5008:UpTunnelWorkThr]Kernel Offset: 0x1389200000 from 0xffffff8008000000
+1871-[   88.912654] -(3)[5008:UpTunnelWorkThr]PHYS_OFFSET: 0xfffffff340000000
+1872-[   88.912659] -(3)[5008:UpTunnelWorkThr]Modules linked in: wlan_drv_gen4m ffffff938e875000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff938e867000           (null) 32768 0 (O) gps_drv ffffff938e83f000           (null) 126976 0 (O) fmradio_drv ffffff938e7e4000           (null) 299008 0 (O) bt_drv ffffff938e7cf000           (null) 49152 0 (O) wmt_drv ffffff938e638000           (null) 1380352 0 (O) fpsgo ffffff938e56c000           (null) 815104 0 (PO) kheaders ffffff938e21a000           (null) 3334144 0 
+1873-[   88.912701] -(3)[5008:UpTunnelWorkThr]CPU: 3 PID: 5008 Comm: UpTunnelWorkThr Tainted: P S      W  O    4.14.186+ #1
+1874-[   88.912706] -(3)[5008:UpTunnelWorkThr]Hardware name: MT6833V/ZA (DT)
+1875-[   88.912712] -(3)[5008:UpTunnelWorkThr]task: 000000001c934a1d task.stack: 000000002292ae48
+1876:[   88.912731] -(3)[5008:UpTunnelWorkThr]pc : misc_open+0x48/0x190
+1877:[   88.912737] -(3)[5008:UpTunnelWorkThr]lr : misc_open+0x30/0x190
+1878-[   88.912742] -(3)[5008:UpTunnelWorkThr]sp : ffffff8022693ab0 pstate : 00400145
+1879-[   88.912747] -(3)[5008:UpTunnelWorkThr]x29: ffffff8022693ab0 x28: ffffff9392f023b0 
+1880-[   88.912754] -(3)[5008:UpTunnelWorkThr]x27: ffffff9392f023b0 x26: ffffffcf309fa7a8 
+1881-[   88.912761] -(3)[5008:UpTunnelWorkThr]x25: 0000000000000000 x24: 0000000000000000 
+1882-[   88.912767] -(3)[5008:UpTunnelWorkThr]x23: ffffff939377a558 x22: 0000000000000000 
+1883-[   88.912774] -(3)[5008:UpTunnelWorkThr]x21: 000000000000006b x20: ffffffcfe86769e8 
+1884-[   88.912780] -(3)[5008:UpTunnelWorkThr]x19: ffffffcf309fa780 x18: a28f8ad3b0000000 
+1885-[   88.912786] -(3)[5008:UpTunnelWorkThr]x17: 0000000000000002 x16: 0000000000000150 
+1886-[   88.912793] -(3)[5008:UpTunnelWorkThr]x15: ffffffffffffffff x14: 000000000000002a 
+1887-[   88.912800] -(3)[5008:UpTunnelWorkThr]x13: 000000000000009b x12: 0000000000000000 
+1888-[   88.912806] -(3)[5008:UpTunnelWorkThr]x11: 0000000000000000 x10: 0000000000000000 
+1889-[   88.912813] -(3)[5008:UpTunnelWorkThr]x9 : 0000000000000000 x8 : 0000000092ea1c10 
+1890-[   88.912818] -(3)[5008:UpTunnelWorkThr]x7 : 0000000000000000 x6 : 0000000000040006 
+1891-[   88.912825] -(3)[5008:UpTunnelWorkThr]x5 : 0000000000000000 x4 : 0000000000000000 
+1892-[   88.912832] -(3)[5008:UpTunnelWorkThr]x3 : 0000000000000001 x2 : ffffffcf309fa790 
+1893-[   88.912838] -(3)[5008:UpTunnelWorkThr]x1 : ffffffcf309fa780 x0 : ffffff939377a528 
+1894-[   88.912846] -(3)[5008:UpTunnelWorkThr]
+1895-[   88.912846] PC: 0xffffff93919e4d9c:
+1896-[   88.912852] -(3)[5008:UpTunnelWorkThr]4d9c  a9bf7bfd 910003fd f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101
+1897-[   88.912867] -(3)[5008:UpTunnelWorkThr]4dbc  9a880123 91023021 9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8
+1898-[   88.912880] -(3)[5008:UpTunnelWorkThr]4ddc  a90257f6 a9034ff4 910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3
+1899-[   88.912893] -(3)[5008:UpTunnelWorkThr]4dfc  12004d15 9435be9b d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6
+1900-[   88.912905] -(3)[5008:UpTunnelWorkThr]4e1c  b85e8ec8 6b15011f 54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6
+1901-[   88.912918] -(3)[5008:UpTunnelWorkThr]4e3c  aa1603e0 9435bea3 f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8
+1902-[   88.912931] -(3)[5008:UpTunnelWorkThr]4e5c  aa1603e0 9435be83 f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f
+1903-[   88.912944] -(3)[5008:UpTunnelWorkThr]4e7c  540001a0 f9400318 eb17031f 54ffff41 14000023 f85f8308 b4fffd08 f9400100
+1904-[   88.912957] -(3)[5008:UpTunnelWorkThr]
+1905-[   88.912957] LR: 0xffffff93919e4d84:
+1906-[   88.912962] -(3)[5008:UpTunnelWorkThr]4d84  9115614a eb0a013f 91000508 9a8903e0 f9000048 d65f03c0 a9bf7bfd 910003fd
+1907-[   88.912975] -(3)[5008:UpTunnelWorkThr]4da4  f85f0028 b85e8022 f0009b69 911bcd29 f100011f b0009101 9a880123 91023021
+1908-[   88.912988] -(3)[5008:UpTunnelWorkThr]4dc4  9436040a 2a1f03e0 a8c17bfd d65f03c0 a9bc7bfd a9015ff8 a90257f6 a9034ff4
+1909-[   88.913001] -(3)[5008:UpTunnelWorkThr]4de4  910003fd b9404c08 aa0003f4 d000eca0 9114a000 aa0103f3 12004d15 9435be9b
+1910-[   88.913014] -(3)[5008:UpTunnelWorkThr]4e04  d000ecb7 911562f7 f94002f8 eb17031f 54000100 aa1803f6 b85e8ec8 6b15011f
+1911-[   88.913027] -(3)[5008:UpTunnelWorkThr]4e24  54000360 f9400318 eb17031f 54ffff41 d000ecb6 9114a2d6 aa1603e0 9435bea3
+1912-[   88.913039] -(3)[5008:UpTunnelWorkThr]4e44  f0008a61 91192421 52800020 52800142 2a1503e3 97e9f1b8 aa1603e0 9435be83
+1913-[   88.913052] -(3)[5008:UpTunnelWorkThr]4e64  f94002f8 eb17031f 54000560 aa1803f6 b85e8ec8 6b15011f 540001a0 f9400318
+1914-[   88.913066] -(3)[5008:UpTunnelWorkThr]
+1915-[   88.913066] SP: 0xffffff8022693a30:
+1916-[   88.913071] -(3)[5008:UpTunnelWorkThr]3a30  00000000 00000000 00000000 00000000 309fa7a8 ffffffcf 92f023b0 ffffff93
+1917-[   88.913084] -(3)[5008:UpTunnelWorkThr]3a50  92f023b0 ffffff93 22693ab0 ffffff80 919e4e04 ffffff93 22693ab0 ffffff80
+--
+2036-[   88.914358] -(3)[5008:UpTunnelWorkThr] do_mem_abort+0x70/0x13c
+2037-[   88.914365] -(3)[5008:UpTunnelWorkThr] el1_da+0x20/0x38
+2038:[   88.914370] -(3)[5008:UpTunnelWorkThr] misc_open+0x48/0x190
+2039-[   88.914381] -(3)[5008:UpTunnelWorkThr] chrdev_open+0x1d0/0x294
+2040-[   88.914391] -(3)[5008:UpTunnelWorkThr] do_dentry_open.llvm.3764782498529871865+0x32c/0x418
+2041-[   88.914399] -(3)[5008:UpTunnelWorkThr] path_openat+0xbd0/0x17f4
+2042-[   88.914405] -(3)[5008:UpTunnelWorkThr] do_filp_open+0x74/0x11c
+2043-[   88.914411] -(3)[5008:UpTunnelWorkThr] do_sys_open+0x138/0x284
+2044-[   88.914417] -(3)[5008:UpTunnelWorkThr] SyS_openat+0x10/0x18
+2045-[   88.914423] -(3)[5008:UpTunnelWorkThr] el0_irq_naked+0x370/0x3ac
+2046-[   88.914506] -(3)[5008:UpTunnelWorkThr]mrdump: cpu[3] tsk:000000001c934a1d ti:000000002292ae48
+2047-[   88.914769] -(3)[5008:UpTunnelWorkThr][msdc]====== Null msdc0, dump skipped ======
+2048-[   88.914776] -(3)[5008:UpTunnelWorkThr][msdc]====== msdc1 dump ======
+2049-[   88.914782] -(3)[5008:UpTunnelWorkThr]mrdump: add MSDC:0xffffff939440b024 sz:0x0 failed
+2050-[   88.916771] -(3)[5008:UpTunnelWorkThr]ufshcd bootdevice: cmd history on
+2051-[   88.922398] -(3)[5008:UpTunnelWorkThr]mrdump: add CCCI:0xffffffcff13f0000 sz:0x0 failed
+2052-[   88.922407] -(3)[5008:UpTunnelWorkThr]mrdump: add MD:0xffffffcff0c80000 sz:0x0 failed
+2053-[   88.922413] -(3)[5008:UpTunnelWorkThr]mrdump: add ADSP:0xffffffcff0c80000 sz:0x0 failed
+2054-[   88.922665] -(3)[5008:UpTunnelWorkThr]exception reboot
+2055-[   88.922805] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: mode=0x3
+2056-[   88.927316] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: compatible node found: toprgu
+2057-[   88.927466] -(3)[5008:UpTunnelWorkThr]wdt_arch_reset: wdt_mode=0x7d
+2058-[   88.927594] -(3)[5008:UpTunnelWorkThr]****************dump wdt reg start*************
+2059-[   88.927721] -(3)[5008:UpTunnelWorkThr]MTK_WDT_MODE:0x7d
+2060-[   88.927853] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LENGTH:0xffe0
+2061-[   88.928003] -(3)[5008:UpTunnelWorkThr]MTK_WDT_RESTART:0x0
+2062-[   88.928152] -(3)[5008:UpTunnelWorkThr]MTK_WDT_STATUS:0x0
+2063-[   88.928303] -(3)[5008:UpTunnelWorkThr]MTK_WDT_INTERVAL:0xfff
+2064-[   88.928453] -(3)[5008:UpTunnelWorkThr]MTK_WDT_SWRST:0x0
+2065-[   88.928603] -(3)[5008:UpTunnelWorkThr]MTK_WDT_NONRST_REG:0x0
+2066-[   88.928755] -(3)[5008:UpTunnelWorkThr]MTK_WDT_NONRST_REG2:0x6c002000
+2067-[   88.928908] -(3)[5008:UpTunnelWorkThr]MTK_WDT_REQ_MODE:0x3f00f2
+2068-[   88.929060] -(3)[5008:UpTunnelWorkThr]MTK_WDT_REQ_IRQ_EN:0x3a00fc
+2069-[   88.929212] -(3)[5008:UpTunnelWorkThr]MTK_WDT_EXT_REQ_CON:0x0
+2070-[   88.929364] -(3)[5008:UpTunnelWorkThr]MTK_WDT_DEBUG_CTL:0x0
+2071-[   88.929516] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LATCH_CTL:0x21e71
+2072-[   88.929666] -(3)[5008:UpTunnelWorkThr]MTK_WDT_DEBUG_CTL2:0x0
+2073-[   88.929817] -(3)[5008:UpTunnelWorkThr]MTK_WDT_COUNTER:0xfffb5
+2074-[   88.929961] -(3)[5008:UpTunnelWorkThr]MTK_WDT_LAST_KICKED
+2075-[   88.930191] -(3)[5008:UpTunnelWorkThr]<6>[283567615] mtk_wdt_probe+0x3a0/0x740
+2076-[   88.930455] -(3)[5008:UpTunnelWorkThr]<0>[2657947929] wdk_work_callback+0x274/0x3d8
+2077-[   88.930714] -(3)[5008:UpTunnelWorkThr]<7>[2659786083] kwdt_thread+0x388/0x5b4
+2078-[   88.930949] -(3)[5008:UpTunnelWorkThr]<0>[17757672580] kwdt_thread+0x388/0x5b4

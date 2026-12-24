@@ -1,0 +1,85 @@
+== CHAIN START Thu Dec 24 12:20:40 CST 2026 log=/data/local/tmp/replay/selc_122040.log mnt=/data/local/tmp/replay/mnt_122040 boot_id=b0f5c321-5fa4-4088-a273-a927ab2a956b uptime=64s
+[chain] slide=0x1460800000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.75 ghost_md5=d2d1fd4bac1ce4a9109d80276b9a0ccd
+[chain] daemon spawn pid=8889
+[chain] shx ready=1 pid=8931 (wait 2s)
+[chain] su_ns: -rwxr-xr-x 1 shell shell 2175248 2026-12-24 12:21 /data/local/tmp/su_ns
+/dev/pts/24
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+REPLAY-OK
+[chain] su_ns id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+[ab] M1 misc check (post-root/pre-late)...
+MISC-MODE=m1 date=Thu Dec 24 12:21:02 CST 2026 enforce=Permissive
+MISC-LIST=OK(count=41,proc==sysfs==golden)
+PROBE=OK /dev/ashmem
+PROBE=OK /dev/ion
+PROBE=OK /dev/uhid
+PROBE=OK /dev/alarm
+PROBES= ashmem=ok ion=ok uhid=ok alarm=ok
+MISC-CHECK=OK mode=m1
+[ab] M1=OK
+[late] apatch_start.sh (single entry): clean /data/adb + official apd late-load ...
+apd: -rwxr-xr-x 1 root root 3557608 2026-12-24 12:21 /data/adb/apd version=apd 11307
+== before late-load date=Thu Dec 24 12:21:04 CST 2026 uptime=88 lkm=ls: /sys/module/kernelpatch: No such file or directory
+late-load launch rc=0 date=Thu Dec 24 12:21:04 CST 2026 uptime=88
+lkm present poll=2 date=Thu Dec 24 12:21:04 CST 2026 uptime=88 lkm=drwxr-xr-x 5 root root 0 2026-12-24 12:21 /sys/module/kernelpatch
+sctool HELLO: HELLO 0x0000000011581158 
+sctool reset tries=1 last=RESET 0x0000007ff66b1d13 RC 0x0000000000000000 
+enforcing poll=0 date=Thu Dec 24 12:21:07 CST 2026 uptime=91
+busybox ok
+== apatch_start end date=Thu Dec 24 12:21:10 CST 2026 uptime=94 boot_id=0080bde7-aac4-ffff-ffa0-ed184cc3ffff
+APATCH-START=OK mode=clean
+[late] command -v su -> /system/bin/su
+[late] su: uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+[late] su: u:r:magisk:s0SU-INNER-OK
+[late] supercall: HELLO 0x0000000011581158
+[late] [   90.745172] (7)[9090:apd]kernelpatch-lkm: KernelPatch LKM ready
+[late] last_kmsg saved: /data/local/tmp/replay/last_kmsg_122040.txt (262206 bytes)
+[late] apd: JAILBREAK-OK
+[late] apd: APDIR-OK
+[late] apd: apd 11307
+[late] busybox: BUSYBOX-OK
+[late] module-install:  by labs 
+[late] module-install: **************
+[late] module-install: *******************
+[late] module-install:  Powered by APatch 
+[late] module-install: *******************
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install: - Extracting module files
+[late] module-install: Archive:  /data/local/tmp/replay/pack/late/apatchprobe.zip
+[late] module-install:   inflating: boot-completed.sh
+[late] module-install:   inflating: module.prop
+[late] module-install:   inflating: post-fs-data.sh
+[late] module-install:   inflating: post-mount.sh
+[late] module-install:   inflating: service.sh
+[late] module-install: - Done
+[late] module markers:
+[late]  stage=post-fs-data late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=post-mount late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=service late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late]  stage=boot-completed late=1 mod=apatchprobe uid=0 ctx=u:r:magisk:s0
+[late] ap: LOGDIR-OK
+[late] ap: bin
+[late] ap: jailbreak
+[late] ap: log
+[late] manager start: pid=9519 ok=1
+[late] apd procs: /data/adb/apd uid-listener ;
+[late] ps: u0_a246        9519    557 5440384 155740 0                   0 S me.bmax.apatch
+[late] manager-log: 12-24 12:21:04.406  9088  9088 I APatchD : apd::cli: command: LateLoad { module: Some("/data/local/tmp/replay/pack/late/kernelpatch.ko"), kmi: None, magica: None, post_magica: false, package_name: Some("apd-no-manager") }
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: commit_creds
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: kmalloc_caches
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: memstart_addr
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: kimage_voffset
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: __stack_chk_guard
+[late] manager-log: 12-24 12:21:04.622  9090  9090 W APatchD : apd::insmod: cannot find kernel symbol: prepare_kernel_cred
+[late] manager-log: 12-24 12:21:06.747  9090  9090 I APatchD : apd::late_load: SELinux set to enforcing
+[late] manager-log: 12-24 12:21:06.747  9090  9090 I APatchD : apd::late_load: restarting manager apd-no-manager...
+[late] apd log tails: /data/local/tmp/replay/apd_logs_122040.txt (66617 bytes)
+[late] LATE-LOAD=OK
+[late] SU=OK
+[late] MODULE=OK
+[late] APD=OK
+[chain] trace=/data/local/tmp/replay/trace_122040.txt
+[chain] end uptime=106s (start boot_id=b0f5c321-5fa4-4088-a273-a927ab2a956b uptime=64s; boot_id may change after ghostlock on this device)
+CHAIN-RESULT=OK daemon=8889 shx=8931 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_122040.log

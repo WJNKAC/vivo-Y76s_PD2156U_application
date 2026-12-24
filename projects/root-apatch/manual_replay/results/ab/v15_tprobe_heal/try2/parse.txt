@@ -1,0 +1,51 @@
+== failure try2 class=ROOT-UNSAFE
+slide(host)=0x59da00000 slide(selc)= rebooted=yes bootreason=kernel_panic
+-- last FINM stage --
+FINM heal-fw h=40 cur=0xffffff85a3a11aa8 pv=0xffffff85a7f7a558
+FINM heal-f0: F=0xffffff85a3a11aa8 w=8 head.next=0xffffff85a3a11aa8
+FINM perm-enterTDIAG t=83197231 type=1 a=1 b=0x10 c=0xffffff85a6f83e00
+FINM perm va=0xffffff85a7702af8 pa_i=0xffffffd3bfffa810 pte_i=0x60000041d02f93 g1=0xffffffef80000000
+-- last stamps --
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a25bc70, g_W=0xffffff802a25bce0 off=0x70)
+G1STAMP rc=0
+-- object state --
+UHID slot=0xffffff85a8010c88
+STAGE0 uhid_slot=0xffffff85a8010c88 R=0xffffff802a25bcc0 KS_W13=- KS_W14=-
+EARLYFOPS2 uhid_slot=0xffffff85a8010c88 fo=0 r=-1
+FINM heal-f0: head.prev=0xffffffd3b0f04e18
+FINM heal-f0: F=0xffffff85a3a11aa8 w=8 head.next=0xffffff85a3a11aa8
+-- AEE new history --
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:45:44 CST 2026,1,4396397
+-- pstore crash grep --
+320:[   83.207052] -(0)[8747:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+321-[   83.207060] -(0)[8747:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+467:[   83.208425] -(0)[8747:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+468-[   83.208430] -(0)[8747:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+716:[   83.206915]  (0)[8747:ghostlock_v5.78]Unable to handle kernel paging request at virtual address a6f83e00
+726:[   83.206978] -(0)[8747:ghostlock_v5.78]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+731-[   83.207030] -(0)[8747:ghostlock_v5.78]CPU: 0 PID: 8747 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+734:[   83.207052] -(0)[8747:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+735-[   83.207060] -(0)[8747:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+881:[   83.208425] -(0)[8747:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+882-[   83.208430] -(0)[8747:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+1130:[   83.206915]  (0)[8747:ghostlock_v5.78]Unable to handle kernel paging request at virtual address a6f83e00
+1140:[   83.206978] -(0)[8747:ghostlock_v5.78]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1145-[   83.207030] -(0)[8747:ghostlock_v5.78]CPU: 0 PID: 8747 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+1148:[   83.207052] -(0)[8747:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+1149-[   83.207060] -(0)[8747:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+1295:[   83.208425] -(0)[8747:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+1296-[   83.208430] -(0)[8747:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+1544:[   83.206915]  (0)[8747:ghostlock_v5.78]Unable to handle kernel paging request at virtual address a6f83e00
+1554:[   83.206978] -(0)[8747:ghostlock_v5.78]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1559-[   83.207030] -(0)[8747:ghostlock_v5.78]CPU: 0 PID: 8747 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+1562:[   83.207052] -(0)[8747:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+1563-[   83.207060] -(0)[8747:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764
+1709:[   83.208425] -(0)[8747:ghostlock_v5.78] __cfi_check_fail+0x8/0x38
+1710-[   83.208430] -(0)[8747:ghostlock_v5.78] __cfi_check+0x5d22c/0x68764
+1958:[   83.206915]  (0)[8747:ghostlock_v5.78]Unable to handle kernel paging request at virtual address a6f83e00
+1968:[   83.206978] -(0)[8747:ghostlock_v5.78]Internal error: Oops: 96000005 [#1] PREEMPT SMP
+1973-[   83.207030] -(0)[8747:ghostlock_v5.78]CPU: 0 PID: 8747 Comm: ghostlock_v5.78 Tainted: P S      W  O    4.14.186+ #1
+1976:[   83.207052] -(0)[8747:ghostlock_v5.78]pc : __cfi_check_fail+0x8/0x38
+1977-[   83.207060] -(0)[8747:ghostlock_v5.78]lr : __cfi_check+0x5d22c/0x68764

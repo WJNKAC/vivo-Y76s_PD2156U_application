@@ -1,0 +1,13 @@
+================ APATCH-STATS (ab_v15_tprobe_heal) ================
+== failure try1 class=ROOT-FAIL
+  rebooted=no slide(host)=0x1c0d600000 slide(selc)=0x1c0d600000
+  last-FINM: FINM install: holding (sleep) 
+try1: ROOT-FAIL CHAIN-RESULT=FAIL(no-shx) daemon=8872
+== failure try2 class=ROOT-UNSAFE
+  rebooted=yes slide(host)=0x59da00000 slide(selc)=
+/data/vendor/aee_exp/db.fatal.02.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x8/0x38,Thu Dec 24 12:45:44 CST 2026,1,4396397
+  last-FINM: FINM perm va=0xffffff85a7702af8 pa_i=0xffffffd3bfffa810 pte_i=0x60000041d02f93 g1=0xffffffef80000000
+try2: ROOT-UNSAFE(no-result)
+trials=2 total=2 ok=0 root_fail=1 root_unsafe=1 apatch_fail=0
+overall_success_rate=0/2
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v15_tprobe_heal/verdicts.txt

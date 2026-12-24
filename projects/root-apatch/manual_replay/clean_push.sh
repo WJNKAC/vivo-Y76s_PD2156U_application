@@ -100,6 +100,7 @@ PYZIP
   echo "ko_md5=$KO_MD5"
   echo "ko_sha256=$KO_SHA"
   echo "ko_size=$KO_SIZE"
+  echo "apd_md5=$(md5sum "$TMP/apd" | cut -d' ' -f1)"
   echo "apd_sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
   echo "busybox_sha256=$(sha256sum "$TMP/busybox" | cut -d' ' -f1)"
   echo "apk=$APK"
@@ -107,9 +108,9 @@ PYZIP
 "$ADB" -s "$SERIAL" push "$TMP/push_info.txt" "$DST/push_info.txt" >/dev/null 2>&1
 DEV_KO_MD5=$("$ADB" -s "$SERIAL" shell "md5sum $LATE/kernelpatch.ko 2>/dev/null" | cut -d' ' -f1 | tr -d '\r')
 echo "[*] apk=$APK"
-echo "[*] apd sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
+echo "[*] apd_md5=$(md5sum "$TMP/apd" | cut -d' ' -f1) apd_sha256=$(sha256sum "$TMP/apd" | cut -d' ' -f1)"
 echo "[*] busybox sha256=$(sha256sum "$TMP/busybox" | cut -d' ' -f1)"
-echo "[*] ko size=$KO_SIZE md5=$KO_MD5 sha256=$KO_SHA"
+echo "[*] ko_md5=$KO_MD5 ko_sha256=$KO_SHA ko_size=$KO_SIZE"
 if [ "$DEV_KO_MD5" = "$KO_MD5" ]; then echo "[*] ko md5 verified on device: $DEV_KO_MD5"; else echo "[!] ko md5 MISMATCH device=${DEV_KO_MD5:-?} host=$KO_MD5"; fi
 echo "[*] push_info -> $DST/push_info.txt"
 

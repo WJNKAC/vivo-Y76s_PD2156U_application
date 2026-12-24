@@ -1,0 +1,6 @@
+total 4314
+drwxrwxrwx 2 root      root         3488 2026-12-24 12:45 .
+drwxrwxr-x 7 debuggerd debuggerd    3488 2026-12-24 12:45 ..
+-rw-rw-rw- 1 root      root          236 2026-12-24 12:45 BUILD_INFO
+-rw-rw-rw- 1 root      root          111 2026-12-24 12:45 ZZ_INTERNAL
+-rw-rw-rw- 1 root      root      4396397 2026-12-24 12:45 db.fatal.02.KE.dbg

@@ -1,0 +1,436 @@
+SNAP open fail errno=13
+PREFORK child=8745
+TDIAG logger on (ring=8192)
+EARLYMEM fd=600 errno=22
+WIN: 0xffffffe000000000 - 0xfffffff000000000
+VER:SW2 word=9
+PIPE moved to 400,401
+VER:GROOM forked=0 pinned=0
+SKIP-LEAK (no KS_LEAK)
+base=0x0 lock=0x0 w0=0x0
+sprayed=0 (old spray disabled, using reference reclaim)
+PERFDBG pid=8742 want_tid=8747 total=5458 kern=5458 n_tids=1
+PERFDBG   tid=8742 count=5458
+SCRATCH_MIN tid=8747 base=0xffffff802a288000 win=0xffffff802a28bcb0
+W: sched_setattr(self) ret=0 errno=0
+W: perf attached to self tid=8752
+W: about to block (word=9)
+OWNER_WCHAN=rt_mutex_wait_proxy_lock (waited 0 ms)
+PERFDBG pid=8742 want_tid=8752 total=1199 kern=1199 n_tids=1
+PERFDBG   tid=8742 count=1199
+PERFDBG pid=8742 want_tid=8752 total=0 kern=0 n_tids=0
+TDIAG TINFO g_W=0xffffff802a243ce0 C=0xffffff802a243c70 T=0xffffff802a243ca0 Tread=0xffffff802a243cb0
+PERF stack_base=0xffffff802a240000  W=0xffffff802a243ce0
+KSP ok=1 (stack-probe handshake)
+TDIAG t=68748548 type=30 a=0 b=0xffffff802a243ce0 c=0xffffff802a243c70
+PERF top1=0x46d000000/60  top2=0/0  top3=0/0  (nips=512)
+PERF min_ip=0xffffff8475081f58 minip_slide=0x46d000000 (2MB-aligned=1) kn=512
+PERF slide=0x46d000000 hits=60/512 CONFIDENT(minip-agree)
+SLIDE-OVERRIDE=0x46d000000 (perf gave 0x46d000000)
+TDIAG t=70217554 type=12 a=0 b=0xffffff8477610c88 c=0x8
+TDIAG t=70218321 type=20 a=768 b=0xffffff802a243ca0 c=0
+TDIAG t=70218763 type=10 a=1 b=0xffffff802a243ca0 c=0xb8
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+TDIAG t=76218982 type=20 a=768 b=0xffffff802a243ca0 c=0
+TDIAG t=76219663 type=10 a=2 b=0xffffff8477610c88 c=0x8
+BR-ERR stamp timeout cmd=5 (pselect_entered=0 calls=0 ret=-999 errno=0 stamp_calls=0)
+kread: stamp fail addr=0xffffff8477610c88 n=8
+UHID slot=0xffffff8477610c88
+MINEXP misc_list=0xffffff847757a558 R=0xffffff802a28bcb0
+PERF misc_list=0xffffff847757a558 minor=255
+TID 8742 state=[R ] wchan=0
+TID 8746 state=[S ] wchan=hrtimer_nanosleep
+TID 8747 state=[S ] wchan=do_select
+TID 8752 state=[R ] wchan=hrtimer_nanosleep
+TID 8753 state=[S ] wchan=rt_mutex_wait_proxy_lock
+SLIDE-READY 0x46d000000 (waited 0ms)
+CSIP-TID tid=8881 total=2440 base=0xffffff8029838000 : 0xffffff847630d3e4/4 0xffffff847655d0d0/4 0xffffff847569f7a8/2 0xffffff847569f8ec/2 0xffffff847569fab0/2 0xffffff847569fba8/2 0xffffff8475692e40/2 0xffffff8475692ebc/2
+CREDSTAMP-READBACK target=0xffffff802983bc00
+CREDSTAMP tid=8881 base=0xffffff8029838000 raw_sp=0 doipv6_sp=0xffffff802983bbd0 win=0xffffff802983bc00 (W=base+0x3C00; SP+0x30 should match)
+CSIP nips=512 : 0xffffff8475323a4c/2 0xffffff8475326ec0/2 0xffffff8475422290/100 0xffffff8475326fc0/2 0xffffff84753262c0/2 0xffffff84754221cc/2
+  CSIP[0] ip=0xffffff8475323a4c sp? n=2
+  CSIP[1] ip=0xffffff8475326ec0 sp? n=2
+  CSIP[2] ip=0xffffff8475422290 sp? n=100
+  CSIP[3] ip=0xffffff8475326fc0 sp? n=2
+  CSIP[4] ip=0xffffff84753262c0 sp? n=2
+  CSIP[5] ip=0xffffff84754221cc sp? n=2
+  CSIP[6] ip=0xffffff8475084794 sp? n=78
+  CSIP[7] ip=0xffffff8475322920 sp? n=2
+  CSIP[8] ip=0xffffff8475321ca0 sp? n=4
+  CSIP[9] ip=0xffffff84753285a8 sp? n=10
+  CSIP[10] ip=0xffffff8475328424 sp? n=4
+  CSIP[11] ip=0xffffff84753261dc sp? n=2
+  CSIP[12] ip=0xffffff847532700c sp? n=8
+  CSIP[13] ip=0xffffff8475081f58 sp? n=2
+  CSIP[14] ip=0xffffff847655cd9c sp? n=2
+  CSIP[15] ip=0xffffff847655cfc0 sp? n=6
+CREDSTAMP stamped win=0xffffff802983bc00 rc=-1 errno=99
+CSIP-TID tid=8881 total=41 base=0xffffff8029838000 : 0xffffff847655cfc0/2 0xffffff84754942a8/1 0xffffff847657adf8/1 0xffffff8475221970/1 0xffffff84764925b0/1 0xffffff8475084794/3 0xffffff8475494224/1 0xffffff847520256c/1
+CREDSTAMP stamp-sp=0xffffff802983bbd0 expect(W-0x30)=0xffffff802983bbd0
+PERFDBG pid=8742 want_tid=8884 total=5461 kern=5461 n_tids=1
+PERFDBG   tid=8742 count=5461
+SC2 0 tid=8884 base=0xffffff802a490000 win=0xffffff802a493cb0
+PERFDBG pid=8742 want_tid=8885 total=4631 kern=4631 n_tids=1
+PERFDBG   tid=8742 count=4631
+SC2 1 tid=8885 base=0xffffff802a498000 win=0xffffff802a49bcb0
+SC2 B=0xffffff802a493cb0 C=0xffffff802a49bcb0
+M: go t=82560740
+REQUEUE-PRE waiter_waiting=1 waited=0ms
+W: gogot t=82561217
+M: req t=82811485
+M: futexpre fw=0 ft=0x2231 fc=0x80002230
+REQUEUE try=1 ret=-1 errno=35  -> EDEADLK (hit) t=82813856
+M: futexpost fw=0 ft=0x80002231 fc=0x80002230 hit=1 r=-1 eno=35
+WAKE waiter ret=-1 errno=22
+GEO gate: W=0xffffff802a243ce0 uhid=0xffffff8477610c88 sel=0xffffff847757a558 ok=1
+TDIAG t=82815578 type=10 a=3 b=0xffffff8477610cd0 c=0x4
+W: WAIT_REQUEUE_PI ret=-1 errno=110
+W: requeue_complete=1 spins=0 waiter_wait_ok=1
+WAITER UNLOCK chain ret=0 errno=110
+OWNER chain done ret=0 errno=0 chain_done=1
+WAITER wait owner_chain_done=1 (spins 0)
+WSTAMP about-socket
+WSTAMP sock-created s2=8 errno=110
+WSTAMP setsockopt=-1 errno=99 (C=0xffffff802a243c70, g_W=0xffffff802a243ce0 off=0x70)
+FORGE ENTER stage=0 ZERO=- CRED=1 W2=-
+CRED mode: *(0x1) = 0xffffff84774dbcb8
+STAGE0 uhid_slot=0xffffff8477610c88 R=0xffffff802a243cc0 KS_W13=- KS_W14=-
+EARLY-BR open fd=500 errno=35 stamp=0 ok (window healed) gap=4750392 us [open=84 cmd=4749233 paused=3]
+kread: pread fail r=-1 errno=29 fd=500
+EARLYFOPS2 uhid_slot=0xffffff8477610c88 fo=0 r=-1
+TDIAG t=87564460 type=2 a=0 b=0x1 c=0
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+TDIAG t=87565921 type=1 a=1 b=0x3 c=0xffffff8476583be0
+kwrite: pwrite fail r=-1 errno=29 fd=500
+bid: kwrite fail -1
+TDIAG t=87566860 type=2 a=3 b=0 c=0
+TDIAG t=87567364 type=2 a=3 b=0x1 c=0x8
+CVERIFY C=0xffffff802a243c50 minor=0(r=-1) fops=0(r=-1) expect minor=239 fops=C+0x20=0xffffff802a243c70
+ARMED-WAIT-DONE w=0 armed=1
+TDIAG t=87567558 type=2 a=1 b=0 c=0
+forged=1 armed=1
+TDIAG t=87568146 type=2 a=1 b=0x1 c=0
+WAITER_WCHAN=0
+TDIAG t=87568511 type=2 a=2 b=0 c=0
+TDIAG t=87568891 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87569078 type=11 a=3 b=0 c=0
+TDIAG t=87569265 type=31 a=0 b=0xffffff802a243ca0 c=0xffffff802a243ce0
+TDIAG t=87569453 type=12 a=0 b=0xffffff8477610c88 c=0x8
+TDIAG t=87569641 type=20 a=768 b=0xffffff802a243ca0 c=0
+TDIAG t=87569827 type=10 a=4 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=87570014 type=2 a=0 b=0x9c c=0
+TDIAG t=87570200 type=1 a=1 b=0x4 c=0xffffff8476583e00
+TDIAG t=87570388 type=2 a=1 b=0 c=0
+TDIAG t=87570655 type=2 a=1 b=0x1 c=0
+TDIAG t=87571268 type=2 a=2 b=0 c=0
+TDIAG t=87571696 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87571917 type=11 a=4 b=0 c=0
+TDIAG t=87572188 type=20 a=768 b=0xffffff802a243ca0 c=0xffffffffffffffff
+TDIAG t=87572396 type=22 a=768 b=0 c=0
+TDIAG t=87572591 type=23 a=768 b=0 c=0
+TREAD-ANOM t=87572768 tag=768 got=0 expect=0xffffff8476583e00
+TDIAG t=87572965 type=10 a=5 b=0xffffff8477610c88 c=0x8
+TDIAG t=87573145 type=2 a=0 b=0x9e c=0
+TDIAG t=87573320 type=1 a=1 b=0x5 c=0xffffff8476583e00
+TDIAG t=87573504 type=2 a=1 b=0 c=0
+TDIAG t=87573723 type=2 a=1 b=0x1 c=0
+TDIAG t=87573906 type=2 a=2 b=0 c=0
+TDIAG t=87574078 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87574307 type=11 a=5 b=0 c=0
+TDIAG t=87574477 type=12 a=1 b=0xffffffffffffffff c=0x1d
+TDIAG t=87575996 type=13 a=0 b=0xffffff847757a328 c=0x8
+TDIAG t=87576575 type=20 a=1024 b=0xffffff802a243ca0 c=0
+TDIAG t=87576809 type=10 a=6 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=87577040 type=2 a=0 b=0x20e c=0
+TDIAG t=87577273 type=1 a=1 b=0x6 c=0xffffff8476583e00
+TDIAG t=87577496 type=2 a=1 b=0 c=0
+TDIAG t=87577708 type=2 a=1 b=0x1 c=0
+TDIAG t=87577909 type=2 a=2 b=0 c=0
+TDIAG t=87578122 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87578322 type=11 a=6 b=0 c=0
+TDIAG t=87578522 type=20 a=1280 b=0xffffff802a243ca0 c=0xffffffffffffffff
+TDIAG t=87579002 type=22 a=1024 b=0 c=0
+TDIAG t=87579585 type=23 a=1024 b=0 c=0
+TREAD-ANOM t=87579836 tag=1024 got=0 expect=0xffffff8476583e00
+TDIAG t=87580138 type=10 a=7 b=0xffffff847757a328 c=0x8
+TDIAG t=87580423 type=2 a=0 b=0x211 c=0
+TDIAG t=87580661 type=1 a=1 b=0x7 c=0xffffff8476583be0
+TDIAG t=87580847 type=2 a=1 b=0 c=0
+TDIAG t=87581012 type=2 a=1 b=0x1 c=0
+TDIAG t=87581183 type=2 a=2 b=0 c=0
+TDIAG t=87581353 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87581521 type=11 a=7 b=0 c=0
+TDIAG t=87581927 type=13 a=1 b=0xffffffffffffffff c=0x1d
+TDIAG t=87582363 type=13 a=0 b=0xffffff847757a328 c=0x8
+TDIAG t=87582692 type=20 a=1024 b=0xffffff802a243ca0 c=0
+TDIAG t=87582942 type=10 a=8 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=87583218 type=2 a=0 b=0x3ab c=0
+TDIAG t=87583447 type=1 a=1 b=0x8 c=0xffffff8476583e00
+TDIAG t=87583696 type=2 a=1 b=0 c=0
+TDIAG t=87583914 type=2 a=1 b=0x1 c=0
+TDIAG t=87584152 type=2 a=2 b=0 c=0
+TDIAG t=87584399 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87584823 type=11 a=8 b=0 c=0
+TDIAG t=87585428 type=20 a=1280 b=0xffffff802a243ca0 c=0xffffffffffffffff
+TDIAG t=87586122 type=22 a=1024 b=0 c=0
+TDIAG t=87586652 type=23 a=1024 b=0 c=0
+TREAD-ANOM t=87586955 tag=1024 got=0 expect=0xffffff8476583e00
+TDIAG t=87587224 type=10 a=9 b=0xffffff847757a328 c=0x8
+TDIAG t=87587506 type=2 a=0 b=0x3ae c=0
+TDIAG t=87587861 type=1 a=1 b=0x9 c=0xffffff8476583be0
+TDIAG t=87588126 type=2 a=1 b=0 c=0
+TDIAG t=87588355 type=2 a=1 b=0x1 c=0
+TDIAG t=87588595 type=2 a=2 b=0 c=0
+TDIAG t=87588831 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=87589064 type=11 a=9 b=0 c=0
+TDIAG t=87589283 type=13 a=1 b=0xffffffffffffffff c=0x1d
+FINM stage-loop enter st=0 (armed=1 waiting=1)
+WAIT-ARMED stage=0 armed=1 waiting=1 waited=0ms
+TDIAG t=88071289 type=10 a=10 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88073175 type=2 a=0 b=0xa290d c=0
+PRE-TRIGGER-HEAL st=0 ok
+TDIAG t=88073746 type=1 a=1 b=0xa c=0xffffff8476583be0
+TDIAG t=88074315 type=2 a=1 b=0 c=0
+TRIGGER stage=0 armed=1
+TDIAG t=88074597 type=2 a=1 b=0x1 c=0
+TDIAG t=88075137 type=2 a=2 b=0 c=0
+sched_setattr[NORMAL n0] ret=0 errno=0
+TDIAG t=88075410 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88077204 type=11 a=10 b=0 c=0
+TDIAG t=88077473 type=10 a=11 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88077708 type=2 a=0 b=0xa3225 c=0
+TDIAG t=88077920 type=1 a=1 b=0xb c=0xffffff8476583be0
+TDIAG t=88078131 type=2 a=1 b=0 c=0
+TDIAG t=88078344 type=2 a=1 b=0x1 c=0
+TDIAG t=88078557 type=2 a=2 b=0 c=0
+TDIAG t=88078772 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88078987 type=11 a=11 b=0 c=0
+BRIDGE0 open /dev/uhid fd=10 errno=0
+TDIAG t=88126746 type=10 a=12 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88127640 type=2 a=0 b=0xb4627 c=0
+BRIDGE0 earlyheal w=8 h1=0xffffff8477610ca0
+TDIAG t=88127777 type=1 a=1 b=0xc c=0xffffff8476583be0
+TDIAG t=88128186 type=2 a=1 b=0 c=0
+FINM uhid_fops orig=0xffffff8476ca1c10
+TDIAG t=88128314 type=2 a=1 b=0x1 c=0
+TDIAG t=88129129 type=2 a=2 b=0 c=0
+TDIAG t=88129695 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88130281 type=11 a=12 b=0 c=0
+FINM preload ko=0x3d162520 size=86352
+FINM after-preloadTDIAG t=88130709 type=10 a=13 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88131498 type=2 a=0 b=0xb466b c=0
+
+TDIAG t=88131734 type=1 a=1 b=0xd c=0xffffff8476583be0
+TDIAG t=88132223 type=2 a=1 b=0 c=0
+FINM heal1-enter
+TDIAG t=88132448 type=2 a=1 b=0x1 c=0
+TDIAG t=88133802 type=2 a=2 b=0 c=0
+FINM heal1 skipped (KS_NOHEAL1)
+TDIAG t=88134050 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88134789 type=11 a=13 b=0 c=0
+FINM heal1-done
+FINM perm-enter
+TDIAG t=88136123 type=20 a=256 b=0xffffff802a243ca0 c=0
+TDIAG t=88136753 type=10 a=14 b=0xffffff802a243ca0 c=0xb8
+G1STAMP rc=0
+TDIAG t=88136902 type=2 a=0 b=0xb4e42 c=0
+TDIAG t=88137281 type=1 a=1 b=0xe c=0xffffff8476583e00
+PERM-HEAL ok
+TDIAG t=88137412 type=2 a=1 b=0 c=0
+TDIAG t=88137956 type=2 a=1 b=0x1 c=0
+TDIAG t=88138098 type=2 a=2 b=0 c=0
+FINM perm va=0xffffff8476d02af8 pa_i=0xffffffecffffa810 pte_i=0x60000041d02f93 g1=0xffffffd640000000
+TDIAG t=88138237 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88138608 type=11 a=14 b=0 c=0
+FINM perm linva=0xffffffea01d02000 pa_l=0xffffffecffff4810 pte_l=0x60000041d02f93
+TDIAG t=88138752 type=20 a=256 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88139698 type=22 a=256 b=0xffffff8476583e00 c=0xffffff8476580cc8
+TDIAG t=88139855 type=23 a=256 b=0 c=0
+FINM perm pte un-ro w1=8 w2=8
+TDIAG t=88140029 type=13 a=0 b=0xffffff802a243c98 c=0x8
+TDIAG t=88140758 type=20 a=1024 b=0xffffff802a243ca0 c=0
+FINM perm write enforcing(byte+1)=0 via lin -> 1
+TDIAG t=88141008 type=10 a=15 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88141439 type=2 a=0 b=0xb4e78 c=0
+FINM perm state bytes=0x1010101000000 r=8 (init byte3=1)
+TDIAG t=88141573 type=1 a=1 b=0xf c=0xffffff8476583e00
+TDIAG t=88141934 type=2 a=1 b=0 c=0
+FINM perm enforce now='0'
+TDIAG t=88142069 type=2 a=1 b=0x1 c=0
+TDIAG t=88142561 type=2 a=2 b=0 c=0
+FINM panic_on_oops=0
+TDIAG t=88143103 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88144174 type=11 a=15 b=0 c=0
+FINM perm ok, continuing
+TDIAG t=88144425 type=20 a=1280 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88145081 type=22 a=1024 b=0xffffff8476583e00 c=0xffffff8476580cc8
+FINM node0=0xffffffeb5fc0e208
+TDIAG t=88145217 type=23 a=1024 b=0 c=0
+TDIAG t=88145574 type=10 a=16 b=0xffffff802a243c98 c=0x8
+FINM rq-pco cpu=0 base=0x6888fb9000
+TDIAG t=88145718 type=2 a=0 b=0xb4e8b c=0
+TDIAG t=88146404 type=1 a=1 b=0x10 c=0xffffff8476583be0
+FINM rq-cur cpu=0 rq=0xffffffecffe61c40 cur=0xffffffeb607a0f80
+TDIAG t=88146660 type=2 a=1 b=0 c=0
+TDIAG t=88147032 type=2 a=1 b=0x1 c=0
+FINM rq-cur MATCH cpu=0 task=0xffffffeb607a0f80 comm='ghostloc'
+TDIAG t=88148057 type=2 a=2 b=0 c=0
+TDIAG t=88148595 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM walk done steps=0 self=0xffffffeb607a0f80
+TDIAG t=88148819 type=11 a=16 b=0 c=0
+TDIAG t=88149220 type=13 a=1 b=0x8 c=0
+FINM cred=0xffffffecea08e0c0 real_cred=0xffffffecea08e0c0
+FINM EUIDONLY w=8/8 getuid=2000 geteuid=0
+TDIAG t=88149358 type=20 a=257 b=0xffffff802a243ca0 c=0
+TDIAG t=88149850 type=10 a=17 b=0xffffff802a243ca0 c=0xb8
+FINM w1(uid)=8 getuid=2000 euid=0
+TDIAG t=88149991 type=2 a=0 b=0xb50ac c=0
+TDIAG t=88152632 type=1 a=1 b=0x11 c=0xffffff8476583e00
+FINM w2: about to write caps cred=0xffffffecea08e0c0
+TDIAG t=88152883 type=2 a=1 b=0 c=0
+TDIAG t=88153320 type=2 a=1 b=0x1 c=0
+FINM w2(caps)=40
+TDIAG t=88153443 type=2 a=2 b=0 c=0
+TDIAG t=88153811 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM mlsave3 r=8/8 next=0xffffff802a243c98 prev=0xffffffecf0f97418
+TDIAG t=88153931 type=11 a=17 b=0 c=0
+TDIAG t=88154345 type=20 a=257 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88154666 type=22 a=257 b=0xffffff8476583e00 c=0xffffff8476580cc8
+TDIAG t=88155217 type=23 a=257 b=0 c=0
+TDIAG t=88155655 type=12 a=0 b=0xffffff8477610c88 c=0x8
+TDIAG t=88155905 type=20 a=768 b=0xffffff802a243ca0 c=0
+TDIAG t=88156194 type=10 a=18 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88156443 type=2 a=0 b=0xb50b8 c=0
+TDIAG t=88156696 type=1 a=1 b=0x12 c=0xffffff8476583e00
+TDIAG t=88156948 type=2 a=1 b=0 c=0
+TDIAG t=88157196 type=2 a=1 b=0x1 c=0
+TDIAG t=88157444 type=2 a=2 b=0 c=0
+FINM UNLINKF head.next=0xffffff802a243c98 head.prev=0xffffffecf0f97418
+TDIAG t=88157721 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88158126 type=11 a=18 b=0 c=0
+FINM UNLINKF fakechk name=0xffffff84768e4c74 fops=0xffffff8476ca34d0 isFake=0
+FINM UNLINKF SKIP (not fake, keep node)TDIAG t=88158249 type=20 a=768 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88158920 type=22 a=768 b=0xffffff8476583e00 c=0xffffff8476580cc8
+
+FINM UNLINKF no-stack-F (prev not stack)TDIAG t=88159110 type=23 a=768 b=0 c=0
+TDIAG t=88160160 type=10 a=19 b=0xffffff8477610c88 c=0x8
+
+TDIAG t=88160409 type=2 a=0 b=0xb50bc c=0
+TDIAG t=88160823 type=1 a=1 b=0x13 c=0xffffff8476583e00
+FINM ION-PTR r=8 p=0xffffffecf0f97400
+TDIAG t=88160944 type=2 a=1 b=0 c=0
+TDIAG t=88161303 type=2 a=1 b=0x1 c=0
+FINM ION-PTR minor=127 r=8 namep=0xffffff84768e4c74(r=8) fops=0xffffff8476ca34d0(r=8) node=0xffffffecf0f97418
+FINM ION-ADD node=0xffffffecf0f97418
+TDIAG t=88161425 type=2 a=2 b=0 c=0
+TDIAG t=88162352 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM LINKCHK nodes=30 dup=0
+TDIAG t=88162708 type=11 a=19 b=0 c=0
+TDIAG t=88163147 type=12 a=1 b=0x8 c=0
+FINM WALKORIG ion=0xffffffecf0f97400
+FINM WALKORIG dup minor=229 'fuse'
+FINM WALKORIG dup minor=183 'hw_random'
+FINM WALKORIG dup minor=237 'loop-control'
+FINM WALKORIG dup minor=125 'gz_kree'
+FINM WALKORIG dup minor=124 'atf_log'
+TDIAG t=88164525 type=10 a=20 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88165092 type=2 a=0 b=0xb7edb c=0
+FINM WALKORIG dup minor=123 'atf_raw_buf'
+TDIAG t=88168043 type=1 a=1 b=0x14 c=0xffffff8476583be0
+TDIAG t=88168459 type=2 a=1 b=0 c=0
+FINM WALKORIG dup minor=122 'sspm'
+TDIAG t=88168590 type=2 a=1 b=0x1 c=0
+TDIAG t=88169296 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=121 'mcupm'
+TDIAG t=88169622 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88170059 type=11 a=20 b=0 c=0
+TDIAG t=88170187 type=10 a=21 b=0xffffff8477610cd0 c=0x4
+TDIAG t=88170338 type=2 a=0 b=0xb8186 c=0
+FINM WALKORIG dup minor=119 'vivo_sensorhub'
+FINM WALKORIG dup minor=118 'scp'
+TDIAG t=88170479 type=1 a=1 b=0x15 c=0xffffff8476583be0
+FINM WALKORIG dup minor=117 'aed0'
+TDIAG t=88172184 type=2 a=1 b=0 c=0
+TDIAG t=88172785 type=2 a=1 b=0x1 c=0
+TDIAG t=88173430 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=116 'aed1'
+TDIAG t=88173759 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88174268 type=11 a=21 b=0 c=0
+FINM WALKORIG dup minor=115 'RT_Monitor'
+TDIAG t=88174515 type=12 a=0 b=0xffffff8476d018b0 c=0x8
+TDIAG t=88174984 type=20 a=768 b=0xffffff802a243ca0 c=0
+FINM WALKORIG dup minor=114 'mdp_sync'
+TDIAG t=88175203 type=10 a=22 b=0xffffff802a243ca0 c=0xb8
+FINM WALKORIG dup minor=113 'cpu_loading'
+TDIAG t=88175668 type=2 a=0 b=0xb8515 c=0
+FINM WALKORIG dup minor=112 'gbe'
+TDIAG t=88176074 type=1 a=1 b=0x16 c=0xffffff8476583e00
+FINM WALKORIG dup minor=111 'handshake_access'
+TDIAG t=88176441 type=2 a=1 b=0 c=0
+TDIAG t=88177381 type=2 a=1 b=0x1 c=0
+TDIAG t=88177739 type=2 a=2 b=0 c=0
+FINM WALKORIG dup minor=110 'filedelete'
+TDIAG t=88177994 type=2 a=2 b=0x1 c=0xffffffffffffffff
+FINM WALKORIG dup minor=200 'tun'
+TDIAG t=88178490 type=11 a=22 b=0 c=0
+FINM WALKORIG dup minor=223 'uinput'
+TDIAG t=88179169 type=20 a=768 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88179692 type=22 a=768 b=0xffffff8476583e00 c=0xffffff8476580cc8
+FINM WALKORIG dup minor=236 'device-mapper'
+TDIAG t=88179947 type=23 a=768 b=0 c=0
+TDIAG t=88180450 type=10 a=23 b=0xffffff8476d018b0 c=0x8
+FINM WALKORIG dup minor=108 'misc-sd'
+TDIAG t=88180701 type=2 a=0 b=0xb8521 c=0
+TDIAG t=88181167 type=1 a=1 b=0x17 c=0xffffff8476583e00
+FINM WALKORIG dup minor=239 'uhid'
+TDIAG t=88181391 type=2 a=1 b=0 c=0
+TDIAG t=88181989 type=2 a=1 b=0x1 c=0
+kread: pread fail r=-1 errno=22 fd=10
+TDIAG t=88182141 type=2 a=2 b=0 c=0
+FINM WALKORIG skip node=0xffffff8477611718 minor=0
+TDIAG t=88182817 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88183296 type=11 a=23 b=0 c=0
+FINM WALKORIG dup minor=106 'alarm'
+TDIAG t=88183549 type=12 a=1 b=0x8 c=0
+TDIAG t=88184028 type=12 a=0 b=0xffffff8476d89088 c=0x8
+FINM WALKORIG dup minor=103 'smartpa'
+TDIAG t=88184294 type=20 a=768 b=0xffffff802a243ca0 c=0
+FINM WALKORIG dup minor=102 'usip'
+TDIAG t=88184842 type=10 a=24 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88185623 type=2 a=0 b=0xb852c c=0
+FINM WALKORIG dup minor=101 'vivo_audio_ktv_d'
+TDIAG t=88186204 type=1 a=1 b=0x18 c=0xffffff8476583e00
+TDIAG t=88186920 type=2 a=1 b=0 c=0
+TDIAG t=88187147 type=2 a=1 b=0x1 c=0
+TDIAG t=88187372 type=2 a=2 b=0 c=0
+TDIAG t=88187595 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88187810 type=11 a=24 b=0 c=0
+FINM WALKORIG dup minor=95 'mtp_usb'
+TDIAG t=88188057 type=20 a=768 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88188416 type=22 a=768 b=0xffffff8476583e00 c=0xffffff8476580cc8
+FINM WALKORIG added=11 nn=41
+TDIAG t=88188552 type=23 a=768 b=0xffffffeb61e99cc0 c=0x201
+TDIAG t=88189619 type=10 a=25 b=0xffffff8476d89088 c=0x8
+TDIAG t=88189865 type=2 a=0 b=0xb8533 c=0
+TDIAG t=88190094 type=1 a=1 b=0x19 c=0xffffff8476583e00
+TDIAG t=88190325 type=2 a=1 b=0 c=0
+TDIAG t=88190570 type=2 a=1 b=0x1 c=0
+TDIAG t=88190789 type=2 a=2 b=0 c=0
+TDIAG t=88191000 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88191211 type=11 a=25 b=0 c=0
+TDIAG t=88191422 type=12 a=1 b=0x8 c=0
+kwrite: pwrite fail r=-1 errno=22 fd=10
+TDIAG t=88191801 type=12 a=0 b=0xffffffecffffddb0 c=0x8
+TDIAG t=88192470 type=20 a=768 b=0xffffff802a243ca0 c=0
+FINM REBUILD2 nodes=41 ok=40 lastw=8/8
+TDIAG t=88192618 type=10 a=26 b=0xffffff802a243ca0 c=0xb8
+TDIAG t=88193013 type=2 a=0 b=0xb853f c=0
+FINM REBUILD2 rb head.next=0xffffff8477610c90 head.prev=0xffffff8470947aa8
+TDIAG t=88193146 type=1 a=1 b=0x1a c=0xffffff8476583e00
+TDIAG t=88193537 type=2 a=1 b=0 c=0
+TDIAG t=88193663 type=2 a=1 b=0x1 c=0
+TDIAG t=88193795 type=2 a=2 b=0 c=0
+TDIAG t=88193921 type=2 a=2 b=0x1 c=0xffffffffffffffff
+TDIAG t=88194041 type=11 a=26 b=0 c=0
+TDIAG t=88194177 type=20 a=768 b=0xffffff802a243ca0 c=0xb8

@@ -1,0 +1,25 @@
+===== try 1/4 =====
+  override: # O2: fast head restore (bounded backward walk from uhid.prev), skip WALKORIG/REBUILD2/heal;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.75;KS_FASTHEAD=1;AB_MISC_M1=1;AB_TRACE=1;
+try1: OK   (CHAIN-RESULT=OK daemon=8889 shx=8931 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_122040.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/try1_chain.log
+===== try 2/4 =====
+  override: # O2: fast head restore (bounded backward walk from uhid.prev), skip WALKORIG/REBUILD2/heal;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.75;KS_FASTHEAD=1;AB_MISC_M1=1;AB_TRACE=1;
+try2: OK   (CHAIN-RESULT=OK daemon=8896 shx=8940 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_122322.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/try2_chain.log
+===== try 3/4 =====
+  override: # O2: fast head restore (bounded backward walk from uhid.prev), skip WALKORIG/REBUILD2/heal;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.75;KS_FASTHEAD=1;AB_MISC_M1=1;AB_TRACE=1;
+try3: OK   (CHAIN-RESULT=OK daemon=8876 shx=8920 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_122608.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/try3_chain.log
+===== try 4/4 =====
+  override: # O2: fast head restore (bounded backward walk from uhid.prev), skip WALKORIG/REBUILD2/heal;unset KS_MLSAVE KS_MLRESTORE_EARLY;GHOST_BIN=ghostlock_v5.75;KS_FASTHEAD=1;AB_MISC_M1=1;AB_TRACE=1;
+try4: OK   (CHAIN-RESULT=OK daemon=8954 shx=8997 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_122850.log)
+  detail log: /data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/try4_chain.log
+================ APATCH-STATS (ab_v12_fasthead_skip) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+trials=4 total=4 ok=4 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=4/4
+apatch_side_success_given_root=4/4
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/verdicts.txt

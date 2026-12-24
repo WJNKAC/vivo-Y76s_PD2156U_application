@@ -1,0 +1,9 @@
+================ APATCH-STATS (ab_v12_fasthead_skip) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+trials=4 total=4 ok=4 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=4/4
+apatch_side_success_given_root=4/4
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/verdicts.txt

@@ -1,0 +1,2 @@
+try1: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try1: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na

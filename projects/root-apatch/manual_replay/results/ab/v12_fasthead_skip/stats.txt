@@ -1,0 +1,16 @@
+================ APATCH-STATS (ab_v12_fasthead_skip) ================
+try1: OK
+try2: OK
+== failure try3 class=ROOT-UNSAFE
+  rebooted=yes slide(host)=0x122ee00000 slide(selc)=0x122ee00000
+/data/vendor/aee_exp/db.fatal.01.KE,Kernel (KE),0,0,99,/data/vendor/core/,0,,KE at __cfi_check_fail+0x30/0x38,Thu Dec 24 13:47:02 CST 2026,1,4445712
+  last-FINM: FINM stage-loop enter st=0 (armed=1 waiting=1)
+try3: ROOT-UNSAFE(no-result)
+try4: OK
+try5: OK
+try6: OK
+try7: OK
+trials=7 total=7 ok=6 root_fail=0 root_unsafe=1 apatch_fail=0
+overall_success_rate=6/7
+apatch_side_success_given_root=6/6
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v12_fasthead_skip/verdicts.txt

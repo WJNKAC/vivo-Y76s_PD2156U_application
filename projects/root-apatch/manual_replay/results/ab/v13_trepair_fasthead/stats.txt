@@ -1,0 +1,6 @@
+================ APATCH-STATS (ab_v13_trepair_fasthead) ================
+try1: OK
+trials=1 total=1 ok=1 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=1/1
+apatch_side_success_given_root=1/1
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v13_trepair_fasthead/verdicts.txt

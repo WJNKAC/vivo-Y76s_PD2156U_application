@@ -1,0 +1,34 @@
+try1: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try1: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try2: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try2: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try3: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try3: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try4: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try4: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try5: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try5: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try6: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try6: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try7: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try7: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try8: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try8: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try9: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try9: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try10: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try10: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try11: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try11: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try12: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try12: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try13: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try13: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try14: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try14: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try15: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try15: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try16: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try16: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na
+try17: META ghost_bin=ghostlock_v5.79 ghost_md5=e2446384b4764fae186465e4e927d8d3 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try17: OK late=ok m1=OK m2=OK soak=OK cfi=0 miscopen=0 newaee=0 other=0 reboot=no root=OK unsafe=0 tread=0 window=na

@@ -1,0 +1,2 @@
+try1: META ghost_bin=ghostlock_v5.75 ghost_md5=a7361499cca2fd119e7d8a78563479a2 ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try1: FAIL class=ROOT-UNSAFE(no-result) m1=na cfi=1 miscopen=0 newaee=1 other=0 stack=0 root=UNSAFE unsafe=1 tread=0 window=na

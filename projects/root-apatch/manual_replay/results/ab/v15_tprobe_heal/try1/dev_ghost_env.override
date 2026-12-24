@@ -1,0 +1,9 @@
+# O1: T.read readback via boot_id (write path) before every bridge read; add KS_HEAL to raise read exposure
+unset KS_MLSAVE KS_MLRESTORE_EARLY
+GHOST_BIN=ghostlock_v5.78
+KS_TDIAG=1
+KS_TDIAG_RB=0
+KS_TPROBE=1
+KS_HEAL=1
+AB_MISC_M1=1
+AB_TRACE=1

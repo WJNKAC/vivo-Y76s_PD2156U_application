@@ -1,0 +1,22 @@
+================ APATCH-STATS (ab_v18_fastopen) ================
+try1: OK
+try2: OK
+try3: OK
+try4: OK
+try5: OK
+try6: OK
+try7: OK
+try8: OK
+try9: OK
+try10: OK
+try11: OK
+try12: OK
+try13: OK
+try14: OK
+try15: OK
+try16: OK
+try17: OK
+trials=17 total=17 ok=17 root_fail=0 root_unsafe=0 apatch_fail=0
+overall_success_rate=17/17
+apatch_side_success_given_root=17/17
+verdicts=/data/用户/应用/操作系统/专用操作系统/vivo Y76s/labs/projects/root-apatch/manual_replay/results/ab/v18_fastopen/verdicts.txt

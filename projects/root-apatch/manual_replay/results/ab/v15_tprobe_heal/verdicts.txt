@@ -1,0 +1,4 @@
+try1: META ghost_bin=ghostlock_v5.78 ghost_md5=0767bca4067fa744f8c5990ea806dc6c ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try1: FAIL class=ROOT-FAIL m1=na cfi=0 miscopen=0 newaee=0 other=0 stack=0 root=FAIL unsafe=0 tread=0 window=na
+try2: META ghost_bin=ghostlock_v5.78 ghost_md5=0767bca4067fa744f8c5990ea806dc6c ko_md5=ca332fc1e00d4818244eb2cb4419b28f apd_md5=93e53ab87c3242cd9d880e652b3ea6a0
+try2: FAIL class=ROOT-FAIL m1=na cfi=1 miscopen=0 newaee=1 other=0 stack=0 root=UNSAFE unsafe=1 tread=0 window=na

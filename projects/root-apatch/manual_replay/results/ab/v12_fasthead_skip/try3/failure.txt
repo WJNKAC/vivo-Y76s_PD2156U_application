@@ -1,0 +1,16 @@
+class=ROOT-UNSAFE
+try_boot_id=8116178c-583a-494e-98cd-634bc1514778 try_uptime=63s
+now_boot_id=8cca42b0-0b08-4d2f-a8b5-cbb92bf4cb35 now_uptime=32s rebooted=yes
+bootreason=kernel_panic
+date=2026年 12月 24日 星期四 13:47:26 CST
+== host output tail ==
+== CHAIN START Thu Dec 24 13:46:17 CST 2026 log=/data/local/tmp/replay/selc_134617.log mnt=/data/local/tmp/replay/mnt_134617 boot_id=8116178c-583a-494e-98cd-634bc1514778 uptime=63s
+[chain] slide=0x122ee00000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.75 ghost_md5=d2d1fd4bac1ce4a9109d80276b9a0ccd
+== replay files ==
+pack/
+selc_134617.log
+pstore console bytes=262132
+last_kmsg(sh)=EACCES-or-empty
+root_available=no

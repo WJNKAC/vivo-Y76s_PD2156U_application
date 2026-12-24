@@ -38,6 +38,10 @@ manual_replay/
 ├── ab.sh                   # 主机：A/B 驱动（OVERRIDE variant + MISC_CHECK），汇总 O1/O2/O3
 ├── ab/*.env                # ghostlock env 变体（v0 baseline、v2_mlsave0、v5_... 等）
 ├── AB_RESULTS.md           # A/B 结果、根因定位与剩余问题
+├── O1_RESULTS.md           # O1：T 生命周期/CFI 精确目标取证（v5.74/v5.78）
+├── O2_RESULTS.md           # O2：快速恢复 misc head（v5.75）
+├── O3_RESULTS.md           # O3：稳定 fops T（v5.79）
+├── O4_RESULTS.md           # O4：open 前窗口/harness 闸门与 v5.80 组合验收
 ├── README.md / RESULTS_late_load.md / RESULTS_stats.md / RESULTS_diag.md / BASELINE.md
 ├── results/stats-20261223/ # 首批 16 次统计的逐次 host 日志 + 失败诊断
 ├── results/stats-diag1|2/  # 增强诊断重跑（各 6 次）的失败全量现场（parse/failure/pstore/AEE 元数据/…）
@@ -47,7 +51,8 @@ manual_replay/
     ├── persist_chain.sh    # 不清理 /data/adb 的跨重启持久化测试（root 链 → apatch_start --keep → 校验）
     ├── apatch_start.sh     # 提权后 APatch 侧**单入口**：clean/--keep、APD、官方 late-load、su 路径、busybox
     ├── ghost_env.base.sh   # ghostlock_v5.73 基线 env（静态 flag）
-    ├── ghost_env.final.sh  # A/B 候选最终 env（unset KS_MLSAVE KS_MLRESTORE_EARLY）
+    ├── ghost_env.final.sh  # 最终候选 env：mlsave0 + KS_FASTHEAD + KS_STABLE_T + KS_FASTOPEN（ghostlock_v5.80）
+    ├── ghostlock_v5.74..v5.80  # O1 诊断 / O2 fasthead / O3 stable-T / O4 fastopen / 备选 TREPAIR 二进制
     ├── misc_check.sh       # O1：misc 41 项/ sysfs / golden 校验 + open 探针 + soak
     └── sctool              # supercall helper 二进制（源码 ../src/late_load/sctool.c）
 ```
@@ -134,8 +139,9 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
 
 - `pack/ghost_env.base.sh` 保存基线 env；`run_chain.sh` 在 base 后 source 可选
   `/data/local/tmp/replay/ghost_env.override`（`KEY=VAL` 或 `unset KEY`）。无 override 时与基线等价。
-- `clean_push.sh` 支持 `ENV_FILE=<env>`（push 为 override）；`pack/ghost_env.final.sh` 为当前候选：
-  `unset KS_MLSAVE KS_MLRESTORE_EARLY`（保留 MLSAVE3/LOGSYNC）。
+- `clean_push.sh` 支持 `ENV_FILE=<env>`（push 为 override）；`pack/ghost_env.final.sh` 为最终候选（ghostlock v5.80）：
+  `unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS; GHOST_BIN=ghostlock_v5.80; KS_FASTHEAD=1; KS_STABLE_T=1;
+  KS_FASTOPEN=1; KS_NO_PREOPEN_SNAP=1`（O2 快速恢复 head + O3 稳定 fops T + O4 缩短 open 前窗口；详见 O2/O3/O4_RESULTS.md）。
 - `pack/misc_check.sh` 校验 `/proc/misc` 41 项与 `/sys/class/misc`/golden 一致、开 `/dev/{ashmem,ion,uhid,alarm}`、
   可选 soak；`stats.sh` 的 `OVERRIDE=`/`MISC_CHECK=1`/`SOAK=` 会在 root 后（M1）与 late 后（M2/soak）跑校验。
 - 用法：
@@ -145,9 +151,11 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
   # 普通 run 使用候选 env
   ENV_FILE=pack/ghost_env.final.sh sh run.sh
   ```
-- 结果/结论见 [AB_RESULTS.md](AB_RESULTS.md)：`v2_mlsave0` 18 次 17 OK（仅 1 次 forge-window misc_open、0 CFI），
-  成功 run 的 M1/M2/soak 全部通过、late 阶段 17/17；但严格零失败/零 CFI 仍需二进制级改造
-  （CFI 精确目标为伪造 `T.read`=`configfs_read_file.cfi_jt` 的运行地址高 32 位被清零；见 AB_RESULTS §3）。
+- 结果/结论见 [AB_RESULTS.md](AB_RESULTS.md)、[O1_RESULTS.md](O1_RESULTS.md)、[O2_RESULTS.md](O2_RESULTS.md)、
+  [O3_RESULTS.md](O3_RESULTS.md)：`v2_mlsave0` 18 次 17 OK（1 次 forge-window misc_open、0 CFI）；
+  O1 将 CFI 精确目标定位为伪造 `T.read`=`configfs_read_file.cfi_jt` 运行地址高 32 位被清零；
+  O2 仅 fasthead 11/12（1 次 open 前 misc_open）；O2+O3 v5.79 18/18；O2+O3+O4 v5.80 **21/21**
+  （0 CFI/0 misc，含 3 次 soak60/复现；O4_RESULTS）。
 
 ## 跨重启授权持久化验证（不删除 `/data/adb`）
 
