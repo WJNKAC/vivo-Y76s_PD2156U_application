@@ -15,7 +15,8 @@ PACK="$HERE/pack"
 SRC="$HERE/../src/late_load"
 KO="$HERE/../work/build/kernelpatch.ko"
 DST=/data/local/tmp/replay
-# 可选：ENV_FILE=pack/ghost_env.final.sh（或 work/ab/*.env）→ push 为 pack/ghost_env.override
+# pack 默认自动加载 ghost_env.final.sh（当前 v5.82 基线）；可选 ENV_FILE=work/tools/env/*.sh
+# （或 work/ab/*.env）→ push 为 pack/ghost_env.override，仅调试/A-B 使用。
 ENV_FILE=${ENV_FILE:-}
 
 "$ADB" -s "$SERIAL" wait-for-device 2>/dev/null || { echo "[!] no device"; exit 1; }

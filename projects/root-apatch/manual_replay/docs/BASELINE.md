@@ -1,4 +1,23 @@
-# APatch late-load 链基线（2026-12-23）
+# APatch late-load 链基线
+
+## 当前基线（2026-12-24，ghostlock v5.82）
+
+- `pack/` 只保留当前完整 root-APatch 链基线：
+  - `ghostlock_v5.82`（boot_id ctl_table.data 保存/恢复修复）；
+  - `run_chain.sh` 默认 `base + ghost_env.final.sh`，可选 `ghost_env.override`；
+  - `ghost_env.final.sh` 固定 `GHOST_BIN=ghostlock_v5.82`；
+  - `apatch_start.sh`、`persist_chain.sh`、`pslide3`、`shx`、`su_ns`、`rd_daemon2.sh`、`sctool`、`misc_check.sh`。
+- 调试/历史变体（ghostlock v5.73–v5.81d、v5.83，以及 o3debug/v582/v583 env）已移到
+  `work/tools/`，不随 `clean_push.sh` 推送。
+- 完整 root-APatch 链验证结果：
+  - `CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`；
+  - APatch LKM 已加载，`su` 为 `u:r:magisk:s0`；
+  - 链后 boot_id = `57ee3e5e-4e86-48e8-8154-110153eb1bf8`，与 UUID 节点一致；
+  - 酷安正常启动，无 crash、无 ashmem AVC；
+  - 最小 App CursorWindow/SQLite PASS。
+  - 证据：`work/results/ashmem_path/full_chain_v582/RESULT.md`。
+
+## 2026-12-23 原始基线
 
 - git 基线：labs 提交 `2656298`（tag `apatch-late-load-baseline-20261223`）
 - 设备：3538956564001EV（vivo Y76s / MT6833 / Android 11 / kernel 4.14.186+）

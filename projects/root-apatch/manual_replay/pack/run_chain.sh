@@ -32,11 +32,12 @@ ENVF="$BASE/ghost_env.base.sh"
 set -a
 . "$ENVF"
 OVR=""
-if [ -f "$BASE/ghost_env.override" ]; then . "$BASE/ghost_env.override"; OVR="+override"; fi
+if [ -f "$BASE/ghost_env.final.sh" ]; then . "$BASE/ghost_env.final.sh"; OVR="+final"; fi
+if [ -f "$BASE/ghost_env.override" ]; then . "$BASE/ghost_env.override"; OVR="${OVR}+override"; fi
 KS_SLIDE="$S"; KS_LOG="$LOG"; KS_MNTDIR="$MNT"; RD_DIR="$BASE"
 set +a
 echo "[chain] env: base$OVR"
-GHOST_BIN=${GHOST_BIN:-ghostlock_v5.73}
+GHOST_BIN=${GHOST_BIN:-ghostlock_v5.82}
 case "$GHOST_BIN" in */*) echo "CHAIN-RESULT=FAIL(bad-ghost-bin)"; exit 1;; esac
 [ -x "$BASE/$GHOST_BIN" ] || { echo "CHAIN-RESULT=FAIL(no-ghost-bin:$GHOST_BIN)"; exit 1; }
 GHOST_MD5=$(md5sum "$BASE/$GHOST_BIN" 2>/dev/null | cut -d' ' -f1)

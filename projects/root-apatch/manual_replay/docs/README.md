@@ -1,5 +1,10 @@
 # root-apatch/manual_replay —— APD 官方 late-load 自动重放
 
+> **当前目录约定（2026-12-24）**：`pack/` 只保留当前完整 root-APatch 基线（ghostlock v5.82 + `ghost_env.final.sh`）；
+> 调试用 ghostlock 变体与 env 已移到 `work/tools/`；最小探测 App 在 `work/ashmem_path/minimal_app/`；
+> 本目录 `docs/` 放链基线、回归和酷安根因文档，原始日志/证据仍在 `work/results/`。
+> 带 v5.73–v5.80 记录的历史文档是当时状态，不代表当前 pack 布局。
+
 从空 `/data/adb` 出发，用 **官方 APD**（从设备已安装的 APatch 管理器 APK 提取）执行
 `apd late-load --module kernelpatch.ko`，自动验证 **LKM 载入 → su → APatch 模块 → APD 启动**。
 重放目录只属于 root-apatch；链上需要的源码在 `../../src/`（模块脚本 `src/late_load/module/`、`src/late_load/sctool.c`、
@@ -65,29 +70,32 @@ adb -s 3538956564001EV shell "sh /data/local/tmp/replay/pack/run_chain.sh < /dev
 ```
 manual_replay/
 ├── clean_push.sh          # 唯一推送脚本（主机）：清理 + 只推 pack/ 到设备，补 late/ 资产
-├── pack/                  # 完整运行包：pslide3、ghostlock、run_chain.sh、apatch_start.sh、env 等
-│   ├── pslide3 ghostlock_v5.73..v5.80 rd_daemon2.sh shx su_ns
+├── pack/                  # 当前基线运行包：pslide3、ghostlock v5.82、run_chain.sh、apatch_start.sh、env 等
+│   ├── pslide3 ghostlock_v5.82 rd_daemon2.sh shx su_ns
 │   ├── run_chain.sh       # 设备链：root 链 → apatch_start.sh → 校验 → 启动管理器
 │   ├── persist_chain.sh   # 不清理 /data/adb 的跨重启持久化测试
 │   ├── apatch_start.sh    # 提权后 APatch 侧单入口：clean/--keep、APD、官方 late-load、su/busybox
 │   ├── ghost_env.base.sh  # ghostlock_v5.73 基线 env
-│   ├── ghost_env.final.sh # 最终候选 env（ghostlock_v5.80）
+│   ├── ghost_env.final.sh # 当前基线 env（ghostlock_v5.82；run_chain 默认加载）
 │   ├── misc_check.sh      # O1 misc 校验
 │   └── sctool
 ├── docs/                  # 文档（仅 ADB 方式）：README/APP_DOMAIN/O1-O4/AB_RESULTS/BASELINE/RESULTS_*
-├── source/                # ghostlock 源码（v5.73–v5.80 + kernelsnitch）和构建说明
+├── source/                # ghostlock 源码（v5.73–v5.83 + kernelsnitch）和构建说明
 │   └── ghostlock/
 └── work/                  # 工作目录：A/B 工具、变体、结果
     ├── run.sh             # 主机：重启 → clean_push → 链 → 解析/重试
     ├── stats.sh           # 主机：N 次新 boot 统计；失败抓现场
     ├── ab.sh              # 主机：A/B 驱动（OVERRIDE + MISC_CHECK）
     ├── ab/*.env           # ghostlock env 变体
+    ├── tools/ghostlock/   # 历史/调试 ghostlock 变体（v5.73–v5.81d、v5.83）
+    ├── tools/env/         # 调试 env（o3debug/v582/v583）
+    ├── ashmem_path/minimal_app/ # 最小 ashmem/CursorWindow 探测 App
     ├── README.md          # 工作目录说明
     └── results/           # 全部结果（ab/、stats-*、termux_* 证据）
 ```
 `pack/` 是唯一被推送进设备运行的目录：`clean_push.sh` 将 `pack/` 推到
 `/data/local/tmp/replay/pack`，并将 APD/busybox/kernelpatch.ko/测试模块/sctool 放入设备侧
-`pack/late/`；测试 env 以 `pack/ghost_env.override` 形式推送（仅 A/B/最终候选时）。
+`pack/late/`；测试 env 以 `pack/ghost_env.override` 形式推送（仅 A/B/调试时）。
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
 测试模块 zip 由 `../../src/late_load/module/` 现场打包为 `apatchprobe.zip`；**不提交 APD/busybox/ko/zip**。
 
@@ -169,11 +177,14 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
 
 ## A/B：ghostlock flag 与 O1/O2/O3
 
-- `pack/ghost_env.base.sh` 保存基线 env；`run_chain.sh` 在 base 后 source 可选
-  `/data/local/tmp/replay/pack/ghost_env.override`（`KEY=VAL` 或 `unset KEY`）。无 override 时与基线等价。
-- `clean_push.sh` 支持 `ENV_FILE=<env>`（push 为 override）；`pack/ghost_env.final.sh` 为最终候选（ghostlock v5.80）：
-  `unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS; GHOST_BIN=ghostlock_v5.80; KS_FASTHEAD=1; KS_STABLE_T=1;
+- `pack/ghost_env.base.sh` 保存基础 env；`run_chain.sh` 在 base 后自动加载
+  `ghost_env.final.sh`（当前基线），再 source 可选 `/data/local/tmp/replay/pack/ghost_env.override`
+  （`KEY=VAL` 或 `unset KEY`）。无 override 时就是当前 v5.82 基线。
+- `clean_push.sh` 支持 `ENV_FILE=<env>`（push 为 override）；`pack/ghost_env.final.sh` 为当前基线（ghostlock v5.82）：
+  `unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS; GHOST_BIN=ghostlock_v5.82; KS_FASTHEAD=1; KS_STABLE_T=1;
   KS_FASTOPEN=1; KS_NO_PREOPEN_SNAP=1`（O2 快速恢复 head + O3 稳定 fops T + O4 缩短 open 前窗口；详见 O2/O3/O4_RESULTS.md）。
+  历史调试版本见 `work/tools/ghostlock/`；使用旧 env 时需先 clean_push，再把对应 ghostlock 二进制复制到设备侧 pack，
+  见 `work/tools/README.md`。
 - `pack/misc_check.sh` 校验 `/proc/misc` 41 项与 `/sys/class/misc`/golden 一致、开 `/dev/{ashmem,ion,uhid,alarm}`、
   可选 soak；`work/stats.sh` 的 `OVERRIDE=`/`MISC_CHECK=1`/`SOAK=` 会在 root 后（M1）与 late 后（M2/soak）跑校验。
 - 用法：
@@ -181,7 +192,7 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
   # 单个 variant，3 次全新 boot，soak 60s
   SERIAL=... TRIES=3 SOAK=60 sh work/ab.sh v2_mlsave0
   # 普通 run 使用候选 env
-  ENV_FILE=pack/ghost_env.final.sh sh work/run.sh
+  sh work/run.sh   # 默认即当前 v5.82 基线
   ```
 - 结果/结论见 [AB_RESULTS.md](AB_RESULTS.md)、[O1_RESULTS.md](O1_RESULTS.md)、[O2_RESULTS.md](O2_RESULTS.md)、
   [O3_RESULTS.md](O3_RESULTS.md)：`v2_mlsave0` 18 次 17 OK（1 次 forge-window misc_open、0 CFI）；

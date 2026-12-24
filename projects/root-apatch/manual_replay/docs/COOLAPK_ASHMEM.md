@@ -3,7 +3,8 @@
 
 - GhostLock `br_kread_bid()` 通过改写 `boot_id` ctl_table.data 指针读内核；
 - 原代码首次改写前没有保存原指针，FIN 时的 `orig_bid` 是上一次临时目标而不是原始地址，恢复后 boot_id 读出垃圾；
-- K0 的 app/shell/UUID 节点后缀一致；K1 v5.80 的 app boot_id=0000d933...，shell=d223...，节点仍 d223...；
+- K0 20:29 boot 的 app/shell/UUID 节点后缀一致（d223...）；K0 20:32 重启后为 3e315...；
+  K1 20:34 链后 shell 读到 00c0f022...，app 读到 0000d933...，真实节点仍为 3e315...（不是 shell 读到真实值）；
 - framework 无法构造真实 `/dev/ashmem<boot_id>`，回退 `/dev/ashmem`，被 stock policy 拒；
 - v5.82 保存并在每次 `br_kread_bid()` 后恢复原指针后，boot_id 与节点一致、Coolapk 正常、CursorWindow PASS；
 - 这不是 policy 修复，也不是 O3；详见 `work/results/ashmem_path/r01_RESULT.md` 与 `fix_v582/RESULT.md`。
