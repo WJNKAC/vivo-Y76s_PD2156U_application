@@ -21,7 +21,7 @@ CLEAN=1
 LOG=/data/local/tmp/replay/apatch_start.log
 mkdir -p /data/local/tmp/replay 2>/dev/null
 : > "$LOG" 2>/dev/null
-chmod 644 "$LOG" 2>/dev/null
+chmod 666 "$LOG" 2>/dev/null
 log() { echo "$*"; echo "$*" >> "$LOG" 2>/dev/null; }
 logf() { echo "$*" >> "$LOG" 2>/dev/null; }
 dump_ap_logs() {
@@ -51,7 +51,7 @@ dump_diag() {
 	logf "--- ps apd/manager ---"
 	ps -A 2>/dev/null | grep -E 'apd|me.bmax.apatch' | head -10 >> "$LOG" 2>&1
 }
-fail() { log "FAIL($1)"; dump_diag; echo "APATCH-START=FAIL($1)"; chmod 644 "$LOG" 2>/dev/null; exit 1; }
+fail() { log "FAIL($1)"; dump_diag; echo "APATCH-START=FAIL($1)"; chmod 666 "$LOG" 2>/dev/null; exit 1; }
 
 log "== apatch_start begin date=$(date) mode=$MODE boot_id=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null) uptime=$(cut -d. -f1 /proc/uptime 2>/dev/null) bootreason=$(getprop ro.boot.bootreason 2>/dev/null) enforce=$(getenforce 2>/dev/null)"
 [ "$(id -u 2>/dev/null)" = "0" ] || fail "not-root"
@@ -163,6 +163,6 @@ else
 fi
 dump_ap_logs
 log "== apatch_start end date=$(date) uptime=$(cut -d. -f1 /proc/uptime 2>/dev/null) boot_id=$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)"
-chmod 644 "$LOG" 2>/dev/null
+chmod 666 "$LOG" 2>/dev/null
 if [ "$CLEAN" = "1" ]; then echo "APATCH-START=OK mode=clean"; else echo "APATCH-START=OK mode=keep"; fi
 exit 0

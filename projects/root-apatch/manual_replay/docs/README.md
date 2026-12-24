@@ -98,6 +98,8 @@ manual_replay/
 `pack/late/`；测试 env 以 `pack/ghost_env.override` 形式推送（仅 A/B/调试时）。
 另外 `clean_push.sh` 会把从 APatch APK 提取的 busybox 同时放到设备侧 `pack/busybox`：
 ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动，缺少它会在 `daemon spawn` 后出现 `FAIL(no-shx)`。
+测试后用 `work/tools/cleanup_tmp.sh` 清理 root 产生的 `del_me`/`prod-*`/`rd-upper`/`rd-work` 等临时项，
+并把 replay 日志权限设为可读写；`apatch_start.log`、`shx_*.log`、`rd.log` 为 0666。
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
 测试模块 zip 由 `../../src/late_load/module/` 现场打包为 `apatchprobe.zip`；**不提交 APD/busybox/ko/zip**。
 

@@ -37,6 +37,7 @@ if [ -f "$BASE/ghost_env.override" ]; then . "$BASE/ghost_env.override"; OVR="${
 KS_SLIDE="$S"; KS_LOG="$LOG"; KS_MNTDIR="$MNT"; RD_DIR="$BASE"
 set +a
 echo "[chain] env: base$OVR"
+chmod 666 "$LOG" 2>/dev/null
 GHOST_BIN=${GHOST_BIN:-ghostlock_v5.82}
 case "$GHOST_BIN" in */*) echo "CHAIN-RESULT=FAIL(bad-ghost-bin)"; exit 1;; esac
 [ -x "$BASE/$GHOST_BIN" ] || { echo "CHAIN-RESULT=FAIL(no-ghost-bin:$GHOST_BIN)"; exit 1; }
@@ -268,7 +269,7 @@ APDLOG="$RUNDIR/apd_logs_$TS.txt"
   echo "== package_config"
   su -c 'cat /data/adb/ap/package_config 2>/dev/null'
 } > "$APDLOG" 2>&1
-chmod 644 "$APDLOG" 2>/dev/null
+chmod 666 "$APDLOG" 2>/dev/null
 echo "[late] apd log tails: $APDLOG ($(wc -c < "$APDLOG") bytes)"
 
 echo "[late] LATE-LOAD=OK"
