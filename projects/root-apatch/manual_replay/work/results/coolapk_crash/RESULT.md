@@ -16,32 +16,26 @@
   见 `clean_boot_control_*.txt`。
 - 16:38 完整链（ghostlock v5.80 + APatch late-load、LKM）后：AVC 立刻从 16:38:39 开始（manager 启动时），
   应用域均被拒；酷安随后启动崩溃。
-- 结论：问题来自 **链的 APatch late-load/LKM 之后的 SELinux 策略状态**，不是酷安，也不是数据库/包损坏；
-  **所有使用 CursorWindow/ashmem 的应用都会崩**。若修复，不应只针对酷安。
+- 结论：问题只在完整链（含 APatch late-load/LKM）后出现，不是酷安自身，也不是数据库/包损坏；
+  直接近因是 app 打开 `/dev/ashmem` 被拒。policy 对比见下，**不能归因于注入规则改动**。
 
 ## 根因修正（17:20-17:27）
-后续 policy 对比发现：stock 与 APatch post policy 的 app/asmem 规则**完全相同**，post 是 stock 的纯超集
+后续 policy 对比：stock 与 APatch post policy 的 app/ashmem 规则**完全相同**，post 是 stock 的纯超集
 （+1029，removed 0）；stock 本身就没有 `untrusted_app` open `/dev/ashmem` 的规则。
-因此**不能归因于“APatch 注入删掉 app ashmem allow”**。对照：root-only+setenforce 1（无 LKM）酷安正常，
-完整链（含 LKM）崩溃。触发与 **APatch LKM 运行时行为**相关，尚需继续定位。
+因此**不能归因于“APatch 注入删掉 app ashmem allow”**。
 详见 `../selinux_policy/RESULT.md` 与 `../../docs/SELINUX_POLICY_DIFF.md`。
 
-## 根因判断（早期记录，已被上面的 policy 对比修正）
-- 直接原因：SELinux policy 不再允许 app 域打开 `/dev/ashmem`（AVC `open`），
-  `ashmem_create_region` 返回 EACCES(-13)，CursorWindow 分配失败，Java 层异常退出。
-- 时间点：链日志 `apd::late_load: SELinux set to enforcing`、policy-load guard bypassed、
-  `Re-privilege apd profile after injecting sepolicy`；AVC 随即出现。ghostlock 自身只把 SELinux 置 permissive，
-  APatch late-load 才把它恢复 enforcing 并注入/加载 policy。**问题在 APatch/LKM 的策略注入/加载，至少是
-  policy 缺少 app 域对 `ashmem_device:chr_file` 的 allow**；需在 APatch/LKM 侧修，不应靠酷安 workaround。
-- 可能的临时验证/绕过（未在本次修改设备）：
-  - `setenforce 0` 可立即让 app 重新打开 `/dev/ashmem`，但降低安全性；
-  - 或在 late 后用 `/data/adb/ap/bin/magiskpolicy --live` 追加
-    `allow { untrusted_app untrusted_app_27 system_app platform_app ... } ashmem_device:chr_file
-    { open read write getattr ioctl map }`，验证是否仅缺这一条 allow；
-  - 正式修复应让 APatch 注入的 policy 保留原厂 policy 的 app/ashmem allow（并排查 policy-load guard/
-    sepolicy 注入的规则来源）。
-- 验收建议：链后必须加 **app smoke test**（启动酷安 + 图库/输入法），并检查 ashmem AVC 为 0；
-  21/21 只测了链自身，没有测普通应用。
+## 当前判断
+- 直接近因：`untrusted_app` open `/dev/ashmem` 被 SELinux 拒绝（AVC），`ashmem_create_region` EACCES(-13)；
+  这是 stock policy 就存在的行为，不是 APatch 注入规则删掉的。
+- 触发对照：
+  - clean boot + Enforcing：酷安正常；
+  - **root-only（ghostlock，无 APatch LKM）+ setenforce 1**：酷安正常；
+  - 完整链（含 APatch LKM/late-load）：酷安/图库/输入法崩溃，AVC 出现。
+  - 因此与 **APatch LKM/late 的运行时行为**相关，但当前 **policy --print-rules 差异没有 app 规则变更**；
+    需要继续查 LKM 的 AVC hook/`avc_policy`、app 的 ashmem/memfd 路径或未在 `--print-rules` 体现的 in-memory 状态。
+- 临时绕过：`setenforce 0`，或追加 app ashmem allow 只能验证；不是根因修复。
+- 验收建议：链后增加 **app smoke test**（酷安 + 图库/输入法）并检查 ashmem AVC 为 0。
 
 ## 关联与边界
 - 这与此前 16:13 的 `unmap_page_range` 页表 panic 是两类独立故障：本次是用户态 app 的 SELinux EACCES，
