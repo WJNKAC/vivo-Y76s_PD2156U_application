@@ -11,7 +11,7 @@ sh_clean() {
            /data/local/tmp/rd-upper /data/local/tmp/rd-work \
            /data/local/tmp/rdbusy /data/local/tmp/rd_result.txt \
            /data/local/tmp/forkcap.txt /data/local/tmp/child_alive \
-           /data/local/tmp/cs_dbg.log \
+           /data/local/tmp/cs_dbg.log /data/local/tmp/ghchild_alive \
            /data/local/tmp/replay/mnt_* 2>/dev/null
     chmod 666 /data/local/tmp/replay/*.log /data/local/tmp/replay/*/*.log 2>/dev/null
     true' 2>/dev/null
@@ -25,7 +25,7 @@ if "$ADB" -s "$SERIAL" shell 'su -c id' 2>/dev/null | grep -q 'uid=0(root)'; the
            /data/local/tmp/rd-upper /data/local/tmp/rd-work \
            /data/local/tmp/rdbusy /data/local/tmp/rd_result.txt \
            /data/local/tmp/forkcap.txt /data/local/tmp/child_alive \
-           /data/local/tmp/cs_dbg.log \
+           /data/local/tmp/cs_dbg.log /data/local/tmp/ghchild_alive \
            /data/local/tmp/replay/mnt_* 2>/dev/null
     chmod -R a+rwX /data/local/tmp/replay 2>/dev/null
     chmod 666 /data/local/tmp/replay/*.log /data/local/tmp/replay/*/*.log 2>/dev/null
