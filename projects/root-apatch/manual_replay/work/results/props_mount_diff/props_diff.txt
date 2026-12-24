@@ -1,0 +1,37 @@
+--- /tmp/props_clean.txt	2026-12-24 18:37:29.122193861 +0800
++++ /tmp/props_post.txt	2026-12-24 18:38:09.145534735 +0800
+@@ -3,7 +3,7 @@
+ [aaudio.mmap_policy]: [2]
+ [build.version.extensions.r]: [0]
+ [cache_key.has_system_feature]: [3331617877096173936]
+-[cache_key.is_compat_change_enabled]: [3331617877096173962]
++[cache_key.is_compat_change_enabled]: [3331617877096173966]
+ [cache_key.is_interactive]: [3331617877096173927]
+ [cache_key.is_power_save_mode]: [3331617877096173947]
+ [cache_key.is_user_unlocked]: [3331617877096173954]
+@@ -96,7 +96,7 @@
+ [hwservicemanager.ready]: [true]
+ [init.svc.adbd]: [running]
+ [init.svc.aee-reinit]: [stopped]
+-[init.svc.aee.log-1-1]: [running]
++[init.svc.aee.log-1-1]: [stopped]
+ [init.svc.aee_aed]: [running]
+ [init.svc.aee_aed64]: [running]
+ [init.svc.agpsd]: [running]
+@@ -167,6 +167,7 @@
+ [init.svc.logd]: [running]
+ [init.svc.logd-auditctl]: [stopped]
+ [init.svc.logd-reinit]: [stopped]
++[init.svc.mdnsd]: [running]
+ [init.svc.media]: [running]
+ [init.svc.media.swcodec]: [running]
+ [init.svc.media.vivocodec]: [running]
+@@ -1255,7 +1256,7 @@
+ [sys.use_memfd]: [false]
+ [sys.user.0.ce_available]: [true]
+ [sys.vivo.bootcompleted]: [1]
+-[sys.vivo.cellnetwork.rtt]: [21920,0,26,17]
++[sys.vivo.cellnetwork.rtt]: [51659,0,110,89]
+ [sys.vivo.disable_charge]: [0]
+ [sys.vivo.divider_bg_enable]: [true]
+ [sys.vivo.dota_code]: [0]

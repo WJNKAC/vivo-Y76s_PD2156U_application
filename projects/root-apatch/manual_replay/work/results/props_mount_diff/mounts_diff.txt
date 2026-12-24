@@ -1,0 +1,7 @@
+--- /tmp/mounts_clean.txt	2026-12-24 18:37:29.144082839 +0800
++++ /tmp/mounts_post.txt	2026-12-24 18:38:09.207380507 +0800
+@@ -82,3 +82,4 @@
+ /data/media /storage/emulated/0/Android/obb sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,multiuser,mask=6,derive_gid,default_normal,reserved=200MB,unshared_obb 0 0
+ /data/media /mnt/androidwritable/0/emulated/0/Android/obb sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=1015,multiuser,mask=6,derive_gid,default_normal,reserved=200MB,unshared_obb 0 0
+ /data/media /mnt/installer/0/emulated/0/Android/obb sdcardfs rw,nosuid,nodev,noexec,noatime,fsuid=1023,fsgid=1023,gid=9997,multiuser,mask=7,derive_gid,default_normal,reserved=200MB,unshared_obb 0 0
++overlay /data/local/tmp/replay/mnt_183728 overlay rw,seclabel,relatime,lowerdir=/data/local/tmp/replay/mnt_183728,upperdir=/data/local/tmp/rd-upper,workdir=/data/local/tmp/rd-work 0 0

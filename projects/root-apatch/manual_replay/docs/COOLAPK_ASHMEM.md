@@ -36,3 +36,7 @@ baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open
 
 
 补充（18:34）：LKM 卸载、/data/adb 移走、manager/APD/su 去除后酷安仍崩；剩余差异是 post policy 持久状态/LKM 内核残留（rmmod 不保证撤销所有 hook）。stock policy 在 LKM 存在时 reload 也失败（xwrite Invalid argument）。
+
+
+补充（18:38）：clean vs full-chain 的 getprop / mounts diff 只见系统状态和 ghostlock overlay，
+没有 APatch/root/ashmem 属性或 APatch mount 变化，属性/挂载解释被排除。
