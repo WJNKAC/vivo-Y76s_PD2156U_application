@@ -1,0 +1,3 @@
+rm: /system/bin/su: No such file or directory
+rm_su_rc=1
+ls: /system/bin/su: No such file or directory
