@@ -29,3 +29,7 @@ baseline v5.73 / v5.79 root-only 在到达 app 前分别 panic（CFI / misc_open
 
 补充（18:25）：直接 root-only insmod kernelpatch.ko 被 SELinux 拒绝（Operation not permitted），
 暂时无法建立“LKM-only + stock policy”对照；LKM 与 APatch policy 注入仍耦合。
+
+
+补充（18:28）：卸载 LKM、杀掉 manager/APD、删除 `/system/bin/su` 后酷安仍崩；
+剩余差异主要是 APatch late-load 后的 SELinux policy 持久状态/APatch 残留。重新加载 stock policy 被拒（load_rc=1）。
