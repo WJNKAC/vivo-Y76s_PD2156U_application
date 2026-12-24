@@ -1,0 +1,1 @@
+/system/bin/strace: attach: ptrace(PTRACE_SEIZE, 11099): Operation not permitted

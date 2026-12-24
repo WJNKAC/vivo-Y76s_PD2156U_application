@@ -213,3 +213,5 @@ APATCH-FAIL（`FAIL(late-*)` 或根链通过后 APatch 阶段无结果）。失�
 重启不清理后跑 `persist_chain.sh`：dmesg `loading package_config, size: 78` / `allow uid 10237 -> 0 … rc=0` /
 `package_config loaded: 1 entries, skipped: 0`；管理器超级用户页 DeepSeek 仍为开启（UID 10237→0，magisk 域）。
 `/data/adb/ap/{package_config,jailbreak,log,bin}`、`/data/adb/apd` 等均原样保留。
+
+> **2026-12-24 20:37**：酷安 ashmem 崩溃根因已确认：GhostLock `br_kread_bid()` 改写 boot_id ctl_table.data 后未正确恢复原指针，K1 后 boot_id 读出垃圾，framework 无法构造 `/dev/ashmem<boot_id>` 而回退 `/dev/ashmem`，被 stock policy 拒。v5.82 保存/恢复原指针后 Coolapk 正常、最小 App CursorWindow PASS。详见 `work/results/ashmem_path/r01_RESULT.md`。

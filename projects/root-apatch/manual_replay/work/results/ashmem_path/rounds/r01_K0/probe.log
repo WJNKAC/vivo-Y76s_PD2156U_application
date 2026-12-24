@@ -1,0 +1,235 @@
+--------- beginning of main
+--------- beginning of system
+12-24 20:32:37.246  5824  5824 I ASHMEMPROBE: ACTIVITY_STARTED pid=5824
+12-24 20:32:56.598  5824  5824 I ASHMEMPROBE: RECEIVER action=com.example.ashmemprobe.RUN
+12-24 20:32:56.602  5824  5824 I ASHMEMPROBE: RUN_BEGIN pid=5824 tid=5824 uid=10250
+12-24 20:32:56.602  5824  5824 I ASHMEMPROBE: BEFORE PID=5824 TID=5824 UID=10250
+12-24 20:32:56.603  5824  5824 I ASHMEMPROBE: BEFORE ATTR=u:r:untrusted_app:s0:c250,c256,c512,c768
+12-24 20:32:56.635  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334f96000-7334f9d000 r--p 00000000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:56.635  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334f9d000-7334fa5000 r-xp 00007000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:56.635  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334fa5000-7334fa7000 r--p 0000f000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:56.635  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334fa7000-7334fa8000 rw-p 00010000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 734361e000-7343620000 r--p 00000000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343620000-7343621000 r-xp 00002000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343621000-7343623000 r--p 00000000 fd:0a 3124112                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.vdex
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343623000-7343624000 r--p 00003000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343624000-7343625000 rw-p 00004000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492c6000-73492c7000 r--p 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492ca000-73492cc000 r-xp 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:56.638  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492cf000-73492d0000 r--p 00001000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:56.640  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9d8b000-73d9e25000 r--p 00000000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:56.640  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9e25000-73d9f12000 r-xp 0009a000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:56.640  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9f12000-73d9f2a000 r--p 00187000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:56.640  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9f2a000-73d9f2c000 rw-p 0019e000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:56.642  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dba7c000-73dba7d000 rw-s 00000000 00:05 71788                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:32:56.643  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dbbfb000-73dbbfc000 rw-s 00000000 00:05 65054                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:32:56.644  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcef2000-73dcef3000 rw-s 00000000 00:05 72945                          /dev/ashmem/GFXStats-5824 (deleted)
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcf2d000-73dcf2e000 r--s 00000000 00:05 42200                          /dev/ashmem/9e8c6829-bb23-4c0c-9b9c-c767a8c7d739 (deleted)
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcf66000-73dcf67000 r--s 00000000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd369000-73dd370000 r--p 00000000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd370000-73dd378000 r-xp 00007000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd378000-73dd37a000 r--p 0000f000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd37a000-73dd37b000 rw-p 00010000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e7000-73dd4e8000 r--p 00000000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e8000-73dd4e9000 r-xp 00001000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e9000-73dd4ea000 r--p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4ea000-73dd4eb000 rw-p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd55d000-73dd5a2000 r--p 00000000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd5a2000-73dd64f000 r-xp 00045000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd64f000-73dd656000 r--p 000f2000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd656000-73dd659000 rw-p 000f8000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dde05000-73dde24000 r--p 00000000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:56.645  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dde24000-73ddf26000 r-xp 0001f000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:56.646  5824  5824 I ASHMEMPROBE: BEFORE MAP 73ddf26000-73ddf29000 r--p 00121000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:56.646  5824  5824 I ASHMEMPROBE: BEFORE MAP 73ddf29000-73ddf2c000 rw-p 00123000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:56.646  5824  5824 I ASHMEMPROBE: BEFORE MAP 73de837000-73de838000 r--s 00004000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: BEFORE FD ERROR java.io.FileNotFoundException: /proc/self/fd: open failed: EISDIR (Is a directory)
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NATIVE_NODES begin
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NATIVE_NODES opendir /dev errno=13
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: TEST_DIRECT boot_id=3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: TEST_DIRECT legacy /dev/ashmem
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NATIVE_PATH begin path=/dev/ashmem
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NODE stat path=/dev/ashmem r=0 errno=0 mode=666 major=10 minor=107
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NODE label path=/dev/ashmem label=u:object_r:ashmem_device:s0
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NODE open path=/dev/ashmem fd=-1 errno=13
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: NATIVE_PATH end path=/dev/ashmem
+12-24 20:32:56.647  5824  5824 I ASHMEMPROBE: TEST_DIRECT uuid from intent /dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NATIVE_PATH begin path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE stat path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0 mode=666 major=10 minor=107
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE label path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f label=u:object_r:ashmem_libcutils_device:s0
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE open path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f fd=86 errno=0
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE ioctl_name path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE ioctl_size path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NODE mmap path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0x73ded40000 errno=0
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NATIVE_PATH end path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:32:56.648  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS begin
+12-24 20:32:56.649  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=/apex/com.android.vndk.v30/lib64/libcutils.so h=0x0 errno=0
+12-24 20:32:56.649  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=/system/lib64/libcutils.so h=0x0 errno=0
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=libcutils.so h=0x0 errno=2
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen fail: dlopen failed: library "libcutils.so" not found
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW begin size=2097152
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW constructed
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW ok=true put=true got=probe
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW PASS
+12-24 20:32:56.650  5824  5824 I ASHMEMPROBE: TEST_SQLITE begin
+12-24 20:32:56.651  5824  5824 I ASHMEMPROBE: TEST_SQLITE path=/data/user/0/com.example.ashmemprobe/files/probe.db
+12-24 20:32:57.764  5824  5824 I ASHMEMPROBE: TEST_SQLITE count=1000 moved=true first=row-0
+12-24 20:32:57.765  5824  5824 I ASHMEMPROBE: TEST_SQLITE PASS
+12-24 20:32:57.765  5824  5824 I ASHMEMPROBE: AFTER PID=5824 TID=5824 UID=10250
+12-24 20:32:57.766  5824  5824 I ASHMEMPROBE: AFTER ATTR=u:r:untrusted_app:s0:c250,c256,c512,c768
+12-24 20:32:57.783  5824  5824 I ASHMEMPROBE: AFTER MAP 7334f96000-7334f9d000 r--p 00000000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:57.783  5824  5824 I ASHMEMPROBE: AFTER MAP 7334f9d000-7334fa5000 r-xp 00007000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:57.783  5824  5824 I ASHMEMPROBE: AFTER MAP 7334fa5000-7334fa7000 r--p 0000f000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:57.783  5824  5824 I ASHMEMPROBE: AFTER MAP 7334fa7000-7334fa8000 rw-p 00010000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 734361e000-7343620000 r--p 00000000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 7343620000-7343621000 r-xp 00002000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 7343621000-7343623000 r--p 00000000 fd:0a 3124112                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.vdex
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 7343623000-7343624000 r--p 00003000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 7343624000-7343625000 rw-p 00004000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73492c6000-73492c7000 r--p 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73492ca000-73492cc000 r-xp 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73492cf000-73492d0000 r--p 00001000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9d8b000-73d9e25000 r--p 00000000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9e25000-73d9f12000 r-xp 0009a000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:57.784  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9f12000-73d9f2a000 r--p 00187000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:57.785  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9f2a000-73d9f2c000 rw-p 0019e000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:32:57.785  5824  5824 I ASHMEMPROBE: AFTER MAP 73dba7c000-73dba7d000 rw-s 00000000 00:05 71788                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:32:57.785  5824  5824 I ASHMEMPROBE: AFTER MAP 73dbbfb000-73dbbfc000 rw-s 00000000 00:05 65054                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcef2000-73dcef3000 rw-s 00000000 00:05 72945                          /dev/ashmem/GFXStats-5824 (deleted)
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcf2d000-73dcf2e000 r--s 00000000 00:05 42200                          /dev/ashmem/9e8c6829-bb23-4c0c-9b9c-c767a8c7d739 (deleted)
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcf66000-73dcf67000 r--s 00000000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd369000-73dd370000 r--p 00000000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd370000-73dd378000 r-xp 00007000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd378000-73dd37a000 r--p 0000f000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd37a000-73dd37b000 rw-p 00010000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e7000-73dd4e8000 r--p 00000000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e8000-73dd4e9000 r-xp 00001000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e9000-73dd4ea000 r--p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4ea000-73dd4eb000 rw-p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd55d000-73dd5a2000 r--p 00000000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd5a2000-73dd64f000 r-xp 00045000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd64f000-73dd656000 r--p 000f2000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd656000-73dd659000 rw-p 000f8000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dde05000-73dde24000 r--p 00000000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73dde24000-73ddf26000 r-xp 0001f000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73ddf26000-73ddf29000 r--p 00121000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:57.786  5824  5824 I ASHMEMPROBE: AFTER MAP 73ddf29000-73ddf2c000 rw-p 00123000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:32:57.787  5824  5824 I ASHMEMPROBE: AFTER MAP 73de837000-73de838000 r--s 00004000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:32:57.787  5824  5824 I ASHMEMPROBE: AFTER FD ERROR java.io.FileNotFoundException: /proc/self/fd: open failed: EISDIR (Is a directory)
+12-24 20:32:57.787  5824  5824 I ASHMEMPROBE: RUN_END
+12-24 20:33:00.131  5824  5824 I ASHMEMPROBE: RECEIVER action=com.example.ashmemprobe.RUN
+12-24 20:33:00.131  5824  5824 I ASHMEMPROBE: RUN_BEGIN pid=5824 tid=5824 uid=10250
+12-24 20:33:00.131  5824  5824 I ASHMEMPROBE: BEFORE PID=5824 TID=5824 UID=10250
+12-24 20:33:00.132  5824  5824 I ASHMEMPROBE: BEFORE ATTR=u:r:untrusted_app:s0:c250,c256,c512,c768
+12-24 20:33:00.166  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334f96000-7334f9d000 r--p 00000000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.166  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334f9d000-7334fa5000 r-xp 00007000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.166  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334fa5000-7334fa7000 r--p 0000f000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.166  5824  5824 I ASHMEMPROBE: BEFORE MAP 7334fa7000-7334fa8000 rw-p 00010000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 734361e000-7343620000 r--p 00000000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343620000-7343621000 r-xp 00002000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343621000-7343623000 r--p 00000000 fd:0a 3124112                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.vdex
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343623000-7343624000 r--p 00003000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 7343624000-7343625000 rw-p 00004000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492c6000-73492c7000 r--p 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492ca000-73492cc000 r-xp 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.167  5824  5824 I ASHMEMPROBE: BEFORE MAP 73492cf000-73492d0000 r--p 00001000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.168  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9d8b000-73d9e25000 r--p 00000000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.168  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9e25000-73d9f12000 r-xp 0009a000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.168  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9f12000-73d9f2a000 r--p 00187000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.168  5824  5824 I ASHMEMPROBE: BEFORE MAP 73d9f2a000-73d9f2c000 rw-p 0019e000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.169  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dba7c000-73dba7d000 rw-s 00000000 00:05 71788                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:33:00.169  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dbbfb000-73dbbfc000 rw-s 00000000 00:05 65054                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcef2000-73dcef3000 rw-s 00000000 00:05 72945                          /dev/ashmem/GFXStats-5824 (deleted)
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcf2d000-73dcf2e000 r--s 00000000 00:05 42200                          /dev/ashmem/9e8c6829-bb23-4c0c-9b9c-c767a8c7d739 (deleted)
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dcf66000-73dcf67000 r--s 00000000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd369000-73dd370000 r--p 00000000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd370000-73dd378000 r-xp 00007000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd378000-73dd37a000 r--p 0000f000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.171  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd37a000-73dd37b000 rw-p 00010000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e7000-73dd4e8000 r--p 00000000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e8000-73dd4e9000 r-xp 00001000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4e9000-73dd4ea000 r--p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd4ea000-73dd4eb000 rw-p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd55d000-73dd5a2000 r--p 00000000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd5a2000-73dd64f000 r-xp 00045000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd64f000-73dd656000 r--p 000f2000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.172  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dd656000-73dd659000 rw-p 000f8000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.173  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dde05000-73dde24000 r--p 00000000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.173  5824  5824 I ASHMEMPROBE: BEFORE MAP 73dde24000-73ddf26000 r-xp 0001f000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.173  5824  5824 I ASHMEMPROBE: BEFORE MAP 73ddf26000-73ddf29000 r--p 00121000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.173  5824  5824 I ASHMEMPROBE: BEFORE MAP 73ddf29000-73ddf2c000 rw-p 00123000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.173  5824  5824 I ASHMEMPROBE: BEFORE MAP 73de837000-73de838000 r--s 00004000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:33:00.174  5824  5824 I ASHMEMPROBE: BEFORE FD ERROR java.io.FileNotFoundException: /proc/self/fd: open failed: EISDIR (Is a directory)
+12-24 20:33:00.174  5824  5824 I ASHMEMPROBE: NATIVE_NODES begin
+12-24 20:33:00.174  5824  5824 I ASHMEMPROBE: NATIVE_NODES opendir /dev errno=13
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: TEST_DIRECT boot_id=3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: TEST_DIRECT legacy /dev/ashmem
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NATIVE_PATH begin path=/dev/ashmem
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE stat path=/dev/ashmem r=0 errno=0 mode=666 major=10 minor=107
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE label path=/dev/ashmem label=u:object_r:ashmem_device:s0
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE open path=/dev/ashmem fd=-1 errno=13
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NATIVE_PATH end path=/dev/ashmem
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: TEST_DIRECT uuid from intent /dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NATIVE_PATH begin path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE stat path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0 mode=666 major=10 minor=107
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE label path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f label=u:object_r:ashmem_libcutils_device:s0
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE open path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f fd=86 errno=0
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE ioctl_name path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE ioctl_size path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0 errno=0
+12-24 20:33:00.175  5824  5824 I ASHMEMPROBE: NODE mmap path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f r=0x73ded40000 errno=0
+12-24 20:33:00.176  5824  5824 I ASHMEMPROBE: NATIVE_PATH end path=/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+12-24 20:33:00.176  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS begin
+12-24 20:33:00.176  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=/apex/com.android.vndk.v30/lib64/libcutils.so h=0x0 errno=0
+12-24 20:33:00.177  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=/system/lib64/libcutils.so h=0x0 errno=0
+12-24 20:33:00.177  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen path=libcutils.so h=0x0 errno=2
+12-24 20:33:00.177  5824  5824 I ASHMEMPROBE: NATIVE_LIBCUTILS dlopen fail: dlopen failed: library "libcutils.so" not found
+12-24 20:33:00.177  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW begin size=2097152
+12-24 20:33:00.178  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW constructed
+12-24 20:33:00.178  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW ok=true put=true got=probe
+12-24 20:33:00.178  5824  5824 I ASHMEMPROBE: TEST_CURSORWINDOW PASS
+12-24 20:33:00.178  5824  5824 I ASHMEMPROBE: TEST_SQLITE begin
+12-24 20:33:00.178  5824  5824 I ASHMEMPROBE: TEST_SQLITE path=/data/user/0/com.example.ashmemprobe/files/probe.db
+12-24 20:33:00.937  5824  5824 I ASHMEMPROBE: TEST_SQLITE count=1000 moved=true first=row-0
+12-24 20:33:00.937  5824  5824 I ASHMEMPROBE: TEST_SQLITE PASS
+12-24 20:33:00.937  5824  5824 I ASHMEMPROBE: AFTER PID=5824 TID=5824 UID=10250
+12-24 20:33:00.938  5824  5824 I ASHMEMPROBE: AFTER ATTR=u:r:untrusted_app:s0:c250,c256,c512,c768
+12-24 20:33:00.959  5824  5824 I ASHMEMPROBE: AFTER MAP 7334f96000-7334f9d000 r--p 00000000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7334f9d000-7334fa5000 r-xp 00007000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7334fa5000-7334fa7000 r--p 0000f000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7334fa7000-7334fa8000 rw-p 00010000 fd:05 1036                           /apex/com.android.vndk.v30/lib64/libcutils.so
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 734361e000-7343620000 r--p 00000000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7343620000-7343621000 r-xp 00002000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7343621000-7343623000 r--p 00000000 fd:0a 3124112                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.vdex
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7343623000-7343624000 r--p 00003000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 7343624000-7343625000 rw-p 00004000 fd:0a 3124111                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/oat/arm64/base.odex
+12-24 20:33:00.960  5824  5824 I ASHMEMPROBE: AFTER MAP 73492c6000-73492c7000 r--p 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.961  5824  5824 I ASHMEMPROBE: AFTER MAP 73492ca000-73492cc000 r-xp 00000000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.961  5824  5824 I ASHMEMPROBE: AFTER MAP 73492cf000-73492d0000 r--p 00001000 fd:0a 3124006                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/lib/arm64/libashmemprobe.so
+12-24 20:33:00.962  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9d8b000-73d9e25000 r--p 00000000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.962  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9e25000-73d9f12000 r-xp 0009a000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.962  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9f12000-73d9f2a000 r--p 00187000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.962  5824  5824 I ASHMEMPROBE: AFTER MAP 73d9f2a000-73d9f2c000 rw-p 0019e000 fd:05 12390                          /system/lib64/libandroid_runtime.so
+12-24 20:33:00.963  5824  5824 I ASHMEMPROBE: AFTER MAP 73dba7c000-73dba7d000 rw-s 00000000 00:05 71788                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:33:00.963  5824  5824 I ASHMEMPROBE: AFTER MAP 73dbbfb000-73dbbfc000 rw-s 00000000 00:05 65054                          /dev/ashmem/gralloc_shared_memory (deleted)
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcef2000-73dcef3000 rw-s 00000000 00:05 72945                          /dev/ashmem/GFXStats-5824 (deleted)
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcf2d000-73dcf2e000 r--s 00000000 00:05 42200                          /dev/ashmem/9e8c6829-bb23-4c0c-9b9c-c767a8c7d739 (deleted)
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dcf66000-73dcf67000 r--s 00000000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd369000-73dd370000 r--p 00000000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd370000-73dd378000 r-xp 00007000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd378000-73dd37a000 r--p 0000f000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd37a000-73dd37b000 rw-p 00010000 fd:05 12487                          /system/lib64/libcutils.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e7000-73dd4e8000 r--p 00000000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e8000-73dd4e9000 r-xp 00001000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4e9000-73dd4ea000 r--p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd4ea000-73dd4eb000 rw-p 00002000 fd:05 12391                          /system/lib64/libandroid_runtime_lazy.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd55d000-73dd5a2000 r--p 00000000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd5a2000-73dd64f000 r-xp 00045000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd64f000-73dd656000 r--p 000f2000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dd656000-73dd659000 rw-p 000f8000 fd:05 467                            /apex/com.android.runtime/lib64/bionic/libc.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dde05000-73dde24000 r--p 00000000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73dde24000-73ddf26000 r-xp 0001f000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73ddf26000-73ddf29000 r--p 00121000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.964  5824  5824 I ASHMEMPROBE: AFTER MAP 73ddf29000-73ddf2c000 rw-p 00123000 fd:05 12756                          /system/lib64/libsqlite.so
+12-24 20:33:00.965  5824  5824 I ASHMEMPROBE: AFTER MAP 73de837000-73de838000 r--s 00004000 fd:0a 3124001                        /data/app/~~b0Q3pK_dCOp48eNU5PA_Og==/com.example.ashmemprobe--tzU1BcD7BTjFMRJvc6sYA==/base.apk
+12-24 20:33:00.966  5824  5824 I ASHMEMPROBE: AFTER FD ERROR java.io.FileNotFoundException: /proc/self/fd: open failed: EISDIR (Is a directory)
+12-24 20:33:00.966  5824  5824 I ASHMEMPROBE: RUN_END

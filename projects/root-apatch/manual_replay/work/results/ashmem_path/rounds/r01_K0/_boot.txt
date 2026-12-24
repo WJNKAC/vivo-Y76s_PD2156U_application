@@ -1,0 +1,9 @@
+Thu Dec 24 20:32:35 CST 2026
+ 20:32:35 up 0 min,  0 users,  load average: 16.44, 3.87, 1.28
+3e315176-45f4-494c-8951-71efc22ed37f
+Enforcing
+no-LKM
+crw-rw-rw- 1 root root u:object_r:ashmem_device:s0            10, 107 2026-12-24 20:32 /dev/ashmem
+crw-rw-rw- 1 root root u:object_r:ashmem_libcutils_device:s0  10, 107 2026-12-24 20:32 /dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f
+/dev/ashmem a:6b 666
+/dev/ashmem3e315176-45f4-494c-8951-71efc22ed37f a:6b 666

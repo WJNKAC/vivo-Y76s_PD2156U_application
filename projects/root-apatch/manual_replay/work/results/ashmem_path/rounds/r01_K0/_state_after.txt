@@ -1,0 +1,4 @@
+7098
+u:r:untrusted_app:s0:c239,c256,c512,c768 u0_a239 7098 556 9033848 549388 0                   0 S com.coolapk.market
+Enforcing
+no-LKM

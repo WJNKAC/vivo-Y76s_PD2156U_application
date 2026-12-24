@@ -1,0 +1,12 @@
+== CHAIN START Thu Dec 24 20:33:42 CST 2026 log=/data/local/tmp/replay/selc_203342.log mnt=/data/local/tmp/replay/mnt_203342 boot_id=3e315176-45f4-494c-8951-71efc22ed37f uptime=97s
+[chain] slide=0x1601000000
+[chain] env: base+override
+[chain] ghost_bin=ghostlock_v5.80 ghost_md5=c304f1594a998b3865faae9e83e83722
+[chain] daemon spawn pid=10247
+[chain] shx ready=1 pid=10273 (wait 2s)
+[chain] su_ns: -rwxr-xr-x 1 shell shell 2175248 2026-12-24 20:34 /data/local/tmp/su_ns
+/dev/pts/24
+uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+REPLAY-OK
+[chain] su_ns id: uid=0(root) gid=0(root) groups=0(root),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid) context=u:r:shell:s0
+Enforcing

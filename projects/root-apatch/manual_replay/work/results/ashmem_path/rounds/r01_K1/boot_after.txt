@@ -1,0 +1,4 @@
+00c0f022-12d2-ffff-ff10-3f1041d2ffff
+ 20:34:23 up 2 min,  0 users,  load average: 24.24, 10.88, 4.13
+Enforcing
+31

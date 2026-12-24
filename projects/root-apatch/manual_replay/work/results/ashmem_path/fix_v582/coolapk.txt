@@ -1,0 +1,2 @@
+9048
+u:r:untrusted_app:s0:c239,c256,c512,c768 u0_a239 9048 556 11037248 638104 0                  0 D com.coolapk.market

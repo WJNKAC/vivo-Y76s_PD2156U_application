@@ -1,0 +1,6 @@
+c597ca8b-9510-4849-ad77-699e99a75e9b
+Enforcing
+no-LKM
+crw-rw-rw- 1 root root u:object_r:ashmem_device:s0            10, 107 2026-12-24 20:36 /dev/ashmem
+crw-rw-rw- 1 root root u:object_r:ashmem_libcutils_device:s0  10, 107 2026-12-24 20:36 /dev/ashmemc597ca8b-9510-4849-ad77-699e99a75e9b
+cat: /proc/misc: Permission denied
