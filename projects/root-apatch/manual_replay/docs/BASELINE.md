@@ -12,5 +12,5 @@
   - APatch 侧单入口 `pack/apatch_start.sh`（clean/--keep、APD、官方 late-load、LKM 出现即设 su_path、busybox）
   - 管理器由 driver（run_chain/persist_chain，uid2000）在 APD 阶段/模块完成后启动
   - LKM 含 Y76s 4.14：policy-load guard 绕过、magisk 域 translabel、kstorage supercalls(0x1040-0x1044)+幂等 remove
-- 目标验收：`run.sh`（新 boot）`CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`；
+- 目标验收：`work/run.sh`（新 boot）`CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`；
   `persist_chain.sh`（不清理 /data/adb）`PERSIST-CHAIN=OK`

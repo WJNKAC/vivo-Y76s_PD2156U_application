@@ -53,3 +53,10 @@ projects/root-debug/work/
 !final/ghostlock_v5.80
 # 最终候选运行包（clean_push 从 pack 推送）
 !projects/root-apatch/manual_replay/pack/ghostlock_v5.80
+
+# ---- manual_replay 重放目录：work/ 与 source/ 需入库 ----
+!projects/root-apatch/manual_replay/work/
+!projects/root-apatch/manual_replay/work/**
+!projects/root-apatch/manual_replay/source/
+!projects/root-apatch/manual_replay/source/**
+!projects/root-apatch/manual_replay/source/ghostlock/ghostlock_y76s_v*

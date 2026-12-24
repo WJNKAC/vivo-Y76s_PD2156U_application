@@ -9,15 +9,15 @@
 
 ## 1) Harness
 - `pack/ghost_env.base.sh`：原 run_chain 内联 env 原样迁出；`run_chain.sh` 改为 base + 可选
-  `/data/local/tmp/replay/ghost_env.override`（`KEY=VAL` 或 `unset KEY`）→ 导出后启动 ghostlock（无 override 时与基线等价）。
+  `/data/local/tmp/replay/pack/ghost_env.override`（`KEY=VAL` 或 `unset KEY`）→ 导出后启动 ghostlock（无 override 时与基线等价）。
 - `pack/misc_check.sh`（O1 校验）：`/proc/misc` 41 项、`/sys/class/misc` 41 项、逐项 minor/name 与内置 golden 41 项一致、无重复；
   open/close 探针 `/dev/{ashmem,ion,uhid,alarm}`；`--soak N` 每 2s 重复探针/校验并检查 AEE 未新增。
-- `stats.sh` 扩展：`OVERRIDE=<env>`（push override）、`MISC_CHECK=1`（M1/M2/soak + AEE/verdict 字段）、
+- `work/stats.sh` 扩展：`OVERRIDE=<env>`（push override）、`MISC_CHECK=1`（M1/M2/soak + AEE/verdict 字段）、
   `RESDIR`、`verdicts.txt`；`AB_MISC_M1=1` 时 run_chain 在 root 验证后、late 前经 `su_ns` 跑 M1（permissive）；
   M2/soak 在链成功后经 `su` 跑；`AB_TRACE=1` 采样 `selc_time`（uptime + 最后一行，0.5s）。
-- `ab.sh` + `ab/*.env`：逐 variant 调 `stats.sh`，汇总 `AB-SUMMARY runs/late_ok/fail/m1/m2/soak/cfi/miscopen/other/newaee`。
+- `work/ab.sh` + `work/ab/*.env`：逐 variant 调 `work/stats.sh`，汇总 `AB-SUMMARY runs/late_ok/fail/m1/m2/soak/cfi/miscopen/other/newaee`。
 - `clean_push.sh`：新增可选 `ENV_FILE=<file>` push 为 override；最终候选 `pack/ghost_env.final.sh`。
-- `stats.sh --selftest` 通过；M1/M2：`MISC-CHECK=OK`、soak 60s 无新增 AEE。
+- `work/stats.sh --selftest` 通过；M1/M2：`MISC-CHECK=OK`、soak 60s 无新增 AEE。
 
 ## 2) 结果（重要 variant）
 | variant（改动；均相对基线，未列出的 flag 保持基线） | runs | late OK | M1/M2/soak | cfi | miscopen | other | 结论 |
@@ -79,13 +79,13 @@
   2) 将伪造 fops T 放到稳定内存（或保证其高半不被复用栈清零），或提前把 `T.read` 的 CFI 检查目标置于安全路径；
   3) 然后以本 A/B harness 连续 ≥5 次以上验收 O1/O2/O3。
 - `pack/ghost_env.final.sh` 当前为 `unset KS_MLSAVE KS_MLRESTORE_EARLY`（mlsave0）候选；
-  用法：`ENV_FILE=pack/ghost_env.final.sh sh clean_push.sh`（之后 `run_chain.sh`/`run.sh` 生效），或 A/B：
-  `OVERRIDE=ab/v2_mlsave0.env MISC_CHECK=1 sh stats.sh`。
+  用法：`ENV_FILE=pack/ghost_env.final.sh sh clean_push.sh`（之后 `run_chain.sh`/`work/run.sh` 生效），或 A/B：
+  `OVERRIDE=work/ab/v2_mlsave0.env MISC_CHECK=1 sh work/stats.sh`。
 
 ## 5) 归档
-- `results/ab/<variant>/`：verdicts/summary、每次 host chain/prep 日志、M1/M2 输出、失败 tryN（failure/parse、pstore crash gz、
+- `work/results/ab/<variant>/`：verdicts/summary、每次 host chain/prep 日志、M1/M2 输出、失败 tryN（failure/parse、pstore crash gz、
   selc、AEE `ZZ_INTERNAL/BUILD_INFO`、部分 dmesg/logcat 摘要）；成功 run 的 large artifacts（last_kmsg/apd logs 等）已裁剪。
-- 完整 AEE dbg 在未入库 `work/aee/`；早期统计归档仍在 `results/stats-diag1|2`、`results/stats-20261223`。
+- 完整 AEE dbg 在未入库 `work/aee/`；早期统计归档仍在 `work/results/stats-diag1|2`、`work/results/stats-20261223`。
 - 所有变更提交在 labs；基线 tag `apatch-late-load-baseline-20261223` 保留。`README.md` 记录 A/B 用法。
 
 
@@ -138,7 +138,7 @@
 
 ### O4 harness / 验收闸门
 - `run_chain.sh`：M1 检查不通过立即输出 `CHAIN-RESULT=FAIL(root-unsafe)` 并在 `apatch_start.sh`/APD/su/模块/late 之前退出。
-- `stats.sh`：root 阶段 misc_open/CFI/stack-protector 或 M1 失败 → `ROOT-UNSAFE`（`unsafe=1`，不计 late）；其他 root 失败 →
+- `work/stats.sh`：root 阶段 misc_open/CFI/stack-protector 或 M1 失败 → `ROOT-UNSAFE`（`unsafe=1`，不计 late）；其他 root 失败 →
   `ROOT-FAIL`。`verdicts` 含 `root/unsafe/tread/window`，并输出 `tryN: META ghost/ko/apd md5`；`AB-SUMMARY` 汇总 unsafe 等。
 - 实测闸门：初版 O2 的 M1 `proc-count=33/1` 两次均被归为 ROOT-UNSAFE、未执行 APD late；root 阶段 CFI/misc 失败均归 ROOT-UNSAFE。
 - 反例：`KS_HEAL=1` 的 A/B 与 O1 探针仍会 CFI；最终组不使用 heal，并靠 O2 跳过 41 步遍历。

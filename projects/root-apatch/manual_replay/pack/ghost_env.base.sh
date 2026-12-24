@@ -1,5 +1,5 @@
 # ghost_env.base.sh —— ghostlock_v5.73 基线环境（纯静态 flag；动态变量由 run_chain 设置）
-# 与 2026-12-23 基线 run_chain 内联 env 完全一致。变体通过 /data/local/tmp/replay/ghost_env.override 覆盖
+# 与 2026-12-23 基线 run_chain 内联 env 完全一致。变体通过设备侧 pack/ghost_env.override 覆盖
 # （可写 `KS_X=0/1`，或 `unset KS_X` 从环境中移除）。
 KS_LIVE=1
 KS_PARK=1

@@ -1,7 +1,7 @@
 #!/bin/sh
 # stats.sh —— N 次「新 boot 单次尝试」统计 APatch late-load 链成功率，并保存失败原因/日志。
-#   usage: SERIAL=... TRIES=6 TAG=diag1 sh stats.sh
-#          sh stats.sh --selftest        （只验证失败采集/解析路径，不跑链）
+#   usage（manual_replay 根目录）： SERIAL=... TRIES=6 TAG=diag1 sh work/stats.sh
+#          sh work/stats.sh --selftest        （只验证失败采集/解析路径，不跑链）
 #   each try: adb reboot -> clean_push.sh -> run_chain.sh (< /dev/null)，记录 CHAIN-RESULT。
 #   分类：OK / APATCH-FAIL（FAIL(late-*) 或根链已过但无结果）/ ROOT-FAIL（根链阶段失败或无结果）。
 #   失败时在下一轮 clean_push 之前立即抓取（设备若被重启，先等回 boot 再抓，期间不再 reboot）：
@@ -10,11 +10,12 @@
 #     AEE: /data/vendor/aee_exp/db_history 新增行 + 新 db.fatal.*.KE 的 ZZ_INTERNAL/BUILD_INFO/*.dbg.gz、
 #     当前 dmesg/logcat/APatchD/ADB ap 日志、manager/APD 进程与连接日志。
 #   解析输出 tryN/parse.txt：slide、最后 FINM 阶段、最后 w/stamp、对象状态、AEE 异常点、是否重启。
-#   归档到 results/stats-<TAG>/。
+#   归档到 work/results/stats-<TAG>/。
 set -u
 SERIAL=${SERIAL:-3538956564001EV}
 ADB=${ADB:-adb}
 HERE=$(cd "$(dirname "$0")" && pwd)
+ROOT=$(cd "$HERE/.." && pwd)
 TAG=${TAG:-diag}
 TRIES=${TRIES:-6}
 RESDIR=${RESDIR:-"$HERE/results/stats-${TAG}"}
@@ -160,7 +161,7 @@ collect_failure() {
 				DBG=$(dev "ls $p/*.dbg 2>/dev/null" | head -1 | tr -d '\r')
 				if [ -n "$DBG" ]; then
 					"$ADB" -s "$SERIAL" exec-out cat "$DBG" 2>/dev/null | gzip -9 > "$TDIR/aee_$key/$(basename "$DBG").gz"
-					ADIR="$HERE/../work/aee/$TAG/try${i}_$key"
+					ADIR="$ROOT/../work/aee/$TAG/try${i}_$key"
 					mkdir -p "$ADIR"
 					mv "$TDIR/aee_$key/$(basename "$DBG").gz" "$ADIR/" 2>/dev/null
 					{
@@ -228,7 +229,7 @@ push_override() {
 		grep -q '^AB_TRACE=' "$OV" 2>/dev/null || echo 'AB_TRACE=1' >> "$OV"
 	fi
 	if [ -s "$OV" ]; then
-		"$ADB" -s "$SERIAL" push "$OV" "$DST/ghost_env.override" >/dev/null 2>&1
+		"$ADB" -s "$SERIAL" push "$OV" "$DST/pack/ghost_env.override" >/dev/null 2>&1
 		echo "  override: $(tr '\n' ';' < "$OV" | cut -c1-200)"
 	fi
 	rm -f "$OV"
@@ -302,7 +303,7 @@ while [ "$i" -le "$TRIES" ]; do
 		echo "[!] device lost after reboot"; echo "try$i: NO-DEVICE" >> "$SUMMARY"; i=$((i + 1)); continue
 	fi
 	sleep 10
-	if ! sh "$HERE/clean_push.sh" > "$RESDIR/try${i}_prep.log" 2>&1; then
+	if ! sh "$ROOT/clean_push.sh" > "$RESDIR/try${i}_prep.log" 2>&1; then
 		echo "[!] clean_push failed"; echo "try$i: PREP-FAIL" >> "$SUMMARY"
 		cp "$RESDIR/try${i}_prep.log" "$RESDIR/try${i}_prep_fail.log" 2>/dev/null
 		i=$((i + 1)); continue
@@ -312,9 +313,9 @@ while [ "$i" -le "$TRIES" ]; do
 	OUT="$RESDIR/try${i}_chain.log"
 	# version / md5 metadata (A/B): host-side, no device ops
 	GBIN_T=""; [ -n "${OVERRIDE_FILE:-}" ] && [ -f "$OVERRIDE_FILE" ] && GBIN_T=$(sed -n 's/^GHOST_BIN=//p' "$OVERRIDE_FILE" | tail -1 | tr -d '\r')
-	[ -z "$GBIN_T" ] && GBIN_T=$(sed -n 's/^GHOST_BIN=//p' "$HERE/pack/ghost_env.base.sh" 2>/dev/null | tail -1)
+	[ -z "$GBIN_T" ] && GBIN_T=$(sed -n 's/^GHOST_BIN=//p' "$ROOT/pack/ghost_env.base.sh" 2>/dev/null | tail -1)
 	[ -z "$GBIN_T" ] && GBIN_T=ghostlock_v5.73
-	GMD5_T=$(md5sum "$HERE/pack/$GBIN_T" 2>/dev/null | cut -d' ' -f1)
+	GMD5_T=$(md5sum "$ROOT/pack/$GBIN_T" 2>/dev/null | cut -d' ' -f1)
 	KMD5_T=$(sed -n 's/.*ko_md5=//p' "$RESDIR/try${i}_prep.log" 2>/dev/null | tail -1 | cut -d' ' -f1 | tr -d '\r')
 	AMMD5_T=$(sed -n 's/.*apd_md5=//p' "$RESDIR/try${i}_prep.log" 2>/dev/null | tail -1 | cut -d' ' -f1 | tr -d '\r')
 	echo "try$i: META ghost_bin=$GBIN_T ghost_md5=$GMD5_T ko_md5=$KMD5_T apd_md5=$AMMD5_T" >> "$VERDICTS"

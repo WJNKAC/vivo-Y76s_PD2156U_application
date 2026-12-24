@@ -18,12 +18,12 @@
 - 最终：`CHAIN-RESULT=OK daemon=8868 shx=8904 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_190606.log`。
 
 备注：本轮前一次尝试（19:03 左右）在 ghostlock 阶段内核重启（exploit 偶发；日志停在 `sched_setattr[NORMAL]`），
-主机入口在下一轮重启后重放并成功 —— 这是 `run.sh` 重启重试路径的实际用例。
+主机入口在下一轮重启后重放并成功 —— 这是 `work/run.sh` 重启重试路径的实际用例。
 
 ## 迁移到 root-apatch/manual_replay 后的验证（2026-12-23 19:27）
 - 重放迁入 `projects/root-apatch/manual_replay/`（根链 payload 随项目携带；链上源码在 `src/late_load/`），
   `root-debug/artifical_replay_verify/` 已还原为它自己的根链重放（仍可单独跑通，CHAIN-RESULT=OK）。
-- `manual_replay/run.sh` 首次尝试遇到 ghostlock 阶段内核重启（与 19:03 同类偶发），重试后通过：
+- `manual_replay/work/run.sh` 首次尝试遇到 ghostlock 阶段内核重启（与 19:03 同类偶发），重试后通过：
   `CHAIN-RESULT=OK daemon=8917 shx=8950 su_ns=ok late_load=ok su=ok module=ok apd=ok log=/data/local/tmp/replay/selc_192718.log`。
 - 测试模块 zip 由 `src/late_load/module/` 现场打包；sctool 源码在 `src/late_load/sctool.c`（二进制在 `manual_replay/pack/sctool`）。
 
@@ -35,7 +35,7 @@
   `package_config loaded: 1 entries, skipped: 0`、`su path reset to /system/bin/su`；
   `su -c id` → uid=0/magisk；管理器「超级用户」页 DeepSeek 仍为开启（`UID 10237 → 0`、`u:r:magisk:s0`）。
 - 结论：**授权信息跨重启保存**（落盘 `/data/adb/ap/package_config`，LKM init 自动加载）；Shell 的默认授权来自 LKM 默认 allowlist。
-- 备注：该模式刻意不清理 `/data/adb`，与标准 `run.sh` 的 clean 环境测试互不影响。
+- 备注：该模式刻意不清理 `/data/adb`，与标准 `work/run.sh` 的 clean 环境测试互不影响。
 
 
 ## 取消自建 su + 单入口 apatch_start（2026-12-23）
@@ -44,7 +44,7 @@
 - APatch 侧合并为**单入口** `pack/apatch_start.sh`（默认 clean；`--keep` 不删 `/data/adb`）：APD 安装 → 官方
   `apd late-load --module ... --package-name apd-no-manager` → LKM 出现即 supercall 设 `su_path` → 等 Enforcing →
   `su -c` 装官方 busybox。管理器由 driver（`run_chain.sh`/`persist_chain.sh`，uid2000）在 APD 阶段/模块完成后启动。
-- 验证：`run.sh` 新 boot attempt 1：`CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`
+- 验证：`work/run.sh` 新 boot attempt 1：`CHAIN-RESULT=OK ... late_load=ok su=ok module=ok apd=ok`
   （`selc_211154.log`，`manager start: pid=9355 ok=1`）；管理器超级用户页首次打开即加载、开关可用。
 - 验证 `--keep`：重启后跑 `persist_chain.sh`（不删 `/data/adb`）：`APATCH-START=OK mode=keep`、su uid=0/magisk、
   manager 启动，`PERSIST-CHAIN=OK`（该轮为 clean boot 无 package_config，此前一轮已验证 DeepSeek 授权跨重启保存）。

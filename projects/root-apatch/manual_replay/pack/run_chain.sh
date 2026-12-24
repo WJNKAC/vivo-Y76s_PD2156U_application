@@ -32,7 +32,7 @@ ENVF="$BASE/ghost_env.base.sh"
 set -a
 . "$ENVF"
 OVR=""
-if [ -f "$RUNDIR/ghost_env.override" ]; then . "$RUNDIR/ghost_env.override"; OVR="+override"; fi
+if [ -f "$BASE/ghost_env.override" ]; then . "$BASE/ghost_env.override"; OVR="+override"; fi
 KS_SLIDE="$S"; KS_LOG="$LOG"; KS_MNTDIR="$MNT"; RD_DIR="$BASE"
 set +a
 echo "[chain] env: base$OVR"

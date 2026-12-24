@@ -1,7 +1,7 @@
 #!/bin/sh
 # ab.sh —— A/B 驱动：逐个 variant 调用 stats.sh（OVERRIDE + MISC_CHECK），输出 O1/O2/O3 指标。
-#   usage: SERIAL=... TRIES=3 SOAK=60 sh ab.sh v0_baseline v1_lean ...
-#   variant 文件在 ab/<name>.env；结果在 results/ab/<name>/
+#   usage（manual_replay 根目录）： SERIAL=... TRIES=3 SOAK=60 sh work/ab.sh v0_baseline v1_lean ...
+#   variant 文件在 work/ab/<name>.env；结果在 work/results/ab/<name>/
 set -u
 SERIAL=${SERIAL:-3538956564001EV}
 TRIES=${TRIES:-3}

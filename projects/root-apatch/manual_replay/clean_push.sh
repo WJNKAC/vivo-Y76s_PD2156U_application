@@ -15,7 +15,7 @@ PACK="$HERE/pack"
 SRC="$HERE/../src/late_load"
 KO="$HERE/../work/build/kernelpatch.ko"
 DST=/data/local/tmp/replay
-# 可选：ENV_FILE=pack/ghost_env.final.sh（或 ab/*.env）→ push 为设备侧 ghost_env.override
+# 可选：ENV_FILE=pack/ghost_env.final.sh（或 work/ab/*.env）→ push 为 pack/ghost_env.override
 ENV_FILE=${ENV_FILE:-}
 
 "$ADB" -s "$SERIAL" wait-for-device 2>/dev/null || { echo "[!] no device"; exit 1; }
@@ -115,11 +115,11 @@ if [ "$DEV_KO_MD5" = "$KO_MD5" ]; then echo "[*] ko md5 verified on device: $DEV
 echo "[*] push_info -> $DST/push_info.txt"
 
 if [ -n "${ENV_FILE:-}" ] && [ -f "$ENV_FILE" ]; then
-	"$ADB" -s "$SERIAL" push "$ENV_FILE" "$DST/ghost_env.override" >/dev/null 2>&1
-	echo "[*] env override: $(basename "$ENV_FILE") -> $DST/ghost_env.override"
+	"$ADB" -s "$SERIAL" push "$ENV_FILE" "$DST/pack/ghost_env.override" >/dev/null 2>&1
+	echo "[*] env override: $(basename "$ENV_FILE") -> $DST/pack/ghost_env.override"
 elif [ -n "${ENV_FILE:-}" ]; then
 	echo "[!] ENV_FILE not found: $ENV_FILE"
 fi
 
 echo "[*] ready"
-echo "[*] next: $ADB -s $SERIAL shell \"sh $DST/pack/run_chain.sh < /dev/null\"   (or ./run.sh)"
+echo "[*] next: $ADB -s $SERIAL shell \"sh $DST/pack/run_chain.sh < /dev/null\"   (or sh work/run.sh)"

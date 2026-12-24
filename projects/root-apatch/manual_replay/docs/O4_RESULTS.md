@@ -21,7 +21,7 @@ ROOT-UNSAFE，不继续 APD late-load。
 ## 3) Harness 闸门（已实测）
 - `run_chain.sh`：`AB_MISC_M1=1` 时 root 验证后跑 M1；M1 != OK 时输出
   `CHAIN-RESULT=FAIL(root-unsafe) m1=...` 并 `exit`，**不执行** `apatch_start.sh`、APD、su、模块、late。
-- `stats.sh`：root 阶段 misc_open/CFI/stack-protector，或 M1 失败，归 `ROOT-UNSAFE`（`unsafe=1`，单独计数，
+- `work/stats.sh`：root 阶段 misc_open/CFI/stack-protector，或 M1 失败，归 `ROOT-UNSAFE`（`unsafe=1`，单独计数，
   不进入 late）；其他 root 失败归 `ROOT-FAIL`。`verdicts` 增加 `root=OK|FAIL|UNSAFE`、`unsafe=`、`tread=`、`window=`；
   `AB-SUMMARY` 汇总 `unsafe`/`tread`；并有 `tryN: META ghost/ko/apd md5`。
 - 实测：初版 O2 的 M1 `proc-count=33`/`proc-count=1` 两次均被归为 ROOT-UNSAFE 且未进入 late；
@@ -40,5 +40,5 @@ ROOT-UNSAFE，不继续 APD late-load。
 ## 5) 最终候选与用法
 - `pack/ghost_env.final.sh`：`unset KS_MLSAVE KS_MLRESTORE_EARLY KS_SNAP KS_FDS; GHOST_BIN=ghostlock_v5.80;
   KS_FASTHEAD=1; KS_STABLE_T=1; KS_FASTOPEN=1; KS_NO_PREOPEN_SNAP=1`。
-- 普通重放：`ENV_FILE=pack/ghost_env.final.sh sh clean_push.sh` 后跑 `run_chain.sh`（或 `ENV_FILE=... sh run.sh`）。
-- A/B：`OVERRIDE=ab/v18_fastopen.env` + `MISC_CHECK=1 sh stats.sh`。
+- 普通重放：`ENV_FILE=pack/ghost_env.final.sh sh clean_push.sh` 后跑 `run_chain.sh`（或 `ENV_FILE=... sh work/run.sh`）。
+- A/B：`OVERRIDE=work/ab/v18_fastopen.env` + `MISC_CHECK=1 sh work/stats.sh`。
