@@ -96,6 +96,8 @@ manual_replay/
 `pack/` 是唯一被推送进设备运行的目录：`clean_push.sh` 将 `pack/` 推到
 `/data/local/tmp/replay/pack`，并将 APD/busybox/kernelpatch.ko/测试模块/sctool 放入设备侧
 `pack/late/`；测试 env 以 `pack/ghost_env.override` 形式推送（仅 A/B/调试时）。
+另外 `clean_push.sh` 会把从 APatch APK 提取的 busybox 同时放到设备侧 `pack/busybox`：
+ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动，缺少它会在 `daemon spawn` 后出现 `FAIL(no-shx)`。
 运行期设备侧 `pack/late/`（clean_push 生成）：`apd`、`busybox`、`kernelpatch.ko`、`apatchprobe.zip`、`sctool`。
 测试模块 zip 由 `../../src/late_load/module/` 现场打包为 `apatchprobe.zip`；**不提交 APD/busybox/ko/zip**。
 

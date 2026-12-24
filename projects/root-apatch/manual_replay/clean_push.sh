@@ -92,10 +92,13 @@ with zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as z:
 PYZIP
 "$ADB" -s "$SERIAL" push "$TMP/apd" "$LATE/apd" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" push "$TMP/busybox" "$LATE/busybox" >/dev/null 2>&1
+# ghostlock 的 rd_daemon 由 $BASE/busybox 启动；pack 不再带 su，但仍需要 busybox。
+# 从官方 APatch APK 提取的 busybox 同时放到设备侧 pack/busybox（不入库）。
+"$ADB" -s "$SERIAL" push "$TMP/busybox" "$DST/pack/busybox" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" push "$TMP/apatchprobe.zip" "$LATE/apatchprobe.zip" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" push "$KO" "$LATE/kernelpatch.ko" >/dev/null 2>&1
 "$ADB" -s "$SERIAL" push "$PACK/sctool" "$LATE/sctool" >/dev/null 2>&1
-"$ADB" -s "$SERIAL" shell "chmod 755 $LATE/apd $LATE/busybox $LATE/sctool; chmod 644 $LATE/kernelpatch.ko $LATE/apatchprobe.zip"
+"$ADB" -s "$SERIAL" shell "chmod 755 $LATE/apd $LATE/busybox $DST/pack/busybox $LATE/sctool; chmod 644 $LATE/kernelpatch.ko $LATE/apatchprobe.zip"
 {
   echo "ts=$(date '+%F %T')"
   echo "ko_md5=$KO_MD5"

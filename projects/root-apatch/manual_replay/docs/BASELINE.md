@@ -7,6 +7,11 @@
   - `run_chain.sh` 默认 `base + ghost_env.final.sh`，可选 `ghost_env.override`；
   - `ghost_env.final.sh` 固定 `GHOST_BIN=ghostlock_v5.82`；
   - `apatch_start.sh`、`persist_chain.sh`、`pslide3`、`shx`、`su_ns`、`rd_daemon2.sh`、`sctool`、`misc_check.sh`。
+- **设备侧 `pack/busybox` 是运行必需项**：ghostlock 的 `rd_daemon` 由 `$BASE/busybox` 启动。
+  host `pack/` 不提交该二进制；`clean_push.sh` 从设备上的官方 APatch APK 提取 busybox 时，
+  同时推送到设备侧 `pack/busybox`（否则会出现 `daemon spawn` 后 `no-shx`）。
+- `shx`/`su_ns` 是 APatch LKM 加载前的临时 root 命令桥（`run_chain.sh` 用它执行 `apatch_start.sh`
+  并验证 root），不是 APatch late-load 本身要求的组件；完整链加载 LKM 后统一使用 `/system/bin/su`。
 - 调试/历史变体（ghostlock v5.73–v5.81d、v5.83，以及 o3debug/v582/v583 env）已移到
   `work/tools/`，不随 `clean_push.sh` 推送。
 - 完整 root-APatch 链验证结果：
