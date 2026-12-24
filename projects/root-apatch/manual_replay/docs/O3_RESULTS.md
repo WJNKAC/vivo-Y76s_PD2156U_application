@@ -1,3 +1,9 @@
+
+> **2026-12-24 18:03 回归（O3）**：完整 v5.80 链在 root 阶段、`FINM STABLET ok` 之后
+> `configfs_read_file+0x50` 空指针（`file->private_data`/fake configfs_buffer 为空）并
+> stack-protector panic；未到 APatch。O3 只稳定了 T（file_operations），未稳定配套的 B/private_data。
+> 见 `work/results/chain_1803/RESULT.md`；此前的 O3 18/18 仅代表短测，不代表该逻辑完备。
+
 # O3｜T 生命周期处理（ghostlock v5.76/v5.79）
 
 目标：O1 证明 T.read 高半会被异步清零后，让 bridge 的 `f_op` 不依赖 waiter 栈上的 T；并明确建立/使用/撤销与引用。

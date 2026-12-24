@@ -1,0 +1,236 @@
+[   54.015691]  (2)[1527:kworker/u16:12][HIF-SDIO][I]wmt_dev_tm_temp_query:[Thermal] current_temp = 0x1e
+[   54.016297]  (2)[8800:mdnsd][wlan][8800]statsParsePktInfo:(TX INFO) <TX><IPv6> UDP packet
+[   54.025954]  (7)[8919:Dns_100_10179][wlan][8919]statsParseUDPInfo:(TX INFO) <TX> DNS: IPID[0x7188] TransID[0xda34] SeqNo[53]
+[   54.026086]  (0)[1740:main_thread][wlan][1740]kalPerMonUpdate:(SW4 INFO) <1000ms> Tput: 227344(0.222mbps) [13568:47:14850:41][0:0:0:0][0:0:0:0][0:0:0:0] Pending:1/256 [0:1:0:0][0:0:0:0][0:0:0:0][0:0:0:0] Used:0/1536/512 [0][0][0][0] LQ[871:1994:5982] lv:0 th:3 fg:0x9
+[   54.026099]  (0)[1740:main_thread][wlan][1740]kalPerMonUpdate:(SW4 INFO) ndevdrp:[0:0:0:0][0:0:0:0][0:0:0:0][0:0:0:0] drv[RM,RI,RT,RM,RW,RA,RB,DT,NS,IB,HS,LS,DD,ME,BD,NI,DR,TE,CE,DN]:1416,1145,1114,0,1113,0,1,6,0,0,0,0,0,0,6,0,0,0,0,6
+[   54.026177]  (2)[1741:hif_thread][wlan][1741]kalDumpHifStats:(HAL INFO) I[2685 0] T[242 242 242 / 1217 1108 1107 1216] R[1145 / 1009] T_R[1 0 0 0]  R_R[0 0] Tok[1/1536] Rfb[2102/2102]
+[   54.028147]  (5)[1740:main_thread][wlan][1740]wlanPktTxDone:(TX INFO) TX DONE, Type[DNS] Tag[0xea335200] WIDX:PID[9:52] Status[0], SeqNo: 53
+[   54.036279]  (7)[1740:main_thread][wlan][1740]statsParseUDPInfo:(RX INFO) <RX> DNS: IPID 0xc22, TransID 0xda34
+[   54.037153]  (6)[7233:ghostlock_v5.80]Unable to handle kernel NULL pointer dereference at virtual address 00000058
+[   54.037162]  (6)[7233:ghostlock_v5.80]Mem abort info:
+[   54.037165]  (6)[7233:ghostlock_v5.80]  Exception class = DABT (current EL), IL = 32 bits
+[   54.037168]  (6)[7233:ghostlock_v5.80]  SET = 0, FnV = 0
+[   54.037170]  (6)[7233:ghostlock_v5.80]  EA = 0, S1PTW = 0
+[   54.037172]  (6)[7233:ghostlock_v5.80]Data abort info:
+[   54.037174]  (6)[7233:ghostlock_v5.80]  ISV = 0, ISS = 0x00000006
+[   54.037176]  (6)[7233:ghostlock_v5.80]  CM = 0, WnR = 0
+[   54.037180]  (6)[7233:ghostlock_v5.80]user pgtable: 4k pages, 39-bit VAs, pgd = 00000000e75fdf69
+[   54.037182]  (6)[7233:ghostlock_v5.80][0000000000000058] *pgd=000000019953e003, *pud=000000019953e003, *pmd=0000000000000000
+[   54.037188] -(6)[7233:ghostlock_v5.80]Internal error: Oops: 96000006 [#1] PREEMPT SMP
+[   54.037193] -(6)[7233:ghostlock_v5.80]disable aee kernel api
+[   54.037194] -(6)[7233:ghostlock_v5.80]Kernel Offset: 0x1cd1e00000 from 0xffffff8008000000
+[   54.037198] -(6)[7233:ghostlock_v5.80]PHYS_OFFSET: 0xffffffecc0000000
+[   54.037200] -(6)[7233:ghostlock_v5.80]Modules linked in: wlan_drv_gen4m ffffff9cd8c3a000           (null) 2461696 0 (O) wmt_chrdev_wifi ffffff9cd8c2c000           (null) 32768 0 (O) gps_drv ffffff9cd8c04000           (null) 126976 0 (O) fmradio_drv ffffff9cd8ba7000           (null) 299008 0 (O) bt_drv ffffff9cd8b94000           (null) 49152 0 (O) wmt_drv ffffff9cd89fd000           (null) 1380352 0 (O) fpsgo ffffff9cd8931000           (null) 815104 0 (PO) kheaders ffffff9cd85df000           (null) 3334144 0 
+[   54.037218] -(6)[7233:ghostlock_v5.80]CPU: 6 PID: 7233 Comm: ghostlock_v5.80 Tainted: P S      W  O    4.14.186+ #1
+[   54.037220] -(6)[7233:ghostlock_v5.80]Hardware name: MT6833V/ZA (DT)
+[   54.037223] -(6)[7233:ghostlock_v5.80]task: 000000002b757596 task.stack: 00000000dcf694a2
+[   54.037231] -(6)[7233:ghostlock_v5.80]pc : configfs_read_file+0x50/0x1e8
+[   54.037234] -(6)[7233:ghostlock_v5.80]lr : configfs_read_file+0x3c/0x1e8
+[   54.037237] -(6)[7233:ghostlock_v5.80]sp : ffffff802864bd50 pstate : 80400145
+[   54.037239] -(6)[7233:ghostlock_v5.80]x29: ffffff802864bd50 x28: ffffffd4e0479f00 
+[   54.037243] -(6)[7233:ghostlock_v5.80]x27: ffffff9cdb9a5000 x26: ffffff8028653c80 
+[   54.037246] -(6)[7233:ghostlock_v5.80]x25: 00000000000001b3 x24: ffffffd4e5117900 
+[   54.037249] -(6)[7233:ghostlock_v5.80]x23: ffffff9cda264488 x22: 0000007fdf86a858 
+[   54.037253] -(6)[7233:ghostlock_v5.80]x21: 0000000000000008 x20: ffffff802864be80 
+[   54.037256] -(6)[7233:ghostlock_v5.80]x19: ffffff8028653ca0 x18: 0000000000000000 
+[   54.037259] -(6)[7233:ghostlock_v5.80]x17: 0000000000441500 x16: ffffff9cdb36e080 
+[   54.037263] -(6)[7233:ghostlock_v5.80]x15: 000073695f6293b3 x14: 003750280310baa0 
+[   54.037266] -(6)[7233:ghostlock_v5.80]x13: 000000006b2cedde x12: 0000000000000000 
+[   54.037269] -(6)[7233:ghostlock_v5.80]x11: 0000000000000000 x10: 0000000000000000 
+[   54.037272] -(6)[7233:ghostlock_v5.80]x9 : ffffff9cdc2e5b38 x8 : 0000000000000000 
+[   54.037276] -(6)[7233:ghostlock_v5.80]x7 : 0000000000000000 x6 : 0000000000000000 
+[   54.037279] -(6)[7233:ghostlock_v5.80]x5 : 0000000000000000 x4 : 0000000000000008 
+[   54.037282] -(6)[7233:ghostlock_v5.80]x3 : ffffff802864be80 x2 : 0000000000000008 
+[   54.037286] -(6)[7233:ghostlock_v5.80]x1 : 0000007fdf86a858 x0 : ffffff8028653ca0 
+[   54.037289] -(6)[7233:ghostlock_v5.80]
+[   54.037289] PC: 0xffffff9cda31d87c:
+[   54.037292] -(6)[7233:ghostlock_v5.80]d87c  aa1503e2 aa1f03e4 aa1f03e5 97f42359 f98002d1 885f7ec8 51000508 8809fec8
+[   54.037301] -(6)[7233:ghostlock_v5.80]d89c  35ffffa9 d5033bbf 35fffce8 17ffffdc a9bb7bfd a90167fa a9025ff8 a90357f6
+[   54.037309] -(6)[7233:ghostlock_v5.80]d8bc  a9044ff4 910003fd f9406c1a aa0003f8 aa1e03f7 aa0303f4 91008353 aa1303e0
+[   54.037317] -(6)[7233:ghostlock_v5.80]d8dc  aa0203f5 aa0103f6 9440dbe2 b9405348 34000648 f9400f08 f9400b49 f9403d08
+[   54.037325] -(6)[7233:ghostlock_v5.80]d8fc  f9402d18 b5000189 52901800 72a02800 2a1f03e1 aa1f03e3 97fb0a41 d37ae408
+[   54.037333] -(6)[7233:ghostlock_v5.80]d91c  b25a6508 f100001f 9a8803e8 f9000b48 b40006a0 91002319 aa1903e0 9440e839
+[   54.037341] -(6)[7233:ghostlock_v5.80]d93c  39412308 340000a8 aa1903e0 97f693da 92800034 14000023 f9403f48 f9400d18
+[   54.037348] -(6)[7233:ghostlock_v5.80]d95c  f00082e8 911c1108 cb080308 93c80908 f100c51f 54000842 f9403740 f9400b41
+[   54.037356] -(6)[7233:ghostlock_v5.80]
+[   54.037356] LR: 0xffffff9cda31d868:
+[   54.037359] -(6)[7233:ghostlock_v5.80]d868  14000000 90009f00 91197c00 52801681 52800123 aa1503e2 aa1f03e4 aa1f03e5
+[   54.037367] -(6)[7233:ghostlock_v5.80]d888  97f42359 f98002d1 885f7ec8 51000508 8809fec8 35ffffa9 d5033bbf 35fffce8
+[   54.037375] -(6)[7233:ghostlock_v5.80]d8a8  17ffffdc a9bb7bfd a90167fa a9025ff8 a90357f6 a9044ff4 910003fd f9406c1a
+[   54.037383] -(6)[7233:ghostlock_v5.80]d8c8  aa0003f8 aa1e03f7 aa0303f4 91008353 aa1303e0 aa0203f5 aa0103f6 9440dbe2
+[   54.037391] -(6)[7233:ghostlock_v5.80]d8e8  b9405348 34000648 f9400f08 f9400b49 f9403d08 f9402d18 b5000189 52901800
+[   54.037399] -(6)[7233:ghostlock_v5.80]d908  72a02800 2a1f03e1 aa1f03e3 97fb0a41 d37ae408 b25a6508 f100001f 9a8803e8
+[   54.037406] -(6)[7233:ghostlock_v5.80]d928  f9000b48 b40006a0 91002319 aa1903e0 9440e839 39412308 340000a8 aa1903e0
+[   54.037414] -(6)[7233:ghostlock_v5.80]d948  97f693da 92800034 14000023 f9403f48 f9400d18 f00082e8 911c1108 cb080308
+[   54.037422] -(6)[7233:ghostlock_v5.80]
+[   54.037422] SP: 0xffffff802864bcd0:
+[   54.037425] -(6)[7233:ghostlock_v5.80]bcd0  e5117900 ffffffd4 000001b3 00000000 28653c80 ffffff80 db9a5000 ffffff9c
+[   54.037433] -(6)[7233:ghostlock_v5.80]bcf0  e0479f00 ffffffd4 2864bd50 ffffff80 da31d8e8 ffffff9c 2864bd50 ffffff80
+[   54.037441] -(6)[7233:ghostlock_v5.80]bd10  da31d8fc ffffff9c 80400145 00000000 e0479f00 ffffffd4 db9a5000 ffffff9c
+[   54.037449] -(6)[7233:ghostlock_v5.80]bd30  ffffffff 0000007f 00000000 00000000 2864bd50 ffffff80 da31d8fc ffffff9c
+[   54.037457] -(6)[7233:ghostlock_v5.80]bd50  2864be20 ffffff80 da264488 ffffff9c 00000043 00000000 000001b3 00000000
+[   54.037465] -(6)[7233:ghostlock_v5.80]bd70  00000015 00000000 e0479f00 ffffffd4 df86a858 0000007f 00000008 00000000
+[   54.037473] -(6)[7233:ghostlock_v5.80]bd90  e5117900 ffffffd4 2864be80 ffffff80 00000043 00000000 000001b3 00000000
+[   54.037480] -(6)[7233:ghostlock_v5.80]bdb0  db36b804 ffffff9c dbb022f0 ffffff9c dbb022f0 ffffff9c 6a228648 ffffffd6
+[   54.037489] -(6)[7233:ghostlock_v5.80]
+[   54.037489] X0: 0xffffff8028653c20:
+[   54.037491] -(6)[7233:ghostlock_v5.80]3c20  28653cd0 ffffff80 db35286c ffffff9c e2fa0000 ffffffd4 db352eb8 ffffff9c
+[   54.037499] -(6)[7233:ghostlock_v5.80]3c40  28653c60 ffffff80 d9ffb26c ffffff9c e2fa0000 ffffffd4 3c7a9f00 ffffffd6
+[   54.037506] -(6)[7233:ghostlock_v5.80]3c60  28653cd0 ffffff80 db352988 ffffff9c e2fa0000 ffffffd4 632a3f00 ffffffd6
+[   54.037514] -(6)[7233:ghostlock_v5.80]3c80  00000008 00000000 00000000 00000000 dc2e5b38 ffffff9c dc410ca0 ffffff9c
+[   54.037522] -(6)[7233:ghostlock_v5.80]3ca0  e0479f00 ffffffd4 e2fa0050 ffffffd4 db383e00 00000000 db380cc8 ffffff9c
+[   54.037530] -(6)[7233:ghostlock_v5.80]3cc0  00000000 00000000 1c419300 7bea8ea0 28653d30 ffffff80 db352eb8 ffffff9c
+[   54.037538] -(6)[7233:ghostlock_v5.80]3ce0  ffffffff 0000007f 00000002 00000000 dc4f7000 ffffff9c 08038000 ffffff80
+[   54.037546] -(6)[7233:ghostlock_v5.80]3d00  dc4f7000 ffffff9c 20001000 00000000 0043f494 00000000 00000002 00000000
+[   54.037554] -(6)[7233:ghostlock_v5.80]
+[   54.037554] X3: 0xffffff802864be00:
+[   54.037557] -(6)[7233:ghostlock_v5.80]be00  df86a858 0000007f 00000008 00000000 00000000 00000000 7cc19300 7bea8ea0
+[   54.037565] -(6)[7233:ghostlock_v5.80]be20  2864be40 ffffff80 da26472c ffffff9c 2864be80 ffffff80 e5117900 ffffffd4
+[   54.037573] -(6)[7233:ghostlock_v5.80]be40  2864be90 ffffff80 da264f00 ffffff9c 20001000 00000000 ffffffff 00000000
+[   54.037581] -(6)[7233:ghostlock_v5.80]be60  df86a858 0000007f e5117901 ffffffd4 e5117900 ffffffd4 00000008 00000000
+[   54.037589] -(6)[7233:ghostlock_v5.80]be80  00000000 00000000 7cc19300 7bea8ea0 2864bff0 ffffff80 d9e847c0 ffffff9c
+[   54.037597] -(6)[7233:ghostlock_v5.80]bea0  004782ac 00000000 ffffffff 00000000 a4243000 00000039 fffffe90 ffffffff
+[   54.037605] -(6)[7233:ghostlock_v5.80]bec0  0000000a 00000000 df86a858 0000007f 00000008 00000000 00000000 00000000
+[   54.037613] -(6)[7233:ghostlock_v5.80]bee0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.037621] -(6)[7233:ghostlock_v5.80]
+[   54.037621] X9: 0xffffff9cdc2e5ab8:
+[   54.037624] -(6)[7233:ghostlock_v5.80]5ab8  00000064 00000000 db69f9dd ffffff9c db9af9f0 ffffff9c dc430240 ffffff9c
+[   54.037632] -(6)[7233:ghostlock_v5.80]5ad8  dc2e5b30 ffffff9c 00000000 00000000 6d46b400 ffffffd6 00000000 00000000
+[   54.037640] -(6)[7233:ghostlock_v5.80]5af8  00000000 00000000 00000000 00000000 db69f9dd ffffff9c dc2e6640 ffffff9c
+[   54.037648] -(6)[7233:ghostlock_v5.80]5b18  00000063 00000000 db69f9a7 ffffff9c db9af9f0 ffffff9c dc2e5ad0 ffffff9c
+[   54.037656] -(6)[7233:ghostlock_v5.80]5b38  dc2e5b90 ffffff9c 00000000 00000000 6d46b800 ffffffd6 00000000 00000000
+[   54.037664] -(6)[7233:ghostlock_v5.80]5b58  00000000 00000000 00000000 00000000 db69f9a7 ffffff9c dc2e66f0 ffffff9c
+[   54.037672] -(6)[7233:ghostlock_v5.80]5b78  00000062 00000000 db6b00c2 ffffff9c db9af9f0 ffffff9c dc2e5b30 ffffff9c
+[   54.037681] -(6)[7233:ghostlock_v5.80]5b98  dc2e5bf0 ffffff9c 00000000 00000000 6d46f800 ffffffd6 00000000 00000000
+[   54.037689] -(6)[7233:ghostlock_v5.80]
+[   54.037689] X16: 0xffffff9cdb36e000:
+[   54.037692] -(6)[7233:ghostlock_v5.80]e000  17e4c084 17cecbd9 17e3f19d 17ade349 17e14aa1 17e14506 17e149d7 17e14a3a
+[   54.037700] -(6)[7233:ghostlock_v5.80]e020  17e14b01 17b33c45 17c74853 17c747e7 17e88865 17ce292e 17dca97c 17dcaa4b
+[   54.037708] -(6)[7233:ghostlock_v5.80]e040  17dfe75f 17dfe74e 17e17340 17eb9aee 17eb9d06 17f35440 17f3741f 17feed33
+[   54.037716] -(6)[7233:ghostlock_v5.80]e060  17feecab 17feed6f 17feece7 17c41494 17da51a2 17da3c3c 142219b8 17e8a8ff
+[   54.037724] -(6)[7233:ghostlock_v5.80]e080  17bbdb82 17ded71c 17ded6e1 17d1b90a 17cb8074 17c145cc 17bda6fe 17bd953a
+[   54.037732] -(6)[7233:ghostlock_v5.80]e0a0  17f67ed0 17f6804e 17c1273c 17c1274a 17c1269a 17c126af 17c1273a 17c1274a
+[   54.037740] -(6)[7233:ghostlock_v5.80]e0c0  17e00c64 17f931c8 17fcf4c4 17f93211 17fcf4d0 17fa8a88 17d21cd3 17d21e36
+[   54.037748] -(6)[7233:ghostlock_v5.80]e0e0  17c799ab 17c799a5 17adfe9e 17ae6de7 17aeb917 17e1dbff 17c673a9 17c74752
+[   54.037756] -(6)[7233:ghostlock_v5.80]
+[   54.037756] X19: 0xffffff8028653c20:
+[   54.037758] -(6)[7233:ghostlock_v5.80]3c20  28653cd0 ffffff80 db35286c ffffff9c e2fa0000 ffffffd4 db352eb8 ffffff9c
+[   54.037766] -(6)[7233:ghostlock_v5.80]3c40  28653c60 ffffff80 d9ffb26c ffffff9c e2fa0000 ffffffd4 3c7a9f00 ffffffd6
+[   54.037775] -(6)[7233:ghostlock_v5.80]3c60  28653cd0 ffffff80 db352988 ffffff9c e2fa0000 ffffffd4 632a3f00 ffffffd6
+[   54.037782] -(6)[7233:ghostlock_v5.80]3c80  00000008 00000000 00000000 00000000 dc2e5b38 ffffff9c dc410ca0 ffffff9c
+[   54.037791] -(6)[7233:ghostlock_v5.80]3ca0  e0479f00 ffffffd4 e2fa0050 ffffffd4 db383e00 00000000 db380cc8 ffffff9c
+[   54.037799] -(6)[7233:ghostlock_v5.80]3cc0  00000000 00000000 1c419300 7bea8ea0 28653d30 ffffff80 db352eb8 ffffff9c
+[   54.037806] -(6)[7233:ghostlock_v5.80]3ce0  ffffffff 0000007f 00000002 00000000 dc4f7000 ffffff9c 08038000 ffffff80
+[   54.037814] -(6)[7233:ghostlock_v5.80]3d00  dc4f7000 ffffff9c 20001000 00000000 0043f494 00000000 00000002 00000000
+[   54.037823] -(6)[7233:ghostlock_v5.80]
+[   54.037823] X20: 0xffffff802864be00:
+[   54.037825] -(6)[7233:ghostlock_v5.80]be00  df86a858 0000007f 00000008 00000000 00000000 00000000 7cc19300 7bea8ea0
+[   54.037833] -(6)[7233:ghostlock_v5.80]be20  2864be40 ffffff80 da26472c ffffff9c 2864be80 ffffff80 e5117900 ffffffd4
+[   54.037841] -(6)[7233:ghostlock_v5.80]be40  2864be90 ffffff80 da264f00 ffffff9c 20001000 00000000 ffffffff 00000000
+[   54.037849] -(6)[7233:ghostlock_v5.80]be60  df86a858 0000007f e5117901 ffffffd4 e5117900 ffffffd4 00000008 00000000
+[   54.037857] -(6)[7233:ghostlock_v5.80]be80  00000000 00000000 7cc19300 7bea8ea0 2864bff0 ffffff80 d9e847c0 ffffff9c
+[   54.037865] -(6)[7233:ghostlock_v5.80]bea0  004782ac 00000000 ffffffff 00000000 a4243000 00000039 fffffe90 ffffffff
+[   54.037872] -(6)[7233:ghostlock_v5.80]bec0  0000000a 00000000 df86a858 0000007f 00000008 00000000 00000000 00000000
+[   54.037880] -(6)[7233:ghostlock_v5.80]bee0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.037888] -(6)[7233:ghostlock_v5.80]
+[   54.037888] X23: 0xffffff9cda264408:
+[   54.037891] -(6)[7233:ghostlock_v5.80]4408  17fffff3 8b030048 7100029f d1000503 1a9f07e4 aa1303e1 940201d6 36fffcc0
+[   54.037898] -(6)[7233:ghostlock_v5.80]4428  17ffffeb d10283ff a9087bfd a9094ff4 910203fd b000fde8 f947a908 aa0303f3
+[   54.037905] -(6)[7233:ghostlock_v5.80]4448  aa0203e4 aa0003f4 f81f83a8 f9401409 f9400928 b4000188 f00088e9 912e7129
+[   54.037913] -(6)[7233:ghostlock_v5.80]4468  cb090109 93c90929 f1039d3f 54000882 aa1403e0 aa0403e2 aa1303e3 d63f0100
+[   54.037921] -(6)[7233:ghostlock_v5.80]4488  14000033 f9401128 b4000608 a93e93a1 b9404288 53067d09 53107d0a 121c0129
+[   54.037929] -(6)[7233:ghostlock_v5.80]44a8  330f0149 37600108 f940828a f940014a f940154b 3941416b 3720006b 3940314a
+[   54.037937] -(6)[7233:ghostlock_v5.80]44c8  3600004a 321f0129 b940368a 53127d08 121e0108 2a080128 3500006a f9401289
+[   54.037945] -(6)[7233:ghostlock_v5.80]44e8  b940952a a9057fff 290c2be8 f9400268 910063e0 d10063a2 52800023 2a1f03e1
+[   54.037953] -(6)[7233:ghostlock_v5.80]
+[   54.037953] X24: 0xffffffd4e5117880:
+[   54.037955] -(6)[7233:ghostlock_v5.80]7880  00000038 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.037963] -(6)[7233:ghostlock_v5.80]78a0  e51178a0 ffffffd4 e51178a0 ffffffd4 e51178b0 ffffffd4 e51178b0 ffffffd4
+[   54.037971] -(6)[7233:ghostlock_v5.80]78c0  b041d8d8 ffffffd5 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.037979] -(6)[7233:ghostlock_v5.80]78e0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.037987] -(6)[7233:ghostlock_v5.80]7900  00000000 00000000 00000000 00000000 7021e6a0 ffffffd6 6c8b3480 ffffffd6
+[   54.037995] -(6)[7233:ghostlock_v5.80]7920  6a228648 ffffffd6 dc2dc028 ffffff9c 00000000 00000000 00000002 00000000
+[   54.038002] -(6)[7233:ghostlock_v5.80]7940  00020002 0006001f 00000000 00000000 00000000 00000000 e5117958 ffffffd4
+[   54.038008] -(6)[7233:ghostlock_v5.80]7960  e5117958 ffffffd4 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038015] -(6)[7233:ghostlock_v5.80]
+[   54.038015] X26: 0xffffff8028653c00:
+[   54.038018] -(6)[7233:ghostlock_v5.80]3c00  00000000 00000000 dbc9d018 ffffff9c d8932288 ffffff9c 7cc19300 7bea8ea0
+[   54.038026] -(6)[7233:ghostlock_v5.80]3c20  28653cd0 ffffff80 db35286c ffffff9c e2fa0000 ffffffd4 db352eb8 ffffff9c
+[   54.038034] -(6)[7233:ghostlock_v5.80]3c40  28653c60 ffffff80 d9ffb26c ffffff9c e2fa0000 ffffffd4 3c7a9f00 ffffffd6
+[   54.038042] -(6)[7233:ghostlock_v5.80]3c60  28653cd0 ffffff80 db352988 ffffff9c e2fa0000 ffffffd4 632a3f00 ffffffd6
+[   54.038050] -(6)[7233:ghostlock_v5.80]3c80  00000008 00000000 00000000 00000000 dc2e5b38 ffffff9c dc410ca0 ffffff9c
+[   54.038058] -(6)[7233:ghostlock_v5.80]3ca0  e0479f00 ffffffd4 e2fa0050 ffffffd4 db383e00 00000000 db380cc8 ffffff9c
+[   54.038066] -(6)[7233:ghostlock_v5.80]3cc0  00000000 00000000 1c419300 7bea8ea0 28653d30 ffffff80 db352eb8 ffffff9c
+[   54.038073] -(6)[7233:ghostlock_v5.80]3ce0  ffffffff 0000007f 00000002 00000000 dc4f7000 ffffff9c 08038000 ffffff80
+[   54.038081] -(6)[7233:ghostlock_v5.80]
+[   54.038081] X27: 0xffffff9cdb9a4f80:
+[   54.038084] -(6)[7233:ghostlock_v5.80]4f80  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038092] -(6)[7233:ghostlock_v5.80]4fa0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038100] -(6)[7233:ghostlock_v5.80]4fc0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038108] -(6)[7233:ghostlock_v5.80]4fe0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038116] -(6)[7233:ghostlock_v5.80]5000  db36e09c ffffff9c db36e30c ffffff9c db3722c4 ffffff9c db367d90 ffffff9c
+[   54.038124] -(6)[7233:ghostlock_v5.80]5020  db374e64 ffffff9c d9e84dac ffffff9c d9e84db4 ffffff9c d9e84dbc ffffff9c
+[   54.038132] -(6)[7233:ghostlock_v5.80]5040  db368ff0 ffffff9c db368ff4 ffffff9c db36b1c0 ffffff9c db36ffcc ffffff9c
+[   54.038140] -(6)[7233:ghostlock_v5.80]5060  db36ffc8 ffffff9c db36c100 ffffff9c db372928 ffffff9c db372934 ffffff9c
+[   54.038148] -(6)[7233:ghostlock_v5.80]
+[   54.038148] X28: 0xffffffd4e0479e80:
+[   54.038150] -(6)[7233:ghostlock_v5.80]9e80  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038159] -(6)[7233:ghostlock_v5.80]9ea0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038166] -(6)[7233:ghostlock_v5.80]9ec0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038174] -(6)[7233:ghostlock_v5.80]9ee0  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038182] -(6)[7233:ghostlock_v5.80]9f00  00000022 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038189] -(6)[7233:ghostlock_v5.80]9f20  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[   54.038197] -(6)[7233:ghostlock_v5.80]9f40  ffffffff ffffffff 426e8000 00000000 00000002 00000000 2864bc10 ffffff80
+[   54.038205] -(6)[7233:ghostlock_v5.80]9f60  00000001 00000000 00000000 00000000 28648000 ffffff80 00000002 00404000
+[   54.038213] -(6)[7233:ghostlock_v5.80]
+[   54.038213] X29: 0xffffff802864bcd0:
+[   54.038216] -(6)[7233:ghostlock_v5.80]bcd0  e5117900 ffffffd4 000001b3 00000000 28653c80 ffffff80 db9a5000 ffffff9c
+[   54.038223] -(6)[7233:ghostlock_v5.80]bcf0  e0479f00 ffffffd4 2864bd50 ffffff80 da31d8e8 ffffff9c 2864bd50 ffffff80
+[   54.038231] -(6)[7233:ghostlock_v5.80]bd10  da31d8fc ffffff9c 80400145 00000000 e0479f00 ffffffd4 db9a5000 ffffff9c
+[   54.038239] -(6)[7233:ghostlock_v5.80]bd30  ffffffff 0000007f 00000000 00000000 2864bd50 ffffff80 da31d8fc ffffff9c
+[   54.038247] -(6)[7233:ghostlock_v5.80]bd50  2864be20 ffffff80 da264488 ffffff9c 00000043 00000000 000001b3 00000000
+[   54.038255] -(6)[7233:ghostlock_v5.80]bd70  00000015 00000000 e0479f00 ffffffd4 df86a858 0000007f 00000008 00000000
+[   54.038263] -(6)[7233:ghostlock_v5.80]bd90  e5117900 ffffffd4 2864be80 ffffff80 00000043 00000000 000001b3 00000000
+[   54.038271] -(6)[7233:ghostlock_v5.80]bdb0  db36b804 ffffff9c dbb022f0 ffffff9c dbb022f0 ffffff9c 6a228648 ffffffd6
+[   54.038279] -(6)[7233:ghostlock_v5.80]
+[   54.038282] -(6)[7233:ghostlock_v5.80]CPU: 6 PID: 7233 Comm: ghostlock_v5.80 Tainted: P S      W  O    4.14.186+ #1
+[   54.038284] -(6)[7233:ghostlock_v5.80]Hardware name: MT6833V/ZA (DT)
+[   54.038287] -(6)[7233:ghostlock_v5.80]Call trace:
+[   54.038293] -(6)[7233:ghostlock_v5.80] dump_backtrace.cfi_jt+0x0/0x4
+[   54.038298] -(6)[7233:ghostlock_v5.80] dump_stack+0xd4/0x10c
+[   54.038303] -(6)[7233:ghostlock_v5.80] mrdump_common_die+0x1d4/0x278
+[   54.038306] -(6)[7233:ghostlock_v5.80] ipanic_die+0x20/0x2c
+[   54.038311] -(6)[7233:ghostlock_v5.80] notify_die+0x88/0x104
+[   54.038315] -(6)[7233:ghostlock_v5.80] die+0x12c/0x2e0
+[   54.038320] -(6)[7233:ghostlock_v5.80] __do_kernel_fault+0x234/0x244
+[   54.038323] -(6)[7233:ghostlock_v5.80] do_page_fault+0x7c/0x770
+[   54.038326] -(6)[7233:ghostlock_v5.80] do_translation_fault+0x44/0x98
+[   54.038330] -(6)[7233:ghostlock_v5.80] do_mem_abort+0x70/0x13c
+[   54.038333] -(6)[7233:ghostlock_v5.80] el1_da+0x20/0x38
+[   54.038336] -(6)[7233:ghostlock_v5.80] configfs_read_file+0x50/0x1e8
+[   54.038341] -(6)[7233:ghostlock_v5.80] __vfs_read+0x5c/0x1a0
+[   54.038344] -(6)[7233:ghostlock_v5.80] vfs_read+0xb8/0x150
+[   54.038347] -(6)[7233:ghostlock_v5.80] SyS_pread64+0x78/0xb8
+[   54.038350] -(6)[7233:ghostlock_v5.80] el0_irq_naked+0x318/0x3ac
+[   54.038465] -(6)[7233:ghostlock_v5.80]mrdump: cpu[6] tsk:000000002b757596 ti:00000000dcf694a2
+[   54.038581] -(6)[7233:ghostlock_v5.80][msdc]====== Null msdc0, dump skipped ======
+[   54.038584] -(6)[7233:ghostlock_v5.80][msdc]====== msdc1 dump ======
+[   54.038587] -(6)[7233:ghostlock_v5.80]mrdump: add MSDC:0xffffff9cdd00b024 sz:0x0 failed
+[   54.039065] -(6)[7233:ghostlock_v5.80]ufshcd bootdevice: cmd history on
+[   54.039196] -(7)[7240:ghostlock_v5.80]Kernel panic - not syncing: stack-protector: Kernel stack is corrupted in: 000000006f083d19
+[   54.039196] 
+[   54.039205] -(7)[7240:ghostlock_v5.80]SMP: stopping secondary CPUs
+[   54.040091] -(6)[7233:ghostlock_v5.80]mrdump: add CCCI:0xffffffd6713f0000 sz:0x0 failed
+[   54.040094] -(6)[7233:ghostlock_v5.80]mrdump: add MD:0xffffffd670c80000 sz:0x0 failed
+[   54.040096] -(6)[7233:ghostlock_v5.80]mrdump: add ADSP:0xffffffd670c80000 sz:0x0 failed
+[   54.040230] -(6)[7233:ghostlock_v5.80]exception reboot
+[   54.040279] -(6)[7233:ghostlock_v5.80]wdt_arch_reset: mode=0x3
+[   54.041576] -(6)[7233:ghostlock_v5.80]wdt_arch_reset: compatible node found: toprgu
+[   54.041640] -(6)[7233:ghostlock_v5.80]wdt_arch_reset: wdt_mode=0x7d
+[   54.041695] -(6)[7233:ghostlock_v5.80]****************dump wdt reg start*************
+[   54.041746] -(6)[7233:ghostlock_v5.80]MTK_WDT_MODE:0x7d
+[   54.041795] -(6)[7233:ghostlock_v5.80]MTK_WDT_LENGTH:0xffe0
+[   54.041846] -(6)[7233:ghostlock_v5.80]MTK_WDT_RESTART:0x0
+[   54.041896] -(6)[7233:ghostlock_v5.80]MTK_WDT_STATUS:0x0
+[   54.041946] -(6)[7233:ghostlock_v5.80]MTK_WDT_INTERVAL:0xfff
+[   54.041996] -(6)[7233:ghostlock_v5.80]MTK_WDT_SWRST:0x0

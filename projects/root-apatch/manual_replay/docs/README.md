@@ -22,6 +22,10 @@
 > 见 [REBOOT_1613.md](REBOOT_1613.md) 与 `work/results/reboot_1613/`。此前 21/21 只覆盖 20/60s soak，
 > **当前实验版本不能视为长稳通过**；长稳需另做 30–60min idle soak。
 
+> **2026-12-24 18:03 新回归**：完整 v5.80 链在 root 阶段失败于 O3 `FINM STABLET ok` 之后的
+> `configfs_read_file`：`file->private_data`/fake configfs_buffer 为空（NULL+0x58）→ stack-protector panic；
+> 未到 APatch。O3 仅稳定 T，未稳定 B/private_data。见 `work/results/chain_1803/RESULT.md`。
+
 ## 用法（一次自动重放，失败重启重试）
 ```sh
 cd projects/root-apatch/manual_replay
