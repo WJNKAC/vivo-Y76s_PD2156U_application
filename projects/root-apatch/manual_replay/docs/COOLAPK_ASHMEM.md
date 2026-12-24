@@ -62,3 +62,8 @@ syscalls/sys_enter_openat 事件；`runcon u:r:untrusted_app:s0` 也被拒绝（
 
 
 补充（19:11）：clean boot 后仅跑 v5.80 root-only 链、无任何额外设置，链后 SELinux 已是 Enforcing，酷安仍崩溃；clean 同条件正常。说明 root-only 链本身足可触发（间歇）。
+
+
+### 同类原语审计
+- `br_kread_bid` 是 final 环境唯一使用的 `boot_id` proc 指针读原语；v5.82 已做到首次写前保存、每次读后恢复（含 kwrite/pread/parse 失败路径），幂等。
+- 仍待补强：恢复写返回值检查、FIN 改用 `g_bootid_orig`、禁用/审计可选 `KS_READ2`/`KS_BOOTID_DATA` 直接写 `g_bootid_data` 的路径。详见 `work/results/ashmem_path/AUDIT.md`。
